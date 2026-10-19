@@ -1,0 +1,316 @@
+/* ==========================================================================
+   CARLOFRINOLLI DESIGN SYSTEM — tokens.css · v1.0.0
+   Source of truth: the stylesheet of carlofrinolli.it as captured on
+   2026-10-19 (75 :root custom properties and a 5 197-rule component sheet,
+   deduped by family / part / state). Every value below is traced to its
+   origin in a trailing `src:` comment. Measured scales (spacing, radius,
+   border, shadow, motion, type roles) are the set of distinct values found
+   in the component sheet: nothing is added between steps.
+   Tokens marked DERIVED are aliases on measured values, added so the
+   components the site does not evidence (focus ring, disabled state, the
+   overlay set) can be built without a new value. No DERIVED token carries
+   a literal of its own.
+   Unit note: the sheet writes spacing in rem; `html` carries no font-size
+   rule, so 1rem = 16px (browser default). [INFERRED]
+   File split: tokens.css (variables only) -> theme.css (base layer)
+   -> components.css.
+   ========================================================================== */
+
+:root {
+
+  /* ------------------------------------------------------------------
+     1 · COLOUR · primitive ramps (verbatim from :root)
+     Family names are the hue as rendered; the step suffix is the source's.
+     The bare step (no suffix) is the family's working value, as in the
+     source. `-rgb` twins carry the triplet for `rgb(var(--x-rgb) / a)`.
+     ------------------------------------------------------------------ */
+
+  /* Family 0 · Vermilion — the accent */
+  --vermilion-100: #ffab00; --vermilion-100-rgb: 255 171 0;   /* src: --color-0-100 */
+  --vermilion-300: #ff7800; --vermilion-300-rgb: 255 120 0;   /* src: --color-0-300 */
+  --vermilion-500: #ff4500; --vermilion-500-rgb: 255 69 0;    /* src: --color-0 */
+  --vermilion-700: #ff1200; --vermilion-700-rgb: 255 18 0;    /* src: --color-0-700 */
+  --vermilion-900: #ff0021; --vermilion-900-rgb: 255 0 33;    /* src: --color-0-900 */
+
+  /* Family 1 · Abyss — the ground (deep teal-black) */
+  --abyss-100: #56dcf0; --abyss-100-rgb: 86 220 240;          /* src: --color-1-100 */
+  --abyss-300: #0ca5c0; --abyss-300-rgb: 12 165 192;          /* src: --color-1-300 */
+  --abyss-500: #011d22; --abyss-500-rgb: 1 29 34;             /* src: --color-1 */
+  --abyss-700: #010a0f; --abyss-700-rgb: 1 10 15;             /* src: --color-1-700 */
+  --abyss-900: #000507; --abyss-900-rgb: 0 5 7;               /* src: --color-1-900 */
+
+  /* Family 2 · Bone — the ink (near-white) */
+  --bone-100: #fff;    --bone-100-rgb: 255 255 255;           /* src: --color-2-100 */
+  --bone-300: #fff;    --bone-300-rgb: 255 255 255;           /* src: --color-2-300 (same value as 100) */
+  --bone-500: #fcfcfc; --bone-500-rgb: 252 252 252;           /* src: --color-2 */
+  --bone-700: #bcbcbc; --bone-700-rgb: 188 188 188;           /* src: --color-2-700 */
+  --bone-900: #7c7c7c; --bone-900-rgb: 124 124 124;           /* src: --color-2-900 */
+
+  /* Family 3 · Mint — the second accent (press, success) */
+  --mint-100: #81ffff; --mint-100-rgb: 129 255 255;           /* src: --color-3-100 */
+  --mint-300: #42ffe6; --mint-300-rgb: 66 255 230;            /* src: --color-3-300 */
+  --mint-500: #02d2a6; --mint-500-rgb: 2 210 166;             /* src: --color-3 */
+  --mint-700: #015442; --mint-700-rgb: 1 84 66;               /* src: --color-3-700 */
+  --mint-900: #000;    --mint-900-rgb: 0 0 0;                 /* src: --color-3-900 */
+
+  /* Family 4 · Cobalt — declared, never referenced by a component rule (0 uses) */
+  --cobalt-100: #e4f0fb; --cobalt-100-rgb: 228 240 251;       /* src: --color-4-100 */
+  --cobalt-300: #82baed; --cobalt-300-rgb: 130 186 237;       /* src: --color-4-300 */
+  --cobalt-500: #145189; --cobalt-500-rgb: 20 81 137;         /* src: --color-4 */
+  --cobalt-700: #103f6b; --cobalt-700-rgb: 16 63 107;         /* src: --color-4-700 */
+  --cobalt-900: #071d31; --cobalt-900-rgb: 7 29 49;           /* src: --color-4-900 */
+
+  --black: #000; --black-rgb: 0 0 0;                          /* src: --color-black */
+  --transparent: transparent;                                 /* src: --color-transparent */
+
+  /* ------------------------------------------------------------------
+     1.1 · COLOUR · semantic roles (aliases on the ramps; no new values)
+     Role = what the component sheet does with the step. Counts are
+     declaration occurrences in the deduped sheet.
+     ------------------------------------------------------------------ */
+  --ground:        var(--abyss-500);          /* src: html{background-color:var(--color-1)} · *-wrapper bg (48 base + 29 mq) */
+  --ground-rgb:    var(--abyss-500-rgb);
+  --ink:           var(--bone-500);           /* src: color: rgb(var(--color-2-rgb)/…) — 654 rules */
+  --ink-rgb:       var(--bone-500-rgb);
+  --ink-muted:     var(--bone-700);           /* src: color: rgb(var(--color-2-700-rgb)/…) — 42 rules (.cs-*, numerals paragraph, after_title) */
+  --ink-faint:     var(--bone-900);           /* src: border-top-color: rgb(var(--color-2-900-rgb)/…) — 8 rules */
+  --ink-on-accent: var(--abyss-500);          /* src: .button-main:focus color: rgb(var(--color-1-rgb)/…) · .bannerform-button · .cardstimeline-cards-number */
+  --accent:        var(--vermilion-500);      /* src: color: rgb(var(--color-0-rgb)/…) — 654 rules · border-color — 83 · background-color — 164 */
+  --accent-rgb:    var(--vermilion-500-rgb);
+  --accent-deep:   var(--vermilion-700);      /* src: color: rgb(var(--color-0-700-rgb)/…) — 3 rules */
+  --accent-2:      var(--mint-500);           /* src: color: rgb(var(--color-3-rgb)/…) — 90 rules, all :active/:focus · .accentfull-main bg · .bannerform-success_message bg */
+  --accent-2-rgb:  var(--mint-500-rgb);
+  --border:        var(--bone-500);           /* src: border: 1px solid rgb(var(--color-2-rgb)/…) — 25 · border-color — 53 */
+  --border-accent: var(--vermilion-500);      /* src: border: 2px solid rgb(var(--color-0-rgb)/…) — 105 (the button edge) */
+  --border-accent-2: var(--mint-500);         /* src: .button-main:active border-color: rgb(var(--color-3-rgb)/…) */
+  --success:       var(--mint-500);           /* src: .bannerform-success_message background-color */
+  --success-ink:   var(--abyss-500);          /* src: .bannerform-success_message color */
+  --danger:        var(--vermilion-500);      /* src: .bannerform-error_message color — the accent doubles as the error hue */
+  --info:          var(--cobalt-300);         /* DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented */
+  --caption-ink:   var(--ink-muted);          /* src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black */
+  --gradient-accent: linear-gradient(to top right, rgb(var(--vermilion-300-rgb) / 1), rgb(var(--vermilion-900-rgb) / 1)); /* src: --tw-gradient-from: rgb(var(--color-0-300-rgb)/1) … --tw-gradient-to: rgb(var(--color-0-900-rgb)/1) — 2 rules (one card title) */
+
+  /* ------------------------------------------------------------------
+     1.2 · TINTS · every alpha the sheet applies to a colour (--tw-*-opacity)
+     ------------------------------------------------------------------ */
+  --tint-faint:   0.05;   /* src: --tw-bg-opacity: 0.05 — 13 (image_container wash, stacked card hover) */
+  --tint-fill:    0.1;    /* src: --tw-bg-opacity: 0.1 — 14 (stacked card active) */
+  --tint-text-dim: 0.4;   /* src: --tw-text-opacity: 0.4 — 1 */
+  --tint-text-soft: 0.6;  /* src: --tw-text-opacity: 0.6 — 2 · opacity: 0.6 — 15 */
+  --tint-bar:     0.8;    /* src: --tw-bg-opacity: 0.8 — 16 (.header-container, .header-wrapper, toc_container) · opacity: 0.8 — 3 */
+  --tint-bar-deep: 0.85;  /* src: --tw-bg-opacity: 0.85 — 4 */
+  --tint-bar-solid: 0.9;  /* src: --tw-bg-opacity: 0.9 — 1 (.header-top_container_mobile) */
+  --ground-bar:   rgb(var(--ground-rgb) / var(--tint-bar));         /* src: .header-container background-color + --tw-bg-opacity: 0.8 */
+  --ground-bar-mobile: rgb(var(--ground-rgb) / var(--tint-bar-solid)); /* src: .header-top_container_mobile */
+  --surface-wash: rgb(var(--ink-rgb) / var(--tint-faint));          /* src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) */
+  --surface-raised: rgb(var(--ink-rgb) / var(--tint-fill));         /* src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) */
+  --scrim:        rgb(var(--ground-rgb) / var(--tint-bar));         /* DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value */
+  --opacity-disabled: var(--tint-text-dim);                         /* DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule */
+
+  /* ------------------------------------------------------------------
+     2 · TYPOGRAPHY
+     ------------------------------------------------------------------ */
+  /* Families — four, each with a role measured from the sheet */
+  --font-display: "Space Mono", sans-serif;          /* src: font-family: "Space Mono", sans-serif — 722 rules · body{font-family} · headings-main, button-main, before_title */
+  --font-body:    "Open Sans", sans-serif;           /* src: font-family: "Open Sans", sans-serif — 562 rules · paragraph-main, image_caption, inputs */
+  --font-serif:   "Cormorant Garamond", sans-serif;  /* src: 36 rules · quotes---centered-main, cs-pull-quote-main, serif-* */
+  --font-mono:    "Fira Code", sans-serif;           /* src: 24 rules · bannerform-before_title, cs-caption-mono-main, cs-eyebrow-mono-accent-main, toc_item */
+  /* The source's own fallback after each family is `sans-serif` — kept verbatim, even for the serif and the mono. */
+
+  /* Size ramp — verbatim from :root (base 14px, ratio ≈ 1.2) */
+  --font-xs:   10px;      /* src: --font-xs   · used 7 */
+  --font-sm:   11.67px;   /* src: --font-sm   · used 330 */
+  --font-base: 14px;      /* src: --font-base · used 145 */
+  --font-md:   16.8px;    /* src: --font-md   · used 112 */
+  --font-lg:   20.16px;   /* src: --font-lg   · used 127 */
+  --font-xl:   24.19px;   /* src: --font-xl   · used 190 */
+  --font-2xl:  29.03px;   /* src: --font-2xl  · used 127 */
+  --font-3xl:  34.84px;   /* src: --font-3xl  · used 72 */
+  --font-4xl:  41.8px;    /* src: --font-4xl  · used 50 */
+  --font-5xl:  50.16px;   /* src: --font-5xl  · used 16 */
+  --font-6xl:  60.2px;    /* src: --font-6xl  · used 15 */
+  --font-8xl:  72.24px;   /* src: --font-8xl  · used 29 */
+  --font-10xl: 86.68px;   /* src: --font-10xl · used 22 */
+  --font-12xl: 104.02px;  /* src: --font-12xl · used 22 */
+  --font-14xl: 124.83px;  /* src: --font-14xl · used 7 */
+  --font-16xl: 149.79px;  /* src: --font-16xl · used 0 */
+  --font-18xl: 179.75px;  /* src: --font-18xl · used 0 */
+  --font-20xl: 200px;     /* src: --font-20xl · used 0 */
+  --font-22xl: 200px;     /* src: --font-22xl · used 0 (same value as 20xl) */
+  --font-24xl: 200px;     /* src: --font-24xl · used 0 (same value as 20xl) */
+
+  /* Type roles — responsive triplets (base / ≥700px / ≥1024px) read off the canonical selectors */
+  --t-h1:        var(--font-4xl);   /* src: .headings-main font-size (n=36) */
+  --t-h1-md:     var(--font-8xl);   /* src: @media (min-width:700px) .headings-main */
+  --t-h1-lg:     var(--font-12xl);  /* src: @media (min-width:1024px) .headings-main */
+  --t-h2:        var(--font-4xl);   /* src: cards *-title base, modal value (28 of 134) */
+  --t-h2-lg:     var(--font-12xl);  /* src: @media (min-width:1024px) cards *-title, modal value (10/82; tie with --font-xl at 10) */
+  --t-h3:        var(--font-lg);    /* src: cards *-title, second mode (13/134) · .cardslist-* titles */
+  --t-h3-md:     var(--font-xl);    /* src: Space Mono × --font-xl at ≥700px — 57 rules, the single most frequent heading pair */
+  --t-h3-lg:     var(--font-2xl);   /* src: Space Mono × --font-2xl at ≥1024px — 51 rules */
+  --t-eyebrow:   var(--font-lg);    /* src: *-before_title base, modal (24/81) */
+  --t-eyebrow-lg: var(--font-2xl);  /* src: *-before_title ≥700px modal (13/57) · ≥1024px (11/58, tie with --font-base) */
+  --t-quote:     var(--font-4xl);   /* src: .quotes---centered-main base */
+  --t-quote-md:  var(--font-10xl);  /* src: @media (min-width:700px) .quotes---centered-main */
+  --t-quote-lg:  var(--font-12xl);  /* src: @media (min-width:1024px) .quotes---centered-main */
+  --t-pull:      var(--font-xl);    /* src: .cs-pull-quote-main base */
+  --t-pull-md:   var(--font-3xl);   /* src: @media (min-width:700px) .cs-pull-quote-main */
+  --t-lead:      var(--font-md);    /* src: .paragraph-main base (n=13) */
+  --t-lead-lg:   var(--font-xl);    /* src: @media (min-width:1024px) .paragraph-main */
+  --t-body:      var(--font-base);  /* src: .contentimage-left-paragraph · .basic-input-text-description · input/select/textarea text */
+  --t-small:     var(--font-sm);    /* src: Open Sans × --font-sm — 67 base + 64 + 67 mq; cards *-paragraph modal (31/104) · footer-bottom_footer_text */
+  --t-caption:   var(--font-sm);    /* src: *-image_caption font-size · .cs-caption-mono-main ≥700px */
+  --t-micro:     var(--font-xs);    /* src: .cs-caption-mono-main base · .cardstimeline-*-before_title base (Fira Code) */
+  --t-btn:       var(--font-lg);    /* src: .button-main font-size (n=28) · .basic-main · .basicfull-main · .accentfull-main */
+  --t-btn-sm:    var(--font-sm);    /* src: .basic---small---white-main · .no-borders---negative---small-main · cards *-button (29/98) */
+  --t-btn-ghost: var(--font-md);    /* src: .no-borders---negative-main · .basic---no-borders-main */
+  --t-label:     var(--font-xl);    /* src: .input-text-basic-label · .checkbox-basic-label · .radio-basic-label */
+  --t-label-sm:  var(--font-lg);    /* src: .textarea-basic-label · .basic-input-text-label */
+
+  /* Weights — the five the sheet uses with ≥ 16 occurrences; the rest are divergences (see DESIGN.md § GAPS) */
+  --fw-light:    300;   /* src: 130 rules · Open Sans body (58), Cormorant (21) */
+  --fw-regular:  400;   /* src: 513 rules · Open Sans (251), before_title (47) */
+  --fw-medium:   500;   /* src: 16 rules · .paragraph-main base, .basic-orange-main */
+  --fw-semibold: 600;   /* src: 170 rules · .headings-main, labels, .accentfull-main, .no-borders-* */
+  --fw-bold:     700;   /* src: 507 rules · Space Mono (315), .button-main, card titles (56) */
+
+  /* Line heights — the thirteen the sheet uses with ≥ 16 occurrences */
+  --lh-display:  0.909;  /* src: @media (min-width:1024px) .headings-main · .quotes---centered-main lg — 16 */
+  --lh-tight:    1.05;   /* src: .headings-main base — 16 */
+  --lh-heading:  1.125;  /* src: @media (min-width:700px) .headings-main — 20 */
+  --lh-snug:     1.2;    /* src: .quotes---centered-main base · card titles — 75 */
+  --lh-label:    1.25;   /* src: .input-text-basic-label · Cormorant (12) — 40 */
+  --lh-compact:  1.286;  /* src: .banner-title · Cormorant · before_title — 30 */
+  --lh-btn:      1.4;    /* src: .button-main · .basic-main — 27 */
+  --lh-normal:   1.5;    /* src: body{line-height:1.5} · 441 rules */
+  --lh-ghost:    1.556;  /* src: .no-borders---negative-main · .basic---linktree-main — 39 */
+  --lh-wide:     1.6;    /* src: Open Sans — 36 */
+  --lh-lead:     1.667;  /* src: .paragraph-main base — 23 */
+  --lh-loose:    1.714;  /* src: *-image_caption · Open Sans × --font-sm — 279 */
+  --lh-btn-sm:   2;      /* src: .basic---small---white-main · .button-main small — 25 */
+
+  /* Tracking — the eight the sheet uses ≥ 12 times */
+  --tr-normal:  0px;         /* src: letter-spacing: 0px — 593 */
+  --tr-snug:    -0.03125rem; /* src: -0.5px — 400 (Open Sans 202, Space Mono 80; every button) */
+  --tr-tight:   -0.0625rem;  /* src: -1px — 70 (.headings-main base) */
+  --tr-display: -0.25rem;    /* src: -4px — 12 (@media ≥1024px .headings-main) */
+  --tr-wide:    0.0625rem;   /* src: 1px — 44 (.banner-title · .header-sublink · .basic-select-input) */
+  --tr-caps:    0.1875rem;   /* src: 3px — 25 */
+  --tr-caps-wide: 0.375rem;  /* src: 6px — 33 (.cardsnumerals-*-number · card titles) */
+  --tr-caps-neg: -0.1875rem; /* src: -3px — 23 (card titles) */
+
+  /* ------------------------------------------------------------------
+     3 · SPACING · 28 positive atoms measured on padding/margin/gap (rem)
+     Name = px ÷ 4, the Tailwind convention the source compiles from.
+     Count = atoms across all shorthands in the component sheet.
+     ------------------------------------------------------------------ */
+  --s-0:    0px;       /* src: 8 232 */
+  --s-0-5:  0.125rem;  /* src: 16  · .basic---small---white-main padding-block */
+  --s-1:    0.25rem;   /* src: 120 · cards *-button padding-block (27) */
+  --s-1-5:  0.375rem;  /* src: 9   · wrapper gap ≥1024px */
+  --s-2:    0.5rem;    /* src: 976 · the default gap (button icon gap 51, wrapper gap) */
+  --s-2-5:  0.625rem;  /* src: 15 */
+  --s-3:    0.75rem;   /* src: 205 · .cardstimeline card padding · footer icon gap */
+  --s-3-5:  0.875rem;  /* src: 4   · .basic---small---white-main padding-inline */
+  --s-4:    1rem;      /* src: 787 · cards_container padding · input padding */
+  --s-5:    1.25rem;   /* src: 33  · .cardsstacked card padding */
+  --s-6:    1.5rem;    /* src: 614 · .button-main padding-inline · buttons_container gap · wrapper padding-block */
+  --s-7:    1.75rem;   /* src: 3   · .header-top_container_mobile padding-block */
+  --s-8:    2rem;      /* src: 432 · cards_container column gap · section padding-block */
+  --s-9:    2.25rem;   /* src: 6 */
+  --s-10:   2.5rem;    /* src: 166 · wrapper padding-block (25) · .basicfull-main:focus gap */
+  --s-11:   2.75rem;   /* src: 16 */
+  --s-12:   3rem;      /* src: 110 · wrapper padding-top */
+  --s-14:   3.5rem;    /* src: 90 */
+  --s-16:   4rem;      /* src: 85  · cards_container row gap (22) · wrapper padding ≥1024px */
+  --s-20:   5rem;      /* src: 59  · wrapper padding-block ≥1024px (11) */
+  --s-24:   6rem;      /* src: 47  · wrapper margin-bottom ≥1024px · toc margin-inline */
+  --s-28:   7rem;      /* src: 37  · wrapper padding-inline ≥1024px */
+  --s-32:   8rem;      /* src: 22 */
+  --s-40:   10rem;     /* src: 10 */
+  --s-48:   12rem;     /* src: 6   · wrapper padding-bottom ≥1024px */
+  --s-56:   14rem;     /* src: 6   · wrapper padding-top ≥1024px */
+  --s-64:   16rem;     /* src: 5 */
+  --s-72:   18rem;     /* src: 5   · .contentimage-left-wrapper padding-bottom */
+  --s-neg-6: -1.5rem;  /* src: 8   · *-buttons_container margin-bottom (pulls the row up) */
+
+  /* ------------------------------------------------------------------
+     4 · LAYOUT
+     ------------------------------------------------------------------ */
+  --content-max:      1320px;  /* src: max-width: 1320px — 11 */
+  --content-max-wide: 80rem;   /* src: max-width: 80rem — 8 */
+  --content-max-text: 1180px;  /* src: max-width: 1180px — 6 */
+  --content-max-read: 860px;   /* src: max-width: 860px — 5 */
+  --content-max-narrow: 760px; /* src: max-width: 760px — 3 */
+  --content-max-form: 700px;   /* src: max-width: 700px — 1 */
+  --col-11: 91.6667%;          /* src: width: 91.6667% — 106 (text_container, image) */
+  --bp-md: 700px;              /* src: @media (min-width: 700px) — 1 752. Media queries cannot read var(): the literal in components.css is this token's value */
+  --bp-lg: 1024px;             /* src: @media (min-width: 1024px) — 1 763 */
+  --nav-size: 44px;            /* src: --swiper-navigation-size — the one 44px in the source; DERIVED role: the touch target of the overlay set (modal close, toast dismiss) */
+
+  /* Stacking — three values, no others */
+  --z-sticky:  40;   /* src: z-index: 40 — 3 */
+  --z-bar:     50;   /* src: z-index: 50 — 4 */
+  --z-overlay: 100;  /* src: z-index: 100 — 2. DERIVED role: modal, toast and tooltip share it; the source has no layer between */
+
+  /* ------------------------------------------------------------------
+     5 · SHAPE · radius (8 distinct values) · border width (3)
+     ------------------------------------------------------------------ */
+  --r-none: 0px;     /* src: 3 469 · .button-main (n=28) · every card surface */
+  --r-xs:   2px;     /* src: 48 · *-image_container:hover */
+  --r-sm:   4px;     /* src: 6 · .headings-main:focus */
+  --r-md:   6px;     /* src: 28 · .input-text-basic-input · .textarea-basic-input · .basic-select-input */
+  --r-lg:   8px;     /* src: 38 · .cardstimeline-*-card · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover */
+  --r-xl:   12px;    /* src: 29 */
+  --r-2xl:  16px;    /* src: 7 · @media ≥1024px .cardstimeline-*-card */
+  --r-full: 9999px;  /* src: 175 · .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message · timeline number */
+
+  --bw-1: 1px;  /* src: border: 1px solid … — 51 · inputs, article cards, accordion rows */
+  --bw-2: 2px;  /* src: border: 2px solid … — 111 · every bordered button · stacked card hover */
+  --bw-4: 4px;  /* src: border: 4px solid rgb(var(--color-2-rgb)/…) — 3 · .cardsstacked-*-card */
+
+  /* Focus — DERIVED: the source has no outline, offset or ring anywhere (DESIGN.md § Accessibility, known issue 3).
+     The ring is the button edge (--bw-2, the accent) set off by the smallest spacing step. No new value. */
+  --focus-width:  var(--bw-2);    /* DERIVED: the width of every bordered button's edge */
+  --focus-offset: var(--s-0-5);   /* DERIVED: 2px — the smallest spacing atom */
+  --focus-ring:   var(--accent);  /* DERIVED: the accent, 5.09 : 1 on --ground */
+
+  /* ------------------------------------------------------------------
+     6 · DEPTH · shadow (3 distinct) · blur (3 distinct)
+     ------------------------------------------------------------------ */
+  --sh-hard:  6px 6px 0 rgb(var(--ink-rgb));                                   /* src: --tw-shadow: 6px 6px 0 rgb(var(--color-2-rgb)) — 5 · .cardsarticles-slider-cards-card */
+  --sh-inset: inset 0 2px 4px 0 rgb(var(--black-rgb) / 0.05);                  /* src: --tw-shadow: inset 0 2px 4px 0 rgba(0,0,0,.05) — 2 */
+  --sh-lift:  0 10px 15px -3px rgb(var(--black-rgb) / 0.1), 0 4px 6px -4px rgb(var(--black-rgb) / 0.1); /* src: --tw-shadow: 0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1) — 1 */
+  --blur-bar:    12px;  /* src: --tw-backdrop-blur: blur(12px) — 15 · .header-container, .header-wrapper */
+  --blur-bar-mobile: 16px; /* src: --tw-backdrop-blur: blur(16px) — 1 · .header-top_container_mobile */
+  --blur-deep:   24px;  /* src: --tw-backdrop-blur: blur(24px) — 2 */
+
+  /* ------------------------------------------------------------------
+     7 · MOTION · one duration, one easing in the component sheet
+     ------------------------------------------------------------------ */
+  --d-quick:        0.15s;                          /* src: transition-duration: 0.15s — 113 (every transition in the sheet) */
+  --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);  /* src: transition-timing-function — 113 (every transition in the sheet) */
+  --ease-accel:     cubic-bezier(0.8, 0, 1, 1);    /* src: @keyframes bounce 0%,100% animation-timing-function — keyframe only */
+  --ease-decel:     cubic-bezier(0, 0, 0.2, 1);    /* src: @keyframes bounce 50% animation-timing-function — keyframe only */
+  --transition-all: all var(--d-quick) var(--ease-standard); /* src: transition-property: all + the pair above */
+  --d-reduced:      0s;                             /* DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale */
+}
+
+/* ==========================================================================
+   verify-allow-unused — tokens declared in the source and kept verbatim
+   that no rule in theme.css or components.css reads. Each is either a
+   ramp step the site declares and never uses, a type step above the ramp
+   the components reach, or a layout width the site applies to page
+   content that is not a component. The gate (verify-ds.py, check c)
+   reads this list; a token neither used nor listed fails the run.
+   --vermilion-100 --abyss-100 --abyss-300 --abyss-700 --abyss-900
+   --bone-100 --bone-300 --mint-100 --mint-300 --mint-700 --mint-900
+   --cobalt-100 --cobalt-500 --cobalt-700 --cobalt-900
+   --transparent --accent-deep --tint-bar-deep --gradient-accent --z-sticky
+   --font-5xl --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
+   --font-22xl --font-24xl --t-h2-lg --lh-wide --tr-caps-neg
+   --s-1-5 --s-2-5 --s-9 --s-11 --s-14 --s-24 --s-40 --s-64
+   --content-max --content-max-wide --content-max-text --content-max-read
+   --bp-md --bp-lg
+   --r-xl --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
+   ========================================================================== */

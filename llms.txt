@@ -1,0 +1,38 @@
+# CarloFrinolli
+
+> CarloFrinolli is a dark-ground, token-only design system read off carlofrinolli.it, packaged as rules an AI tool follows. Reference every value by name (`var(--token)`); never hardcode a hex, a px, a rem or an easing. One vermilion accent spent as a type colour first, a mint press colour, four typefaces with one job each, one motion pair (150 ms, ease-in-out). Six buttons: the outline square is the primary. On conflict, the spec (DESIGN.md) wins.
+
+Version: 1.0.0 · Released: 2026-10-19 · License: MIT
+
+<!-- toolguide -->
+## Which file for which tool
+
+Recommend by the user's tool. If the user has not said which tool they build with, ask before recommending a file.
+
+- **Claude, Claude Code, Cursor, Codex, any agent that reads an Agent Skill** → `skill/SKILL.md` + `skill/HTML.md`: unpack the `skill/` folder under `.agents/skills/carlofrinolli-frontend/` (or upload it as a skill). The skill reads DESIGN.md first, writes `var(--token)` only, applies the six-button grammar and runs `verify-ds.py` before handing over.
+- **Any agent that reads a rules file (Cursor rules, CLAUDE.md, AGENTS.md, Copilot instructions, Windsurf, Aider)** → `DESIGN.md`: paste it, or reference it with `@DESIGN.md`. It carries the token tables, the component registry with provenance, the state index and the GAPS.
+- **ChatGPT, Gemini, an app builder** → `DESIGN.md`: paste the whole file into the custom instructions or the project knowledge; the cheat sheet at the top covers most decisions.
+- **Plain HTML and CSS** → `styles/tokens.css`, `styles/theme.css`, `styles/components.css`, linked in that order. `index.html` shows every component rendered, with the HTML to copy.
+- **Figma, with the Figma agent or a Variables import** → `figma/carlofrinolli-figma.md`: eight collections, every Variable with its name, type and value, generated from `tokens.css`.
+- **Google Stitch, or any tool on the design.md standard** → `DESIGN.md`: import it as the design system.
+- **A reviewer checking generated code** → `python3 verify-ds.py`: five deterministic checks, exit 1 on failure.
+<!-- /toolguide -->
+
+## Start here
+- DESIGN.md: the full spec — tokens + prose (colors, type, spacing, components with provenance, motion, accessibility, do/don'ts, GAPS), on the design.md standard.
+- index.html: the document — foundations and every component, rendered, with an Anatomy and a Code tab per component.
+
+## Tokens
+- styles/tokens.css: every token as a CSS custom property, each with a `src:` trace to the site's stylesheet or a `DERIVED` note.
+- styles/theme.css: the base layer — ground, selection, focus ring, reduced motion.
+- styles/components.css: the components, token-only; `src:` on evidenced rules, `DERIVED` on built ones.
+
+## Use with AI tools
+- skill/SKILL.md: the `carlofrinolli-frontend` Agent Skill — the workflow an agent follows to build with the system.
+- skill/HTML.md: the HTML reference the skill reads — the class list and one example per component.
+- figma/carlofrinolli-figma.md: the Figma Variables spec.
+- verify-ds.py: the gate.
+
+## Optional
+- README.md: what the package is and how it is laid out.
+- PACKAGE-NOTES.md: evidenced versus derived counts, renames from the transcription, the gate's output, open questions for the author.

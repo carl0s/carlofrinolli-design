@@ -1,0 +1,68 @@
+/* ==========================================================================
+   CARLOFRINOLLI DESIGN SYSTEM — theme.css · v1.0.0
+   The base layer: element rules, the page ground, selection, the focus
+   ring and the reduced-motion fallback. Loads after tokens.css and before
+   components.css. Token-only: no literal outside a comment.
+   Every rule names its source; a rule the source does not have is marked
+   DERIVED and introduces no value (it reads tokens.css only).
+   The rules ride `@layer base` so a host's unlayered reset and any
+   utility framework outrank them; components.css stays unlayered and wins.
+   ========================================================================== */
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }                        /* DERIVED: the box model the source's Tailwind preflight sets (*,::before,::after{box-sizing:border-box}) */
+
+  html {
+    background-color: var(--ground);                                        /* src: html{background-color:var(--color-1,#111)} */
+    color-scheme: dark;                                                     /* DERIVED: the single theme is dark; native controls and scrollbars follow the ground */
+    scroll-behavior: smooth;                                                /* src: html{scroll-behavior:smooth} */
+    text-size-adjust: 100%;                                                 /* src: html{-webkit-text-size-adjust:100%} */
+  }
+
+  body {
+    margin: var(--s-0);                                                     /* src: body{margin:0} */
+    background-color: var(--ground);                                        /* DERIVED: restated on body so a host that paints html cannot lift the ground */
+    color: var(--ink);                                                      /* src: color: rgb(var(--color-2-rgb)/…) — 654 rules; the body default is the modal text colour */
+    font-family: var(--font-display);                                       /* src: body{font-family:"Space Mono",sans-serif} */
+    font-size: var(--t-body);                                               /* src: input/select/textarea and .contentimage-left-paragraph at --font-base; the sheet sets no size on body [INFERRED] */
+    line-height: var(--lh-normal);                                          /* src: body{line-height:1.5} */
+    -webkit-font-smoothing: antialiased;                                    /* src: body{-webkit-font-smoothing:antialiased} */
+  }
+
+  img, svg, video { display: block; max-width: 100%; height: auto; }       /* DERIVED: media never overflows its column; the source's preflight sets img,video{max-width:100%;height:auto} */
+
+  button, input, select, textarea {
+    font: inherit;                                                          /* DERIVED: the source's preflight resets form controls to inherit the font; components.css then sets each */
+    color: inherit;
+  }
+  button { cursor: pointer; }                                               /* DERIVED */
+
+  a { color: var(--accent); }                                               /* src: .header-sublink · .footer-link_social · .lead — the accent is the link colour where a link has one; no bare `a` rule exists [INFERRED] */
+
+  ::selection { background-color: var(--accent); color: var(--ink-on-accent); } /* DERIVED: the focused button's inversion (accent fill, ground text, 5.09 : 1) applied to the selection; the source has no ::selection rule */
+
+  input, textarea { caret-color: var(--accent); }                           /* DERIVED: the caret takes the accent, as the field edge does */
+
+  /* Focus ring — DERIVED (DESIGN.md § Accessibility, known issue 3).
+     The source has no outline, offset or ring on any element; :focus on a
+     button inverts its fill and nothing marks focus on a field. One ring
+     for every focusable element: the button edge's width in the accent,
+     set off by the smallest spacing step. It shows on :focus-visible only,
+     so the pointer keeps the source's own treatment. */
+  :where(a, button, input, select, textarea, summary, [tabindex], dialog):focus-visible {
+    outline: var(--focus-width) solid var(--focus-ring);
+    outline-offset: var(--focus-offset);
+  }
+
+  /* Reduced motion — DERIVED. The source has no prefers-reduced-motion
+     rule. Every transition in the system rides --d-quick · --ease-standard
+     (113 of 113 in the source); under reduce they all take --d-reduced. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      transition-duration: var(--d-reduced) !important;
+      animation-duration: var(--d-reduced) !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+}

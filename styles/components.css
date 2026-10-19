@@ -1,0 +1,1132 @@
+/* ==========================================================================
+   CARLOFRINOLLI DESIGN SYSTEM — components.css · v1.0.0
+   Token-only: every colour, length, radius, weight, duration and easing is a
+   var(--token) from tokens.css. The only numbers outside var() are @media
+   widths (which cannot read var()), 0, 100%, 1fr and percentages of a box.
+   Provenance, per block:
+     src:      the selector of carlofrinolli.it the rule was measured from,
+               with the n= weight of that rule in the deduped sheet
+     DERIVED:  no source component — built from the tokens. Marked in
+               DESIGN.md § Component registry (Provenance column)
+     DIVERGENCE: a source value off every scale; the declaration is omitted,
+               never rounded, and the raw value is recorded at the rule
+     APPLIED FIX: a defect of the source corrected by a token choice;
+               the source value is recorded at the rule
+   Layout/flow properties (display, flex, width) are kept to the minimum the
+   source declares on the part. Order: the evidenced set (1-10), then the
+   derived set (11), then the shared disabled state (12).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1 · BUTTON
+   Base = .button-main (n=28), the most-shared button key in the sheet: a
+   square outline. .btn-primary names that same outline square (the base is
+   the primary); .btn-filled is the accent fill (.basicfull-main); the pill
+   is a shape modifier.
+   -------------------------------------------------------------------------- */
+.btn {                                                     /* src: .button-main n=28 */
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-2) var(--s-6);
+  background-color: transparent;
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-btn);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-btn);
+  text-transform: uppercase;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-all);                        /* src: .button-main transition-* (0.15s · cubic-bezier(0.4,0,0.2,1)) */
+}
+.btn:hover {                                               /* src: .button-main:hover n=18 · :focus,:hover n=11 */
+  border-color: var(--border);
+  color: var(--ink);
+  gap: var(--s-6);                                          /* the icon moves away from the label on hover */
+}
+.btn:focus {                                               /* src: .button-main:focus n=17 — the fill inverts; the ring is theme.css :focus-visible */
+  gap: var(--s-6);
+  border-color: var(--border-accent);
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+.btn:active {                                              /* src: .button-main:active n=19 */
+  border-color: var(--border-accent-2);
+  color: var(--accent-2);
+}
+
+.btn-primary {                                             /* src: .button-main n=28 — the base restated, so the variant holds on any class order */
+  background-color: transparent;
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  color: var(--accent);
+}
+.btn-primary:hover  { border-color: var(--border); color: var(--ink); }                                          /* src: .button-main:hover */
+.btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
+.btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
+
+.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 — identical to .button-main except radius */
+
+.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the source) */
+  border-radius: var(--r-full);
+  border: var(--bw-2) solid var(--border-accent);          /* src writes `border: 2px rgb(...)` with no style; solid on :hover/:focus/:active */
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-6);
+}
+.btn-filled:hover, .btn-filled:focus {                     /* src: .basicfull-main:focus,:hover n=3 — the fill drains to the outline */
+  background-color: transparent;
+  border-color: var(--border-accent);
+  color: var(--accent);
+  padding-right: var(--s-4);
+  gap: var(--s-2);
+}
+.btn-filled:focus { gap: var(--s-10); }                    /* src: .basicfull-main:focus gap: 2.5rem */
+.btn-filled:active {                                       /* src: .basicfull-main:active n=3 */
+  background-color: transparent;
+  border-color: var(--border);
+  color: var(--ink);
+  padding-right: var(--s-4);
+}
+
+.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill */
+  border-radius: var(--r-full);
+  border: var(--bw-2) solid var(--border-accent-2);
+  background-color: var(--accent-2);
+  color: var(--ink-on-accent);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-normal);
+  gap: var(--s-0);
+}
+.btn-accent:hover {                                        /* src: .accentfull-main:hover n=4 */
+  background-color: transparent;
+  color: var(--accent-2);
+  padding-left: var(--s-6); padding-right: var(--s-6);
+}
+.btn-accent:focus, .btn-accent:active { background-color: var(--accent-2); color: var(--ink-on-accent); } /* src: :active,:focus declare width only; fill unchanged */
+
+.btn-ghost {                                               /* src: .no-borders---negative-main n=2 · .basic---no-borders-main n=3 */
+  border: none;
+  border-radius: var(--r-none);
+  padding: var(--s-0);
+  gap: var(--s-0);
+  background-color: transparent;
+  color: var(--ink);
+  font-size: var(--t-btn-ghost);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-ghost);
+}
+.btn-ghost:hover  { color: var(--accent); }               /* src: .no-borders---negative-main:hover */
+.btn-ghost:focus  { color: var(--accent-2); background-color: transparent; } /* src: .no-borders---negative-main:focus */
+.btn-ghost:active { color: var(--accent); }               /* src: .no-borders---negative-main:active */
+.btn-ghost.on-accent { color: var(--ink-on-accent); }      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
+.btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
+
+.btn-link {                                                /* src: .basic---orange-icon-main n=3 — label + icon, no edge */
+  border: none;
+  border-radius: var(--r-none);
+  padding: var(--s-2) var(--s-0);
+  background-color: transparent;
+  color: var(--ink);
+  line-height: var(--lh-normal);
+  justify-content: flex-start;
+}
+.btn-link:hover  { color: var(--accent); gap: var(--s-4); } /* src: .basic---orange-icon-main:hover */
+.btn-link:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
+.btn-link:active { color: var(--accent-2); gap: var(--s-2); }
+
+/* Secondary action inside a card: a ghost, bold, uppercase */
+.btn-secondary {                                           /* src: cards *-buttonsecondary, modal values (n-weight 62) */
+  border: none; border-radius: var(--r-none);
+  padding: var(--s-2) var(--s-0);
+  gap: var(--s-2);
+  background-color: transparent;
+  color: var(--ink);
+  line-height: var(--lh-normal);
+}
+.btn-secondary:hover  { color: var(--accent); gap: var(--s-4); }   /* src: *-buttonsecondary:hover (20/35) */
+.btn-secondary:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
+.btn-secondary:active { color: var(--accent-2); gap: var(--s-2); }  /* src: *-buttonsecondary:active (21/42) */
+@media (min-width: 1024px) {                               /* src: @media ≥1024px *-buttonsecondary: --font-2xl (13/29), gap 0.75rem (8) */
+  .btn-secondary { font-size: var(--t-h3-lg); gap: var(--s-3); letter-spacing: var(--tr-normal); }
+  .btn-secondary:hover { gap: var(--s-8); }
+}
+
+.btn-sm {                                                  /* src: .basic---small---white-main n=2 */
+  border-radius: var(--r-full);
+  padding: var(--s-0-5) var(--s-3-5);
+  color: var(--ink);
+  font-size: var(--t-btn-sm);
+  line-height: var(--lh-btn-sm);
+  text-align: center;
+}
+.btn-sm:hover { color: var(--accent-2); gap: var(--s-4); border-color: var(--border-accent); } /* src: .basic---small---white-main:hover,:focus */
+.btn-sm:focus { border-color: var(--border-accent); }
+.btn-sm:active { color: var(--accent-2); border-color: var(--border-accent); }
+.btn-ghost.btn-sm {                                        /* src: .no-borders---negative---small-main n=1 — the small ghost, no edge, no padding */
+  border: none; border-radius: var(--r-none);
+  padding: var(--s-0); gap: var(--s-0);
+  color: var(--ink);
+  font-size: var(--t-btn-sm); font-weight: var(--fw-semibold); line-height: var(--lh-btn-sm);
+}
+.btn-ghost.btn-sm:hover { color: var(--accent); }
+
+/* --------------------------------------------------------------------------
+   2 · HEADINGS · PARAGRAPH · QUOTE
+   -------------------------------------------------------------------------- */
+.h1 {                                                      /* src: .headings-main n=36 */
+  margin: var(--s-0); padding: var(--s-0);
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-tight);
+  text-transform: none;
+  text-align: start;
+  overflow-wrap: anywhere;                                 /* DERIVED: a 104px Space Mono word must break on a phone column; the source has no wrap rule */
+}
+.h1:hover { color: var(--accent); }                        /* src: .headings-main:hover n=2 — the title repaints on hover (a linked title) */
+.h1:focus { border: var(--bw-1) solid var(--border-accent); border-radius: var(--r-sm); } /* src: .headings-main:focus n=2 */
+@media (min-width: 700px)  { .h1 { font-size: var(--t-h1-md); line-height: var(--lh-heading); } .h1:focus { border-radius: var(--r-md); } }
+@media (min-width: 1024px) { .h1 { font-size: var(--t-h1-lg); line-height: var(--lh-display); letter-spacing: var(--tr-display); } }
+
+.h2 {                                                      /* src: cards *-title, modal column (n-weight 134): Space Mono 4xl 700 ink */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-normal);
+  overflow-wrap: anywhere;                                 /* DERIVED: as .h1 */
+}
+.h3 {                                                      /* src: cards *-title, second mode: --font-lg base → --font-xl ≥700 → --font-2xl ≥1024 (57 / 51 rules) */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+}
+@media (min-width: 700px)  { .h3 { font-size: var(--t-h3-md); } }
+@media (min-width: 1024px) { .h3 { font-size: var(--t-h3-lg); } }
+
+.eyebrow {                                                 /* src: *-before_title modal (41 Space Mono · 47 weight 400 · 41 accent) */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-eyebrow);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+  text-transform: none;
+}
+@media (min-width: 700px) { .eyebrow { font-size: var(--t-eyebrow-lg); } }
+.eyebrow-mono {                                            /* src: .cs-eyebrow-mono-accent-main n=2 — Fira Code, uppercase, accent */
+  color: var(--accent); font-family: var(--font-mono); font-weight: var(--fw-regular);
+  font-size: var(--t-caption);                             /* DIVERGENCE: the source says 12px, off the ramp; the nearest step below (--font-sm, 11.67px) is declared so the part has a size */
+  letter-spacing: var(--tr-wide);                          /* DIVERGENCE: the source says 1.8px, off the scale; --tr-wide (1px) is declared so the caps are spaced */
+  line-height: var(--lh-normal); text-transform: uppercase; margin: var(--s-0); padding: var(--s-0);
+}
+.kicker {                                                  /* src: *-after_title modal: Space Mono xl 700 accent uppercase lh 1.5 */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-h3-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+}
+
+.lead {                                                    /* src: .paragraph-main n=13 — the lede is set in the accent */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-lead);
+}
+.lead.is-ink { color: var(--ink); }                        /* src: .paragraph-main second key n=6 — ink variant */
+@media (min-width: 700px)  { .lead { font-weight: var(--fw-regular); } }
+@media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); } }
+
+.text {                                                    /* src: .contentimage-left-paragraph · .basic-white---full-main n=2 */
+  width: 100%;
+  margin: var(--s-2) var(--s-0);
+  padding: var(--s-2) var(--s-0) var(--s-4);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+  text-wrap: pretty;
+}
+.text-small {                                              /* src: cards *-paragraph modal: Open Sans sm 400 ink, -0.5px, 1.714 (31 / 49 / 36 / 30) */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-loose);
+}
+.text-muted { color: var(--ink-muted); }                   /* src: .cs-*-main (23) · cardsnumerals paragraph (8) · after_title (4) */
+.caption {                                                 /* src: *-image_caption modal (n-weight 67) */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--caption-ink);                               /* APPLIED FIX: --caption-ink is --ink-muted (9.21 : 1); the source paints --black (1.20 : 1) — DESIGN.md § Accessibility, known issue 1 */
+  font-family: var(--font-body);
+  font-size: var(--t-caption);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-loose);
+}
+.caption-mono {                                            /* src: .cs-caption-mono-main n=2 */
+  color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro);
+  font-weight: var(--fw-regular); letter-spacing: var(--tr-snug); margin: var(--s-0); padding: var(--s-0);
+  /* DIVERGENCE: line-height 1.833 (2 uses) is off the scale — not declared */
+}
+@media (min-width: 700px) { .caption-mono { font-size: var(--t-caption); } }
+
+.quote {                                                   /* src: .quotes---centered-main n=1 */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--t-quote);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-snug);
+  text-align: center;
+}
+@media (min-width: 700px)  { .quote { font-size: var(--t-quote-md); line-height: var(--lh-tight); } }
+@media (min-width: 1024px) { .quote { font-size: var(--t-quote-lg); line-height: var(--lh-display); letter-spacing: var(--tr-snug); } }
+.pull-quote {                                              /* src: .cs-pull-quote-main n=1 */
+  margin: var(--s-0) var(--s-0) var(--s-3); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--t-pull);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--tr-snug);
+  text-wrap: balance;
+  /* DIVERGENCE: line-height 1 (15 uses) sits below --lh-display; not a scale step — not declared */
+}
+@media (min-width: 700px) { .pull-quote { font-size: var(--t-pull-md); } }
+.serif {                                                   /* src: .cardslist-right-cards-paragraph (Cormorant, 300) n=5 · .small-serif-main */
+  color: var(--ink); font-family: var(--font-serif); font-weight: var(--fw-light);
+  font-size: var(--t-h3-md); line-height: var(--lh-label);
+}
+@media (min-width: 1024px) { .serif { font-size: var(--t-h3-lg); } }
+
+/* --------------------------------------------------------------------------
+   3 · CARD
+   The default card is flat: transparent, no edge, no radius. Variants that
+   draw an edge or a fill are listed after it; each is a different key in
+   the source, not a modifier of the same rule.
+   -------------------------------------------------------------------------- */
+.card {                                                    /* src: .cards-*-card / .cardslist-*-card modal (n-weight 51) */
+  display: flex; flex-flow: column;
+  gap: var(--s-0);
+  margin: var(--s-2) var(--s-0) var(--s-6);
+  padding: var(--s-0);
+  background-color: transparent;
+  border-width: var(--s-0);
+  border-radius: var(--r-none);
+}
+@media (min-width: 700px)  { .card { margin: var(--s-0); } }
+@media (min-width: 1024px) { .card { gap: var(--s-8); padding: var(--s-2); } }
+
+.card-grid {                                               /* src: *-cards_container modal: gap 4rem 2rem (22) · padding 1rem (11) */
+  display: grid;
+  gap: var(--s-16) var(--s-8);
+  margin: var(--s-0);
+  padding: var(--s-4);
+}
+@media (min-width: 700px)  { .card-grid { gap: var(--s-4) var(--s-8); grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* DERIVED: the column count — the source grid is 12 percentage columns; two at tablet, three at desktop is the modal card width (33.3333 %, 25 %) */
+@media (min-width: 1024px) { .card-grid { padding: var(--s-0); grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.card-eyebrow { /* = .eyebrow */ }                         /* src: *-before_title — same contract as .eyebrow */
+.card-title   { /* = .h2 or .h3 */ }                       /* src: *-title — .h2 for the feature size, .h3 for the list size */
+.card-kicker  { /* = .kicker */ }                          /* src: *-after_title */
+.card-body    { /* = .text-small */ }                      /* src: *-paragraph */
+.card-media {                                              /* src: *-image modal (n-weight 76): opacity 0.6 (16) · transition (11) */
+  margin: var(--s-0) var(--s-0) var(--s-2);
+  padding: var(--s-0);
+  border-radius: var(--r-none);
+  opacity: var(--tint-text-soft);
+  transition: var(--transition-all);
+}
+.card-caption { /* = .caption */ }
+.card-actions {                                            /* src: *-buttons_container n=2: flex wrap · gap 1.5rem · margin 2rem 0 -1.5rem · padding 0.5rem 0 */
+  display: flex; flex-flow: wrap; align-items: center; justify-content: center;
+  gap: var(--s-6);
+  margin: var(--s-8) var(--s-0) var(--s-neg-6);
+  padding: var(--s-2) var(--s-0);
+}
+.card-heading { display: flex; flex-flow: column; gap: var(--s-2); }   /* src: *-heading_container gap 0.5rem */
+.card-text    { display: flex; flex-flow: column; gap: var(--s-0); width: var(--col-11); } /* src: *-text_container width 91.6667% */
+
+/* 3.1 · Timeline card — an edged card with a numbered disc */
+.card-timeline {                                           /* src: .cardstimeline-*-card modal (8 of 10): border 1px accent · padding .75 .75 .5 · margin 1rem 0 · radius 8px (5/8) */
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-lg);
+  padding: var(--s-3) var(--s-3) var(--s-2);
+  margin: var(--s-4) var(--s-0);
+  gap: var(--s-0);
+}
+@media (min-width: 1024px) {                               /* src: @media ≥1024px .cardstimeline-*-card: border 2px · padding 1.5rem 2rem · gap 1.5rem · radius 16px (1) / 0 (1) */
+  .card-timeline { border-width: var(--bw-2); padding: var(--s-6) var(--s-8); gap: var(--s-6); border-radius: var(--r-2xl); }
+}
+.card-timeline-num {                                       /* src: .cardstimeline-cards-number n=6 */
+  display: inline-flex; align-items: center; justify-content: center; /* DERIVED: the disc is centred by flex; the source sets its height by a line-height off the scale (see DIVERGENCE) */
+  width: var(--s-10); height: var(--s-10);                 /* DERIVED: the disc's box — the source gives it by line-height 2.667 × --font-md ≈ 44.8px; --s-10 (40px) is the nearest step */
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-normal);
+  margin: var(--s-0); padding: var(--s-0);
+  /* DIVERGENCE: line-height 2.667 / 2.4 / 2.333 (the disc's height is set by its line) — none on the scale, not declared */
+}
+
+/* 3.2 · Numerals card — a large figure with a right rule */
+.card-numeral-num {                                        /* src: .cardsnumerals-*-number n=4 */
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-pull-md);                             /* --font-3xl */
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-caps-wide);
+  line-height: var(--lh-normal);
+  margin: var(--s-0); padding: var(--s-0);
+  border-right-color: var(--border-accent);
+  /* GAP: border-right-width is an empty value in the source (stripped); the rule's width cannot be stated */
+}
+@media (min-width: 1024px) { .card-numeral-num { padding: var(--s-0) var(--s-4) var(--s-0) var(--s-0); } }
+
+/* 3.3 · Stacked card — a heavy ink edge that turns accent and rounds on hover */
+.card-stacked {                                            /* src: .cardsstacked-*-card modal: border 4px ink (5) · padding 1.25rem (7) · gap 1rem (7) · margin 0 0 .75rem (5) */
+  border: var(--bw-4) solid var(--border);
+  border-radius: var(--r-none);
+  padding: var(--s-5);
+  gap: var(--s-4);
+  margin: var(--s-0) var(--s-0) var(--s-3);
+  transition: var(--transition-all);
+}
+.card-stacked:hover {                                      /* src: .cardsstacked-*-card:hover: border 2px accent (7) · radius 8px (9) · padding 1rem · gap 1rem */
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-lg);
+  padding: var(--s-4);
+  background-color: var(--surface-wash);                   /* src: ≥700px :hover rgb(var(--color-2-rgb)/0.05) */
+}
+.card-stacked:focus  { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); }
+.card-stacked:active { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); background-color: var(--surface-raised); } /* src: :active rgb(var(--color-2-rgb)/0.1) (5) */
+
+/* 3.4 · Gallery card — a tile that gains the ground colour and a radius on hover */
+.card-gallery {                                            /* src: .cardsgallery-*-card modal: gap 1.5rem .5rem (5) · padding .5rem (5) */
+  gap: var(--s-6) var(--s-2);
+  padding: var(--s-2);
+  margin: var(--s-0);
+  border-radius: var(--r-none);
+  transition: var(--transition-all);                       /* DERIVED: the source transitions the media, not the tile; the tile's radius change rides the same pair */
+}
+.card-gallery:hover, .card-gallery:focus, .card-gallery:active { background-color: var(--ground); border-radius: var(--r-lg); } /* src: :hover/:focus/:active (3 each) */
+@media (min-width: 1024px) { .card-gallery { gap: var(--s-6) var(--s-0); padding: var(--s-4); } }
+
+/* 3.5 · Article card (slider) — the only shadow in the system: a hard ink offset */
+.card-article {                                            /* src: .cardsarticles-slider-cards-card n=1 */
+  display: flex; flex-flow: column; align-items: flex-start;
+  gap: var(--s-0); margin: var(--s-0);
+  padding: var(--s-4);
+  background-color: transparent;
+  border: var(--bw-1) solid var(--border);
+  border-radius: var(--r-none);
+  box-shadow: var(--sh-hard);
+  transition: var(--transition-all);
+}
+
+/* 3.6 · Accordion row — a hairline under each item, an icon in the ink */
+.card-accordion {                                          /* src: .cardsaccordion-*-card n=1 */
+  padding: var(--s-4); margin: var(--s-0); gap: var(--s-0);
+  border-bottom: var(--bw-1) solid var(--border);
+  border-radius: var(--r-none);
+}
+.card-accordion > summary {                                /* DERIVED: the row is a <details>; the summary is the trigger — the source's row is static markup */
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  list-style: none; cursor: pointer;
+  color: var(--ink); font-family: var(--font-display); font-size: var(--t-h3); font-weight: var(--fw-bold);
+}
+.card-accordion > summary::-webkit-details-marker { display: none; }
+.card-accordion > summary:hover { color: var(--accent); }
+.card-accordion-icon {                                     /* src: .cardsaccordion-*-icon n=2 */
+  color: var(--ink);
+  font-size: var(--t-pull-md);                             /* --font-3xl */
+  margin: var(--s-2) var(--s-0) var(--s-0);
+  border-bottom-color: var(--border-accent);
+  transition: var(--transition-all);                       /* DERIVED */
+}
+.card-accordion[open] .card-accordion-icon { transform: rotate(45deg); color: var(--accent); } /* DERIVED: the plus becomes a cross when the row is open */
+
+/* List card with rules on the right and bottom at desktop */
+@media (min-width: 1024px) {
+  .card-ruled { border-right: var(--bw-1) solid var(--border); border-bottom: var(--bw-1) solid var(--border); } /* src: .cardslist-*-card ≥1024px (2) */
+}
+
+/* --------------------------------------------------------------------------
+   4 · FORM CONTROLS
+   Resting state only in the source — no :hover / :focus rule on any input.
+   The focus ring is theme.css :focus-visible; the error and disabled rows
+   are DERIVED (see the end of this file for disabled).
+   -------------------------------------------------------------------------- */
+.field {                                                   /* src: .input-text-basic-container n=1 */
+  display: flex; flex-flow: column; align-items: flex-start;
+  gap: var(--s-0);
+  margin: var(--s-0);
+  padding: var(--s-0) var(--s-0) var(--s-4);
+  width: 100%;
+}
+.label {                                                   /* src: .input-text-basic-label n=1 · .checkbox-basic-label n=2 · .radio-basic-label n=1 */
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-wide);
+  line-height: var(--lh-label);
+}
+.label-sm { font-size: var(--t-label-sm); letter-spacing: var(--tr-normal); line-height: var(--lh-normal); } /* src: .textarea-basic-label · .basic-input-text-label */
+.help {                                                    /* src: .input-text-basic-description n=1 */
+  margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-ghost);
+}
+.help.is-error { color: var(--danger); font-weight: var(--fw-regular); } /* DERIVED: the error line under a field — the .form-error register (accent, Open Sans) on the help part */
+.input {                                                   /* src: .input-text-basic-input n=1 */
+  width: 100%;
+  margin: var(--s-0);
+  padding: var(--s-4);
+  background-color: transparent;
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tr-normal);
+  /* DIVERGENCE: line-height 1.333 (14 uses, inputs and sublinks) is off the scale — not declared */
+}
+.input-strong {                                            /* src: .basic-input-text-input n=2 — 2px edge, 6px radius, base size */
+  border-width: var(--bw-2);
+  padding: var(--s-2) var(--s-4);
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+}
+.textarea {                                                /* src: .textarea-basic-input n=1 */
+  width: 100%;
+  margin: var(--s-0);
+  padding: var(--s-2);
+  background-color: transparent;
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
+}
+.select {                                                  /* src: .basic-select-input n=2 */
+  width: 100%;
+  margin: var(--s-0);
+  padding: var(--s-2);
+  background-color: transparent;
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-md);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-wide);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+}
+.select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
+.select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
+.input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { border-width: var(--bw-2); border-color: var(--danger); } /* DERIVED: the error edge. --danger is the accent (the source has one hue for both), so the error is carried by the width (--bw-1 → --bw-2) and by .help.is-error, never by colour alone */
+
+.check, .radio {                                           /* src: .checkbox-basic-inputs n=1 · .radio-basic-inputs n=1 */
+  display: flex; flex-flow: column; align-items: flex-start; justify-content: space-between;
+  width: 100%;
+  gap: var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-0);
+  background-color: var(--ground);
+}
+.radio { padding: var(--s-4) var(--s-0) var(--s-0); }      /* src: .radio-basic-inputs padding 1rem 0 0 */
+.check-option, .radio-option {                             /* src: .radio-basic-input n=1 — the option row */
+  display: flex; flex-flow: row; align-items: center; justify-content: flex-start;
+  width: 100%;
+  gap: var(--s-2);
+  margin: var(--s-0); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.check-option input, .radio-option input { accent-color: var(--accent); width: var(--s-4); height: var(--s-4); margin: var(--s-0); } /* DERIVED: the native glyph takes the accent via accent-color; the source leaves it native and unstyled */
+.check-help, .radio-help {                                 /* src: .checkbox-basic-description n=2 · .radio-basic-description n=1 */
+  color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-light);
+  line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
+}
+
+/* --------------------------------------------------------------------------
+   5 · FORM BANNER (the newsletter / contact block)
+   -------------------------------------------------------------------------- */
+.form-banner {                                             /* src: .bannerform-wrapper n=1 */
+  display: flex; flex-flow: column; justify-content: flex-start;
+  gap: var(--s-0);
+  margin: var(--s-4) var(--s-0) var(--s-0);
+  padding: var(--s-6) var(--s-0);
+}
+.form-body   { display: flex; flex-flow: column; align-items: center; gap: var(--s-6); margin: var(--s-0); padding: var(--s-0); width: var(--col-11); } /* src: .bannerform-form_container */
+.form-inputs { display: flex; flex-flow: column; align-items: center; gap: var(--s-2); margin: var(--s-2) var(--s-0); padding: var(--s-0); width: 100%; } /* src: .bannerform-inputs_container */
+.form-submit { /* = .btn */ }                              /* src: .bannerform-button_form n=1 — identical contract to .button-main */
+.form-cta    { /* = .btn-filled */ }                       /* src: .bannerform-button n=1 — identical contract to .basicfull-main */
+.form-error {                                              /* src: .bannerform-error_message n=1 */
+  margin: var(--s-0); padding: var(--s-0) var(--s-0) var(--s-4);
+  color: var(--danger);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-wide);
+  line-height: var(--lh-normal);
+  text-align: center;
+}
+.form-success {                                            /* src: .bannerform-success_message n=1 */
+  margin: var(--s-0); padding: var(--s-2) var(--s-6);
+  background-color: var(--success);
+  color: var(--success-ink);
+  border-radius: var(--r-full);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-bold);                             /* DIVERGENCE: the source says 800 (4 uses), off the weight scale; --fw-bold (700) is the nearest step */
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-normal);
+  text-align: center;
+  text-transform: uppercase;
+}
+.form-eyebrow { color: var(--accent); font-family: var(--font-mono); font-size: var(--t-lead); } /* src: .bannerform-before_title (Fira Code --font-md) */
+@media (min-width: 700px) { .form-eyebrow { font-size: var(--t-btn); } }
+
+/* --------------------------------------------------------------------------
+   6 · HEADER / NAV — the bar material: ground at 80 % under a 12px blur
+   -------------------------------------------------------------------------- */
+.navbar {                                                  /* src: .header-container · .header-wrapper n=1 */
+  display: flex; flex-flow: column; align-items: flex-start; justify-content: center;
+  width: 100%;
+  gap: var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-0) var(--s-2);
+  background-color: var(--ground-bar);
+  backdrop-filter: blur(var(--blur-bar));
+  border-radius: var(--r-none);
+  z-index: var(--z-bar);                                   /* src: z-index: 50 — 4 (the header bar) */
+}
+@media (min-width: 700px) { .navbar { padding: var(--s-10) var(--s-2); justify-content: space-between; } } /* src: ≥700px .header-container,.header-wrapper padding 2.5rem .5rem */
+.navbar-mobile-top {                                       /* src: .header-top_container_mobile n=2 */
+  display: flex; flex-flow: row-reverse; align-items: center; justify-content: space-between;
+  width: 100%;
+  gap: var(--s-0) var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-7) var(--s-6);
+  background-color: var(--ground-bar-mobile);
+  backdrop-filter: blur(var(--blur-bar-mobile));
+  border: var(--s-0) transparent;
+  border-radius: var(--r-none);
+}
+.navbar-mobile-menu { display: flex; flex-flow: wrap; gap: var(--s-16) var(--s-0); margin: var(--s-6) var(--s-0) var(--s-0); padding: var(--s-0) var(--s-2); background-color: transparent; } /* src: .header-mobile_container */
+.nav-link {                                                /* src: .header-link n=2 — no size on the part itself */
+  margin: var(--s-0);
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  text-align: start;
+  text-decoration: none;
+  transition: var(--transition-all);                       /* DERIVED: the link repaints on the system pair */
+}
+.nav-link:hover, .nav-link:focus { color: var(--accent); } /* src: .header-button:focus,:hover — the link family's hover is the button's [INFERRED] */
+.nav-link:active { color: var(--accent-2); }
+@media (min-width: 1024px) { .nav-link { font-weight: var(--fw-bold); } }
+.nav-sublink {                                             /* src: .header-sublink n=1 */
+  margin: var(--s-0);
+  padding: var(--s-2) var(--s-0) var(--s-2) var(--s-4);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-lead);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-wide);
+  text-transform: uppercase;
+  text-decoration: none;
+  /* DIVERGENCE: line-height 1.333 — not declared */
+}
+@media (min-width: 1024px) {                               /* src: ≥1024px .header-sublink: Fira Code --font-xl, padding 0 0 0 2rem, margin 0 0 .75rem */
+  .nav-sublink { font-family: var(--font-mono); font-size: var(--t-h3-md); letter-spacing: var(--tr-normal); line-height: var(--lh-normal); padding: var(--s-0) var(--s-0) var(--s-0) var(--s-8); margin: var(--s-0) var(--s-0) var(--s-3); }
+}
+.nav-btn {                                                 /* src: .header-button n=2 */
+  margin: var(--s-0);
+  padding: var(--s-2) var(--s-0);
+  border: none;
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.nav-btn:hover, .nav-btn:focus { color: var(--accent); border-color: var(--border-accent); } /* src: .header-button:focus,:hover */
+.nav-btn:active { gap: var(--s-2); color: var(--accent-2); }
+@media (min-width: 700px) { .nav-btn { color: var(--accent); } .nav-btn:active { gap: var(--s-4); } }
+.nav-lang {                                                /* src: .header-language_item n=2 — sits on an accent surface (ink-on-accent) */
+  display: flex; flex-direction: row; align-items: center;
+  background-color: transparent;
+  color: var(--ink-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--t-btn);
+  font-weight: var(--fw-bold);
+  padding: var(--s-1) var(--s-16);
+  text-decoration: none;
+}
+.nav-lang.is-active {                                      /* src: .header-language_item_active n=1 — 14px literal = --font-base's value */
+  color: var(--accent);
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  padding: var(--s-2) var(--s-4);
+}
+
+/* --------------------------------------------------------------------------
+   7 · FOOTER
+   -------------------------------------------------------------------------- */
+.footer { display: flex; flex-flow: column; align-items: stretch; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); background-color: transparent; } /* src: .footer-wrapper · .footer-container */
+.footer-social {                                           /* src: .footer-icon_container n=1 */
+  display: flex; flex-flow: row; align-items: flex-start; justify-content: center;
+  width: 100%;
+  gap: var(--s-0) var(--s-3);
+  margin: var(--s-0);
+  padding: var(--s-2);
+  background-color: var(--ground);
+}
+.footer-social-link {                                      /* src: .footer-link_social n=1 */
+  margin: var(--s-0); padding: var(--s-0);
+  background-color: transparent;
+  color: var(--accent);
+  font-size: var(--t-h3-lg);                               /* --font-2xl */
+  line-height: var(--lh-loose);
+  text-decoration: none;
+  transition: var(--transition-all);                       /* DERIVED */
+}
+.footer-social-link:hover, .footer-social-link:focus { color: var(--ink); } /* DERIVED: the button's hover (accent → ink) on the footer glyph */
+.footer-legal {                                            /* src: .footer-bottom_footer_text n=2 */
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
+  text-align: center;
+  /* DIVERGENCE: line-height 2.143 (4 uses) — not declared */
+}
+.footer-logo { display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); } /* src: .footer-image_container */
+
+/* --------------------------------------------------------------------------
+   8 · NOTICE BANNER (the `banner-*` family; the only block whose text is
+   ink-on-accent at rest — it sits on the accent surface) [INFERRED: cookie/notice bar]
+   -------------------------------------------------------------------------- */
+.notice {                                                  /* DERIVED: the accent surface the family's ink-on-accent text implies; no `banner-wrapper` colour survives in the sheet */
+  display: flex; flex-flow: column; align-items: flex-start;
+  gap: var(--s-4);
+  padding: var(--s-6) var(--s-0);
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+.notice-title {                                            /* src: .banner-title n=3 */
+  margin: var(--s-0) var(--s-6);
+  padding: var(--s-0) var(--s-6);
+  background-color: transparent;
+  color: var(--ink-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--t-h3-lg);                               /* --font-2xl */
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tr-wide);
+  line-height: var(--lh-compact);
+  text-transform: uppercase;
+}
+.notice-body    { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0) var(--s-6); background-color: transparent; font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular); } /* src: .banner-text_container — the body register is DERIVED (Open Sans base) */
+.notice-actions { display: flex; flex-flow: row; align-items: center; justify-content: flex-end; width: 100%; gap: var(--s-2); margin: var(--s-0); padding: var(--s-2) var(--s-6); background-color: var(--ground); } /* src: .banner-icon_container n=2 */
+.notice-link    { margin: var(--s-0); padding: var(--s-0); background-color: transparent; color: var(--ink-on-accent); font-size: var(--t-h3-md); } /* src: .banner-link_social n=1 — DIVERGENCE: line-height 1 */
+.notice-btn     { display: flex; flex-flow: column wrap; align-items: center; gap: var(--s-0); margin: var(--s-0); border-radius: var(--r-none); } /* src: .banner-button n=2 — no colour on the part */
+
+/* --------------------------------------------------------------------------
+   9 · DATA VIZ — kpi · statistics · progress
+   The family is a generator default in the source: every size is a raw px
+   (10, 12, 14, 24, 28, 32px), the title and the wrapper are both the accent
+   (accent on accent, 1 : 1), the progress fill matches its track.
+   APPLIED FIX (DESIGN.md § Accessibility, known issue 2): the wrapper fill
+   is dropped (transparent on the ground), so the accent text reads at
+   5.09 : 1; the track takes --surface-raised so the accent fill reads on
+   it. The source values are recorded at each rule.
+   -------------------------------------------------------------------------- */
+.kpi, .stats, .progress-block {                            /* src: .data-viz_kpi-wrapper · .data-viz_statistics-wrapper · .data-viz_progress-wrapper n=1 each — background-color: rgb(var(--color-0-rgb)/1); APPLIED FIX: transparent */
+  background-color: transparent;
+  padding-top: var(--s-8); padding-bottom: var(--s-8);
+}
+.kpi-title, .stats-title, .progress-title { color: var(--accent); font-family: var(--font-display); font-size: var(--t-h3-md); font-weight: var(--fw-bold); text-transform: uppercase; margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .data-viz_*-title — DIVERGENCE: font-size 24px in the source; --t-h3-md (24.19px) is the ramp step */
+.stats-title { text-align: center; }
+.stats-title.is-ink { color: var(--ink); font-size: var(--t-h3-lg); text-transform: none; } /* src: .data-viz_statistics-variant-…-title n=1 — the one tokenised variant */
+.kpi-grid   { display: grid; gap: var(--s-4); grid-template-columns: repeat(1, minmax(0, 1fr)); } /* src: .data-viz_kpi-kpi-kpi_container */
+.stats-grid { display: grid; gap: var(--s-4); grid-template-columns: repeat(2, minmax(0, 1fr)); } /* src: .data-viz_statistics-stats-stats_container */
+.kpi-value, .stats-value { color: var(--accent); font-family: var(--font-display); font-size: var(--t-pull-md); font-weight: var(--fw-bold); line-height: var(--lh-snug); }   /* src: kpi_value 28px · counter_value 32px — DIVERGENCE: raw px; --t-pull-md (34.84px) is the nearest ramp step */
+.kpi-trend  { font-family: var(--font-body); font-size: var(--t-body); color: var(--ink); } /* src: .data-viz_kpi-kpi-kpi_trend — 14px, no colour; 14px is --font-base */
+.kpi-comparison, .stats-label, .stats-icon { color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); } /* src: kpi_comparison 12px · counter_label 14px 400 · counter_icon 24px — DIVERGENCE: raw px */
+.progress        { display: flex; flex-direction: column; gap: var(--s-2); }               /* src: .data-viz_progress-progress-progress_container gap 1rem (DIVERGENCE: --s-4 is the source; --s-2 stacks label and track) */
+.progress-track  { background-color: var(--surface-raised); border-radius: var(--r-full); height: var(--s-8); overflow: hidden; } /* src: .data-viz_progress-progress-bar_track — background-color accent; APPLIED FIX: --surface-raised */
+.progress-fill   { background-color: var(--accent); border-radius: var(--r-full); height: 100%; transition: var(--transition-all); } /* src: .data-viz_progress-progress-bar_fill */
+.progress-label  { color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-medium); }   /* src: bar_label 14px 500 */
+.progress-value  { color: var(--accent); font-family: var(--font-display); font-size: var(--t-body); font-weight: var(--fw-semibold); } /* src: bar_percentage 14px 600 */
+
+/* --------------------------------------------------------------------------
+   10 · SECTION SHELL (the `*-wrapper` of every content family)
+   -------------------------------------------------------------------------- */
+.section {                                                 /* src: *-wrapper modal: padding 1.5rem 1rem (32) · gap 0 (167) · margin 0 (150) */
+  display: flex; flex-flow: column; align-items: center;
+  width: 100%;
+  gap: var(--s-0);
+  margin: var(--s-0);
+  padding: var(--s-6) var(--s-4);
+  background-color: transparent;
+}
+.section-ground { background-color: var(--ground); }       /* src: *-wrapper background rgb(var(--color-1-rgb)/1) (48) */
+.section-tall   { padding: var(--s-10) var(--s-4); }       /* src: *-wrapper padding 2.5rem 1rem (25) */
+.section-hero   { padding: var(--s-12) var(--s-4) var(--s-72); } /* src: .contentimage-left-wrapper padding 3rem 1rem 18rem n=3 */
+@media (min-width: 1024px) {
+  .section        { padding: var(--s-20) var(--s-16); }     /* src: ≥1024px *-wrapper padding 5rem 4rem (11) */
+  .section-tall   { padding: var(--s-20) var(--s-28); }     /* src: ≥1024px padding 5rem 7rem (7) */
+  .section-hero   { padding: var(--s-56) var(--s-28) var(--s-48); } /* src: ≥1024px padding 14rem 7rem 12rem (6) */
+}
+.media-well {                                              /* src: .contentimage-left-image_container n=3: ink at 5 % · padding 4rem 1.5rem · radius 0 → 2px on hover */
+  display: flex; align-items: center; justify-content: center;
+  width: 100%;
+  padding: var(--s-16) var(--s-6);
+  background-color: var(--surface-wash);
+  border-radius: var(--r-none);
+  transition: var(--transition-all);
+}
+.media-well:hover, .media-well:focus, .media-well:active { border-radius: var(--r-xs); } /* src: :active,:focus,:hover border-radius 2px n=2 */
+
+/* ==========================================================================
+   11 · DERIVED SET
+   No source component for any block below. Each is built from the tokens
+   and the grammar the evidenced set shows: square at rest, the accent as
+   an edge and a type colour, ink hairlines, Space Mono uppercase for a
+   label, Open Sans for running text, Fira Code for a mono annotation, one
+   motion pair, the hard ink offset as the only shadow.
+   ========================================================================== */
+
+/* 11.1 · Badge — a static label */
+.badge {                                                   /* DERIVED: no source component — built from the tokens */
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  padding: var(--s-0-5) var(--s-2);
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-none);
+  background-color: transparent;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.badge-filled { background-color: var(--accent); color: var(--ink-on-accent); }          /* DERIVED: the focused button's inversion, static */
+.badge-accent { border-color: var(--border-accent-2); color: var(--accent-2); }           /* DERIVED: the press colour, static */
+.badge-muted  { border-color: var(--ink-faint); color: var(--ink-muted); }                /* DERIVED: the secondary text and the top-rule grey */
+
+/* 11.2 · Chip — a pressable label; selection on aria-pressed */
+.chip {                                                    /* DERIVED: no source component — built from the tokens */
+  display: inline-flex; align-items: center; gap: var(--s-1);
+  padding: var(--s-1) var(--s-3);
+  border: var(--bw-1) solid var(--border);
+  border-radius: var(--r-full);
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-loose);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.chip:hover  { border-color: var(--border-accent); color: var(--accent); }
+.chip:active { border-color: var(--border-accent-2); color: var(--accent-2); }
+.chip[aria-pressed="true"] { background-color: var(--surface-raised); border-color: var(--border-accent); color: var(--accent); }
+.chip-dismiss { padding: var(--s-0); border: none; background-color: transparent; color: inherit; font-family: var(--font-display); font-size: var(--t-small); line-height: var(--lh-normal); cursor: pointer; }
+
+/* 11.3 · Alert — an inline message; the hue is the edge and the title, never the fill alone */
+.alert {                                                   /* DERIVED: no source component — built from the tokens */
+  display: flex; flex-direction: column; gap: var(--s-1);
+  padding: var(--s-4) var(--s-6);
+  border: var(--bw-1) solid var(--border);
+  border-inline-start-width: var(--bw-4);
+  border-radius: var(--r-none);
+  background-color: var(--surface-wash);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-normal);
+}
+.alert-title { margin: var(--s-0); color: var(--ink); font-family: var(--font-display); font-size: var(--t-btn-sm); font-weight: var(--fw-bold); letter-spacing: var(--tr-wide); text-transform: uppercase; }
+.alert-body  { margin: var(--s-0); }
+.alert-success { border-color: var(--success); background-color: rgb(var(--accent-2-rgb) / var(--tint-faint)); } /* DERIVED: the mint at the wash alpha */
+.alert-success .alert-title { color: var(--success); }
+.alert-danger  { border-color: var(--danger); background-color: rgb(var(--accent-rgb) / var(--tint-faint)); }   /* DERIVED: the accent at the wash alpha */
+.alert-danger .alert-title  { color: var(--danger); }
+.alert-info    { border-color: var(--info); }
+.alert-info .alert-title    { color: var(--info); }
+
+/* 11.4 · Toast — an alert that arrives at the corner, with the hard offset */
+.toast-region {                                            /* DERIVED: no source component — built from the tokens */
+  position: fixed;
+  inset-block-end: var(--s-6);
+  inset-inline-end: var(--s-6);
+  z-index: var(--z-overlay);
+  display: flex; flex-direction: column; gap: var(--s-3);
+  width: min(100% - var(--s-12), var(--content-max-narrow) / 2);
+}
+.toast {                                                   /* DERIVED */
+  display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-4) var(--s-4) var(--s-4) var(--s-6);
+  border: var(--bw-2) solid var(--border);
+  border-radius: var(--r-none);
+  background-color: var(--ground);
+  color: var(--ink);
+  box-shadow: var(--sh-hard);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-normal);
+}
+.toast-body { display: flex; flex-direction: column; gap: var(--s-1); }
+.toast-body .alert-title { color: var(--ink); }
+.toast-dismiss { flex: none; min-width: var(--nav-size); min-height: var(--nav-size); padding: var(--s-0); border: none; background-color: transparent; color: var(--ink); font-family: var(--font-display); font-size: var(--t-btn); font-weight: var(--fw-bold); cursor: pointer; transition: var(--transition-all); }
+.toast-dismiss:hover { color: var(--accent); }
+.toast-dismiss:active { color: var(--accent-2); }
+.toast-success { border-color: var(--success); box-shadow: var(--sh-hard); }
+.toast-success .alert-title { color: var(--success); }
+.toast-danger  { border-color: var(--danger); }
+.toast-danger .alert-title  { color: var(--danger); }
+
+/* 11.5 · Modal — a <dialog> on the ground, edged in the accent, over the bar material */
+.modal {                                                   /* DERIVED: no source component — built from the tokens */
+  width: min(100% - var(--s-8), var(--content-max-form));
+  max-height: calc(100% - var(--s-8));
+  margin: auto;
+  padding: var(--s-0);
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  background-color: var(--ground);
+  color: var(--ink);
+  box-shadow: var(--sh-hard);
+  z-index: var(--z-overlay);
+}
+.modal::backdrop { background-color: var(--scrim); backdrop-filter: blur(var(--blur-bar)); } /* DERIVED: the bar material as a veil */
+.modal-head  { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-0); }
+.modal-title { margin: var(--s-0); color: var(--ink); font-family: var(--font-display); font-size: var(--t-h3-md); font-weight: var(--fw-bold); line-height: var(--lh-snug); }
+.modal-body  { padding: var(--s-4) var(--s-6); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-light); line-height: var(--lh-normal); }
+.modal-foot  { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-4); padding: var(--s-0) var(--s-6) var(--s-6); }
+.modal-close { flex: none; min-width: var(--nav-size); min-height: var(--nav-size); margin: calc(-1 * var(--s-2)) calc(-1 * var(--s-2)) var(--s-0) var(--s-0); padding: var(--s-0); border: none; background-color: transparent; color: var(--ink); font-family: var(--font-display); font-size: var(--t-btn); font-weight: var(--fw-bold); cursor: pointer; transition: var(--transition-all); }
+.modal-close:hover  { color: var(--accent); }
+.modal-close:active { color: var(--accent-2); }
+
+/* 11.6 · Tooltip — a mono note in the ink, shown on hover and on focus-within */
+.tooltip-wrap { position: relative; display: inline-flex; }  /* DERIVED: no source component — built from the tokens */
+.tooltip {                                                 /* DERIVED */
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  transform: translate(-50%, calc(-1 * var(--s-2)));
+  z-index: var(--z-overlay);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--r-none);
+  background-color: var(--ink);
+  color: var(--ground);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: var(--transition-all);
+}
+.tooltip-wrap:hover .tooltip, .tooltip-wrap:focus-within .tooltip { opacity: 1; visibility: visible; }
+
+/* 11.7 · Tabs — a tablist on a hairline; the selected tab carries the accent edge */
+.tabs {                                                    /* DERIVED: no source component — built from the tokens */
+  display: flex; gap: var(--s-0);
+  margin: var(--s-0); padding: var(--s-0);
+  border-bottom: var(--bw-1) solid var(--ink-faint);
+  overflow-x: auto;
+}
+.tab {                                                     /* DERIVED */
+  flex: none;
+  margin: var(--s-0) var(--s-0) calc(-1 * var(--bw-1));
+  padding: var(--s-2) var(--s-4);
+  border: none;
+  border-bottom: var(--bw-2) solid transparent;
+  border-radius: var(--r-none);
+  background-color: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: var(--t-btn-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-btn-sm);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.tab:hover  { color: var(--ink); }
+.tab:active { color: var(--accent-2); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--border-accent); }
+.tab-panel { padding: var(--s-4) var(--s-0); }
+.tab-panel[hidden] { display: none; }
+
+/* 11.8 · Table — Open Sans cells, Space Mono uppercase heads, ink hairlines */
+.table-scroll { width: 100%; overflow-x: auto; }           /* DERIVED: no source component — built from the tokens */
+.table {                                                   /* DERIVED */
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-normal);
+}
+.table th { padding: var(--s-2) var(--s-3); border-bottom: var(--bw-2) solid var(--border-accent); color: var(--accent); font-family: var(--font-display); font-size: var(--t-small); font-weight: var(--fw-bold); letter-spacing: var(--tr-wide); text-align: start; text-transform: uppercase; }
+.table td { padding: var(--s-3); border-bottom: var(--bw-1) solid var(--ink-faint); vertical-align: top; }
+.table tbody tr:hover { background-color: var(--surface-wash); }
+.table .is-num { font-family: var(--font-display); text-align: end; }
+
+/* 11.9 · Avatar — a circle; initials in the accent on the raised wash */
+.avatar {                                                  /* DERIVED: no source component — built from the tokens */
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none;
+  width: var(--s-10); height: var(--s-10);
+  border-radius: var(--r-full);
+  background-color: var(--surface-raised);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-normal);
+  text-transform: uppercase;
+  overflow: hidden;
+}
+.avatar-sm { width: var(--s-8); height: var(--s-8); font-size: var(--t-micro); }
+.avatar-lg { width: var(--s-16); height: var(--s-16); font-size: var(--t-h3); }
+.avatar-img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-group { display: flex; }
+.avatar-group .avatar { border: var(--bw-2) solid var(--ground); }
+.avatar-group .avatar + .avatar { margin-inline-start: calc(-1 * var(--s-2)); }
+
+/* 11.10 · Skeleton — a placeholder in the raised wash; static (the source references no keyframe) */
+.skeleton-stack { display: flex; flex-direction: column; gap: var(--s-2); }  /* DERIVED: no source component — built from the tokens */
+.skeleton-line, .skeleton-circle, .skeleton-block { background-color: var(--surface-raised); border-radius: var(--r-none); } /* DERIVED */
+.skeleton-line   { height: var(--s-4); width: 100%; }
+.skeleton-line.is-short { width: var(--col-11); }
+.skeleton-circle { width: var(--s-10); height: var(--s-10); border-radius: var(--r-full); }
+.skeleton-block  { height: var(--s-32); width: 100%; }
+
+/* 11.11 · Divider — the top rule the source draws in --ink-faint (8 rules), as a component */
+.divider { border: none; border-top: var(--bw-1) solid var(--ink-faint); margin: var(--s-6) var(--s-0); }  /* DERIVED: no source component — built from the tokens (the colour is the source's border-top-color) */
+.divider-vertical { display: inline-block; align-self: stretch; width: var(--bw-1); min-height: var(--s-6); border: none; background-color: var(--ink-faint); margin: var(--s-0) var(--s-4); }
+.divider-label { display: flex; align-items: center; gap: var(--s-4); margin: var(--s-6) var(--s-0); color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }
+.divider-label::before, .divider-label::after { content: ""; flex: 1; border-top: var(--bw-1) solid var(--ink-faint); }
+
+/* 11.12 · Pagination — square targets at the touch size; the current page is the inverted button */
+.pagination { display: flex; align-items: center; justify-content: center; gap: var(--s-2); font-family: var(--font-display); }  /* DERIVED: no source component — built from the tokens */
+.pagination-list { display: flex; gap: var(--s-1); margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.pagination-link {                                         /* DERIVED */
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: var(--nav-size); min-height: var(--nav-size);
+  padding: var(--s-1) var(--s-2);
+  border: var(--bw-2) solid transparent;
+  border-radius: var(--r-none);
+  background-color: transparent;
+  color: var(--ink);
+  font-size: var(--t-btn-sm);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-snug);
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.pagination-link:hover  { color: var(--accent); border-color: var(--border-accent); }
+.pagination-link:active { color: var(--accent-2); border-color: var(--border-accent-2); }
+.pagination-link[aria-current="page"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); }
+.pagination-gap { display: inline-flex; align-items: center; min-height: var(--nav-size); padding: var(--s-1) var(--s-2); color: var(--ink-muted); }
+
+/* 11.13 · Breadcrumb — a Fira Code trail; the separator is the accent */
+.breadcrumb {                                              /* DERIVED: no source component — built from the tokens */
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
+  margin: var(--s-0); padding: var(--s-0);
+  list-style: none;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  letter-spacing: var(--tr-wide);
+  text-transform: uppercase;
+}
+.breadcrumb a { color: var(--ink-muted); text-decoration: none; transition: var(--transition-all); }
+.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb [aria-current="page"] { color: var(--ink); }
+.breadcrumb-sep { color: var(--accent); }
+
+/* ==========================================================================
+   12 · DISABLED — DERIVED (DESIGN.md § Accessibility, known issue 4)
+   The source has no disabled rule (0 occurrences). One treatment for every
+   control: the dim text alpha the sheet already has, and no pointer.
+   ========================================================================== */
+.btn:disabled, .btn[aria-disabled="true"],
+.input:disabled, .textarea:disabled, .select:disabled,
+.check-option input:disabled, .radio-option input:disabled,
+.chip:disabled, .chip[aria-disabled="true"],
+.tab:disabled, .pagination-link[aria-disabled="true"],
+.nav-btn:disabled, .toast-dismiss:disabled, .modal-close:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: not-allowed;
+  pointer-events: none;
+}

@@ -1,0 +1,1190 @@
+---
+name: CarloFrinolli
+version: 1.0.0
+updated: 2026-10-19
+author: Carlo Frinolli
+license: MIT
+canonical: https://carlofrinolli.it/
+last_synced: 2026-10-19
+deploy_targets: [html, figma]
+colors:
+  primary: "#FF4500"
+  neutral: "#011D22"
+  secondary: "#02D2A6"
+  tertiary: "#145189"
+  success: "#02D2A6"
+  warning: unspecified
+  danger: "#FF4500"
+  info: "#82BAED"
+  vermilion-100: "#FFAB00"
+  vermilion-300: "#FF7800"
+  vermilion-500: "#FF4500"
+  vermilion-700: "#FF1200"
+  vermilion-900: "#FF0021"
+  abyss-100: "#56DCF0"
+  abyss-300: "#0CA5C0"
+  abyss-500: "#011D22"
+  abyss-700: "#010A0F"
+  abyss-900: "#000507"
+  bone-100: "#FFFFFF"
+  bone-300: "#FFFFFF"
+  bone-500: "#FCFCFC"
+  bone-700: "#BCBCBC"
+  bone-900: "#7C7C7C"
+  mint-100: "#81FFFF"
+  mint-300: "#42FFE6"
+  mint-500: "#02D2A6"
+  mint-700: "#015442"
+  mint-900: "#000000"
+  cobalt-100: "#E4F0FB"
+  cobalt-300: "#82BAED"
+  cobalt-500: "#145189"
+  cobalt-700: "#103F6B"
+  cobalt-900: "#071D31"
+typography:
+  font-display: "Space Mono, sans-serif"
+  font-body: "Open Sans, sans-serif"
+  font-serif: "Cormorant Garamond, sans-serif"
+  font-mono: "Fira Code, sans-serif"
+  t-h1: "41.8px / 72.24px / 104.02px"
+  t-h2: "41.8px"
+  t-h3: "20.16px / 24.19px / 29.03px"
+  t-eyebrow: "20.16px / 29.03px"
+  t-quote: "41.8px / 86.68px / 104.02px"
+  t-lead: "16.8px / 16.8px / 24.19px"
+  t-body: "14px"
+  t-small: "11.67px"
+  t-caption: "11.67px"
+  t-micro: "10px"
+spacing:
+  s-0: "0"
+  s-0-5: "0.125rem"
+  s-1: "0.25rem"
+  s-2: "0.5rem"
+  s-3: "0.75rem"
+  s-4: "1rem"
+  s-5: "1.25rem"
+  s-6: "1.5rem"
+  s-8: "2rem"
+  s-10: "2.5rem"
+  s-12: "3rem"
+  s-16: "4rem"
+  s-20: "5rem"
+  s-24: "6rem"
+  s-28: "7rem"
+  s-32: "8rem"
+rounded:
+  r-none: "0"
+  r-xs: "2px"
+  r-sm: "4px"
+  r-md: "6px"
+  r-lg: "8px"
+  r-xl: "12px"
+  r-2xl: "16px"
+  r-full: "9999px"
+---
+
+# CARLOFRINOLLI DESIGN SYSTEM — `design.md`
+
+> **Version** 1.0.0 — 2026.10.19
+> **Author** Carlo Frinolli
+> **Audience** AI coding assistants and humans pairing with them inside an IDE.
+> **Purpose** Single-file context. Every token and every evidenced component here is traced to the stylesheet of carlofrinolli.it as captured on 2026-10-19 (75 `:root` custom properties, a 5 197-rule component sheet deduped by family / part / state). Components the site does not evidence are built from those tokens and marked **derived**. Nothing is stated that the stylesheet or the tokens cannot support; what neither can support is listed in § GAPS rather than filled.
+
+---
+
+## Overview
+
+**CarloFrinolli** is a dark-ground, accent-forward system: a near-black teal page, near-white text, one vermilion accent that carries eyebrows, every button edge and the lede paragraph, and a mint second accent that appears under the finger (`:active`) and on a success message. Four typefaces, each with one job. Buttons are square at rest and uppercase; cards are flat (no fill, no edge, no radius) with edged variants for timelines and stacks. Motion is one pair: 150 ms on a standard ease-in-out, applied to `all`.
+
+This is a **specification + a contract**. The CSS of the site is the evidence; `tokens.css` is the token layer read off it; `components.css` is the component layer. Where this file and `components.css` disagree, this file wins and the CSS is corrected. Each scale carries its measurement (how many distinct values the source uses, how many times).
+
+Two provenances run through the file:
+
+| Provenance | Meaning |
+|---|---|
+| **evidenced** | Measured from a rule of the site. The rule in `components.css` carries a `src:` comment naming the selector and its `n=` weight |
+| **derived** | No rule of the site draws it. Built from the tokens and the grammar the evidenced set shows. The rule carries `/* DERIVED: no source component — built from the tokens */`. A derived component introduces no value: every colour, length and duration it uses is a token the site declares |
+
+### For the human
+
+Keep this file at repo root. v1.0.0 ratifies the token layer, the evidenced components and the derived set as one system. Sections marked **[INFERRED]** are a reading of the evidence and are the first things to confirm or strike.
+
+### Install
+
+Three files, in this order. No build step.
+
+```html
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/components.css">
+```
+
+`tokens.css` declares the variables; `theme.css` is the base layer (element rules, the ground, selection, the focus ring, the reduced-motion fallback); `components.css` is every class in § Components. The fonts load from Google Fonts: Space Mono 400 and 700, Open Sans 300 to 700, Cormorant Garamond 300 to 500, Fira Code 400.
+
+### Quick reference · cheat sheet for prompts
+
+```
+Color:    --ground (#011d22) · --ink (#fcfcfc) · --accent (#ff4500) for eyebrows, button edges, the lede · --accent-2 (#02d2a6) on press and success.
+Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons). Open Sans = body, captions, inputs.
+          Cormorant Garamond = quotes. Fira Code = mono eyebrows and captions.
+          Ramp --font-xs (10) … --font-14xl (124.83), base 14px, ratio ≈ 1.2. Three widths: base / 700 / 1024.
+Spacing:  rem on the 4px grid: --s-0-5 (2) … --s-72 (288). Defaults: gap --s-2, button pad --s-2 --s-6, section pad --s-6 --s-4.
+Radius:   --r-none on buttons and cards. --r-md (6) inputs. --r-lg (8) edged cards on hover. --r-full pills and discs.
+Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
+Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
+Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
+Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: square · .btn-pill.
+A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98 : 1 · ink-on-accent/accent 5.09 : 1.
+```
+
+## Colors
+
+All tokens live in `styles/tokens.css`. **Reference by name, never copy the value.** The primitives are the site's five `--color-N` ramps renamed by hue; the role aliases are measured from what the component sheet does with each step (declaration counts in the deduped sheet). Evidenced unless marked derived.
+
+### Color · neutrals (Abyss and Bone)
+
+| Token | Hex | Use |
+|---|---|---|
+| `--abyss-500` | `#011D22` | **Page ground** (`html{background-color}`), section wrappers (48 base + 29 mq), header bar at 80 % |
+| `--abyss-700` | `#010A0F` | Declared (`--color-1-700`), 0 component uses |
+| `--abyss-900` | `#000507` | Declared, 0 uses |
+| `--abyss-300` | `#0CA5C0` | Declared, 0 uses |
+| `--abyss-100` | `#56DCF0` | Declared, 0 uses |
+| `--bone-500` | `#FCFCFC` | **Primary text** (654 rules) · hairline borders (78) · the 5 % and 10 % washes |
+| `--bone-700` | `#BCBCBC` | Secondary text: case-study body, numerals paragraph, after-title (42) · captions (applied fix, § Accessibility) |
+| `--bone-900` | `#7C7C7C` | Top rules (`border-top-color`, 8) · the hairline of the derived set |
+| `--bone-100` `--bone-300` | `#FFF` | Declared, same value, 0 uses |
+| `--black` | `#000` | The source's caption colour (144 rules); kept as a primitive, no role in v1.0.0 |
+
+### Color · semantic
+
+Role aliases on the ramps; no new values.
+
+| Token | Resolves to | Role | Provenance |
+|---|---|---|---|
+| `--ground` | `--abyss-500` | The page and every section | evidenced |
+| `--ground-bar` | `--abyss-500` at `--tint-bar` (0.8) | The header bar, under `--blur-bar` (12px) | evidenced |
+| `--ground-bar-mobile` | `--abyss-500` at 0.9 | The mobile top bar, under 16px blur | evidenced |
+| `--ink` | `--bone-500` | Text, hairlines | evidenced |
+| `--ink-muted` | `--bone-700` | Secondary text, captions | evidenced |
+| `--ink-faint` | `--bone-900` | A top rule; the divider, the tab rail, table rows | evidenced (role widened by the derived set) |
+| `--ink-on-accent` | `--abyss-500` | Text on an accent or mint fill (button focus, filled button, timeline disc, notice bar) | evidenced |
+| `--border` | `--bone-500` | 1px edges: article card, accordion row, chip; 4px on the stacked card | evidenced |
+| `--border-accent` | `--vermilion-500` | The 2px edge of every bordered button (105 rules); 1px on inputs and the timeline card | evidenced |
+| `--border-accent-2` | `--mint-500` | The pressed edge | evidenced |
+| `--surface-wash` | `--bone-500` at 0.05 | The image well; stacked card hover; the alert; a hovered table row | evidenced |
+| `--surface-raised` | `--bone-500` at 0.1 | Stacked card pressed; the avatar, skeleton and progress track; a pressed chip | evidenced |
+| `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
+| `--danger` | `--vermilion-500` | `.form-error` text; the error edge — the accent doubles as the error hue, no separate hue exists | evidenced |
+| `--info` | `--cobalt-300` | The info alert. The source has no info hue; the cobalt ramp is declared and never used, its 300 step reads at 8.50 : 1 on the ground | derived |
+| `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
+| `--scrim` | `--abyss-500` at `--tint-bar` | The page behind a modal: the bar material reused as a veil | derived |
+| `--opacity-disabled` | `--tint-text-dim` (0.4) | Every disabled control | derived |
+
+### Color · brand (Vermilion accent)
+
+| Token | Hex | Use |
+|---|---|---|
+| `--vermilion-100` | `#FFAB00` | Declared, 0 uses |
+| `--vermilion-300` | `#FF7800` | One gradient start (a single card title) |
+| `--vermilion-500` | `#FF4500` | **The accent**: eyebrows, after-titles, labels, the lede, button edges and focus fill, numerals, timeline discs, footer icons, error text (654 text + 164 fill + 83 border rules) |
+| `--vermilion-700` | `#FF1200` | Text in 3 rules (`--accent-deep`) |
+| `--vermilion-900` | `#FF0021` | The gradient end |
+
+### Color · supporting
+
+| Token | Hex | Role |
+|---|---|---|
+| `--mint-500` (`--accent-2`) | `#02D2A6` | The press colour: text and edge on `:active` of every button (90 text + 22 border rules); the mint filled button; the success message fill |
+| `--mint-700` | `#015442` | Declared, 0 uses |
+| `--cobalt-300` (`--info`) | `#82BAED` | Declared, 0 uses in the source; the derived info hue |
+| `--cobalt-500` | `#145189` | Declared, 0 uses — the family has no role in the source |
+
+**The surface budget.** Measured on the sheet's fills: `background-color: transparent` 3 581 declarations, `--ground` 121, `--accent` 164, `--ink` 50, `--mint` 12. The accent fills are buttons (97 rules), the data-viz wrappers (24) and the timeline discs; everything else is transparent on the ground. The ratio the site runs: ground and transparent surfaces ≈ 95 %, accent fills ≈ 4 %, mint < 1 %. Text inverts that on headings: eyebrows, labels and the lede are the accent, so the accent is a **type** colour first and a **fill** colour second. The derived set keeps the ratio: its fills are the wash, the raised wash and the ground; the accent is an edge or a label, and a fill only on `.badge-filled` and the current page of a pagination.
+
+## Typography
+
+Four typefaces, each with a role measured from the rules that name it.
+
+| Token | Family | Rules | Role |
+|---|---|---|---|
+| `--font-display` | Space Mono | 722 | Display, headings, eyebrows, after-titles, every button, labels, the footer legal line, `body` default. 700 in 315 rules, uppercase in 249 |
+| `--font-body` | Open Sans | 562 | Body, lede, card paragraphs, captions, inputs, help text. 400 in 251 rules, 300 in 58; uppercase only on the select and the radio row |
+| `--font-serif` | Cormorant Garamond | 36 | Quotes (`.quote`, `.pull-quote`), the serif paragraph of a list card. 300 in 21 rules, 500 in 6 |
+| `--font-mono` | Fira Code | 24 | Mono eyebrows and captions in the case-study family, the form banner's before-title, the long-form table of contents, the desktop nav sublink; in the derived set the tooltip, the breadcrumb and the divider label |
+
+The source's fallback after every family is `sans-serif`, serif and mono included. Kept verbatim.
+
+**Usage**
+
+*Use it when*
+- A heading, a button or a label → Space Mono, uppercase on buttons and after-titles, sentence case on headings.
+- Running text → Open Sans, 400 (300 for the lighter paragraph and the input).
+- A quotation → Cormorant Garamond, centred when it stands alone.
+- A mono annotation (tooltip, breadcrumb, caption) → Fira Code.
+
+*Use something else when*
+- A mono label in the case-study register → Fira Code, not Space Mono: the two monos are distinct roles.
+
+### Size ramp
+
+Verbatim from `:root`, base 14px, ratio ≈ 1.2. 20 steps declared; **15 used** by a component rule; 16xl–24xl unused (and 20xl, 22xl, 24xl share the value 200px).
+
+| Token | Size | Used | Typical use |
+|---|---|---|---|
+| `--font-xs` | 10px | 7 | Mono captions (base), the small avatar |
+| `--font-sm` | 11.67px | 330 | **Card paragraphs, captions, small buttons, footer**, badges, chips, tabs |
+| `--font-base` | 14px | 145 | Body paragraph, inputs, select, options, table cells |
+| `--font-md` | 16.8px | 112 | Lede (base), ghost buttons, text input, nav sublink |
+| `--font-lg` | 20.16px | 127 | **Button label**, eyebrow, card title (list size) |
+| `--font-xl` | 24.19px | 190 | Card title ≥700px, after-title, labels, lede ≥1024px, quotes (base), modal title |
+| `--font-2xl` | 29.03px | 127 | Card title ≥1024px, eyebrow ≥700px, notice title, footer icons |
+| `--font-3xl` | 34.84px | 72 | Numerals, pull quote ≥700px, accordion icon, KPI value |
+| `--font-4xl` | 41.8px | 50 | **H1 base**, card feature title, quote base |
+| `--font-5xl` | 50.16px | 16 | Serif content title ≥1024px |
+| `--font-6xl` | 60.2px | 15 | Display, ≥1024px |
+| `--font-8xl` | 72.24px | 29 | **H1 ≥700px** |
+| `--font-10xl` | 86.68px | 22 | Quote ≥700px |
+| `--font-12xl` | 104.02px | 22 | **H1 ≥1024px**, quote ≥1024px, feature card title ≥1024px |
+| `--font-14xl` | 124.83px | 7 | Display ≥1024px |
+
+**Off-ramp literals.** 24 distinct raw px sizes (14, 16, 18, 24, 28, 32, 40, 72, 84 …) in 139 declarations in the source — the data-viz family and a handful of bespoke titles. They are divergences (§ GAPS), not steps. Where `components.css` needs a size for such a part it declares the nearest ramp step and records the source value at the rule.
+
+### Type roles
+
+Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
+
+| Role | Token(s) | base / md / lg | Source |
+|---|---|---|---|
+| H1 | `--t-h1` `--t-h1-md` `--t-h1-lg` | 4xl / 8xl / 12xl · 600 · `--tr-tight` → `--tr-display` · lh 1.05 → 1.125 → 0.909 | `.headings-main` (n=36) |
+| H2 (feature card title) | `--t-h2` `--t-h2-lg` | 4xl / — / 12xl · 700 | cards `*-title` modal (28 of 134 base; 10 of 82 at ≥1024, tied with xl) |
+| H3 (list card title) | `--t-h3` `--t-h3-md` `--t-h3-lg` | lg / xl / 2xl · 700 | Space Mono × xl ≥700 is the single most frequent heading pair (57) |
+| Eyebrow | `--t-eyebrow` `--t-eyebrow-lg` | lg / 2xl / 2xl · 400 · accent | `*-before_title` (41 Space Mono, 41 accent, 47 weight 400) |
+| Kicker (after-title) | `--t-h3-md` | xl · 700 · uppercase · accent | `*-after_title` (26 uppercase, 37 accent) |
+| Quote | `--t-quote` `--t-quote-md` `--t-quote-lg` | 4xl / 10xl / 12xl · 400 serif · centred | `.quotes---centered-main` |
+| Pull quote | `--t-pull` `--t-pull-md` | xl / 3xl / 3xl · 500 serif | `.cs-pull-quote-main` |
+| Lede | `--t-lead` `--t-lead-lg` | md / md / xl · 500 → 400 · **accent** | `.paragraph-main` (n=13 accent, n=6 ink) |
+| Body | `--t-body` | base · 300 · ink | `.contentimage-left-paragraph` |
+| Small | `--t-small` | sm · 400 · `--tr-snug` · lh 1.714 | cards `*-paragraph` modal |
+| Caption | `--t-caption` | sm · 400 · lh 1.714 · `--caption-ink` | `*-image_caption` |
+| Micro | `--t-micro` | xs · Fira Code | `.cs-caption-mono-main` |
+| Button | `--t-btn` `--t-btn-sm` `--t-btn-ghost` | lg · sm · md · 700 · uppercase | `.button-main` · small · no-borders |
+| Label | `--t-label` `--t-label-sm` | xl · lg · 600 · accent | input / checkbox / radio labels · textarea label |
+
+| Line height | Value | Uses | Use |
+|---|---|---|---|
+| `--lh-display` | 0.909 | 16 | H1 and quote at ≥1024px |
+| `--lh-tight` | 1.05 | 16 | H1 base |
+| `--lh-heading` | 1.125 | 20 | H1 ≥700px |
+| `--lh-snug` | 1.2 | 75 | Card titles, quote base, the modal title |
+| `--lh-label` | 1.25 | 40 | Labels, serif paragraph |
+| `--lh-compact` | 1.286 | 30 | Notice title |
+| `--lh-btn` | 1.4 | 27 | The square button |
+| `--lh-normal` | 1.5 | 441 | **Default** (`body`) |
+| `--lh-ghost` | 1.556 | 39 | Ghost buttons, help text |
+| `--lh-wide` | 1.6 | 36 | Open Sans paragraphs (no component reads it in v1.0.0) |
+| `--lh-lead` | 1.667 | 23 | Lede |
+| `--lh-loose` | 1.714 | 279 | **Small text and captions**, the chip |
+| `--lh-btn-sm` | 2 | 25 | Small buttons, tabs |
+
+59 distinct line-height values exist in the sheet; the 13 above cover 1 236 of 1 400 declarations. The other 46 (1.333 on inputs, 2.667 on the timeline disc, 2.143 on the footer, px and rem values on hover rows) are divergences.
+
+| Tracking | Value | Uses | Use |
+|---|---|---|---|
+| `--tr-normal` | 0 | 593 | Default |
+| `--tr-snug` | −0.03125rem | 400 | Every button, Open Sans small text |
+| `--tr-tight` | −0.0625rem | 70 | H1 base |
+| `--tr-display` | −0.25rem | 12 | H1 ≥1024px |
+| `--tr-wide` | 0.0625rem | 44 | Labels, notice title, select, table heads, the breadcrumb |
+| `--tr-caps` | 0.1875rem | 25 | Uppercase after-titles, the divider label |
+| `--tr-caps-wide` | 0.375rem | 33 | Numerals, spaced card titles |
+| `--tr-caps-neg` | −0.1875rem | 23 | Tight card titles |
+
+**Rules:**
+- One H1 per page [INFERRED — the sheet has one `.headings-main` key with n=36].
+- Buttons are uppercase Space Mono 700 with `--tr-snug`, without exception in the sheet (68 of 69 button keys).
+- Never use a font-size outside the ramp. The 24 raw px sizes in the source are listed as divergences, not licensed.
+- Running text is `--t-body` (14px) or larger. `--t-small` (11.67px) and `--t-caption` are for captions, metadata, badges, chips and small buttons; `--t-micro` (10px) only for a Fira Code annotation. See § Accessibility, known issue 5.
+
+## Layout
+
+### Spacing — 4px grid, in rem
+
+The sheet writes every margin, padding and gap in rem; 28 positive atoms and one negative occur, all multiples of 2px (`html` has no font-size rule, so 1rem = 16px [INFERRED]). Name = px ÷ 4.
+
+| Token | rem (px) | Uses | Common use |
+|---|---|---|---|
+| `--s-0` | 0 | 8 232 | Reset |
+| `--s-0-5` | 0.125 (2) | 16 | Small button block padding; the badge; the focus offset |
+| `--s-1` | 0.25 (4) | 120 | Card button block padding, field gap, the chip |
+| `--s-1-5` | 0.375 (6) | 9 | Wrapper gap ≥1024px |
+| `--s-2` | 0.5 (8) | 976 | **Default gap** (button icon gap, nav gap), button block padding, the tab |
+| `--s-2-5` | 0.625 (10) | 15 | |
+| `--s-3` | 0.75 (12) | 205 | Timeline card padding, footer icon gap, stacked card margin, table cells |
+| `--s-3-5` | 0.875 (14) | 4 | Small button inline padding |
+| `--s-4` | 1 (16) | 787 | Grid padding, input padding, card padding on hover, the alert, the toast |
+| `--s-5` | 1.25 (20) | 33 | Stacked card padding |
+| `--s-6` | 1.5 (24) | 614 | **Button inline padding**, actions gap, section block padding, hover gap, modal padding, the divider's margin |
+| `--s-7` | 1.75 (28) | 3 | Mobile bar block padding |
+| `--s-8` | 2 (32) | 432 | Grid column gap, section block padding, actions top margin, the progress track height, the small avatar |
+| `--s-9` | 2.25 (36) | 6 | |
+| `--s-10` | 2.5 (40) | 166 | Tall section padding, header padding ≥700px, filled button focus gap, the avatar, the timeline disc |
+| `--s-11` | 2.75 (44) | 16 | |
+| `--s-12` | 3 (48) | 110 | Hero padding-top; the toast region's inset |
+| `--s-14` | 3.5 (56) | 90 | |
+| `--s-16` | 4 (64) | 85 | Grid row gap, section padding ≥1024px, language item inline padding, the large avatar |
+| `--s-20` | 5 (80) | 59 | Section block padding ≥1024px |
+| `--s-24` | 6 (96) | 47 | Section bottom margin ≥1024px, TOC inline margin |
+| `--s-28` | 7 (112) | 37 | Section inline padding ≥1024px |
+| `--s-32` | 8 (128) | 22 | The skeleton block |
+| `--s-40` `--s-48` `--s-56` `--s-64` `--s-72` | 10 · 12 · 14 · 16 · 18 (160–288) | 10 · 6 · 6 · 5 · 5 | Hero paddings ≥1024px |
+| `--s-neg-6` | −1.5 (−24) | 8 | Actions row bottom margin (pulls the next block up) |
+
+**Rule:** every margin, padding, gap is a token. The scale has no step below 2px and no step between the listed ones.
+
+### Layout
+
+| Token | Value | Uses | Use |
+|---|---|---|---|
+| `--content-max` | 1320px | 11 | Section max width |
+| `--content-max-wide` | 80rem | 8 | Wide section |
+| `--content-max-text` | 1180px | 6 | |
+| `--content-max-read` | 860px | 5 | Reading column |
+| `--content-max-narrow` | 760px | 3 | Half of it: the toast region's width |
+| `--content-max-form` | 700px | 1 | Form banner; the modal's width |
+| `--col-11` | 91.6667% | 106 | Text container and image width (11 of 12 columns) |
+| `--bp-md` | 700px | 1 752 | Breakpoint: tablet |
+| `--bp-lg` | 1024px | 1 763 | Breakpoint: desktop |
+| `--nav-size` | 44px | 1 | The source's `--swiper-navigation-size`; in the derived set the touch target of the modal close, the toast dismiss and the pagination link |
+
+**Breakpoints.** Two, and every `@media` in the sheet is one of them (3 515 queries, all `min-width`, mobile-first). Media queries cannot read `var()`: the literal `700px` or `1024px` in `components.css` is the token's value, and the gate (check a) excludes a media prelude from the literal count. The grid is 12-column: 91.6667, 83.3333, 75, 66.6667, 50, 33.3333, 25, 16.6667, 8.33333 % all occur as widths.
+
+### Stacking
+
+Three values, no others (9 `z-index` declarations). The derived overlays share the top one: the source has no layer between.
+
+| Token | Value | Layer |
+|---|---|---|
+| `--z-sticky` | 40 | Sticky content (the long-form TOC) |
+| `--z-bar` | 50 | The header bar |
+| `--z-overlay` | 100 | Overlay: the modal, the toast region, the tooltip |
+
+## Elevation & Depth
+
+### Shadow
+
+Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
+
+| Token | Value | Use |
+|---|---|---|
+| `--sh-hard` | `6px 6px 0 rgb(var(--ink-rgb))` | The article slider card — a hard ink offset, the only visible shadow. The derived toast and modal wear it |
+| `--sh-inset` | `inset 0 2px 4px 0 black/0.05` | 2 uses (generator default); no component reads it |
+| `--sh-lift` | `0 10px 15px -3px black/0.1, 0 4px 6px -4px black/0.1` | 1 use (generator default); no component reads it |
+| `--blur-bar` | 12px | The header bar's backdrop blur (15 uses); the modal backdrop |
+| `--blur-bar-mobile` | 16px | The mobile top bar |
+| `--blur-deep` | 24px | 2 uses; no component reads it |
+
+**Material.** One: the **bar** — `--ground` at `--tint-bar` (0.8) under `--blur-bar` (12px) on the header; 0.9 under 16px on the mobile top bar. The derived scrim is the same material behind a modal. There is no glass.
+
+## Shapes
+
+### Radius
+
+Eight values. The resting shape of a button and a card is **square**; the pill is a variant.
+
+| Token | Px | Uses | Use |
+|---|---|---|---|
+| `--r-none` | 0 | 3 469 | **Default** — buttons, cards, images; every derived box but the chip, the avatar and the skeleton circle |
+| `--r-xs` | 2 | 48 | The image well on hover |
+| `--r-sm` | 4 | 6 | H1 focus edge |
+| `--r-md` | 6 | 28 | **Inputs, textarea, select** |
+| `--r-lg` | 8 | 38 | Timeline card; stacked and gallery cards on hover |
+| `--r-xl` | 12 | 29 | No component reads it |
+| `--r-2xl` | 16 | 7 | Timeline card ≥1024px |
+| `--r-full` | 9999 | 175 | Pill buttons, timeline disc, success message, progress track; the chip and the avatar |
+
+### Tints and opacity
+
+Every alpha the sheet applies.
+
+| Token | Value | Use |
+|---|---|---|
+| `--tint-faint` | 0.05 | Image well, stacked card hover; the alert's wash |
+| `--tint-fill` | 0.1 | Stacked card pressed; the raised wash |
+| `--tint-text-dim` | 0.4 | 1 text; `--opacity-disabled` |
+| `--tint-text-soft` | 0.6 | Card media at rest (`opacity: 0.6`, 15), 2 texts |
+| `--tint-bar` | 0.8 | Header bar, TOC panel; the scrim |
+| `--tint-bar-deep` | 0.85 | 4 fills; no component reads it |
+| `--tint-bar-solid` | 0.9 | Mobile top bar |
+
+### Border width
+
+| Token | Px | Uses | Use |
+|---|---|---|---|
+| `--bw-1` | 1 | 51 | Inputs, article card, accordion row, timeline card (base); every hairline of the derived set |
+| `--bw-2` | 2 | 111 | **Every bordered button**, stacked card hover, timeline card ≥1024px; the focus ring; the error edge |
+| `--bw-4` | 4 | 3 | The stacked card at rest; the alert's start edge |
+
+### Focus
+
+Derived. The source has no `outline`, `outline-offset` or ring on any element; `:focus` on a button inverts the fill and nothing marks focus on a field (§ Accessibility, known issue 3). `theme.css` draws one ring on every focusable element, on `:focus-visible` only:
+
+| Token | Resolves to | Use |
+|---|---|---|
+| `--focus-width` | `--bw-2` | The ring's width — the button edge's |
+| `--focus-offset` | `--s-0-5` | 2px off the box |
+| `--focus-ring` | `--accent` | 5.09 : 1 on the ground |
+
+The pointer keeps the source's own treatment (`:focus` inverts the button). The ring is global, so no component restates it.
+
+### Size
+
+No icon or width token exists in the source: the sheet has no `svg` or `.icon` rule. `--nav-size` (44px) is the one target size and the derived set uses it as the touch floor of a dismiss, a close and a pagination link. Component boxes are content-sized; fixed heights are the progress track (`--s-8`), the avatar (`--s-8` · `--s-10` · `--s-16`), the timeline disc (`--s-10`) and the skeleton parts.
+
+#### Size index
+
+| Component | Box | Padding | Type | Radius | Border |
+|---|---|---|---|---|---|
+| `.btn` `.btn-primary` | content | `--s-2 --s-6` | `--t-btn` 700 | `--r-none` | `--bw-2` accent |
+| `.btn-filled` | content | `--s-2 --s-4 --s-2 --s-6` | `--t-btn` 700 | `--r-full` | `--bw-2` accent |
+| `.btn-accent` | content | `--s-2 --s-6` | `--t-btn` 600 | `--r-full` | `--bw-2` mint |
+| `.btn-sm` | content | `--s-0-5 --s-3-5` | `--t-btn-sm` 700 | `--r-full` | `--bw-2` accent |
+| `.btn-ghost` | content | `0` | `--t-btn-ghost` 600 | `--r-none` | none |
+| `.input` | width 100 % | `--s-4` | `--t-lead` 300 | `--r-md` | `--bw-1` accent |
+| `.textarea` `.select` | width 100 % | `--s-2` | `--t-lead` 400 · `--t-body` 400 | `--r-md` | `--bw-1` accent |
+| `.card` | content | `0` (`--s-2` ≥1024) | — | `--r-none` | none |
+| `.card-timeline` | content | `--s-3 --s-3 --s-2` (`--s-6 --s-8` ≥1024) | — | `--r-lg` (`--r-2xl` ≥1024) | `--bw-1` (`--bw-2` ≥1024) accent |
+| `.card-stacked` | content | `--s-5` (`--s-4` hover) | — | `--r-none` (`--r-lg` hover) | `--bw-4` ink (`--bw-2` accent hover) |
+| `.card-article` | content | `--s-4` | — | `--r-none` | `--bw-1` ink + `--sh-hard` |
+| `.navbar` | width 100 % | `0 --s-2` (`--s-10 --s-2` ≥700) | — | `--r-none` | none |
+| `.section` | width 100 % | `--s-6 --s-4` (`--s-20 --s-16` ≥1024) | — | — | — |
+| `.progress-track` | height `--s-8` | — | — | `--r-full` | — |
+| `.badge` | content | `--s-0-5 --s-2` | `--t-small` 700 | `--r-none` | `--bw-1` accent |
+| `.chip` | content | `--s-1 --s-3` | `--t-small` 400 | `--r-full` | `--bw-1` ink |
+| `.alert` | width 100 % | `--s-4 --s-6` | `--t-body` 300 | `--r-none` | `--bw-1` ink, `--bw-4` start |
+| `.toast` | ≤ `--content-max-narrow` / 2 | `--s-4 --s-4 --s-4 --s-6` | `--t-body` | `--r-none` | `--bw-2` ink + `--sh-hard` |
+| `.modal` | ≤ `--content-max-form` | `--s-6` per part | `--t-body` 300 | `--r-none` | `--bw-2` accent + `--sh-hard` |
+| `.tooltip` | content | `--s-1 --s-2` | `--t-small` mono | `--r-none` | none |
+| `.tab` | content | `--s-2 --s-4` | `--t-btn-sm` 700 | `--r-none` | `--bw-2` bottom |
+| `.avatar` | `--s-10` (`--s-8` · `--s-16`) | — | `--t-small` 700 | `--r-full` | none (`--bw-2` ground in a group) |
+| `.pagination-link` | ≥ `--nav-size` | `--s-1 --s-2` | `--t-btn-sm` 700 | `--r-none` | `--bw-2` transparent |
+
+## Components
+
+Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes; do not reinvent components.** The registry is the closed list: a class not in it is a part of a listed component or does not exist.
+
+### § 3.0 Component registry
+
+| State | Meaning |
+|---|---|
+| `canonical` | Spec in this file; measured from a rule with a clear modal value, or built from the tokens with its states declared |
+| `css-only` | Shipped in `components.css` from a thin source rule (n=1, or a generator default); use as-is, do not extend |
+| `off-system` | Does not exist. Stop and ask |
+
+| Component | Classes | State | Provenance | Source family |
+|---|---|---|---|---|
+| Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` | canonical | evidenced | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
+| Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | canonical | evidenced | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
+| Paragraph | `.lead` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | canonical | evidenced | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
+| Quote | `.quote` `.pull-quote` `.serif` | canonical | evidenced | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
+| Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | canonical | evidenced | `cards-*` `cardslist-*` (1 348 + 996 rules) |
+| Card · timeline | `.card-timeline` `.card-timeline-num` | canonical | evidenced | `cardstimeline-*` |
+| Card · numerals | `.card-numeral-num` | canonical | evidenced | `cardsnumerals-*` |
+| Card · stacked | `.card-stacked` | canonical | evidenced | `cardsstacked-*` |
+| Card · gallery | `.card-gallery` | canonical | evidenced | `cardsgallery-*` |
+| Card · article | `.card-article` | css-only (n=1) | evidenced | `cardsarticles-slider-cards-card` |
+| Accordion | `.card-accordion` `.card-accordion-icon` | css-only (n=1) | evidenced (the `<details>` behaviour is derived) | `cardsaccordion-*` |
+| Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.select` `.select-label` `.select-help` | canonical | evidenced (error and disabled rows derived) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
+| Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | evidenced | `checkbox-basic-*` · `radio-basic-*` |
+| Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | canonical | evidenced | `bannerform-*` |
+| Header / Nav | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.is-active` | canonical | evidenced | `header-*` |
+| Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | canonical | evidenced | `footer-*` |
+| Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | evidenced | `banner-*` |
+| Data viz | `.kpi` `.stats` `.progress-block` · `.kpi-title` `.stats-title` `.progress-title` `.kpi-grid` `.stats-grid` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` · `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | evidenced | `data-viz_kpi` · `data-viz_statistics` · `data-viz_progress` |
+| Section shell | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` | canonical | evidenced | `*-wrapper` (352 rules) · `contentimage-*-image_container` |
+| Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | canonical | derived | — |
+| Chip | `.chip` `.chip-dismiss` | canonical | derived | — |
+| Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-info` | canonical | derived | — |
+| Toast | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | canonical | derived | — |
+| Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | canonical | derived | — |
+| Tooltip | `.tooltip-wrap` `.tooltip` | canonical | derived | — |
+| Tabs | `.tabs` `.tab` `.tab-panel` | canonical | derived | — |
+| Table | `.table-scroll` `.table` `.is-num` | canonical | derived | — |
+| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | derived | — |
+| Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | canonical | derived | — |
+| Divider | `.divider` `.divider-vertical` `.divider-label` | canonical | derived | — |
+| Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | canonical | derived | — |
+| Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | derived | — |
+| Popover · Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
+
+**Counts.** 19 evidenced families (114 classes), 13 derived families (51 classes). 165 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+
+**Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
+
+### § 3.0.1 State grammar
+
+Same six columns everywhere. Value cells take tokens, `—` (unchanged from default), `native`, `none` or `transparent`.
+
+**Closed state vocabulary.** `default` · `hover` · `focus` · `focus-visible` · `active` · `selected` · `current` · `open` · `disabled` · `error`. The source writes `:focus` (393 rules) and never `:focus-visible`; it has **no** `disabled`, `checked`, `selected`, `error` or `loading` rule (411 `:hover`, 393 `:focus`, 388 `:active`, 0 `disabled`). The rows the source lacks are derived and say so. `focus-visible` is the global ring of `theme.css` and is not repeated per row. `selected` is mirrored by `aria-pressed` or `aria-selected`; `current` by `aria-current`; `open` by the `open` attribute of a `<details>`; `error` by `aria-invalid`; `disabled` by the `disabled` attribute or `aria-disabled`.
+
+#### State index
+
+| Component | State | Background | Border | Foreground | Ring | Other |
+|---|---|---|---|---|---|---|
+| `.btn` `.btn-primary` | default | transparent | `--bw-2 --border-accent` | `--accent` | — | `--r-none` · gap `--s-2` |
+| `.btn` `.btn-primary` | hover | — | `--border` | `--ink` | — | gap `--s-6` — the icon moves away |
+| `.btn` `.btn-primary` | focus | `--accent` | `--border-accent` | `--ink-on-accent` | `--focus-ring` (focus-visible) | gap `--s-6` · the fill inverts |
+| `.btn` `.btn-primary` | active | — | `--border-accent-2` | `--accent-2` | — | |
+| `.btn` (every variant) | disabled | — | — | — | none | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
+| `.btn-filled` | default | `--accent` | `--bw-2 --border-accent` | `--ink-on-accent` | — | `--r-full` |
+| `.btn-filled` | hover · focus | transparent | — | `--accent` | — | padding-right `--s-4` · focus gap `--s-10` — the fill drains |
+| `.btn-filled` | active | transparent | `--border` | `--ink` | — | |
+| `.btn-accent` | default | `--accent-2` | `--bw-2 --border-accent-2` | `--ink-on-accent` | — | `--r-full` · 600 |
+| `.btn-accent` | hover | transparent | — | `--accent-2` | — | |
+| `.btn-ghost` | default | transparent | none | `--ink` | — | 600 · `--lh-ghost` |
+| `.btn-ghost` | hover | — | — | `--accent` | — | |
+| `.btn-ghost` | focus | — | — | `--accent-2` | — | |
+| `.btn-ghost` | active | — | — | `--accent` | — | |
+| `.btn-ghost.on-accent` | default | — | — | `--ink-on-accent` | — | on an accent surface |
+| `.btn-link` | hover | — | — | `--accent` | — | gap `--s-4` |
+| `.btn-link` | active | — | — | `--accent-2` | — | gap `--s-2` |
+| `.btn-sm` | default | transparent | `--bw-2 --border-accent` | `--ink` | — | `--r-full` · `--lh-btn-sm` |
+| `.btn-sm` | hover · active | — | — | `--accent-2` | — | hover gap `--s-4` |
+| `.btn-secondary` | hover | — | — | `--accent` | — | gap `--s-4` (`--s-8` ≥1024) |
+| `.btn-secondary` | active | — | — | `--accent-2` | — | |
+| `.h1` | hover | — | — | `--accent` | — | a linked title |
+| `.h1` | focus | — | `--bw-1 --border-accent` | — | — | `--r-sm` (`--r-md` ≥700) |
+| `.card` | default | transparent | none | — | — | `--r-none` · no hover rule |
+| `.card-stacked` | default | transparent | `--bw-4 --border` | — | — | `--r-none` · padding `--s-5` |
+| `.card-stacked` | hover | `--surface-wash` | `--bw-2 --border-accent` | — | — | `--r-lg` · padding `--s-4` |
+| `.card-stacked` | active | `--surface-raised` | `--bw-2 --border-accent` | — | — | `--r-lg` |
+| `.card-gallery` | hover · focus · active | `--ground` | — | — | — | `--r-lg` |
+| `.card-accordion` | open | — | — | icon `--accent` | — | icon rotates 45° (derived) |
+| `.media-well` | hover · focus · active | — | — | — | — | `--r-xs` |
+| `.input` `.textarea` `.select` | default | transparent | `--bw-1 --border-accent` | `--ink` | — | `--r-md` · no hover rule |
+| `.input` `.textarea` `.select` | error | — | `--bw-2 --danger` | — | — | `aria-invalid` + `.help.is-error` (derived); the hue is the accent, the width carries the state |
+| `.input` `.textarea` `.select` | disabled | — | — | — | — | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
+| `.check-option` `.radio-option` | default | — | — | `--ink` | — | glyph `native`, `accent-color --accent` · uppercase |
+| `.nav-link` | hover · focus | — | — | `--accent` | — | |
+| `.nav-btn` | hover · focus | — | `--border-accent` | `--accent` | — | |
+| `.nav-lang` | default | transparent | — | `--ink-on-accent` | — | |
+| `.nav-lang.is-active` | current | — | — | `--accent` | — | `--t-body` 600 |
+| `.badge` | default | transparent | `--bw-1 --border-accent` | `--accent` | — | static: no hover or focus |
+| `.badge-filled` | default | `--accent` | `--border-accent` | `--ink-on-accent` | — | |
+| `.badge-accent` | default | transparent | `--border-accent-2` | `--accent-2` | — | |
+| `.badge-muted` | default | transparent | `--ink-faint` | `--ink-muted` | — | |
+| `.chip` | default | transparent | `--bw-1 --border` | `--ink` | — | `--r-full` |
+| `.chip` | hover | — | `--border-accent` | `--accent` | — | |
+| `.chip` | active | — | `--border-accent-2` | `--accent-2` | — | |
+| `.chip` | selected | `--surface-raised` | `--border-accent` | `--accent` | — | `aria-pressed="true"` |
+| `.alert` | default | `--surface-wash` | `--bw-1 --border` · `--bw-4` start | `--ink` | — | static |
+| `.alert-success` | default | `--accent-2` × `--tint-faint` | `--success` | title `--success` | — | |
+| `.alert-danger` | default | `--accent` × `--tint-faint` | `--danger` | title `--danger` | — | |
+| `.alert-info` | default | — | `--info` | title `--info` | — | |
+| `.toast` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · `--z-overlay` |
+| `.toast-dismiss` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
+| `.modal` | default | `--ground` | `--bw-2 --border-accent` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
+| `.modal-close` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
+| `.tooltip` | default | `--ink` | none | `--ground` | — | hidden; shown on hover and focus-within of `.tooltip-wrap` |
+| `.tab` | default | transparent | `--bw-2 transparent` bottom | `--ink-muted` | — | on a `--bw-1 --ink-faint` rail |
+| `.tab` | hover | — | — | `--ink` | — | |
+| `.tab` | active | — | — | `--accent-2` | — | |
+| `.tab` | selected | — | `--border-accent` bottom | `--accent` | — | `aria-selected="true"` |
+| `.table` row | hover | `--surface-wash` | — | — | — | |
+| `.avatar` | default | `--surface-raised` | none (`--bw-2 --ground` in a group) | `--accent` | — | `--r-full` · static |
+| `.pagination-link` | default | transparent | `--bw-2 transparent` | `--ink` | — | ≥ `--nav-size` |
+| `.pagination-link` | hover | — | `--border-accent` | `--accent` | — | |
+| `.pagination-link` | active | — | `--border-accent-2` | `--accent-2` | — | |
+| `.pagination-link` | current | `--accent` | `--border-accent` | `--ink-on-accent` | — | `aria-current="page"` |
+| `.breadcrumb a` | hover | — | — | `--accent` | — | |
+| `.breadcrumb` | current | — | — | `--ink` | — | `aria-current="page"` |
+
+**Rules of the grammar:**
+- A state not listed is not styled.
+- The `focus` row on an evidenced button is a **fill inversion**: the source has no ring. The ring is the `theme.css` `:focus-visible` outline, on every focusable element, so the keyboard sees both.
+- `disabled` is one treatment for every control (§ 12 of `components.css`): `--opacity-disabled`, `cursor: not-allowed`, no pointer events.
+- Motion is not repeated here: every state change rides `--d-quick` · `--ease-standard` on `all` (§ Motion).
+
+### Button
+
+**Usage**
+
+*Use it when*
+- Any action on the current page: submit, open, apply. The default is the outline square.
+- The one affirmative action of a form or a banner → `.btn-filled`.
+
+*Use something else when*
+- Going to another page from running text → a plain `<a>` in the accent (`theme.css`).
+- A secondary action inside a card → `.btn-secondary` (a bold, uppercase ghost that opens its gap).
+
+```html
+<a class="btn btn-primary" href="/work">See the work</a>
+<a class="btn btn-primary btn-pill" href="/work">See the work</a>
+<button class="btn btn-filled" type="submit">Send</button>
+<button class="btn btn-accent" type="button">Confirm</button>
+<button class="btn btn-secondary" type="button">Details</button>
+<button class="btn btn-ghost" type="button">Read more</button>
+<a class="btn btn-link" href="/notes">All notes</a>
+<button class="btn btn-primary btn-sm" type="button">Tag</button>
+<button class="btn btn-ghost btn-sm" type="button">Dismiss</button>
+<button class="btn btn-primary" type="button" disabled>Unavailable</button>
+```
+
+| Variant | Background | Border | Text | Source |
+|---|---|---|---|---|
+| `.btn-primary` | transparent | `--bw-2` accent | `--accent` | `.button-main` n=28 — the most-shared button key, the base |
+| `.btn-filled` | `--accent` | `--bw-2` accent | `--ink-on-accent` | `.basicfull-main` n=4 — a pill in the source |
+| `.btn-secondary` | transparent | none | `--ink` | cards `*-buttonsecondary` (n-weight 62) |
+| `.btn-ghost` | transparent | none | `--ink` | `.no-borders---negative-main` n=2 |
+| `.btn-link` | transparent | none | `--ink` | `.basic---orange-icon-main` n=3 |
+| `.btn-accent` | `--accent-2` | `--bw-2` mint | `--ink-on-accent` | `.accentfull-main` n=4 — a pill in the source |
+
+**Parts.** Label (Space Mono `--t-btn` 700 uppercase `--tr-snug` `--lh-btn`) · edge (`--bw-2 --border-accent`) · box (padding `--s-2 --s-6`, gap `--s-2`) · shape (`--r-none`; `.btn-pill` → `--r-full`) · motion (`--transition-all`) · focus (the `theme.css` ring).
+
+**Rules:**
+- **The base is the primary.** `.btn-primary` restates `.btn` (transparent, accent edge, square) so the variant holds whatever the class order. `.btn-filled` is the fill; it is not the default.
+- **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, secondary and small variants; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
+- **Focus inverts; the filled drains.** `:focus` on the primary fills with the accent and sets the text to the ground colour; on `.btn-filled` the fill drains and the text turns accent. `:focus-visible` adds the ring (§ Focus).
+- **Press turns mint.** `:active` sets edge and text to `--accent-2` on every outlined and ghost button.
+- Square by default (`--r-none`, n=28); the filled and the mint button are pills in the source and keep `--r-full`. `.btn-pill` rounds the primary.
+- Width is `100%` in the source on every button key; the host container decides the rendered width [INFERRED: the generator's default].
+- `disabled` is the attribute, read as `:disabled`; `aria-disabled="true"` on a link. One treatment, § 12.
+
+**Variants.**
+- `type` — `.btn-primary` (default) · `.btn-filled` · `.btn-secondary` · `.btn-ghost` · `.btn-link` · `.btn-accent`
+- `shape` — square (default) · `.btn-pill`
+- `size` — md (default) · `.btn-sm` (`.btn-ghost.btn-sm` is the small ghost: no edge, no padding)
+- `surface` — on the ground (default) · `.on-accent` (a ghost on an accent surface)
+
+**Do / Don't.** Do keep the label uppercase Space Mono 700 and let hover open the icon gap. Don't fill a button to make it important: the outline square is the primary; don't add a second fill colour.
+
+### Heading · Paragraph · Quote
+
+```html
+<h1 class="h1">Title</h1>
+<p class="eyebrow">Before the title</p>
+<p class="eyebrow-mono">Case study 04</p>
+<p class="kicker">After the title</p>
+<p class="lead">The lede, set in the accent.</p>
+<p class="text">Running text in Open Sans 300.</p>
+<p class="text-small text-muted">Metadata.</p>
+<figcaption class="caption">A caption.</figcaption>
+<blockquote class="quote">A centred serif quotation.</blockquote>
+```
+
+**Rules.**
+- `.h1` is `.headings-main`: 4xl → 8xl → 12xl, weight 600, tracking tightens to `--tr-display` at desktop, line-height drops below 1 (`--lh-display`, 0.909). It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
+- `.lead` is `.paragraph-main`: Open Sans `--t-lead`, **in the accent** (n=13); `.lead.is-ink` is the ink twin (n=6). Weight 500 at base, 400 from 700px.
+- `.eyebrow` precedes a title: Space Mono `--t-eyebrow`, 400, accent, sentence case. `.eyebrow-mono` is the Fira Code uppercase eyebrow of the case-study register. `.kicker` follows the title: Space Mono xl, 700, accent, **uppercase**.
+- `.caption` is `--caption-ink` (the applied fix: `--ink-muted`), Open Sans `--t-caption`.
+- `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size (xl → 3xl, 500); `.serif` is the serif paragraph of a list card.
+
+### Card
+
+```html
+<article class="card">
+  <p class="card-eyebrow eyebrow">2024 · Research</p>
+  <h3 class="card-title h3">Title</h3>
+  <p class="card-kicker kicker">Client</p>
+  <img class="card-media" src="…" alt="…">
+  <p class="card-caption caption">Caption</p>
+  <p class="card-body text-small">Body.</p>
+  <div class="card-actions"><a class="btn btn-primary" href="…">Open</a><a class="btn btn-secondary" href="…">Details</a></div>
+</article>
+```
+
+**Rules.**
+- The default card is **flat**: transparent, no edge, `--r-none`, margin `--s-2 0 --s-6`, no hover rule (23 of 24 keys). Cards are separated by the grid (`--s-16 --s-8`), not by a surface.
+- Parts, top to bottom: eyebrow · title · kicker · media · caption · body · actions. The media rests at 60 % opacity (`--tint-text-soft`, 16 rules) and transitions.
+- `.card-grid` lays cards on `--s-16 --s-8` of gap; two columns from 700px and three from 1024px are derived from the modal card widths of the 12-column grid (33.3333 %, 25 %).
+- `.card-actions` is a wrapped flex row, gap `--s-6`, margin `--s-8 0 --s-neg-6`: the negative bottom margin pulls the following block up by one actions row.
+- **Timeline** (`.card-timeline`): the one card with an accent edge at rest — `--bw-1`, `--r-lg`, padding `--s-3 --s-3 --s-2`; at desktop `--bw-2`, `--r-2xl`, `--s-6 --s-8`. Its disc (`.card-timeline-num`) is an accent circle of `--s-10` with ground text; the size is derived, the source sets it by a line-height off the scale.
+- **Numerals** (`.card-numeral-num`): a 3xl Space Mono figure in the accent, `--tr-caps-wide`, with a right rule whose width the source leaves empty (§ GAPS).
+- **Stacked** (`.card-stacked`): `--bw-4` ink edge, padding `--s-5`; on hover the edge thins to `--bw-2` accent, rounds to `--r-lg`, the padding tightens to `--s-4` and a 5 % wash appears; pressed, the wash is 10 %.
+- **Gallery** (`.card-gallery`): a tile that takes the ground colour and `--r-lg` on hover.
+- **Article** (`.card-article`): `--bw-1` ink edge and `--sh-hard`, the only shadow in the source (n=1).
+- **Accordion** (`.card-accordion`): a `--bw-1` ink hairline under each row, padding `--s-4`, a 3xl icon in the ink. As a `<details>` (derived) the summary is the trigger and the icon rotates when open.
+
+| Trigger | Property (type) | Motion | Reduced motion |
+|---|---|---|---|
+| hover (stacked) | border · radius · padding · background (effect + spatial) | `--d-quick` · `--ease-standard` on `all` | `--d-reduced` |
+| hover (media) | opacity (effect) — no target value is declared; the transition exists, the hover rule does not | `--d-quick` · `--ease-standard` | `--d-reduced` |
+
+**Do / Don't.** Do keep the default card flat and let the grid do the separation. Don't give a card a fill or a shadow: only the article slider has one, by a single rule.
+
+### Input · textarea · select · checkbox · radio
+
+```html
+<div class="field">
+  <label class="label" for="email">Email</label>
+  <p class="help" id="email-help">Where the answer goes.</p>
+  <input class="input" id="email" type="email" aria-describedby="email-help">
+</div>
+<div class="field">
+  <label class="label label-sm" for="msg">Message</label>
+  <textarea class="textarea" id="msg" rows="4"></textarea>
+</div>
+<div class="field">
+  <label class="label" for="bad">Name</label>
+  <input class="input" id="bad" aria-invalid="true" aria-describedby="bad-help">
+  <p class="help is-error" id="bad-help">A name is required.</p>
+</div>
+```
+
+**Rules.**
+- One resting state in the source. **No hover, focus, error, disabled or readonly rule exists on any form control** there (0 matches). The ring (`theme.css`), the error row and the disabled row are derived.
+- `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. `.input-strong` is the 2px, base-size twin.
+- `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
+- `.select`: same box as `.input` with `--s-2` padding, base size, `--tr-wide`, **uppercase**.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is the accent, so colour alone does not carry the state: the width and the text do.
+- `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
+
+### Form banner
+
+`.form-banner` → `.form-body` (`--col-11` wide, gap `--s-6`) → `.form-inputs` (gap `--s-2`) → `.form-submit` (= `.btn`). `.form-error` is the accent in Open Sans base with `--tr-wide`; `.form-success` is a mint pill with ground text, uppercase (weight 800 in the source — a divergence; `--fw-bold` declared). `.form-eyebrow` is the one Fira Code eyebrow outside the case study.
+
+### Header / Nav
+
+`.navbar` wears the bar material (`--ground-bar` under `--blur-bar`) on `--z-bar`, padding `0 --s-2` (`--s-10 --s-2` from 700px), a column with gap `--s-2`. The mobile top bar is denser ground (0.9) under a 16px blur, padding `--s-7 --s-6`, row-reversed. Links are Space Mono uppercase and repaint to the accent on hover (the button family's hover, inferred for the link); the sublink is the accent, `--t-lead` 400 `--tr-wide`, and switches to Fira Code xl at desktop. `.nav-lang` is ground-coloured text (it sits on an accent surface [INFERRED]); the active language is the accent at `--t-body` 600.
+
+### Footer
+
+`.footer-social`: a centred row on `--ground`, gap `--s-3`, padding `--s-2`; icons are the accent at 2xl and turn ink on hover (derived). `.footer-legal`: Space Mono `--t-small` 400, centred, ink on ground.
+
+### Notice banner [INFERRED]
+
+The `banner-*` family: the title is Space Mono 2xl 600 uppercase `--tr-wide` in `--ink-on-accent` — the only block whose text is ground-coloured at rest, so it sits on an accent surface. `.notice` (derived) is that surface. Its actions row is on `--ground`. No selector in the source says "cookie"; the reading is the author's.
+
+### Data viz — kpi · statistics · progress
+
+`css-only`. In the source every size is a raw px (10, 12, 14, 24, 28, 32); the wrapper and its title are both the accent (accent on accent); the progress fill and track share the hue. The family is a generator default, not a design. **Applied fix** (§ Accessibility, known issue 2): the wrapper is transparent, so the accent title and values read on the ground (5.09 : 1); the track takes `--surface-raised` and the fill the accent. Sizes take the nearest ramp step with the source value recorded at the rule.
+
+### Section shell
+
+`.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
+
+### Badge — derived
+
+A static label: Space Mono `--t-small` 700 uppercase, `--bw-1` accent edge, `--r-none`, padding `--s-0-5 --s-2`. No hover, no focus.
+
+```html
+<span class="badge">Live</span>
+<span class="badge badge-filled">Featured</span>
+<span class="badge badge-accent">Shipped</span>
+<span class="badge badge-muted">Archive</span>
+```
+
+**Variants.** `.badge` (accent edge) · `.badge-filled` (the focused button's inversion, static) · `.badge-accent` (mint) · `.badge-muted` (the hairline grey and the secondary text).
+
+**Do / Don't.** Do use a badge for a fact beside a title. Don't make it pressable: that is a chip.
+
+### Chip — derived
+
+A pressable label on a pill: Open Sans `--t-small`, `--bw-1` ink edge, `--r-full`, padding `--s-1 --s-3`. Hover borrows the accent edge; press turns mint; a selected chip (`aria-pressed="true"`) takes the raised wash and the accent edge. `.chip-dismiss` is an inline close inside the chip.
+
+```html
+<button class="chip" type="button" aria-pressed="true">Design systems</button>
+<a class="chip" href="/tags/motion">Motion</a>
+<span class="chip">Tooling <button class="chip-dismiss" type="button" aria-label="Remove Tooling">×</button></span>
+```
+
+### Alert — derived
+
+An inline message. The hue is on the start edge (`--bw-4`) and the title, never on the fill alone: the fill is the wash (`--surface-wash`, or the hue at `--tint-faint`).
+
+```html
+<div class="alert alert-success" role="status"><p class="alert-title">Sent</p><p class="alert-body">The message is on its way.</p></div>
+<div class="alert alert-danger" role="alert"><p class="alert-title">Not sent</p><p class="alert-body">The address did not resolve.</p></div>
+<div class="alert alert-info"><p class="alert-title">Note</p><p class="alert-body">Replies take a day.</p></div>
+```
+
+**Variants.** `.alert` (ink) · `.alert-success` (mint) · `.alert-danger` (accent) · `.alert-info` (`--info`). There is no warning variant: the source has no warning hue (§ GAPS).
+
+### Toast — derived
+
+An alert that arrives at the corner: `.toast-region` is fixed at `--s-6` from the end edges on `--z-overlay`, at most half of `--content-max-narrow` wide. `.toast` is on `--ground` with a `--bw-2` ink edge and `--sh-hard`; the dismiss is a `--nav-size` target. Variants swap the edge: `.toast-success`, `.toast-danger`. A toast carries `role="status"`; a danger toast `role="alert"`. The toast is not dismissed on a timer.
+
+```html
+<div class="toast-region" aria-live="polite">
+  <div class="toast toast-success" role="status">
+    <div class="toast-body"><p class="alert-title">Saved</p><p>Your note is kept.</p></div>
+    <button class="toast-dismiss" type="button" aria-label="Dismiss">×</button>
+  </div>
+</div>
+```
+
+### Modal — derived
+
+A `<dialog class="modal">` on the ground, edged `--bw-2` in the accent, with `--sh-hard`, at most `--content-max-form` wide. Its backdrop is `--scrim` under `--blur-bar`: the bar material as a veil. Parts: `.modal-head` (title + `.modal-close`, a `--nav-size` target) · `.modal-body` (Open Sans `--t-body` 300) · `.modal-foot` (actions, end-aligned, gap `--s-4`). Open with `showModal()`; the browser handles focus trapping and Escape.
+
+```html
+<dialog class="modal" id="dlg" aria-labelledby="dlg-title">
+  <div class="modal-head"><h2 class="modal-title" id="dlg-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close" onclick="dlg.close()">×</button></div>
+  <div class="modal-body">The note and its drafts are removed.</div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
+</dialog>
+```
+
+### Tooltip — derived
+
+A Fira Code `--t-small` note in the ink with ground text, above its trigger, shown on hover and on `:focus-within` of `.tooltip-wrap`. The trigger carries `aria-describedby` to the tooltip. A tooltip names a glyph; it never holds an action.
+
+```html
+<span class="tooltip-wrap"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="tip-1">?</button><span class="tooltip" role="tooltip" id="tip-1">Opens in a new tab</span></span>
+```
+
+### Tabs — derived
+
+A `role="tablist"` on a `--bw-1 --ink-faint` rail. Each `.tab` is Space Mono `--t-btn-sm` 700 uppercase in `--ink-muted` with a `--bw-2` transparent bottom edge; the selected tab (`aria-selected="true"`) is the accent with the accent edge. Panels are `.tab-panel`, hidden with the `hidden` attribute. Arrow keys move between tabs; the script is the host's.
+
+```html
+<div class="tabs" role="tablist" aria-label="Views">
+  <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Anatomy</button>
+  <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Code</button>
+</div>
+<div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">…</div>
+<div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>…</div>
+```
+
+### Table — derived
+
+Open Sans `--t-body` 300 cells on `--bw-1 --ink-faint` rows; heads are Space Mono `--t-small` 700 uppercase in the accent over a `--bw-2` accent rule. A hovered row takes the wash. `.is-num` sets a numeric column in Space Mono, end-aligned. Wrap in `.table-scroll` so a wide table scrolls instead of the page.
+
+```html
+<div class="table-scroll"><table class="table">
+  <thead><tr><th>Project</th><th>Year</th><th class="is-num">Weeks</th></tr></thead>
+  <tbody><tr><td>Potion</td><td>2024</td><td class="is-num">12</td></tr></tbody>
+</table></div>
+```
+
+### Avatar — derived
+
+A circle of `--s-10` on the raised wash with Space Mono initials in the accent; `.avatar-sm` (`--s-8`) and `.avatar-lg` (`--s-16`). `.avatar-img` fills the circle. In `.avatar-group` the circles overlap by `--s-2` and wear a `--bw-2` ground edge. An image avatar carries `alt` with the person's name; an initials avatar carries `aria-label`.
+
+```html
+<span class="avatar" aria-label="Dana Vale">DV</span>
+<span class="avatar avatar-lg"><img class="avatar-img" src="…" alt="Dana Vale"></span>
+```
+
+### Skeleton — derived
+
+Placeholders in the raised wash, square (`.skeleton-line` `--s-4` tall, `.skeleton-block` `--s-32` tall) or round (`.skeleton-circle` `--s-10`). Static: the source declares a `pulse` keyframe but no component references it, so none is used here. The container carries `aria-busy="true"`.
+
+```html
+<div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
+```
+
+### Divider — derived
+
+The top rule the source draws in `--ink-faint` (8 rules), as a component: `<hr class="divider">` with `--s-6` of margin; `.divider-vertical` between inline items; `.divider-label` a Fira Code `--t-micro` uppercase label between two rules.
+
+```html
+<hr class="divider">
+<div class="divider-label">Earlier</div>
+```
+
+### Pagination — derived
+
+A `<nav aria-label="Pages">` with a list of `.pagination-link` targets at least `--nav-size` square, Space Mono `--t-btn-sm` 700 uppercase, a `--bw-2` transparent edge that takes the accent on hover; the current page (`aria-current="page"`) is the inverted button. `.pagination-gap` is the ellipsis.
+
+```html
+<nav class="pagination" aria-label="Pages"><ul class="pagination-list">
+  <li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li>
+  <li><a class="pagination-link" href="?p=2">2</a></li>
+  <li><span class="pagination-gap">…</span></li>
+  <li><a class="pagination-link" href="?p=9">9</a></li>
+</ul></nav>
+```
+
+### Breadcrumb — derived
+
+A Fira Code `--t-small` uppercase trail in `--ink-muted`; the separator is the accent; the current page is the ink. An `<ol>` inside `<nav aria-label="Breadcrumb">`.
+
+```html
+<nav aria-label="Breadcrumb"><ol class="breadcrumb">
+  <li><a href="/">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li>
+  <li><a href="/work">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li>
+  <li aria-current="page">Potion</li>
+</ol></nav>
+```
+
+## Do's and Don'ts
+
+### For the AI agent
+
+1. **Use only the tokens in `tokens.css`.** Never a hex, never a raw px for spacing, never a `cubic-bezier` literal. If the value is not in a scale, **stop and ask** — § GAPS says which values the source has and this file does not.
+2. **Reference tokens by name** (`var(--accent)`, `var(--s-6)`, `var(--ease-standard)`).
+3. **Use the six-button grammar.** `.btn-primary` (outline square) is the default; `.btn-filled` is the one fill; `.btn-secondary`, `.btn-ghost`, `.btn-link`, `.btn-accent` are the rest. `.btn-sm` is the only other size; `.btn-pill` the only other shape.
+4. **Reproduce the source's states, and the derived rows as written.** `hover`, `focus` (inversion), `active` (mint) come from the site; `focus-visible` (the ring), `disabled`, `error` are derived once, in `theme.css` and § 12. Do not restate them per component.
+5. **Write canonical HTML.** Close every element. Double-quote attributes. `<a>` for navigation, `<button>` for actions, `<dialog>` for a modal, `<details>` for an accordion row.
+6. **Don't add filler.** No placeholder copy, no decorative icons.
+7. **Don't decorate with motion.** One pair exists; use it for state change.
+8. **Honour `prefers-reduced-motion: reduce`.** `theme.css` sets every transition to `--d-reduced`; a transition added outside the stylesheet needs the same fallback.
+9. **Show your work.** A one-line comment on a non-obvious token choice.
+10. **Reproduce a composite value verbatim.** `--sh-hard` has one layer; `--sh-lift` two; every font stack ends in `sans-serif`.
+11. **Run the gate.** `python3 verify-ds.py` exits 0 before anything ships.
+
+### Principles
+
+Stated only where the CSS evidences them. Each is a measurement first; the sentence after it is a reading. [INFERRED]
+
+#### The accent is a type colour first
+654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers, labels and the lede are set in it. Put the accent in type before putting it in a surface.
+
+- **In:** An accent eyebrow over an ink title · An accent 2px edge on a transparent button
+- **Out:** An accent panel behind body text
+
+#### Square at rest, pill by choice
+`--r-none` 3 469 times; `--r-full` 175. The square button is the shared key (n=28). Round only where the source rounds: pills, the timeline disc, the success message, and in the derived set the chip and the avatar.
+
+#### Flat cards, spaced by the grid
+23 of 24 card keys are transparent with no edge. Separation is `--s-16 --s-8` of grid gap. An edge means something: a timeline, a stack, an article.
+
+#### One move: the gap opens
+Hover does not lift, glow or scale. It moves the icon away from the label (`--s-2` → `--s-6`) and repaints edge and text. Press turns mint.
+
+#### Four voices, one each
+Space Mono speaks; Open Sans reads; Cormorant quotes; Fira Code annotates. A role does not borrow another's face.
+
+### Voice & tone
+
+Described from the site's own copy as captured on 2026-10-19; nothing below is a rule the site states, and each line is a reading. [INFERRED]
+
+- **The vocabulary of the trade is alchemical.** The copy names its work with "alchemy", "potion", "witchcraft" and "magic": design is presented as a craft with recipes and transformations, in the first person, without a product register.
+- **Display lines are uppercase Space Mono.** Titles, buttons and kickers are set in caps; the typeface is the voice, the caps are its volume.
+- **Eyebrows annotate in Fira Code.** The small line above a title reads like a source comment: terse, lowercase or caps, never a sentence.
+- **The lede is in the accent.** The first paragraph of a block is a claim, set apart by colour, not by size.
+- **Quotes are in the serif.** A quotation changes face; nothing else does.
+
+What this file does not do: it does not prescribe sentence length, person, humour or a banned-word list. Those are decisions the author has not shown in the CSS or the copy; they belong to a later release.
+
+### Conventions
+
+| Id | Convention | Severity | Source |
+|---|---|---|---|
+| C1 | Token names: `--{hue}-{step}` for primitives, `--{role}` for semantics; no value inside a role name | `error` | § Colors |
+| C2 | Classes BEM-ish: `.card`, `.card-media`; state on an ARIA attribute or a pseudo-class, otherwise `.is-*` | `warn` | § Code conventions |
+| C3 | Media queries mobile-first, `min-width`, at 700 and 1024 only | `error` | § Layout — 3 515 of 3 515 queries |
+| C4 | Four typefaces, each in its role; `sans-serif` fallback verbatim | `error` | § Typography |
+| C5 | Files: `tokens.css` → `theme.css` → `components.css` | `warn` | § Code conventions |
+| C6 | Provenance on every rule: `src:` or `DERIVED:`; a divergence recorded, never rounded silently | `error` | § Code conventions |
+
+### Law
+
+| Id | Rule | Severity | Principle | Source |
+|---|---|---|---|---|
+| L1 | Surface budget as measured: ≥ 95 % of fills are the ground or transparent; accent fills are buttons, discs, the filled badge and the current page; mint fills are the success message and one button | `warn` | The accent is a type colour first | § Colors |
+| L2 | Tokens only: no hex, px, rem, `cubic-bezier` or duration literal in component code (gate, check a) | `error` | — | § Code conventions |
+| L3 | Buttons are uppercase Space Mono 700 | `error` | Four voices | § Button — 68 of 69 keys |
+| L4 | Every transition is `--d-quick` · `--ease-standard`, and `--d-reduced` under reduced motion | `error` | One move | § Motion — 113 of 113 |
+| L5 | Hover opens the icon gap; press turns mint | `warn` | One move | § Button |
+| L6 | A composite value is reproduced verbatim | `error` | — | § For the AI agent #10 |
+| L7 | Every focusable element shows the `theme.css` ring on `:focus-visible` | `error` | — | § Focus |
+| L8 | No emoji in the interface or the documentation | `error` | Four voices | § Iconography |
+
+> **Extension sections** — beyond the eight canonical `design.md` sections.
+
+## Motion
+
+**One duration, one easing. No others.** 113 `transition-duration`, all `0.15s`; 113 `transition-timing-function`, all `cubic-bezier(0.4, 0, 0.2, 1)`; 113 `transition-property`, all `all`; 0 `animation` declarations in the component sheet.
+
+| Duration | ms | Use |
+|---|---|---|
+| `--d-quick` | 150 | Every transition |
+| `--d-reduced` | 0 | Every transition under `prefers-reduced-motion: reduce` (derived) |
+
+| Easing | Curve | Use |
+|---|---|---|
+| `--ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Every transition (Tailwind's default ease-in-out) |
+| `--ease-accel` | `cubic-bezier(0.8, 0, 1, 1)` | `@keyframes bounce` only — never on a component |
+| `--ease-decel` | `cubic-bezier(0, 0, 0.2, 1)` | `@keyframes bounce` only — never on a component |
+
+**Default pairing:** `transition: all var(--d-quick) var(--ease-standard)` (`--transition-all`). Applied on every button, card media, stacked, gallery and article cards, the image well, titles that repaint on hover, and in the derived set the chip, the tab, the tooltip, the pagination link, the close and dismiss controls, the progress fill.
+
+**Keyframes.** 24 `@keyframes` are declared in the source bundle (`bounce`, `ping`, `pulse`, `spin`, `fadeIn`, `text-slide-2…8`, `slideUpAndFade` and three siblings, `scale-up-hor-left`, `text-appear`, `slide-left`, a loop, a preloader spin, two logo animations, a cursor blink). No component rule references any of them; they belong to the generator's runtime and third-party widgets. They are not a motion scale, and the derived set uses none of them.
+
+**Spatial vs effect.** The one easing is a no-overshoot curve. The properties that move: `gap`, `padding`, `transform` (spatial); `color`, `border-color`, `background-color`, `border-radius`, `opacity`, `visibility` (effect).
+
+**Motion index.**
+
+| Component | Trigger | Property (type) | Motion | Reduced motion |
+|---|---|---|---|---|
+| Button | hover | gap `--s-2`→`--s-6` (spatial) · border-color · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Button | focus | background · color · border-color (effect) · gap (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Button | active | border-color · color → mint (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Button (filled) | hover · focus | background drains · color (effect) · padding-right (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Card (stacked) | hover | border · radius · padding · background (mixed) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Card (gallery) | hover | background · radius (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Accordion | open | icon rotate 0→45° (spatial) · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Media well | hover | border-radius 0→`--r-xs` (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| H1 | hover | color → accent (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Chip · Tab · Pagination link | hover · active · selected | color · border-color · background (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Tooltip | hover · focus-within | opacity · visibility (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Progress fill | value change | width (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+
+**Reduced motion.** The source has no `prefers-reduced-motion` rule. `theme.css` sets `transition-duration` and `animation-duration` to `--d-reduced` on every element under reduce, and `scroll-behavior` to `auto`. Nothing in the system depends on an animation to be visible: a tooltip, a toast and a modal are shown or hidden, not travelled.
+
+## Iconography
+
+Not evidenced: no `svg`, `.icon` or icon-size rule exists in the source. The social links in the footer and notice bar are text-sized (`--t-h3-lg` / `--t-h3-md`) glyphs in the accent or the ground colour. The derived set uses text glyphs (`×`, `/`, `…`) in the display face, never an emoji (L8). See § GAPS.
+
+## Accessibility
+
+Ratios computed with the WCAG 2.x relative-luminance formula on the hex values of `tokens.css`; the gate (check e) recomputes the three load-bearing pairs on every run.
+
+### Contrast pairs
+
+| Pair | Ratio | Where | AA |
+|---|---|---|---|
+| `--ink` on `--ground` | 17.06 : 1 | Body text, titles | pass |
+| `--ink-muted` on `--ground` | 9.21 : 1 | Secondary text, captions (after the fix), tabs at rest | pass |
+| `--accent-2` on `--ground` | 8.98 : 1 | Pressed button text, the mint badge | pass |
+| `--info` on `--ground` | 8.50 : 1 | The info alert's title | pass |
+| `--accent` on `--ground` | 5.09 : 1 | Eyebrows, labels, the lede, outlined button label, the badge | pass (normal text) |
+| `--ink-on-accent` on `--accent` | 5.09 : 1 | Filled button, focused button, timeline disc, filled badge, current page | pass |
+| `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
+| `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
+| `--accent-deep` on `--ground` | 4.45 : 1 | 3 text rules in the source; no component reads it | **fail** (normal) · pass (large) |
+| `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
+| `--ink` on `--accent` | 3.35 : 1 | Not used as a text pair | — |
+| `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
+
+### Known issues inherited from the site, and the fix the system applies
+
+| # | Defect in the source | Measure | Fix in v1.0.0 |
+|---|---|---|---|
+| 1 | **Captions are invisible.** `*-image_caption` sets `color: rgb(0 0 0)` on a `#011d22` ground in every card and content family (144 rules) | 1.20 : 1 | `--caption-ink` is re-aliased to `--ink-muted` (9.21 : 1). One token; the source value stays recorded at the token |
+| 2 | **Data-viz is accent on accent.** Title, values and labels are `--accent` on an `--accent` wrapper; the progress fill matches its track | 1.00 : 1 | The wrappers are transparent, so the accent reads on the ground (5.09 : 1); the track takes `--surface-raised`. Source values recorded at each rule |
+| 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays |
+| 4 | **No disabled state** for any control (0 rules) | — | § 12 of `components.css`: `--opacity-disabled`, `cursor: not-allowed`, no pointer events, on every control |
+| 5 | **Small text.** `--t-small` / `--t-caption` are 11.67px, `--t-micro` 10px; `--font-sm` is the most used size (330 rules) | below a 12px floor | The ramp is kept (the values are the site's). The rule: running text is `--t-body` or larger; `--t-small` is for captions, metadata, badges, chips and small buttons; `--t-micro` only for a Fira Code annotation. Raising the step is a MAJOR decision for the author |
+
+One more limit the system cannot fix by a token: `--danger` is the accent. An error state is therefore carried by the edge's width and by text, never by colour alone (§ Input).
+
+### Focus visibility
+
+Two patterns ship. The source's own: `:focus` on a bordered button fills it with `--accent` and sets its text to `--ink-on-accent` (5.09 : 1); the filled button drains instead. The system's: a `--focus-width` outline in `--focus-ring` at `--focus-offset` on `:focus-visible`, global in `theme.css`, so a field, a chip, a tab, a link and a close control all show it.
+
+### Floor
+
+1. Colour never carries meaning alone: an error is width + text; a state is an ARIA attribute + a visual.
+2. Every form field has a persistent label (`.label`).
+3. Every image has `alt`; a decorative one carries `alt=""`.
+4. Every focusable element shows the ring.
+5. A dismiss, a close and a page link are at least `--nav-size` (44px) square.
+6. Nothing auto-advances or auto-dismisses.
+
+## Code conventions
+
+### CSS
+
+- **Tokens only.** `components.css` carries no hex, no raw px, no rem, no duration or easing literal; the only numbers outside `var()` are `@media` widths (the breakpoint tokens' values, since a media query cannot read `var()`), `0`, `100%`, `1fr`, percentages of a box and one angle. The gate (check a) holds it.
+- **Every rule names its provenance.** A `src:` comment with the source selector and its `n=` weight, or `DERIVED:` with the reason.
+- **Divergences are recorded, not rounded silently.** A value off every scale (line-height 1.333 on inputs, 2.667 on the timeline disc, weight 800 on the success message, 24px titles in data-viz) is either omitted, or declared at the nearest step with the source value in a `DIVERGENCE:` comment at the rule.
+- **Applied fixes are marked.** `APPLIED FIX:` at the rule, with the source value and the § Accessibility issue number.
+- Selectors: BEM-ish and pragmatic (`.card`, `.card-media`, `.nav-lang.is-active`); state on ARIA (`aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`) or a pseudo-class, otherwise `.is-*`.
+- File split: `tokens.css` (variables) → `theme.css` (base layer, `@layer base`) → `components.css` (unlayered). A host's unlayered reset outranks the base layer; components still win.
+- Media queries: mobile-first, `min-width: 700px` and `min-width: 1024px`, scoped inside the component block.
+- `!important`: the source sets it on 51 581 of its declarations (the generator's cascade strategy); `components.css` carries none. `theme.css` uses it only inside the reduced-motion override.
+
+### HTML
+
+- Canonical, semantic. `<a>` for navigation, `<button>` for actions, `<label>` for every control, `<dialog>` for the modal, `<details>` for an accordion row, `<nav>` around pagination and breadcrumb.
+- ARIA mirrors state: `aria-pressed` (chip), `aria-selected` (tab), `aria-current` (pagination, breadcrumb, language), `aria-invalid` (field), `aria-disabled` (a disabled link).
+
+### File naming
+
+`styles/tokens.css`, `styles/theme.css`, `styles/components.css`, `DESIGN.md`, `README.md`, `llms.txt`, `index.html`, `verify-ds.py`, `skill/SKILL.md`, `skill/HTML.md`, `figma/carlofrinolli-figma.md`.
+
+## Multi-deploy compatibility
+
+`deploy_targets: [html, figma]`. `DESIGN.md` + `styles/tokens.css` are the source of truth; Figma Variables are a projection of the same tokens, never independent values. Direction is one-way: tokens → Figma.
+
+### HTML
+
+The three stylesheets in order (§ Install). No build, no framework.
+
+### Figma · Variables
+
+`figma/carlofrinolli-figma.md` lists every token as a Variable, derived 1:1 from `tokens.css`: eight collections (color primitives, color roles, type, spacing, radius, border, shadow, motion), each Variable with its name, type and value. The slash-separated namespace mirrors the token hierarchy (`color/vermilion/500`, `spacing/6`, `radius/lg`). Bind every fill, stroke, corner radius and padding to a Variable; no raw values on generated nodes. On conflict, `DESIGN.md` wins.
+
+| Token | Figma Variable | Type | Value |
+|---|---|---|---|
+| `--vermilion-500` | `color/vermilion/500` | Color | `#FF4500` |
+| `--accent` | `color/role/accent` | Color (alias) | `color/vermilion/500` |
+| `--s-6` | `spacing/6` | Number | 24 |
+| `--r-lg` | `radius/lg` | Number | 8 |
+| `--bw-2` | `border/2` | Number | 2 |
+| `--t-btn` | `type/role/btn` | Number (alias) | `type/size/lg` (20.16) |
+| `--font-display` | `type/family/display` | String | `Space Mono` |
+| `--d-quick` | `motion/duration/quick` | Number | 150 |
+| `--sh-hard` | `shadow/hard` | Effect | `6 6 0 color/role/ink` |
+
+## Versioning
+
+Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced, the evidenced components transcribed, the derived set built from the tokens, five source defects addressed, the gate green.
+
+- **MAJOR** — a token rename, removal or value change; a change to the button grammar.
+- **MINOR** — a token, component or principle added; a derived component promoted to evidenced by a site change.
+- **PATCH** — wording, a recount, a contrast recalculation.
+
+**Release checklist (every release):**
+
+0. `python3 verify-ds.py` exits 0.
+1. Bump `version`, `updated`, `last_synced` in the frontmatter and the `> **Version**` line under the title.
+2. A changelog entry here and in the site's changelog panel.
+3. The site's version stamps: the sidebar meta and the footer.
+4. `README.md` and `llms.txt` version lines.
+5. `figma/carlofrinolli-figma.md` regenerated from `tokens.css`, never hand-edited.
+6. `skill/SKILL.md` version parity.
+
+## Changelog
+
+### v1.0.0 — 2026.10.19
+
+Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19). 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; 15 of 20 type steps in use; 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 duration; 1 easing; 3 z-index values; 2 breakpoints.
+
+**Added**
+- 19 evidenced component families transcribed with `src:` traces; 13 derived families (badge, chip, alert, toast, modal, tooltip, tabs, table, avatar, skeleton, divider, pagination, breadcrumb) built from the tokens.
+- The six-button grammar: `.btn-primary` (outline square, the source's base), `.btn-filled`, `.btn-secondary`, `.btn-ghost`, `.btn-link`, `.btn-accent`; `.btn-sm`; `.btn-pill`.
+- `theme.css`: the base layer with the focus ring, selection, reduced motion.
+- Derived tokens, all aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--info`, `--d-reduced`.
+- `verify-ds.py`: five checks. `skill/`: the `carlofrinolli-frontend` Agent Skill. `figma/`: the Variables spec.
+
+**Changed (applied fixes)**
+- `--caption-ink` → `--ink-muted` (was `--black`, 1.20 : 1).
+- Data-viz wrappers transparent; progress track `--surface-raised` (was accent on accent).
+
+**Dropped**
+- `--swiper-theme-color` (a third-party runtime default, not a design decision).
+
+## GAPS
+
+Every section the source cannot support, and what is missing inside the ones it can.
+
+| Section | Status | What the source lacks |
+|---|---|---|
+| Overview · identity | partial | Only what the CSS and the copy show; no stated purpose, audience or history |
+| Colors · semantic | partial | No `warning`; `danger` and `success` reuse the accents; `info` is a derived role on the unused cobalt ramp |
+| Typography · fluid headings | none | No `clamp()`; every size is a fixed step per breakpoint |
+| Typography · line heights | partial | 59 distinct values; 46 under 16 uses are divergences |
+| Typography · weights | partial | 100, 200, 800, 900 occur (16 declarations) — not steps |
+| Typography · raw sizes | divergence | 24 raw px sizes in 139 declarations (data-viz, bespoke titles) |
+| Spacing · sub-2px | none | No 1px spacing step |
+| Layout · sidebar, gutter | none | No sidebar; no gutter token (the grid is percentage columns) |
+| Stacking · scrim, menu, popover, toast layers | none | 3 z-index values; the derived overlays share `--z-overlay` |
+| Shadow · elevation scale | none | 3 unrelated values, 8 uses |
+| Materials · glass | none | One bar material, reused as the scrim |
+| Focus tokens | derived | No outline, offset or ring anywhere in the source; aliases added |
+| Size · icons, widths | none | No icon rule; 44px only as a swiper variable, reused as the touch target |
+| Components · `:focus-visible`, disabled, error | derived | 0 rules in the source |
+| Components · input hover / focus | none | Resting state only on every control |
+| Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
+| Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
+| Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
+| Components · popover, drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
+| Motion · a second duration or easing | none | One pair in the sheet; keyframes unreferenced; the derived set adds none |
+| Iconography | none | No icon rule |
+| Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |
+| Multi-deploy · React, DTCG | none | HTML and Figma only |

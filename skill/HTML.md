@@ -1,0 +1,238 @@
+# CarloFrinolli — HTML reference · v1.0.0
+
+The class list of `styles/components.css` and one example per component. Read after `DESIGN.md`. Every class below is in the component registry; a class not here does not exist.
+
+## Load
+
+```html
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/theme.css">
+<link rel="stylesheet" href="styles/components.css">
+```
+
+## Class list
+
+| Component | Provenance | Classes |
+|---|---|---|
+| Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` |
+| Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
+| Paragraph | evidenced | `.lead` `.lead.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
+| Quote | evidenced | `.quote` `.pull-quote` `.serif` |
+| Card | evidenced | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` `.card-ruled` · `.card-timeline` `.card-timeline-num` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` · `.card-accordion` `.card-accordion-icon` |
+| Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
+| Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
+| Header / Nav | evidenced | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.nav-lang.is-active` |
+| Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
+| Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
+| Data viz | evidenced | `.kpi` `.kpi-title` `.kpi-grid` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-grid` `.stats-value` `.stats-label` `.stats-icon` · `.progress-block` `.progress-title` `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` |
+| Section shell | evidenced | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` |
+| Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
+| Chip | derived | `.chip` `.chip-dismiss` |
+| Alert | derived | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-info` |
+| Toast | derived | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` |
+| Modal | derived | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` |
+| Tooltip | derived | `.tooltip-wrap` `.tooltip` |
+| Tabs | derived | `.tabs` `.tab` `.tab-panel` |
+| Table | derived | `.table-scroll` `.table` `.is-num` |
+| Avatar | derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
+| Skeleton | derived | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
+| Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
+| Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
+| Breadcrumb | derived | `.breadcrumb` `.breadcrumb-sep` |
+
+## One example per component
+
+### Button
+
+```html
+<a class="btn btn-primary" href="/work">See the work</a>
+<button class="btn btn-filled" type="submit">Send</button>
+<button class="btn btn-secondary" type="button">Details</button>
+<button class="btn btn-ghost" type="button">Read more</button>
+<a class="btn btn-link" href="/notes">All notes</a>
+<button class="btn btn-accent" type="button">Confirm</button>
+<button class="btn btn-primary btn-sm" type="button">Tag</button>
+<a class="btn btn-primary btn-pill" href="/work">Pill</a>
+<button class="btn btn-primary" type="button" disabled>Unavailable</button>
+```
+
+### Headings · Paragraph · Quote
+
+```html
+<p class="eyebrow">Before the title</p>
+<h1 class="h1">Title</h1>
+<p class="kicker">After the title</p>
+<p class="lead">The lede, set in the accent.</p>
+<p class="text">Running text in Open Sans 300.</p>
+<p class="text-small text-muted">Metadata.</p>
+<p class="eyebrow-mono">Case study 04</p>
+<blockquote class="quote">A centred serif quotation.</blockquote>
+<p class="pull-quote">A pull quote in the case-study size.</p>
+```
+
+### Card
+
+```html
+<div class="card-grid">
+  <article class="card">
+    <p class="card-eyebrow eyebrow">2024 · Research</p>
+    <h3 class="card-title h3">Title</h3>
+    <p class="card-kicker kicker">Client</p>
+    <img class="card-media" src="cover.jpg" alt="What the image shows">
+    <p class="card-caption caption">Caption</p>
+    <p class="card-body text-small">Body.</p>
+    <div class="card-actions"><a class="btn btn-primary" href="/work/one">Open</a><a class="btn btn-secondary" href="/work/one#details">Details</a></div>
+  </article>
+</div>
+<article class="card card-timeline"><span class="card-timeline-num">01</span><h3 class="h3">Step</h3><p class="text-small">What happens.</p></article>
+<article class="card card-stacked"><h3 class="h3">Stacked</h3><p class="text-small">Hover thins the edge to the accent.</p></article>
+<article class="card card-article"><h3 class="h3">Article</h3><p class="text-small">The hard ink offset.</p></article>
+<details class="card card-accordion"><summary>Question <span class="card-accordion-icon">+</span></summary><p class="text">Answer.</p></details>
+```
+
+### Form controls
+
+```html
+<div class="field">
+  <label class="label" for="email">Email</label>
+  <p class="help" id="email-help">Where the answer goes.</p>
+  <input class="input" id="email" type="email" aria-describedby="email-help">
+</div>
+<div class="field">
+  <label class="label label-sm" for="msg">Message</label>
+  <textarea class="textarea" id="msg" rows="4"></textarea>
+</div>
+<div class="field">
+  <label class="select-label" for="topic">Topic</label>
+  <select class="select" id="topic"><option>Design</option><option>Code</option></select>
+</div>
+<div class="field">
+  <label class="label" for="bad">Name</label>
+  <input class="input" id="bad" aria-invalid="true" aria-describedby="bad-help">
+  <p class="help is-error" id="bad-help">A name is required.</p>
+</div>
+<fieldset class="check"><legend class="label">Channels</legend>
+  <label class="check-option"><input type="checkbox" name="ch" value="mail"> Mail</label>
+  <label class="check-option"><input type="checkbox" name="ch" value="rss"> RSS</label>
+</fieldset>
+<fieldset class="radio"><legend class="label">Size</legend>
+  <label class="radio-option"><input type="radio" name="sz" value="s" checked> Small</label>
+  <label class="radio-option"><input type="radio" name="sz" value="l"> Large</label>
+</fieldset>
+```
+
+### Form banner
+
+```html
+<section class="form-banner">
+  <p class="form-eyebrow">newsletter</p>
+  <form class="form-body">
+    <div class="form-inputs"><label class="label label-sm" for="nl">Email</label><input class="input" id="nl" type="email"></div>
+    <button class="btn btn-primary form-submit" type="submit">Subscribe</button>
+    <p class="form-success" role="status">Done</p>
+  </form>
+</section>
+```
+
+### Header / Nav
+
+```html
+<header class="navbar">
+  <a class="nav-link" href="/">Home</a>
+  <a class="nav-link" href="/work">Work</a>
+  <a class="nav-sublink" href="/work/potion">Potion</a>
+  <button class="nav-btn" type="button">Menu</button>
+  <a class="nav-lang is-active" href="/en" aria-current="page">EN</a>
+</header>
+```
+
+### Footer
+
+```html
+<footer class="footer">
+  <div class="footer-social"><a class="footer-social-link" href="https://example.com" aria-label="Site">S</a></div>
+  <p class="footer-legal">Every value traced.</p>
+</footer>
+```
+
+### Notice banner
+
+```html
+<div class="notice">
+  <p class="notice-title">Notice</p>
+  <div class="notice-body">This site keeps no cookie it does not need.</div>
+  <div class="notice-actions"><button class="btn btn-primary btn-sm" type="button">OK</button></div>
+</div>
+```
+
+### Data viz
+
+```html
+<section class="kpi"><h3 class="kpi-title">Reach</h3><div class="kpi-grid"><div><p class="kpi-value">12 400</p><p class="kpi-trend">+8 % this month</p></div></div></section>
+<section class="progress-block"><h3 class="progress-title">Progress</h3>
+  <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Draft">
+    <span class="progress-label">Draft</span><div class="progress-track"><div class="progress-fill" style="width:64%"></div></div><span class="progress-value">64 %</span>
+  </div>
+</section>
+```
+
+### Section shell
+
+```html
+<section class="section section-ground"><h2 class="h2">A section</h2></section>
+<div class="media-well"><img src="figure.png" alt="The figure"></div>
+```
+
+### Badge · Chip
+
+```html
+<span class="badge">Live</span> <span class="badge badge-filled">Featured</span> <span class="badge badge-accent">Shipped</span> <span class="badge badge-muted">Archive</span>
+<button class="chip" type="button" aria-pressed="true">Design systems</button>
+<span class="chip">Tooling <button class="chip-dismiss" type="button" aria-label="Remove Tooling">×</button></span>
+```
+
+### Alert · Toast
+
+```html
+<div class="alert alert-success" role="status"><p class="alert-title">Sent</p><p class="alert-body">The message is on its way.</p></div>
+<div class="toast-region" aria-live="polite">
+  <div class="toast" role="status"><div class="toast-body"><p class="alert-title">Saved</p><p>Your note is kept.</p></div><button class="toast-dismiss" type="button" aria-label="Dismiss">×</button></div>
+</div>
+```
+
+### Modal
+
+```html
+<dialog class="modal" id="dlg" aria-labelledby="dlg-title">
+  <div class="modal-head"><h2 class="modal-title" id="dlg-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close" onclick="dlg.close()">×</button></div>
+  <div class="modal-body">The note and its drafts are removed.</div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
+</dialog>
+```
+
+### Tooltip · Tabs
+
+```html
+<span class="tooltip-wrap"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="tip-1">?</button><span class="tooltip" role="tooltip" id="tip-1">Opens in a new tab</span></span>
+<div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Anatomy</button><button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Code</button></div>
+<div class="tab-panel" role="tabpanel" id="p1" aria-labelledby="t1">Anatomy</div>
+<div class="tab-panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>Code</div>
+```
+
+### Table · Avatar · Skeleton · Divider
+
+```html
+<div class="table-scroll"><table class="table"><thead><tr><th>Project</th><th>Year</th><th class="is-num">Weeks</th></tr></thead><tbody><tr><td>Potion</td><td>2024</td><td class="is-num">12</td></tr></tbody></table></div>
+<span class="avatar" aria-label="Dana Vale">DV</span>
+<div class="avatar-group"><span class="avatar" aria-label="Dana Vale">DV</span><span class="avatar" aria-label="Ivo Mar">IM</span></div>
+<div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
+<hr class="divider">
+<div class="divider-label">Earlier</div>
+```
+
+### Pagination · Breadcrumb
+
+```html
+<nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li><li><a class="pagination-link" href="?p=2">2</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="?p=9">9</a></li></ul></nav>
+<nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/work">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">Potion</li></ol></nav>
+```

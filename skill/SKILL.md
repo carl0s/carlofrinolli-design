@@ -1,0 +1,62 @@
+---
+name: carlofrinolli-frontend
+description: Build HTML and CSS that complies with the CarloFrinolli design system (DESIGN.md at the package root). Use when the user asks for a page, a component or a mockup in Carlo Frinolli's style, names CarloFrinolli, or works inside a repo that ships styles/tokens.css, theme.css and components.css. The skill reads DESIGN.md first, writes var(--token) references only (no hex, px, rem, ms or cubic-bezier literal), applies the six-button grammar (btn-primary is the outline square, btn-filled the one fill), keeps the reduced-motion rule, uses only registered classes and marks any derived part, then runs verify-ds.py and hands over on exit 0 only. Surfaces a gap instead of inventing a value.
+version: 1.0.0
+---
+
+# carlofrinolli-frontend
+
+The procedure an agent follows to build with the CarloFrinolli design system. The spec is `DESIGN.md`; this file is the workflow. On conflict, `DESIGN.md` wins.
+
+## 1 · Read the spec first
+
+Open `DESIGN.md` at the package root and read, in this order: the cheat sheet (§ Overview), § Colors · semantic, § Typography · Type roles, § Components · § 3.0 Component registry and § 3.0.1 State index, § Do's and Don'ts · For the AI agent, § GAPS. Do not start from `components.css`: the CSS is the implementation, the spec is the contract.
+
+Then read `HTML.md` beside this file for the class list and one example per component.
+
+## 2 · Map the request to the registry
+
+For each thing the user asks for, find its row in the component registry.
+
+- **Listed, evidenced or derived** → use the class as the registry names it. Do not restyle it, do not add a variant.
+- **Listed as `css-only`** → use it as-is; never extend it.
+- **Not listed** (popover, drawer, switch, slider, stepper, date picker, loader, empty state, file upload) → it is `off-system`. Stop and tell the user. Offer the nearest listed component. Do not invent it.
+
+## 3 · Write token-only code
+
+- Every colour, length, radius, weight, duration and easing is `var(--token)` from `styles/tokens.css`. No hex, no px, no rem, no ms, no `cubic-bezier`. The only numbers outside `var()` are `0`, `100%`, `1fr`, a percentage of a box, and `@media (min-width: 700px)` / `(min-width: 1024px)`, the two breakpoint values.
+- A value that is not in a scale is a gap: stop and ask. Do not snap it silently.
+- A composite value (`--sh-hard`, a font stack) is reproduced verbatim, by its token.
+- Mark every rule you add that the spec does not have with `/* DERIVED: ... */` and say so in the hand-over.
+
+## 4 · Apply the six-button grammar
+
+| Need | Class | Note |
+|---|---|---|
+| Any action on the page | `.btn .btn-primary` | The outline square. The default |
+| The one affirmative action of a form | `.btn .btn-filled` | Accent fill; the hover drains it to the outline |
+| A secondary action inside a card | `.btn .btn-secondary` | Bold uppercase ghost that opens its gap |
+| A tertiary action | `.btn .btn-ghost` | No edge, no padding |
+| A label with an icon, no edge | `.btn .btn-link` | |
+| A confirmation in the second accent | `.btn .btn-accent` | Mint fill |
+
+Sizes: default or `.btn-sm`. Shape: square or `.btn-pill`. A ghost on an accent surface adds `.on-accent`. Disabled is the `disabled` attribute. Never a second fill colour, never a shadow on a button, never a bold label removed: Space Mono 700 uppercase is the label.
+
+## 5 · Keep the states and the motion
+
+- `hover`, `focus` (fill inversion), `active` (mint) come from the site and live in `components.css`. `focus-visible` (the ring), `disabled` and `error` are global: do not restate them per component.
+- Every transition is `var(--transition-all)` (150 ms, `--ease-standard`). Do not add a duration, an easing or a keyframe.
+- `theme.css` sets every transition to `--d-reduced` under `prefers-reduced-motion: reduce`. A transition written outside the three stylesheets must carry the same fallback.
+- State is mirrored in the markup: `aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`, `disabled`.
+
+## 6 · Write canonical HTML
+
+Close every element; double-quote every attribute. `<a>` for navigation, `<button>` for actions, `<label>` for every field, `<dialog>` for a modal, `<details>` for an accordion row, `<nav>` around pagination and breadcrumb. Every image has `alt`. No emoji. No placeholder copy.
+
+## 7 · Run the gate, then hand over
+
+```
+python3 verify-ds.py
+```
+
+Exit 0 is the condition for delivery. On a failure, fix what the table names, never the gate. In the hand-over list: the components used (by registry name), any `DERIVED` rule added, any gap surfaced and the choice offered to the user.
