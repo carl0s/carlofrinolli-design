@@ -2014,6 +2014,26 @@ html, body { background: var(--ground); color: var(--ink); }
 .states-stage{border:var(--bw-1) solid var(--ink-faint);margin-bottom:var(--s-6)}
 .states-stage .kit-states{border-top:none;padding-top:0}
 .states-stage .kit-states+.kit-states{border-top:var(--bw-1) solid var(--ink-faint);padding-top:var(--s-4)}
+.doc-topbar{gap:var(--s-3)}
+.doc-notes-btn{position:relative;margin-inline-start:auto;font-family:var(--font-serif);font-style:italic;font-size:var(--t-lead);border-color:var(--info);color:var(--info)}
+.doc-notes-btn+.doc-search-btn{margin-inline-start:0}
+.doc-notes-count{position:absolute;top:calc(-1 * var(--s-1-5));right:calc(-1 * var(--s-1-5));min-width:var(--s-5);height:var(--s-5);padding:0 var(--s-1);border-radius:var(--r-full);background-color:var(--accent);color:var(--ink-on-accent);font-family:var(--font-display);font-style:normal;font-size:var(--t-micro);font-weight:var(--fw-bold);line-height:var(--s-5);text-align:center}
+.doc-nav-count{margin-inline-start:auto;min-width:var(--s-4);padding:0 var(--s-1);border-radius:var(--r-full);background-color:var(--surface-raised);color:var(--accent);font-family:var(--font-mono);font-size:var(--t-micro);line-height:var(--lh-normal);text-align:center}
+.doc-notes .modal-body{display:grid;gap:var(--s-6);max-height:70vh;overflow:auto}
+.notes-intro{margin:0;color:var(--ink-muted)}
+.notes-group{display:grid;gap:var(--s-3)}
+.notes-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:var(--bw-1) solid var(--ink-faint);padding-bottom:var(--s-2)}
+.notes-head h3{margin:0;font-family:var(--font-display);font-size:var(--t-body);font-weight:var(--fw-bold)}
+.notes-n{font-family:var(--font-mono);font-size:var(--t-small);color:var(--accent)}
+.note{display:grid;gap:var(--s-1);padding:var(--s-1) var(--s-0) var(--s-1) var(--s-3);border-inline-start:var(--bw-4) solid var(--ink-faint)}
+.note.is-arbitrated{border-inline-start-color:var(--info)}
+.note.is-warning{border-inline-start-color:var(--accent)}
+.note p{margin:0}
+.note-title{font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--t-small)}
+.note-ctx{font-family:var(--font-mono);font-size:var(--t-small);color:var(--ink-muted)}
+.note-msg{font-size:var(--t-body)}
+.note-where{font-size:var(--t-small)}
+.note-where a{color:var(--accent)}
 .origin-legend{display:grid;gap:var(--s-2);margin-top:var(--s-4)}
 .origin-legend div{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:var(--s-3);align-items:baseline}
 .origin-legend .origin{justify-self:start}
@@ -2187,7 +2207,7 @@ html, body { background: var(--ground); color: var(--ink); }
 </aside>
 <div class="doc-scrim" id="scrim" aria-hidden="true"></div>
 <main class="doc-main" id="main">
-<div class="doc-topbar"><button class="btn btn-ghost btn-sm doc-menu" type="button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">Menu</button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li>CarloFrinolli</li><li class="breadcrumb-sep" aria-hidden="true">/</li><li id="crumb" aria-current="page">Overview</li></ol></nav><button class="btn btn-ghost btn-sm doc-search-btn" type="button" id="search-open" aria-haspopup="dialog" aria-controls="palette">Search <kbd>&#8984;K</kbd></button></div>
+<div class="doc-topbar"><button class="btn btn-ghost btn-sm doc-menu" type="button" id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">Menu</button><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li>CarloFrinolli</li><li class="breadcrumb-sep" aria-hidden="true">/</li><li id="crumb" aria-current="page">Overview</li></ol></nav><button class="btn-round doc-notes-btn" type="button" id="notes-open" aria-haspopup="dialog" aria-controls="notes"><span aria-hidden="true">i</span><span class="doc-notes-count" aria-hidden="true"></span></button><button class="btn btn-ghost btn-sm doc-search-btn" type="button" id="search-open" aria-haspopup="dialog" aria-controls="palette">Search <kbd>&#8984;K</kbd></button></div>
 <section class="doc-section" id="overview" data-title="The system, traced.">
 <div class="doc-head"><p class="eyebrow-mono">Start</p><h2 class="doc-title">The system, <span class="accent">traced.</span></h2><p class="doc-lede">A dark ground, one vermilion accent, four typefaces with one job each, one motion pair. Every token and every evidenced component is read off the stylesheet of carlofrinolli.it; every component the site does not have is built from those tokens and marked derived.</p>
 <div class="doc-meta"><div class="mk"><span class="k">Version</span><span class="v">1.0.0</span></div><div class="mk"><span class="k">Theme</span><span class="v">Dark</span></div><div class="mk"><span class="k">Typeface</span><span class="v">Space Mono</span></div><div class="mk"><span class="k">Primary</span><span class="v">#FF4500 — Vermilion</span></div><div class="mk"><span class="k">Updated</span><span class="v">Oct 19, 2026</span></div></div></div>
@@ -2289,7 +2309,6 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <tr><td>--r-pill</td><td class="is-num" style="white-space:nowrap">9999 / 0</td><td>The filled, mint and small buttons and .btn-pill: pill by default (the sheet), square under data-shape="square" (the page). Arbitrated · authored: two opposite readings, both shipped</td><td>—</td></tr>
 <tr><td>--r-full</td><td class="is-num">9999</td><td>Avatar, timeline disc, share and back-to-top buttons; the chip (derived)</td><td>The pill buttons (their instances render square), success message, progress track</td></tr>
 </tbody></table></div>
-<div class="alert alert-info" role="note" style="margin-top:var(--s-4)"><p class="alert-title">Arbitrated · --r-pill</p><p class="alert-body">The site reads two ways here, and the readings are opposite: the component sheet draws the filled, mint and small buttons as pills (9999px), the rendered page forces every instance square (0). No value in between is measured, so the system does not invent one. Both ship: pill by default, square when the page sets <code>data-shape="square"</code> on <code>&lt;html&gt;</code>. The choice is the owner's; try it in <a class="link" href="#button">Button, § 08</a>.</p></div>
 </section><section class="doc-section" id="shadow" data-title="Shadow is not a material.">
 <div class="doc-head"><p class="eyebrow-mono">§ 05 · Foundations</p><h2 class="doc-title">Shadow is not a material.</h2><p class="doc-lede">Three values, 8 uses in 5 197 rules. The one visible shadow is a hard ink offset. The one material is the bar: the ground at 80 % under a 12px blur; the derived scrim reuses it.</p></div>
 <div class="doc-grid is-wide"><div class="tile"><div class="shadow" style="box-shadow:var(--sh-hard)"></div><span class="name">--sh-hard</span><span>The article card; the toast and the modal</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-inset)"></div><span class="name">--sh-inset</span><span>Generator default; unused</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-lift)"></div><span class="name">--sh-lift</span><span>A floating layer on the article page (rendered); no component</span></div></div>
@@ -2719,6 +2738,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <footer class="doc-footer"><span>CarloFrinolli design system · v1.0.0 · 2026.10.19</span><span>Licensed MIT</span></footer>
 </main>
 </div>
+<dialog class="modal doc-notes" id="notes" aria-labelledby="notes-title"><div class="modal-head"><h2 class="modal-title" id="notes-title">Arbitrations and warnings</h2><button class="modal-close" type="button" aria-label="Close">&#215;</button></div><div class="modal-body" id="notes-body"><p class="notes-intro">Where the site reads two ways and the system chose, and where it keeps a value below a criterion by decision. Each entry links to the pages it touches; the rail shows the same count beside each page.</p></div></dialog>
 <div class="doc-palette" id="palette" role="dialog" aria-modal="true" aria-label="Search the system" hidden>
 <div class="doc-palette-box"><input class="doc-palette-input" id="palette-input" type="search" placeholder="Search pages, components, classes, tokens" autocomplete="off" spellcheck="false" aria-controls="palette-list" aria-expanded="true"><ul class="doc-palette-list" id="palette-list" role="listbox"></ul><div class="doc-palette-foot"><span>&#8593;&#8595; move</span><span>&#9166; open</span><span>esc close</span></div></div></div>
 <script>
@@ -2843,6 +2863,38 @@ document.querySelectorAll('.doc-section').forEach(function(sec){var g=group[sec.
  /* 3 · States */
  if(states.length){var box=document.createElement('div');box.className='kit-stage states-stage';states.forEach(function(s){box.appendChild(s)});var h3=sub('States','§ '+n+'.3');after.parentNode.insertBefore(h3,after.nextSibling);h3.parentNode.insertBefore(box,h3.nextSibling)}
 });
+})();
+/* Arbitrations and warnings — one register, as the Sweep does it: a count on the button, a count beside each page in the rail, the list in a dialog. Each entry names the pages it touches; a click goes there. */
+(function(){
+var N=[
+{k:'arbitrated',t:'--r-pill · the button shape',where:['radius','button'],ctx:'.btn-filled · .btn-accent · .btn-sm · .btn-pill',m:'The component sheet draws pills (9999px); the rendered page forces every instance square (0). No value in between is measured. Both ship: pill by default, square under data-shape="square". The owner chooses.'},
+{k:'arbitrated',t:'H1 · the rendered hero',where:['headings','type'],ctx:'.h1',m:'Weight, tracking and leading follow the hero as the page renders it; the sheet\'s .headings-main defaults stay on record at the rule.'},
+{k:'arbitrated',t:'Lede · ink, not accent',where:['paragraph'],ctx:'.lead · .lead.is-accent',m:'The page renders the lede in ink, at the lg step from 1024px; the sheet says accent. The sheet\'s colour survives as .is-accent.'},
+{k:'arbitrated',t:'Timeline card · square',where:['card','radius'],ctx:'.card-timeline',m:'Rendered square on the about page; the sheet says 8px, 16px at desktop. The sheet\'s values are recorded at the rule.'},
+{k:'arbitrated',t:'Gallery card · hover radius',where:['card','radius'],ctx:'.card-gallery:hover',m:'8px below 700px, 12px from 700px, as rendered; the sheet carries 8px only.'},
+{k:'arbitrated',t:'Fields · radius per width',where:['forms','radius'],ctx:'.input · .select · .textarea',m:'Rendered 6 / 6 / 12px (textarea 6 / 8 / 16px) across the widths; the sheet says 6px everywhere.'},
+{k:'warning',t:'--danger · 4.39 : 1 on the ground',where:['color','forms','alert'],ctx:'WCAG 1.4.3 · error text',m:'Below AA for small text, kept by decision: an error must not be the brand colour. Width and words carry the state, never colour alone.'},
+{k:'warning',t:'Small targets',where:['button','chip'],ctx:'WCAG 2.5.8 · .btn-ghost ≈ 23px · .chip-dismiss ≈ 18px',m:'The site\'s ghost has no padding. Spacing the target 24px from its neighbours meets the exception.'},
+{k:'warning',t:'Rotator under reduced motion',where:['rotator','motion'],ctx:'WCAG 2.3.3 · .rotator-list',m:'Keeps playing under prefers-reduced-motion by decision: the hero\'s voice. Every word is text in the DOM.'},
+{k:'warning',t:'Infinite motion without a pause',where:['rotator','motion','skeleton'],ctx:'WCAG 2.2.2 · rotator · marquees · skeleton pulse',m:'Motion over 5s needs a pause control; the system ships none, so the page that uses it adds one. The skeleton pulses only while loading and stops under reduced motion.'},
+{k:'note',t:'Language switch · sheet only',where:['header'],ctx:'.nav-lang',m:'In the component sheet, but it renders 0 × 0 on every page measured; its dropdown is a bone fill, not an accent surface.'}
+];
+var LABEL={arbitrated:'Arbitrations',warning:'Accessibility warnings',note:'Evidence notes'};
+var btn=document.getElementById('notes-open'),dlg=document.getElementById('notes'),body=document.getElementById('notes-body');if(!btn||!dlg)return;
+var title={};document.querySelectorAll('a.doc-nav-item[data-target]').forEach(function(a){title[a.getAttribute('data-target')]=a.textContent.replace(/^[\d·]+/,'').trim()});
+var count={};N.forEach(function(n){n.where.forEach(function(w){count[w]=(count[w]||0)+1})});
+document.querySelectorAll('a.doc-nav-item[data-target]').forEach(function(a){var c=count[a.getAttribute('data-target')];if(c){var s=document.createElement('span');s.className='doc-nav-count';s.textContent=c;s.title=c+(c>1?' arbitrations or warnings':' arbitration or warning');a.appendChild(s)}});
+btn.querySelector('.doc-notes-count').textContent=N.length;btn.setAttribute('aria-label','Arbitrations and warnings: '+N.length);
+['arbitrated','warning','note'].forEach(function(k){var items=N.filter(function(n){return n.k===k});if(!items.length)return;
+ var g=document.createElement('section');g.className='notes-group';g.innerHTML='<div class="notes-head"><h3></h3><span class="notes-n"></span></div>';g.querySelector('h3').textContent=LABEL[k];g.querySelector('.notes-n').textContent=items.length;
+ items.forEach(function(n){var it=document.createElement('div');it.className='note is-'+k;
+  var h=document.createElement('p');h.className='note-title';h.textContent=n.t;var c=document.createElement('p');c.className='note-ctx';c.textContent=n.ctx;var m=document.createElement('p');m.className='note-msg';m.textContent=n.m;
+  var w=document.createElement('p');w.className='note-where';n.where.forEach(function(id,i){var a=document.createElement('a');a.href='#'+id;a.textContent=title[id]||id;a.addEventListener('click',function(){dlg.close()});w.appendChild(a);if(i<n.where.length-1)w.appendChild(document.createTextNode(' · '))});
+  it.appendChild(h);it.appendChild(c);it.appendChild(m);it.appendChild(w);g.appendChild(it)});
+ body.appendChild(g)});
+btn.addEventListener('click',function(){dlg.showModal()});
+dlg.querySelector('.modal-close').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 })();
 document.querySelectorAll('[data-shape-set]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-shape-set');if(v==='square'){document.documentElement.setAttribute('data-shape','square')}else{document.documentElement.removeAttribute('data-shape')}document.querySelectorAll('[data-shape-set]').forEach(function(o){o.setAttribute('aria-pressed',String(o===b))})})});
 </script>
