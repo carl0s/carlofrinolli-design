@@ -1163,6 +1163,7 @@
   align-items: flex-start;                                 /* the list keeps its own height, N + 1 lines; the keyframes' percentages are of it */
   height: calc(1lh / var(--lh-snug));                      /* = 1em: the line is --lh-snug (57.34px for 47.78px, rendered), the window cuts the half-leading off, so the word leaves and lands behind a mask */
   line-height: var(--lh-snug);
+  text-transform: uppercase;                               /* src: the rotator's words are uppercase (rendered). Rule L9: the one-em window cuts a lowercase descender */
   overflow: hidden;                                        /* the inline-flex baseline is the first word's: the word sits on the line's baseline */
 }
 .rotator-list {                                            /* src: ul.animate-text-slide-N — the timing is verbatim */

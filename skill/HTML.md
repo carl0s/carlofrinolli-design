@@ -257,4 +257,4 @@ The class list of `styles/components.css` and one example per component. Read af
 <h1 class="h1">Carlo <span class="rotator"><span class="rotator-list is-5"><span>builds</span><span>hacks</span><span>ships</span><span>mentors</span><span>foresees</span><span aria-hidden="true">builds</span></span></span></h1>
 ```
 
-The class `is-N` is the number of words (2 to 8); the list repeats the first word last, `aria-hidden`. It keeps playing under reduced motion and runs forever: both are flagged warnings, so the page adds a pause control.
+The words are always uppercase (rule L9: the one-em window cuts a lowercase descender; `.rotator` sets it). The class `is-N` is the number of words (2 to 8); the list repeats the first word last, `aria-hidden`. It keeps playing under reduced motion and runs forever: both are flagged warnings, so the page adds a pause control.
