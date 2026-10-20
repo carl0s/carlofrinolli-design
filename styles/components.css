@@ -621,8 +621,21 @@
 }
 @media (min-width: 700px)  { .textarea { border-radius: var(--r-lg); } }                                   /* src: rendered — 8px */
 @media (min-width: 1024px) { .input, .select { border-radius: var(--r-xl); } .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
+/* The desktop field — rendered (contact form, case-study pages, 2026-10-21). The sheet keeps one weight at every width; the page
+   thickens the edge to 2px, sets the value in Open Sans 400 at --font-md, and grows the labels from 1024px. Base and ≥700 match the sheet. */
+@media (min-width: 1024px) {
+  .input  { border-width: var(--bw-2); font-size: var(--font-md); font-weight: var(--fw-regular); } /* src: rendered — 2px, 19.2px, 400 (sheet: 1px, the lede step, 300) */
+  .select { border-width: var(--bw-2); }                                                               /* src: rendered — the select's box, 2px */
+  .label  { font-size: var(--font-lg); font-weight: var(--fw-bold); letter-spacing: var(--tr-normal); } /* src: rendered — 23.04px, 700, no tracking (sheet: xl 600 +1px) */
+}
+.input::placeholder, .textarea::placeholder { color: var(--ink-muted); opacity: 1; } /* AUTHORED (2026-10-21): the site leaves the placeholder at Tailwind's gray-500, rgb(107 114 128), 3.6 : 1 on the ground and off the palette; the system takes --ink-muted (9.21 : 1) */
 .select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
 .select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
+@media (min-width: 700px)  { .select-label { font-weight: var(--fw-semibold); } }   /* src: rendered — 600 from 700px (18px at tablet: the lede step already) */
+@media (min-width: 1024px) {                               /* src: rendered — the select's label 27.65px 600, its help 23.04px lh 1.2 (sheet: the lede step 400, base) */
+  .select-label { font-size: var(--font-xl); }
+  .select-help  { font-size: var(--font-lg); line-height: var(--lh-snug); }
+}
 .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { border-width: var(--bw-2); border-color: var(--danger); } /* DERIVED: the error edge. --danger is the accent (the source has one hue for both), so the error is carried by the width (--bw-1 → --bw-2) and by .help.is-error, never by colour alone */
 
 .check, .radio {                                           /* src: .checkbox-basic-inputs n=1 · .radio-basic-inputs n=1 */

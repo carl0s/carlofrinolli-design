@@ -469,7 +469,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.btn-accent` | content | `--s-2 --s-6` | `--t-btn` 600 | `--r-full` | `--bw-2` mint |
 | `.btn-sm` | content | `--s-0-5 --s-3-5` | `--t-btn-sm` 700 | `--r-full` | `--bw-2` accent |
 | `.btn-ghost` | content | `0` | `--t-btn-ghost` 600 | `--r-none` | none |
-| `.input` | width 100 % | `--s-4` | `--t-lead` 300 | `--r-md` (`--r-xl` ≥1024) | `--bw-1` accent |
+| `.input` | width 100 % | `--s-4` | `--t-lead` 300 (`--font-md` 400 ≥1024) | `--r-md` (`--r-xl` ≥1024) | `--bw-1` accent (`--bw-2` ≥1024) |
 | `.textarea` `.select` | width 100 % | `--s-2` | `--t-lead` 400 · `--t-body` 400 | textarea `--r-md` → `--r-lg` → `--r-2xl` · select as the input | `--bw-1` accent |
 | `.card` | content | `0` (`--s-2` ≥1024) | — | `--r-none` | none |
 | `.card-timeline` | content | `--s-3 --s-3 --s-2` (`--s-6 --s-8` ≥1024) | — | `--r-none` (rendered; the sheet's 8 / 16px never show) | `--bw-1` (`--bw-2` ≥1024) accent |
@@ -763,10 +763,10 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 **Rules.**
 - One resting state in the source. **No hover, focus, error, disabled or readonly rule exists on any form control** there (0 matches). The ring (`theme.css`), the error row and the disabled row are derived.
-- `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. `.input-strong` is the 2px, base-size twin.
-- `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
-- `.select`: same box as `.input` with `--s-2` padding, base size, `--tr-wide`, **uppercase**.
-- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do.
+- `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. **From 1024px (arbitrated, rendered 2026-10-21):** a `--bw-2` edge, `--r-xl`, Open Sans `--font-md` 400 — the sheet keeps the mobile field at every width. The placeholder is `--ink-muted` (authored: the site leaves Tailwind's gray-500, 3.6 : 1, off the palette). `.input-strong` is the 2px, base-size twin.
+- `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`; from 1024px `--font-lg` 700, no tracking (arbitrated, rendered). `.select-label` grows to 600 from 700px and to `--font-xl` from 1024px; `.select-help` to `--font-lg` from 1024px. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
+- `.select`: same box as `.input` with `--s-2` padding, base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The site draws its own chevron in ink; the system keeps the native control.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
 ### Form banner
@@ -1254,6 +1254,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
 - Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).
 - Motion read off the running page (`tools/capture-motion.js`, 8 pages): the rotator becomes a component, `.rotator` with `.is-2` … `.is-8` and the source's keyframes verbatim, on `--d-word` and `--ease-overshoot`.
+- The desktop field follows the rendered contact form (2px edge, Open Sans 400 at `--font-md`, larger labels from 1024px); the placeholder takes `--ink-muted`.
+- The docs site follows the amaca.design album: the same slots and numbers (Actions, Inputs, Feedback, Overlays, Navigation, Containers, Data display), empty slots shown disabled, this system's own pages in their own group; search and the arbitrations register as on amaca.design and the Sweep.
 - Origins under every specimen (canonical, arbitrated, derived as sources; authored as an overstate), as in the DS manager, without deprecated; the registry's state `canonical` is renamed `specified`.
 - The button shape in two versions (`--r-pill`, `data-shape="square"`); the round button (canonical) and the icon button (derived); the skeleton becomes canonical in shape and pulse, authored in fill (rule L10).
 - Radius read off the rendered pages (seven pages, 2026-10-20): fields soften per width (6 / 6 / 12px, textarea 6 / 8 / 16px), the gallery hover takes 12px from 700px, the timeline card is square; the radius table separates rendered from sheet-only.
