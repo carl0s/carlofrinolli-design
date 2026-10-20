@@ -289,7 +289,7 @@
   --r-lg:   8px;     /* src: 38 · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover — rendered: the gallery card in hover below 700px, the textarea from 700px. The sheet's timeline card radius never renders */
   --r-xl:   12px;    /* src: 29 — rendered: the gallery card in hover from 700px, input and select from 1024px */
   --r-2xl:  16px;    /* src: 7 — rendered: the textarea from 1024px. The sheet's timeline card at ≥1024px never renders */
-  --r-pill: var(--r-full); /* AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. Two versions ship: pill (the component sheet, default) and square (the rendered site): set data-shape="square" on <html> */
+  --r-pill: var(--r-full); /* ARBITRATED + AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. The two readings of the site are opposite — the component sheet draws pills (9999px), the rendered page squares every instance (0) — and the author ships both: pill by default, square under data-shape="square" on <html> */
   --r-full: 9999px;  /* src: 175 — rendered: the avatar, the timeline disc, the share and back-to-top buttons. In the sheet only (instances render square): .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message */
 
   --bw-1: 1px;  /* src: border: 1px solid … — 51 · inputs, article cards, accordion rows */
@@ -334,7 +334,7 @@
   --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */
 }
 
-/* The button shape, two versions — AUTHORED (2026-10-20). The component
+/* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The component
    sheet draws the filled, accent and small buttons as pills; the rendered
    site forces every instance square. The default is the sheet; this switch
    is the site. One attribute on <html>, nothing else changes. */

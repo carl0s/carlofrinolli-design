@@ -416,7 +416,7 @@ Eight values, all in the sheet, all but one seen on the page. **The site is squa
 | `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the textarea from 700px | Timeline card, stacked card in hover |
 | `--r-xl` | 12 | 29 | The gallery card in hover from 700px; input and select from 1024px | — |
 | `--r-2xl` | 16 | 7 | The textarea from 1024px | Timeline card ≥1024px |
-| `--r-pill` | `--r-full` or 0 | — | The filled, accent and small buttons and `.btn-pill`: pill by default, square under `data-shape="square"` (authored) | — |
+| `--r-pill` | 9999 / 0 | — | The filled, accent and small buttons and `.btn-pill`: pill by default (the sheet), square under `data-shape="square"` (the page). Arbitrated · authored: two opposite readings, both shipped | — |
 | `--r-full` | 9999 | 175 | The avatar, the timeline disc, the share and back-to-top buttons; the chip (derived) | The pill buttons (`.basic-main`, `.basicfull-main`, `.accentfull-main` render square), success message, progress track |
 
 ### Tints and opacity

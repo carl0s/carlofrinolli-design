@@ -242,7 +242,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `radius/lg` | `--r-lg` | Number | 8 | evidenced | src: 38 · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover — rendered: the gallery card in hover below 700px, the textarea from 700px. The sheet's timeline card radius never renders |
 | `radius/xl` | `--r-xl` | Number | 12 | evidenced | src: 29 — rendered: the gallery card in hover from 700px, input and select from 1024px |
 | `radius/2xl` | `--r-2xl` | Number | 16 | evidenced | src: 7 — rendered: the textarea from 1024px. The sheet's timeline card at ≥1024px never renders |
-| `radius/pill` | `--r-pill` | Number (alias) | radius/full | evidenced | AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. Two versions ship: pill (the component sheet, default) and square (the rendered site): set data-shape="square" on <html> |
+| `radius/pill` | `--r-pill` | Number (alias) | radius/full | evidenced | ARBITRATED + AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. The two readings of the site are opposite — the component sheet draws pills (9999px), the rendered page squares every instance (0) — and the author ships both: pill by default, square under data-shape="square" on <html> |
 | `radius/full` | `--r-full` | Number | 9999 | evidenced | src: 175 — rendered: the avatar, the timeline disc, the share and back-to-top buttons. In the sheet only (instances render square): .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message |
 
 ## Border
