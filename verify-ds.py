@@ -126,6 +126,7 @@ def contrast(a, b):
 def check_e():
     table = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", strip_comments(TOKENS)))
     pairs = [("--ink", "--ground"), ("--accent", "--ground"), ("--ink-on-accent", "--accent")]
+    flagged = [("--danger", "--ground")]  # kept below AA by decision; reported, never failing (DESIGN.md § Flagged pairs)
     fails, report = [], []
     for fg, bg in pairs:
         h = []
@@ -136,6 +137,12 @@ def check_e():
         report.append(f"{fg}/{bg} {ratio:.2f}")
         if ratio < 4.5:
             fails.append(fg)
+    for fg, bg in flagged:
+        h = []
+        for n in (fg, bg):
+            v = resolve(n, table).lstrip("#")
+            h.append(v * 2 if len(v) == 3 else v)
+        report.append(f"flagged {fg}/{bg} {contrast(h[0], h[1]):.2f}")
     return (not fails, " · ".join(report))
 
 

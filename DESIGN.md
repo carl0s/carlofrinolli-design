@@ -14,7 +14,7 @@ colors:
   tertiary: "#145189"
   success: "#02D2A6"
   warning: unspecified
-  danger: "#FF4500"
+  danger: "#FF0021"
   info: "#82BAED"
   vermilion-100: "#FFAB00"
   vermilion-300: "#FF7800"
@@ -176,7 +176,7 @@ Role aliases on the ramps; no new values.
 | `--surface-wash` | `--bone-500` at 0.05 | The image well; stacked card hover; the alert; a hovered table row | evidenced |
 | `--surface-raised` | `--bone-500` at 0.1 | Stacked card pressed; the avatar, skeleton and progress track; a pressed chip | evidenced |
 | `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
-| `--danger` | `--vermilion-500` | `.form-error` text; the error edge — the accent doubles as the error hue, no separate hue exists | evidenced |
+| `--danger` | `--vermilion-900` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; the system takes the reddest step of the same ramp so an error is not the brand colour. **A11y flag: 4.39 : 1 on the ground, below AA for text** | derived · flagged |
 | `--info` | `--cobalt-300` | The info alert. The source has no info hue; the cobalt ramp is declared and never used, its 300 step reads at 8.50 : 1 on the ground | derived |
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
 | `--scrim` | `--abyss-500` at `--tint-bar` | The page behind a modal: the bar material reused as a veil | derived |
@@ -751,7 +751,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. `.input-strong` is the 2px, base-size twin.
 - `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
 - `.select`: same box as `.input` with `--s-2` padding, base size, `--tr-wide`, **uppercase**.
-- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is the accent, so colour alone does not carry the state: the width and the text do.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
 ### Form banner
@@ -1095,6 +1095,7 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
 | `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
 | `--accent-deep` on `--ground` | 4.45 : 1 | 3 text rules in the source; no component reads it | **fail** (normal) · pass (large) |
+| `--danger` on `--ground` | 4.39 : 1 | Error text and edge | **fail** (normal) · pass (edges, large) · flagged |
 | `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
 | `--ink` on `--accent` | 3.35 : 1 | Not used as a text pair | — |
 | `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
@@ -1111,7 +1112,13 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | 6 | **Code is not in the mono.** `code` in the article body renders in `ui-monospace`, not Fira Code | — | `.text-article code` reads `--font-mono` |
 | 7 | **Hover moves the layout.** `.cs-section-title-mono-main` changes its `line-height` on `:hover` and `:focus` (40 / 56 / 88px) | layout shift | Not transcribed: `.article-title` keeps one line-height per width |
 
-One more limit the system cannot fix by a token: `--danger` is the accent. An error state is therefore carried by the edge's width and by text, never by colour alone (§ Input).
+### Flagged pairs
+
+Pairs kept below AA by decision, reported by the gate as warnings, not failures (the same convention as a source pair below AA in the DS manager: kept as written, with the measure on record).
+
+| Pair | Ratio | Where | Why it stays |
+|---|---|---|---|
+| `--danger` on `--ground` | 4.39 : 1 | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20): an error must not be the brand colour. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
 
 ### Focus visibility
 
