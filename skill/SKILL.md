@@ -45,7 +45,7 @@ Sizes: default or `.btn-sm`. Shape: square or `.btn-pill`. A ghost on an accent 
 ## 5 · Keep the states and the motion
 
 - `hover`, `focus` (fill inversion), `active` (mint) come from the site and live in `components.css`. `focus-visible` (the ring), `disabled` and `error` are global: do not restate them per component.
-- Every transition is `var(--transition-all)` (150 ms, `--ease-standard`). Do not add a duration, an easing or a keyframe.
+- Every component transition is `var(--transition-all)` (150 ms, `--ease-standard`). The page motions the site renders (reveal, word rotator, marquee) exist only as tokens (`--d-reveal`, `--ease-reveal`, `--d-rotate`, `--ease-overshoot`, `--d-marquee`, `--ease-linear`): use them only when the user asks for that motion, and write no other duration, easing or keyframe.
 - `theme.css` sets every transition to `--d-reduced` under `prefers-reduced-motion: reduce`. A transition written outside the three stylesheets must carry the same fallback.
 - State is mirrored in the markup: `aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`, `disabled`.
 

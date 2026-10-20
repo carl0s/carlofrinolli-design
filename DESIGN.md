@@ -128,7 +128,7 @@ Three files, in this order. No build step.
 Color:    --ground (#011d22) · --ink (#fcfcfc) · --accent (#ff4500) for eyebrows, button edges, the lede · --accent-2 (#02d2a6) on press and success.
 Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons). Open Sans = body, captions, inputs.
           Cormorant Garamond = quotes. Fira Code = mono eyebrows and captions.
-          Ramp --font-xs (10) … --font-14xl (124.83), base 14px, ratio ≈ 1.2. Three widths: base / 700 / 1024.
+          Ramp --font-xs … --font-14xl, ratio ≈ 1.2, redeclared per width: base 14px / ≥700 15px / ≥1024 16px.
 Spacing:  rem on the 4px grid: --s-0-5 (2) … --s-72 (288). Defaults: gap --s-2, button pad --s-2 --s-6, section pad --s-6 --s-4.
 Radius:   --r-none on buttons and cards. --r-md (6) inputs. --r-lg (8) edged cards on hover. --r-full pills and discs.
 Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
@@ -229,25 +229,25 @@ The source's fallback after every family is `sans-serif`, serif and mono include
 
 ### Size ramp
 
-Verbatim from `:root`, base 14px, ratio ≈ 1.2. 20 steps declared; **15 used** by a component rule; 16xl–24xl unused (and 20xl, 22xl, 24xl share the value 200px).
+Verbatim from `:root`, ratio ≈ 1.2. **The ramp is responsive**: the same twenty names are redeclared at ≥700px (base 15) and ≥1024px (base 16), so a role written once (`--t-h1-lg: var(--font-12xl)`) lands on the width's own value. The two blocks sit in an inline `<style>` of the site, outside the component sheet, and were added to `tokens.css` from the second evidence (2026-10-20). 20 steps declared; **16 used** by a component rule; 16xl–24xl unused (and 20xl–24xl cap at 200px).
 
-| Token | Size | Used | Typical use |
-|---|---|---|---|
-| `--font-xs` | 10px | 7 | Mono captions (base), the small avatar |
-| `--font-sm` | 11.67px | 330 | **Card paragraphs, captions, small buttons, footer**, badges, chips, tabs |
-| `--font-base` | 14px | 145 | Body paragraph, inputs, select, options, table cells |
-| `--font-md` | 16.8px | 112 | Lede (base), ghost buttons, text input, nav sublink |
-| `--font-lg` | 20.16px | 127 | **Button label**, eyebrow, card title (list size) |
-| `--font-xl` | 24.19px | 190 | Card title ≥700px, after-title, labels, lede ≥1024px, quotes (base), modal title |
-| `--font-2xl` | 29.03px | 127 | Card title ≥1024px, eyebrow ≥700px, notice title, footer icons |
-| `--font-3xl` | 34.84px | 72 | Numerals, pull quote ≥700px, accordion icon, KPI value |
-| `--font-4xl` | 41.8px | 50 | **H1 base**, card feature title, quote base |
-| `--font-5xl` | 50.16px | 16 | Serif content title ≥1024px |
-| `--font-6xl` | 60.2px | 15 | Display, ≥1024px |
-| `--font-8xl` | 72.24px | 29 | **H1 ≥700px** |
-| `--font-10xl` | 86.68px | 22 | Quote ≥700px |
-| `--font-12xl` | 104.02px | 22 | **H1 ≥1024px**, quote ≥1024px, feature card title ≥1024px |
-| `--font-14xl` | 124.83px | 7 | Display ≥1024px |
+| Token | base | ≥700 | ≥1024 | Used | Typical use |
+|---|---|---|---|---|---|
+| `--font-xs` | 10px | 10.42px | 11.11px | 7 | Mono captions (base), the small avatar |
+| `--font-sm` | 11.67px | 12.5px | 13.33px | 330 | **Card paragraphs, captions, small buttons, footer**, badges, chips, tabs |
+| `--font-base` | 14px | 15px | 16px | 145 | Body paragraph, inputs, select, options, table cells |
+| `--font-md` | 16.8px | 18px | 19.2px | 112 | Lede (base), ghost buttons, text input, nav sublink |
+| `--font-lg` | 20.16px | 21.6px | 23.04px | 127 | **Button label**, eyebrow, card title (list size) |
+| `--font-xl` | 24.19px | 25.92px | 27.65px | 190 | Card title ≥700px, after-title, labels, lede ≥1024px, quotes (base), modal title |
+| `--font-2xl` | 29.03px | 31.1px | 33.18px | 127 | Card title ≥1024px, eyebrow ≥700px, notice title, footer icons |
+| `--font-3xl` | 34.84px | 37.32px | 39.81px | 72 | Numerals, pull quote ≥700px, accordion icon, KPI value |
+| `--font-4xl` | 41.8px | 44.79px | 47.78px | 50 | Card feature title, quote base, article title ≥700px |
+| `--font-5xl` | 50.16px | 53.75px | 57.33px | 16 | **H1 base** (the rendered hero), serif content title ≥1024px |
+| `--font-6xl` | 60.2px | 64.5px | 68.8px | 15 | Display, ≥1024px |
+| `--font-8xl` | 72.24px | 77.4px | 82.56px | 29 | **H1 ≥700px** |
+| `--font-10xl` | 86.68px | 92.88px | 99.07px | 22 | Quote ≥700px |
+| `--font-12xl` | 104.02px | 111.45px | 118.88px | 22 | **H1 ≥1024px**, quote ≥1024px, feature card title ≥1024px |
+| `--font-14xl` | 124.83px | 133.74px | 142.66px | 7 | Display ≥1024px |
 
 **Off-ramp literals.** 24 distinct raw px sizes (14, 16, 18, 24, 28, 32, 40, 72, 84 …) in 139 declarations in the source — the data-viz family and a handful of bespoke titles. They are divergences (§ GAPS), not steps. Where `components.css` needs a size for such a part it declares the nearest ramp step and records the source value at the rule.
 
@@ -257,15 +257,19 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 
 | Role | Token(s) | base / md / lg | Source |
 |---|---|---|---|
-| H1 | `--t-h1` `--t-h1-md` `--t-h1-lg` | 4xl / 8xl / 12xl · 600 · `--tr-tight` → `--tr-display` · lh 1.05 → 1.125 → 0.909 | `.headings-main` (n=36) |
+| H1 | `--t-h1` `--t-h1-md` `--t-h1-lg` | 5xl / 8xl / 12xl · 700 · `--tr-tight` → `--tr-caps-neg` · lh 1.25 → 1.313 → 0.909 | the rendered hero (home, 2026-10-20); the sheet's default `.headings-main` (n=36) is 4xl, 600, `--tr-display` |
 | H2 (feature card title) | `--t-h2` `--t-h2-lg` | 4xl / — / 12xl · 700 | cards `*-title` modal (28 of 134 base; 10 of 82 at ≥1024, tied with xl) |
 | H3 (list card title) | `--t-h3` `--t-h3-md` `--t-h3-lg` | lg / xl / 2xl · 700 | Space Mono × xl ≥700 is the single most frequent heading pair (57) |
 | Eyebrow | `--t-eyebrow` `--t-eyebrow-lg` | lg / 2xl / 2xl · 400 · accent | `*-before_title` (41 Space Mono, 41 accent, 47 weight 400) |
 | Kicker (after-title) | `--t-h3-md` | xl · 700 · uppercase · accent | `*-after_title` (26 uppercase, 37 accent) |
 | Quote | `--t-quote` `--t-quote-md` `--t-quote-lg` | 4xl / 10xl / 12xl · 400 serif · centred | `.quotes---centered-main` |
-| Pull quote | `--t-pull` `--t-pull-md` | xl / 3xl / 3xl · 500 serif | `.cs-pull-quote-main` |
-| Lede | `--t-lead` `--t-lead-lg` | md / md / xl · 500 → 400 · **accent** | `.paragraph-main` (n=13 accent, n=6 ink) |
+| Pull quote · article deck | `--t-pull` `--t-pull-md` | xl / 3xl / 3xl · 500 serif · lh 1 → 1.125 | `.cs-pull-quote-main` (home and article) |
+| Lede | `--t-lead` `--t-lead-lg` | md / md / lg · 500 → 300 · lh 1.556 → 1.5 · **accent** | `.paragraph-main` (n=13 accent, n=6 ink); weight, line-height and the lg step from the rendered hero lede, which is ink |
 | Body | `--t-body` | base · 300 · ink | `.contentimage-left-paragraph` |
+| Article title | `--t-article-title` `-md` `-lg` | 2xl / 4xl / 8xl · 700 · `--tr-tight` | `.cs-section-title-mono-main` (article) |
+| Article heading | `--t-h3` triplet | lg / xl / 2xl · 700 · `--tr-tight` · lh 1.4 → 1.25 → 1.286 | `.article-inner-title-mono-main` |
+| Article text | `--t-article` `--t-article-lg` | md / md / lg · 300 · ink | `.basic-white---full-main` |
+| Byline name | `--t-byline` `--t-byline-lg` | lg / lg / xl · 700 | author `headings-main` |
 | Small | `--t-small` | sm · 400 · `--tr-snug` · lh 1.714 | cards `*-paragraph` modal |
 | Caption | `--t-caption` | sm · 400 · lh 1.714 · `--caption-ink` | `*-image_caption` |
 | Micro | `--t-micro` | xs · Fira Code | `.cs-caption-mono-main` |
@@ -275,18 +279,19 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | Line height | Value | Uses | Use |
 |---|---|---|---|
 | `--lh-display` | 0.909 | 16 | H1 and quote at ≥1024px |
-| `--lh-tight` | 1.05 | 16 | H1 base |
-| `--lh-heading` | 1.125 | 20 | H1 ≥700px |
+| `--lh-tight` | 1.05 | 16 | Article title ≥1024px (the sheet's H1 base) |
+| `--lh-heading` | 1.125 | 20 | Pull quote ≥700px, article title ≥700px |
 | `--lh-snug` | 1.2 | 75 | Card titles, quote base, the modal title |
-| `--lh-label` | 1.25 | 40 | Labels, serif paragraph |
+| `--lh-label` | 1.25 | 40 | H1 base, labels, serif paragraph, article title base |
 | `--lh-compact` | 1.286 | 30 | Notice title |
 | `--lh-btn` | 1.4 | 27 | The square button |
 | `--lh-normal` | 1.5 | 441 | **Default** (`body`) |
 | `--lh-ghost` | 1.556 | 39 | Ghost buttons, help text |
 | `--lh-wide` | 1.6 | 36 | Open Sans paragraphs (no component reads it in v1.0.0) |
-| `--lh-lead` | 1.667 | 23 | Lede |
+| `--lh-lead` | 1.667 | 23 | The sheet's lede default; the rendered lede is `--lh-ghost` |
 | `--lh-loose` | 1.714 | 279 | **Small text and captions**, the chip |
-| `--lh-btn-sm` | 2 | 25 | Small buttons, tabs |
+| `--lh-btn-sm` | 2 | 25 | Small buttons, tabs, the byline date |
+| `--lh-title` | 1.313 | rendered | H1 ≥700px (the hero's instance rule) |
 
 59 distinct line-height values exist in the sheet; the 13 above cover 1 236 of 1 400 declarations. The other 46 (1.333 on inputs, 2.667 on the timeline disc, 2.143 on the footer, px and rem values on hover rows) are divergences.
 
@@ -295,11 +300,11 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | `--tr-normal` | 0 | 593 | Default |
 | `--tr-snug` | −0.03125rem | 400 | Every button, Open Sans small text |
 | `--tr-tight` | −0.0625rem | 70 | H1 base |
-| `--tr-display` | −0.25rem | 12 | H1 ≥1024px |
+| `--tr-display` | −0.25rem | 12 | The sheet's H1 at ≥1024px; the rendered hero is `--tr-caps-neg` |
 | `--tr-wide` | 0.0625rem | 44 | Labels, notice title, select, table heads, the breadcrumb |
 | `--tr-caps` | 0.1875rem | 25 | Uppercase after-titles, the divider label |
 | `--tr-caps-wide` | 0.375rem | 33 | Numerals, spaced card titles |
-| `--tr-caps-neg` | −0.1875rem | 23 | Tight card titles |
+| `--tr-caps-neg` | −0.1875rem | 23 | H1 ≥700px, tight card titles |
 
 **Rules:**
 - One H1 per page [INFERRED — the sheet has one `.headings-main` key with n=36].
@@ -362,13 +367,18 @@ The sheet writes every margin, padding and gap in rem; 28 positive atoms and one
 
 ### Stacking
 
-Three values, no others (9 `z-index` declarations). The derived overlays share the top one: the source has no layer between.
+Three values in the component sheet (9 `z-index` declarations); the rendered page (2026-10-20) adds five more, set by the platform on media, the fixed header and floating controls. The derived overlays share `--z-overlay`.
 
 | Token | Value | Layer |
 |---|---|---|
 | `--z-sticky` | 40 | Sticky content (the long-form TOC) |
 | `--z-bar` | 50 | The header bar |
-| `--z-overlay` | 100 | Overlay: the modal, the toast region, the tooltip |
+| `--z-overlay` | 100 | Overlay: the modal, the toast region, the tooltip; the article TOC at ≥1024px |
+| `--z-raise` | 20 | The header logo link (rendered) |
+| `--z-media` | 30 | Every content image container; the byline avatar (rendered) |
+| `--z-float` | 850 | The back-to-top button (rendered) |
+| `--z-header` | 1000 | The fixed `<header>` (rendered) |
+| `--z-top` | 1050 | A `shadow-lg` layer on the article page (rendered; element not identified) |
 
 ## Elevation & Depth
 
@@ -415,7 +425,9 @@ Every alpha the sheet applies.
 | `--tint-text-dim` | 0.4 | 1 text; `--opacity-disabled` |
 | `--tint-text-soft` | 0.6 | Card media at rest (`opacity: 0.6`, 15), 2 texts |
 | `--tint-bar` | 0.8 | Header bar, TOC panel; the scrim |
-| `--tint-bar-deep` | 0.85 | 4 fills; no component reads it |
+| `--tint-bar-deep` | 0.85 | The byline bar |
+| `--tint-idle` | 0.7 | TOC entries not in view (article page) |
+| `--tint-veil` | 0.2 | The back-to-top fill, black at 0.2 (`--float-fill`, rendered) |
 | `--tint-bar-solid` | 0.9 | Mobile top bar |
 
 ### Border width
@@ -488,6 +500,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | canonical | evidenced | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
 | Paragraph | `.lead` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | canonical | evidenced | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
 | Quote | `.quote` `.pull-quote` `.serif` | canonical | evidenced | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
+| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | canonical | evidenced (article page, 2026-10-20) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
 | Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | canonical | evidenced | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Card · timeline | `.card-timeline` `.card-timeline-num` | canonical | evidenced | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | canonical | evidenced | `cardsnumerals-*` |
@@ -511,14 +524,14 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Tooltip | `.tooltip-wrap` `.tooltip` | canonical | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | canonical | derived | — |
 | Table | `.table-scroll` `.table` `.is-num` | canonical | derived | — |
-| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | derived | — |
+| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | evidenced (round, the byline image); sizes, initials and group derived | `contentauthor-information-*-image` |
 | Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | canonical | derived | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | canonical | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | canonical | derived | — |
-| Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | derived | — |
+| Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | evidenced (the article trail) | article page `main` trail |
 | Popover · Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 19 evidenced families (114 classes), 13 derived families (51 classes). 165 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 22 evidenced families (133 classes, including the Article family from the second evidence and the avatar and breadcrumb it confirmed), 11 derived families (44 classes). 177 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -674,11 +687,11 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 ```
 
 **Rules.**
-- `.h1` is `.headings-main`: 4xl → 8xl → 12xl, weight 600, tracking tightens to `--tr-display` at desktop, line-height drops below 1 (`--lh-display`, 0.909). It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
-- `.lead` is `.paragraph-main`: Open Sans `--t-lead`, **in the accent** (n=13); `.lead.is-ink` is the ink twin (n=6). Weight 500 at base, 400 from 700px.
+- `.h1` is the hero as the site renders it: 5xl → 8xl → 12xl, weight 700, tracking `--tr-tight` then `--tr-caps-neg` from 700px, line-height 1.25 → 1.313 → 0.909. The component sheet's default for `.headings-main` (4xl, 600, `--tr-display` at desktop) is overridden on the page and recorded at the rule. It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
+- `.lead` is `.paragraph-main`: Open Sans `--t-lead`, **in the accent** (n=13); `.lead.is-ink` is the ink twin (n=6). Weight 500 at base, 300 from 700px; `--tr-snug` and `--t-lead-lg` (lg) at desktop, as rendered. The hero's lede on the home renders in ink (`.lead.is-ink`).
 - `.eyebrow` precedes a title: Space Mono `--t-eyebrow`, 400, accent, sentence case. `.eyebrow-mono` is the Fira Code uppercase eyebrow of the case-study register. `.kicker` follows the title: Space Mono xl, 700, accent, **uppercase**.
 - `.caption` is `--caption-ink` (the applied fix: `--ink-muted`), Open Sans `--t-caption`.
-- `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size (xl → 3xl, 500); `.serif` is the serif paragraph of a list card.
+- `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size and the article deck (xl → 3xl, 500, line-height 1.125 from 700px); `.serif` is the serif paragraph of a list card.
 
 ### Card
 
@@ -858,9 +871,9 @@ Open Sans `--t-body` 300 cells on `--bw-1 --ink-faint` rows; heads are Space Mon
 </table></div>
 ```
 
-### Avatar — derived
+### Avatar
 
-A circle of `--s-10` on the raised wash with Space Mono initials in the accent; `.avatar-sm` (`--s-8`) and `.avatar-lg` (`--s-16`). `.avatar-img` fills the circle. In `.avatar-group` the circles overlap by `--s-2` and wear a `--bw-2` ground edge. An image avatar carries `alt` with the person's name; an initials avatar carries `aria-label`.
+Evidenced as a circle (`--r-full`) by the byline image of the article page (48 / 56 / 64px, z `--z-media`). The rest is derived: a circle of `--s-10` on the raised wash with Space Mono initials in the accent; `.avatar-sm` (`--s-8`) and `.avatar-lg` (`--s-16`). `.avatar-img` fills the circle. In `.avatar-group` the circles overlap by `--s-2` and wear a `--bw-2` ground edge. An image avatar carries `alt` with the person's name; an initials avatar carries `aria-label`.
 
 ```html
 <span class="avatar" aria-label="Dana Vale">DV</span>
@@ -897,9 +910,9 @@ A `<nav aria-label="Pages">` with a list of `.pagination-link` targets at least 
 </ul></nav>
 ```
 
-### Breadcrumb — derived
+### Breadcrumb
 
-A Fira Code `--t-small` uppercase trail in `--ink-muted`; the separator is the accent; the current page is the ink. An `<ol>` inside `<nav aria-label="Breadcrumb">`.
+Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/` separator in the accent, the current page in ink; the site wraps it in `--s-3 --s-4` of padding, the host's job. The site sets it in the platform's system-ui stack; the system declares Space Mono (divergence recorded at the rule). Hover turns the link mint (derived). An `<ol>` inside `<nav aria-label="Breadcrumb">`.
 
 ```html
 <nav aria-label="Breadcrumb"><ol class="breadcrumb">
@@ -908,6 +921,30 @@ A Fira Code `--t-small` uppercase trail in `--ink-muted`; the separator is the a
   <li aria-current="page">Potion</li>
 </ol></nav>
 ```
+
+### Article
+
+The long-form page, from the second evidence (`/it/article/…`, measured at 375, 768 and 1440px on 2026-10-20). The family pairs Space Mono titles with an Open Sans 300 body, a serif deck, a deep author bar and a sticky table of contents.
+
+```html
+<nav aria-label="Breadcrumb"><ol class="breadcrumb">…</ol></nav>
+<h1 class="article-title">Title of the piece</h1>
+<p class="pull-quote">The deck, in the serif.</p>
+<div class="byline">
+  <span class="avatar"><img class="avatar-img" src="…" alt="Author name"></span>
+  <div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div>
+</div>
+<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><a class="toc-link" href="#one" aria-current="true">One</a><a class="toc-link" href="#two">Two</a></nav>
+<h2 class="article-heading" id="one">Section</h2>
+<p class="text-article">Body with <a href="…">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
+```
+
+**Rules.**
+- `.article-title` is the page's H1 in the long-form register: 2xl → 4xl → 8xl, 700, `--tr-tight`. It does not change line-height on hover (the source does; known issue 7).
+- `.text-article` is the body: md → md → lg, 300. `strong` renders 400 (bolder than 300), not 600. Links are ink with an accent underline that turns ink on hover (`.link` outside the body). `code` takes Fira Code (applied fix, known issue 6).
+- `.article-heading` is the section title inside the body: the `.h3` sizes, 700, `--tr-tight`, `--s-8` above and `--s-4` below.
+- `.byline` is the author bar at `--tint-bar-deep` under `--blur-bar`; the avatar is round, 48 → 56 → 64px; label and date in Fira Code, `--ink-muted`.
+- `.toc` is absent below 700px; from 700px it is sticky in the bar material; from 1024px it gains a 1px ink edge at 0.8 and rises to `--z-overlay`. Entries rest at `--tint-idle`, turn accent on hover, mint on press and when current (`aria-current="true"`).
 
 ## Do's and Don'ts
 
@@ -987,18 +1024,26 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 ## Motion
 
-**One duration, one easing. No others.** 113 `transition-duration`, all `0.15s`; 113 `transition-timing-function`, all `cubic-bezier(0.4, 0, 0.2, 1)`; 113 `transition-property`, all `all`; 0 `animation` declarations in the component sheet.
+**One duration, one easing for components.** 113 `transition-duration`, all `0.15s`; 113 `transition-timing-function`, all `cubic-bezier(0.4, 0, 0.2, 1)`; 113 `transition-property`, all `all`; 0 `animation` declarations in the component sheet.
+
+**Three page motions on top (rendered, 2026-10-20).** The page itself moves, outside the component sheet: every section **reveals** on scroll (`opacity` and `transform`, `--d-reveal` 0.8s `--ease-reveal` ease-out); the home hero **rotates** a word (BUILDS / HACKS / SHIPS …) on `--d-rotate` 12.5s with `--ease-overshoot`, infinite; two **marquees** loop linearly on `--d-marquee` 20s and `--d-marquee-long` 91s. They are tokens in v1.0.0, not components: a builder who wants them writes the keyframe and reads these values. Under reduce they stop (`theme.css`).
 
 | Duration | ms | Use |
 |---|---|---|
 | `--d-quick` | 150 | Every transition |
 | `--d-reduced` | 0 | Every transition under `prefers-reduced-motion: reduce` (derived) |
+| `--d-reveal` | 800 | Section reveal on scroll (rendered) |
+| `--d-rotate` | 12 500 | The hero word rotator, one cycle (rendered) |
+| `--d-marquee` · `--d-marquee-long` | 20 000 · 91 000 | The two marquees, one loop (rendered) |
 
 | Easing | Curve | Use |
 |---|---|---|
 | `--ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Every transition (Tailwind's default ease-in-out) |
 | `--ease-accel` | `cubic-bezier(0.8, 0, 1, 1)` | `@keyframes bounce` only — never on a component |
 | `--ease-decel` | `cubic-bezier(0, 0, 0.2, 1)` | `@keyframes bounce` only — never on a component |
+| `--ease-reveal` | `ease-out` | Section reveal (rendered) |
+| `--ease-overshoot` | `cubic-bezier(0.83, -0.5, 0.6, 1.65)` | The word rotator — the one curve that overshoots (rendered) |
+| `--ease-linear` | `linear` | The marquees (rendered) |
 
 **Default pairing:** `transition: all var(--d-quick) var(--ease-standard)` (`--transition-all`). Applied on every button, card media, stacked, gallery and article cards, the image well, titles that repaint on hover, and in the derived set the chip, the tab, the tooltip, the pagination link, the close and dismiss controls, the progress fill.
 
@@ -1022,6 +1067,9 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Chip · Tab · Pagination link | hover · active · selected | color · border-color · background (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Tooltip | hover · focus-within | opacity · visibility (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Progress fill | value change | width (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Article link | hover | underline accent → ink (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| TOC link | hover · active · current | color · opacity (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Byline | width change | padding (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 
 **Reduced motion.** The source has no `prefers-reduced-motion` rule. `theme.css` sets `transition-duration` and `animation-duration` to `--d-reduced` on every element under reduce, and `scroll-behavior` to `auto`. Nothing in the system depends on an animation to be visible: a tooltip, a toast and a modal are shown or hidden, not travelled.
 
@@ -1059,6 +1107,8 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays |
 | 4 | **No disabled state** for any control (0 rules) | — | § 12 of `components.css`: `--opacity-disabled`, `cursor: not-allowed`, no pointer events, on every control |
 | 5 | **Small text.** `--t-small` / `--t-caption` are 11.67px, `--t-micro` 10px; `--font-sm` is the most used size (330 rules) | below a 12px floor | The ramp is kept (the values are the site's). The rule: running text is `--t-body` or larger; `--t-small` is for captions, metadata, badges, chips and small buttons; `--t-micro` only for a Fira Code annotation. Raising the step is a MAJOR decision for the author |
+| 6 | **Code is not in the mono.** `code` in the article body renders in `ui-monospace`, not Fira Code | — | `.text-article code` reads `--font-mono` |
+| 7 | **Hover moves the layout.** `.cs-section-title-mono-main` changes its `line-height` on `:hover` and `:focus` (40 / 56 / 88px) | layout shift | Not transcribed: `.article-title` keeps one line-height per width |
 
 One more limit the system cannot fix by a token: `--danger` is the accent. An error state is therefore carried by the edge's width and by text, never by colour alone (§ Input).
 
@@ -1143,7 +1193,14 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 ### v1.0.0 — 2026.10.19
 
-Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19). 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; 15 of 20 type steps in use; 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 duration; 1 easing; 3 z-index values; 2 breakpoints.
+Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked against a second page, the article `/it/article/harness-designer-ai-designer`, measured at 375, 768 and 1440px on 2026-10-20. 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; a responsive size ramp (base 14 / 15 / 16px); 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 component duration and easing plus three page motions; 8 z-index values; 2 breakpoints.
+
+**From the second evidence (2026-10-20)**
+- The size ramp is redeclared at ≥700px and ≥1024px; both blocks added to `tokens.css`.
+- `.h1` and `.lead` follow the rendered hero (weight, tracking, line-height, the lede's lg step); the component sheet's defaults are recorded at each rule.
+- The Article family: `.article-title`, `.article-heading`, `.text-article`, `.link`, `.byline`, `.toc` and their parts. Avatar and breadcrumb move from derived to evidenced.
+- Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
+- Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).
 
 **Added**
 - 19 evidenced component families transcribed with `src:` traces; 13 derived families (badge, chip, alert, toast, modal, tooltip, tabs, table, avatar, skeleton, divider, pagination, breadcrumb) built from the tokens.
@@ -1167,13 +1224,13 @@ Every section the source cannot support, and what is missing inside the ones it 
 |---|---|---|
 | Overview · identity | partial | Only what the CSS and the copy show; no stated purpose, audience or history |
 | Colors · semantic | partial | No `warning`; `danger` and `success` reuse the accents; `info` is a derived role on the unused cobalt ramp |
-| Typography · fluid headings | none | No `clamp()`; every size is a fixed step per breakpoint |
+| Typography · fluid headings | none | No `clamp()`; the ramp is redeclared per breakpoint (14 / 15 / 16px base), not interpolated |
 | Typography · line heights | partial | 59 distinct values; 46 under 16 uses are divergences |
 | Typography · weights | partial | 100, 200, 800, 900 occur (16 declarations) — not steps |
 | Typography · raw sizes | divergence | 24 raw px sizes in 139 declarations (data-viz, bespoke titles) |
 | Spacing · sub-2px | none | No 1px spacing step |
 | Layout · sidebar, gutter | none | No sidebar; no gutter token (the grid is percentage columns) |
-| Stacking · scrim, menu, popover, toast layers | none | 3 z-index values; the derived overlays share `--z-overlay` |
+| Stacking · scrim, menu, popover, toast layers | partial | 8 values (3 in the sheet, 5 rendered); the derived overlays share `--z-overlay` |
 | Shadow · elevation scale | none | 3 unrelated values, 8 uses |
 | Materials · glass | none | One bar material, reused as the scrim |
 | Focus tokens | derived | No outline, offset or ring anywhere in the source; aliases added |
@@ -1184,7 +1241,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
 | Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
 | Components · popover, drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
-| Motion · a second duration or easing | none | One pair in the sheet; keyframes unreferenced; the derived set adds none |
+| Motion · page motions as components | partial | Reveal, rotator and marquee are rendered and tokenised; no component in the system plays them |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |
 | Multi-deploy · React, DTCG | none | HTML and Figma only |

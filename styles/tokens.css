@@ -10,6 +10,11 @@
    components the site does not evidence (focus ring, disabled state, the
    overlay set) can be built without a new value. No DERIVED token carries
    a literal of its own.
+   Second evidence, 2026-10-20: the article page
+   (/it/article/harness-designer-ai-designer), measured at 375, 768 and
+   1440px. It showed that the size ramp is redeclared at both breakpoints
+   (an inline <style> the 2026-10-19 capture did not include); see the
+   two @media :root blocks after this one.
    Unit note: the sheet writes spacing in rem; `html` carries no font-size
    rule, so 1rem = 16px (browser default). [INFERRED]
    File split: tokens.css (variables only) -> theme.css (base layer)
@@ -105,6 +110,9 @@
   --surface-wash: rgb(var(--ink-rgb) / var(--tint-faint));          /* src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) */
   --surface-raised: rgb(var(--ink-rgb) / var(--tint-fill));         /* src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) */
   --scrim:        rgb(var(--ground-rgb) / var(--tint-bar));         /* DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value */
+  --tint-idle:   0.7;    /* src: .contentlong-form-toc_item opacity: 0.7 — the TOC entries not in view (article page) */
+  --tint-veil:   0.2;    /* src: the back-to-top button bg-black/20 (rendered, 2026-10-20) */
+  --float-fill:  rgb(var(--black-rgb) / var(--tint-veil));        /* src: the back-to-top button background */
   --opacity-disabled: var(--tint-text-dim);                         /* DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule */
 
   /* ------------------------------------------------------------------
@@ -117,7 +125,9 @@
   --font-mono:    "Fira Code", sans-serif;           /* src: 24 rules · bannerform-before_title, cs-caption-mono-main, cs-eyebrow-mono-accent-main, toc_item */
   /* The source's own fallback after each family is `sans-serif` — kept verbatim, even for the serif and the mono. */
 
-  /* Size ramp — verbatim from :root (base 14px, ratio ≈ 1.2) */
+  /* Size ramp — verbatim from :root (base 14px, ratio ≈ 1.2). The ramp is
+     responsive: the same twenty names are redeclared at ≥700px (base 15) and
+     ≥1024px (base 16) in the @media blocks below, so every role scales. */
   --font-xs:   10px;      /* src: --font-xs   · used 7 */
   --font-sm:   11.67px;   /* src: --font-sm   · used 330 */
   --font-base: 14px;      /* src: --font-base · used 145 */
@@ -140,7 +150,7 @@
   --font-24xl: 200px;     /* src: --font-24xl · used 0 (same value as 20xl) */
 
   /* Type roles — responsive triplets (base / ≥700px / ≥1024px) read off the canonical selectors */
-  --t-h1:        var(--font-4xl);   /* src: .headings-main font-size (n=36) */
+  --t-h1:        var(--font-5xl);   /* src: rendered hero H1 (home, 2026-10-20) at 375px — the instance override; the component sheet's default is --font-4xl (.headings-main n=36) */
   --t-h1-md:     var(--font-8xl);   /* src: @media (min-width:700px) .headings-main */
   --t-h1-lg:     var(--font-12xl);  /* src: @media (min-width:1024px) .headings-main */
   --t-h2:        var(--font-4xl);   /* src: cards *-title base, modal value (28 of 134) */
@@ -156,7 +166,7 @@
   --t-pull:      var(--font-xl);    /* src: .cs-pull-quote-main base */
   --t-pull-md:   var(--font-3xl);   /* src: @media (min-width:700px) .cs-pull-quote-main */
   --t-lead:      var(--font-md);    /* src: .paragraph-main base (n=13) */
-  --t-lead-lg:   var(--font-xl);    /* src: @media (min-width:1024px) .paragraph-main */
+  --t-lead-lg:   var(--font-lg);    /* src: rendered lede (home, 2026-10-20) at 1440px: 24px raw, nearest step --font-lg (23.04). The component sheet's default is --font-xl */
   --t-body:      var(--font-base);  /* src: .contentimage-left-paragraph · .basic-input-text-description · input/select/textarea text */
   --t-small:     var(--font-sm);    /* src: Open Sans × --font-sm — 67 base + 64 + 67 mq; cards *-paragraph modal (31/104) · footer-bottom_footer_text */
   --t-caption:   var(--font-sm);    /* src: *-image_caption font-size · .cs-caption-mono-main ≥700px */
@@ -166,6 +176,13 @@
   --t-btn-ghost: var(--font-md);    /* src: .no-borders---negative-main · .basic---no-borders-main */
   --t-label:     var(--font-xl);    /* src: .input-text-basic-label · .checkbox-basic-label · .radio-basic-label */
   --t-label-sm:  var(--font-lg);    /* src: .textarea-basic-label · .basic-input-text-label */
+  --t-article-title:    var(--font-2xl);  /* src: .cs-section-title-mono-main at 375px (article page) */
+  --t-article-title-md: var(--font-4xl);  /* src: idem at 768px */
+  --t-article-title-lg: var(--font-8xl);  /* src: idem at 1440px */
+  --t-article:    var(--font-md);   /* src: .basic-white---full-main (article body) at 375 and 768px */
+  --t-article-lg: var(--font-lg);   /* src: idem at 1440px */
+  --t-byline:     var(--font-lg);   /* src: .contentauthor-information headings-main (author name) at 375 and 768px */
+  --t-byline-lg:  var(--font-xl);   /* src: idem at 1440px */
 
   /* Weights — the five the sheet uses with ≥ 16 occurrences; the rest are divergences (see DESIGN.md § GAPS) */
   --fw-light:    300;   /* src: 130 rules · Open Sans body (58), Cormorant (21) */
@@ -188,6 +205,7 @@
   --lh-lead:     1.667;  /* src: .paragraph-main base — 23 */
   --lh-loose:    1.714;  /* src: *-image_caption · Open Sans × --font-sm — 279 */
   --lh-btn-sm:   2;      /* src: .basic---small---white-main · .button-main small — 25 */
+  --lh-title:    1.313;  /* src: rendered hero H1 at ≥700px (inline instance rule, line-height:1.313) */
 
   /* Tracking — the eight the sheet uses ≥ 12 times */
   --tr-normal:  0px;         /* src: letter-spacing: 0px — 593 */
@@ -251,7 +269,12 @@
   /* Stacking — three values, no others */
   --z-sticky:  40;   /* src: z-index: 40 — 3 */
   --z-bar:     50;   /* src: z-index: 50 — 4 */
-  --z-overlay: 100;  /* src: z-index: 100 — 2. DERIVED role: modal, toast and tooltip share it; the source has no layer between */
+  --z-overlay: 100;  /* src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast and tooltip share it */
+  --z-raise:   20;   /* src: .header-image z-20 (rendered, 2026-10-20) */
+  --z-media:   30;   /* src: every content image container and the byline avatar, z-30 (rendered, 2026-10-20) */
+  --z-float:   850;  /* src: the back-to-top button, z-[850] (rendered, 2026-10-20) */
+  --z-header:  1000; /* src: the fixed <header>, z 1000 (rendered, 2026-10-20) */
+  --z-top:     1050; /* src: a shadow-lg layer on the article page, z 1050 (rendered, 2026-10-20); the element was not identified */
 
   /* ------------------------------------------------------------------
      5 · SHAPE · radius (8 distinct values) · border width (3)
@@ -286,7 +309,8 @@
   --blur-deep:   24px;  /* src: --tw-backdrop-blur: blur(24px) — 2 */
 
   /* ------------------------------------------------------------------
-     7 · MOTION · one duration, one easing in the component sheet
+     7 · MOTION · one duration, one easing in the component sheet; the
+     rendered page adds a reveal, a word rotator and a marquee (2026-10-20)
      ------------------------------------------------------------------ */
   --d-quick:        0.15s;                          /* src: transition-duration: 0.15s — 113 (every transition in the sheet) */
   --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);  /* src: transition-timing-function — 113 (every transition in the sheet) */
@@ -294,6 +318,67 @@
   --ease-decel:     cubic-bezier(0, 0, 0.2, 1);    /* src: @keyframes bounce 50% animation-timing-function — keyframe only */
   --transition-all: all var(--d-quick) var(--ease-standard); /* src: transition-property: all + the pair above */
   --d-reduced:      0s;                             /* DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale */
+  --d-reveal:       0.8s;                           /* src: rendered — opacity + transform on scroll (the platform's wireframe container), every section */
+  --ease-reveal:    ease-out;                       /* src: idem — the CSS keyword, verbatim */
+  --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the word rotator of the home hero (BUILDS / HACKS / SHIPS …), infinite */
+  --ease-overshoot: cubic-bezier(0.83, -0.5, 0.6, 1.65); /* src: idem — the rotator's curve, overshooting both ends */
+  --d-marquee:      20s;                            /* src: rendered — ekm-loop, the short marquee, linear, infinite */
+  --d-marquee-long: 91s;                            /* src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) */
+  --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */
+}
+
+/* Size ramp at ≥700px — base 15px, ratio ≈ 1.2. Verbatim from the source's
+   @media (min-width:700px) :root block (inline <style>, captured 2026-10-20). */
+@media (min-width: 700px) {
+  :root {
+    --font-xs: 10.42px;       /* src: --font-xs */
+    --font-sm: 12.5px;        /* src: --font-sm */
+    --font-base: 15px;        /* src: --font-base */
+    --font-md: 18px;          /* src: --font-md */
+    --font-lg: 21.6px;        /* src: --font-lg */
+    --font-xl: 25.92px;       /* src: --font-xl */
+    --font-2xl: 31.1px;       /* src: --font-2xl */
+    --font-3xl: 37.32px;      /* src: --font-3xl */
+    --font-4xl: 44.79px;      /* src: --font-4xl */
+    --font-5xl: 53.75px;      /* src: --font-5xl */
+    --font-6xl: 64.5px;       /* src: --font-6xl */
+    --font-8xl: 77.4px;       /* src: --font-8xl */
+    --font-10xl: 92.88px;     /* src: --font-10xl */
+    --font-12xl: 111.45px;    /* src: --font-12xl */
+    --font-14xl: 133.74px;    /* src: --font-14xl */
+    --font-16xl: 160.49px;    /* src: --font-16xl */
+    --font-18xl: 192.59px;    /* src: --font-18xl */
+    --font-20xl: 200px;       /* src: --font-20xl */
+    --font-22xl: 200px;       /* src: --font-22xl */
+    --font-24xl: 200px;       /* src: --font-24xl */
+  }
+}
+
+/* Size ramp at ≥1024px — base 16px, ratio ≈ 1.2. Verbatim from the source's
+   @media (min-width:1024px) :root block (inline <style>, captured 2026-10-20). */
+@media (min-width: 1024px) {
+  :root {
+    --font-xs: 11.11px;       /* src: --font-xs */
+    --font-sm: 13.33px;       /* src: --font-sm */
+    --font-base: 16px;        /* src: --font-base */
+    --font-md: 19.2px;        /* src: --font-md */
+    --font-lg: 23.04px;       /* src: --font-lg */
+    --font-xl: 27.65px;       /* src: --font-xl */
+    --font-2xl: 33.18px;      /* src: --font-2xl */
+    --font-3xl: 39.81px;      /* src: --font-3xl */
+    --font-4xl: 47.78px;      /* src: --font-4xl */
+    --font-5xl: 57.33px;      /* src: --font-5xl */
+    --font-6xl: 68.8px;       /* src: --font-6xl */
+    --font-8xl: 82.56px;      /* src: --font-8xl */
+    --font-10xl: 99.07px;     /* src: --font-10xl */
+    --font-12xl: 118.88px;    /* src: --font-12xl */
+    --font-14xl: 142.66px;    /* src: --font-14xl */
+    --font-16xl: 171.19px;    /* src: --font-16xl */
+    --font-18xl: 200px;       /* src: --font-18xl */
+    --font-20xl: 200px;       /* src: --font-20xl */
+    --font-22xl: 200px;       /* src: --font-22xl */
+    --font-24xl: 200px;       /* src: --font-24xl */
+  }
 }
 
 /* ==========================================================================
@@ -306,11 +391,14 @@
    --vermilion-100 --abyss-100 --abyss-300 --abyss-700 --abyss-900
    --bone-100 --bone-300 --mint-100 --mint-300 --mint-700 --mint-900
    --cobalt-100 --cobalt-500 --cobalt-700 --cobalt-900
-   --transparent --accent-deep --tint-bar-deep --gradient-accent --z-sticky
-   --font-5xl --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
-   --font-22xl --font-24xl --t-h2-lg --lh-wide --tr-caps-neg
-   --s-1-5 --s-2-5 --s-9 --s-11 --s-14 --s-24 --s-40 --s-64
+   --transparent --accent-deep --gradient-accent --z-sticky
+   --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
+   --font-22xl --font-24xl --t-h2-lg --lh-wide 
+   --s-1-5 --s-2-5 --s-9 --s-11 --s-64
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
    --r-xl --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
+   --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
+   --d-reveal --ease-reveal --d-rotate --ease-overshoot --d-marquee --d-marquee-long --ease-linear
+   --z-raise --z-float --z-header --z-top --float-fill  (rendered on the site, no component in the system yet)
    ========================================================================== */

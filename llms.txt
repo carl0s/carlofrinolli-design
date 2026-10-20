@@ -1,6 +1,6 @@
 # CarloFrinolli
 
-> CarloFrinolli is a dark-ground, token-only design system read off carlofrinolli.it, packaged as rules an AI tool follows. Reference every value by name (`var(--token)`); never hardcode a hex, a px, a rem or an easing. One vermilion accent spent as a type colour first, a mint press colour, four typefaces with one job each, one motion pair (150 ms, ease-in-out). Six buttons: the outline square is the primary. On conflict, the spec (DESIGN.md) wins.
+> CarloFrinolli is a dark-ground, token-only design system read off carlofrinolli.it, packaged as rules an AI tool follows. Reference every value by name (`var(--token)`); never hardcode a hex, a px, a rem or an easing. One vermilion accent spent as a type colour first, a mint press colour, four typefaces with one job each, one component motion pair (150 ms, ease-in-out). Six buttons: the outline square is the primary. On conflict, the spec (DESIGN.md) wins.
 
 Version: 1.0.0 · Released: 2026-10-19 · License: MIT
 

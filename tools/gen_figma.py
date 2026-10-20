@@ -12,6 +12,13 @@ for m in re.finditer(r"(--[a-z0-9-]+)\s*:\s*([^;]+);(?:[ \t]*/\*\s*(.*?)\*/)?", 
     decls.append((m.group(1), m.group(2).strip(), (m.group(3) or "").strip()))
 table = {n: v for n, v, _ in decls}
 
+# Responsive size ramp: the @media (min-width) :root blocks after the base :root
+modes = {}
+for bp in ("700", "1024"):
+    m = re.search(r"@media \(min-width: " + bp + r"px\) \{\s*:root \{([\s\S]*?)\n  \}", css)
+    if m:
+        modes[bp] = dict(re.findall(r"(--font-[a-z0-9]+)\s*:\s*([^;]+);", m.group(1)))
+
 def fig(name):
     """CSS custom property -> Figma Variable path."""
     n = name[2:]
@@ -19,7 +26,7 @@ def fig(name):
     if m: return f"color/{m.group(1)}/{m.group(2)}"
     if n in ("black", "transparent"): return f"color/{n}"
     if n.startswith("tint-") or n == "opacity-disabled": return "color/opacity/" + n.replace("tint-", "")
-    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","info","caption-ink","surface-wash","surface-raised","scrim","focus-ring"):
+    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","info","caption-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill"):
         return "color/role/" + n
     if n in ("font-display", "font-body", "font-serif", "font-mono"): return "type/family/" + n[5:]
     if n.startswith("font-"): return "type/size/" + n[5:]
@@ -62,7 +69,7 @@ def row(name, value, comment):
         typ, val = "Color", value.upper() if len(value) == 7 else "#" + "".join(c * 2 for c in value[1:]).upper()
     elif value == "transparent":
         typ, val = "Color", "transparent (alpha 0)"
-    elif a and n.startswith(("ground","ink","accent","border","success","danger","info","caption","surface","scrim","focus-ring")):
+    elif a and n.startswith(("ground","ink","accent","border","success","danger","info","caption","surface","scrim","focus-ring","float")):
         typ, val = "Color (alias)", a
     elif value.startswith("rgb("):
         m = re.fullmatch(r"rgb\(var\((--[a-z0-9-]+)-rgb\)\s*/\s*var\((--[a-z0-9-]+)\)\)", value)
@@ -77,6 +84,8 @@ def row(name, value, comment):
         typ, val = "Number", value
     elif n.startswith(("font-", "s-", "r-", "bw-", "blur-", "tr-", "content-max", "col-11", "nav-size", "bp-")):
         typ, val = ("Number (alias)", a) if a else ("Number", px(value))
+        if n.startswith("font-") and not a and all(name in modes.get(bp, {}) for bp in ("700", "1024")):
+            val = f"{px(value)} / {px(modes['700'][name])} / {px(modes['1024'][name])} (modes base / md / lg)"
     elif n.startswith("focus-"):
         typ, val = "Number (alias)", f"{a} ({px(table[value[4:-1]])})"
     elif n.startswith("sh-"):
@@ -114,7 +123,7 @@ sections = {
 out = []
 out.append("# CarloFrinolli — Figma Variables spec · v1.0.0\n")
 out.append("Generated from `styles/tokens.css` (every `:root` declaration, in file order). Regenerate on every release; never hand-edit. Direction is one-way: `tokens.css` → Figma. On conflict, `DESIGN.md` wins.\n")
-out.append("**Conventions.** One Figma file, eight collections, one mode (the system is dark, single theme). The slash-separated name mirrors the token hierarchy; Figma renders `/` as a folder. An alias Variable points at the Variable named in its value. Lengths are in px (the source's rem × 16, since `html` sets no font-size). The `-rgb` twins of the colour primitives are not projected: Figma carries the triplet inside the Color. Durations are in ms. A gradient is not a Variable type in Figma: `--gradient-accent` becomes a colour style whose two stops are bound to the Variables named. Bind every fill, stroke, corner radius, padding, gap and effect on a generated node to a Variable; no raw values.\n")
+out.append("**Conventions.** One Figma file, eight collections. One colour mode (the system is dark, single theme); the Type collection carries three modes, `base`, `md` (from 700px) and `lg` (from 1024px), because the size ramp is redeclared at each breakpoint: a `type/size/*` Variable lists its three values and the `type/role/*` aliases follow the frame's mode. The slash-separated name mirrors the token hierarchy; Figma renders `/` as a folder. An alias Variable points at the Variable named in its value. Lengths are in px (the source's rem × 16, since `html` sets no font-size). The `-rgb` twins of the colour primitives are not projected: Figma carries the triplet inside the Color. Durations are in ms. A gradient is not a Variable type in Figma: `--gradient-accent` becomes a colour style whose two stops are bound to the Variables named. Bind every fill, stroke, corner radius, padding, gap and effect on a generated node to a Variable; no raw values.\n")
 out.append("| Collection | Variables |\n|---|---|")
 counts = {}
 body = []

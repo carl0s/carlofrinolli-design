@@ -25,6 +25,11 @@
    components the site does not evidence (focus ring, disabled state, the
    overlay set) can be built without a new value. No DERIVED token carries
    a literal of its own.
+   Second evidence, 2026-10-20: the article page
+   (/it/article/harness-designer-ai-designer), measured at 375, 768 and
+   1440px. It showed that the size ramp is redeclared at both breakpoints
+   (an inline <style> the 2026-10-19 capture did not include); see the
+   two @media :root blocks after this one.
    Unit note: the sheet writes spacing in rem; `html` carries no font-size
    rule, so 1rem = 16px (browser default). [INFERRED]
    File split: tokens.css (variables only) -> theme.css (base layer)
@@ -120,6 +125,9 @@
   --surface-wash: rgb(var(--ink-rgb) / var(--tint-faint));          /* src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) */
   --surface-raised: rgb(var(--ink-rgb) / var(--tint-fill));         /* src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) */
   --scrim:        rgb(var(--ground-rgb) / var(--tint-bar));         /* DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value */
+  --tint-idle:   0.7;    /* src: .contentlong-form-toc_item opacity: 0.7 — the TOC entries not in view (article page) */
+  --tint-veil:   0.2;    /* src: the back-to-top button bg-black/20 (rendered, 2026-10-20) */
+  --float-fill:  rgb(var(--black-rgb) / var(--tint-veil));        /* src: the back-to-top button background */
   --opacity-disabled: var(--tint-text-dim);                         /* DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule */
 
   /* ------------------------------------------------------------------
@@ -132,7 +140,9 @@
   --font-mono:    "Fira Code", sans-serif;           /* src: 24 rules · bannerform-before_title, cs-caption-mono-main, cs-eyebrow-mono-accent-main, toc_item */
   /* The source's own fallback after each family is `sans-serif` — kept verbatim, even for the serif and the mono. */
 
-  /* Size ramp — verbatim from :root (base 14px, ratio ≈ 1.2) */
+  /* Size ramp — verbatim from :root (base 14px, ratio ≈ 1.2). The ramp is
+     responsive: the same twenty names are redeclared at ≥700px (base 15) and
+     ≥1024px (base 16) in the @media blocks below, so every role scales. */
   --font-xs:   10px;      /* src: --font-xs   · used 7 */
   --font-sm:   11.67px;   /* src: --font-sm   · used 330 */
   --font-base: 14px;      /* src: --font-base · used 145 */
@@ -155,7 +165,7 @@
   --font-24xl: 200px;     /* src: --font-24xl · used 0 (same value as 20xl) */
 
   /* Type roles — responsive triplets (base / ≥700px / ≥1024px) read off the canonical selectors */
-  --t-h1:        var(--font-4xl);   /* src: .headings-main font-size (n=36) */
+  --t-h1:        var(--font-5xl);   /* src: rendered hero H1 (home, 2026-10-20) at 375px — the instance override; the component sheet's default is --font-4xl (.headings-main n=36) */
   --t-h1-md:     var(--font-8xl);   /* src: @media (min-width:700px) .headings-main */
   --t-h1-lg:     var(--font-12xl);  /* src: @media (min-width:1024px) .headings-main */
   --t-h2:        var(--font-4xl);   /* src: cards *-title base, modal value (28 of 134) */
@@ -171,7 +181,7 @@
   --t-pull:      var(--font-xl);    /* src: .cs-pull-quote-main base */
   --t-pull-md:   var(--font-3xl);   /* src: @media (min-width:700px) .cs-pull-quote-main */
   --t-lead:      var(--font-md);    /* src: .paragraph-main base (n=13) */
-  --t-lead-lg:   var(--font-xl);    /* src: @media (min-width:1024px) .paragraph-main */
+  --t-lead-lg:   var(--font-lg);    /* src: rendered lede (home, 2026-10-20) at 1440px: 24px raw, nearest step --font-lg (23.04). The component sheet's default is --font-xl */
   --t-body:      var(--font-base);  /* src: .contentimage-left-paragraph · .basic-input-text-description · input/select/textarea text */
   --t-small:     var(--font-sm);    /* src: Open Sans × --font-sm — 67 base + 64 + 67 mq; cards *-paragraph modal (31/104) · footer-bottom_footer_text */
   --t-caption:   var(--font-sm);    /* src: *-image_caption font-size · .cs-caption-mono-main ≥700px */
@@ -181,6 +191,13 @@
   --t-btn-ghost: var(--font-md);    /* src: .no-borders---negative-main · .basic---no-borders-main */
   --t-label:     var(--font-xl);    /* src: .input-text-basic-label · .checkbox-basic-label · .radio-basic-label */
   --t-label-sm:  var(--font-lg);    /* src: .textarea-basic-label · .basic-input-text-label */
+  --t-article-title:    var(--font-2xl);  /* src: .cs-section-title-mono-main at 375px (article page) */
+  --t-article-title-md: var(--font-4xl);  /* src: idem at 768px */
+  --t-article-title-lg: var(--font-8xl);  /* src: idem at 1440px */
+  --t-article:    var(--font-md);   /* src: .basic-white---full-main (article body) at 375 and 768px */
+  --t-article-lg: var(--font-lg);   /* src: idem at 1440px */
+  --t-byline:     var(--font-lg);   /* src: .contentauthor-information headings-main (author name) at 375 and 768px */
+  --t-byline-lg:  var(--font-xl);   /* src: idem at 1440px */
 
   /* Weights — the five the sheet uses with ≥ 16 occurrences; the rest are divergences (see DESIGN.md § GAPS) */
   --fw-light:    300;   /* src: 130 rules · Open Sans body (58), Cormorant (21) */
@@ -203,6 +220,7 @@
   --lh-lead:     1.667;  /* src: .paragraph-main base — 23 */
   --lh-loose:    1.714;  /* src: *-image_caption · Open Sans × --font-sm — 279 */
   --lh-btn-sm:   2;      /* src: .basic---small---white-main · .button-main small — 25 */
+  --lh-title:    1.313;  /* src: rendered hero H1 at ≥700px (inline instance rule, line-height:1.313) */
 
   /* Tracking — the eight the sheet uses ≥ 12 times */
   --tr-normal:  0px;         /* src: letter-spacing: 0px — 593 */
@@ -266,7 +284,12 @@
   /* Stacking — three values, no others */
   --z-sticky:  40;   /* src: z-index: 40 — 3 */
   --z-bar:     50;   /* src: z-index: 50 — 4 */
-  --z-overlay: 100;  /* src: z-index: 100 — 2. DERIVED role: modal, toast and tooltip share it; the source has no layer between */
+  --z-overlay: 100;  /* src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast and tooltip share it */
+  --z-raise:   20;   /* src: .header-image z-20 (rendered, 2026-10-20) */
+  --z-media:   30;   /* src: every content image container and the byline avatar, z-30 (rendered, 2026-10-20) */
+  --z-float:   850;  /* src: the back-to-top button, z-[850] (rendered, 2026-10-20) */
+  --z-header:  1000; /* src: the fixed <header>, z 1000 (rendered, 2026-10-20) */
+  --z-top:     1050; /* src: a shadow-lg layer on the article page, z 1050 (rendered, 2026-10-20); the element was not identified */
 
   /* ------------------------------------------------------------------
      5 · SHAPE · radius (8 distinct values) · border width (3)
@@ -301,7 +324,8 @@
   --blur-deep:   24px;  /* src: --tw-backdrop-blur: blur(24px) — 2 */
 
   /* ------------------------------------------------------------------
-     7 · MOTION · one duration, one easing in the component sheet
+     7 · MOTION · one duration, one easing in the component sheet; the
+     rendered page adds a reveal, a word rotator and a marquee (2026-10-20)
      ------------------------------------------------------------------ */
   --d-quick:        0.15s;                          /* src: transition-duration: 0.15s — 113 (every transition in the sheet) */
   --ease-standard:  cubic-bezier(0.4, 0, 0.2, 1);  /* src: transition-timing-function — 113 (every transition in the sheet) */
@@ -309,6 +333,67 @@
   --ease-decel:     cubic-bezier(0, 0, 0.2, 1);    /* src: @keyframes bounce 50% animation-timing-function — keyframe only */
   --transition-all: all var(--d-quick) var(--ease-standard); /* src: transition-property: all + the pair above */
   --d-reduced:      0s;                             /* DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale */
+  --d-reveal:       0.8s;                           /* src: rendered — opacity + transform on scroll (the platform's wireframe container), every section */
+  --ease-reveal:    ease-out;                       /* src: idem — the CSS keyword, verbatim */
+  --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the word rotator of the home hero (BUILDS / HACKS / SHIPS …), infinite */
+  --ease-overshoot: cubic-bezier(0.83, -0.5, 0.6, 1.65); /* src: idem — the rotator's curve, overshooting both ends */
+  --d-marquee:      20s;                            /* src: rendered — ekm-loop, the short marquee, linear, infinite */
+  --d-marquee-long: 91s;                            /* src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) */
+  --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */
+}
+
+/* Size ramp at ≥700px — base 15px, ratio ≈ 1.2. Verbatim from the source's
+   @media (min-width:700px) :root block (inline <style>, captured 2026-10-20). */
+@media (min-width: 700px) {
+  :root {
+    --font-xs: 10.42px;       /* src: --font-xs */
+    --font-sm: 12.5px;        /* src: --font-sm */
+    --font-base: 15px;        /* src: --font-base */
+    --font-md: 18px;          /* src: --font-md */
+    --font-lg: 21.6px;        /* src: --font-lg */
+    --font-xl: 25.92px;       /* src: --font-xl */
+    --font-2xl: 31.1px;       /* src: --font-2xl */
+    --font-3xl: 37.32px;      /* src: --font-3xl */
+    --font-4xl: 44.79px;      /* src: --font-4xl */
+    --font-5xl: 53.75px;      /* src: --font-5xl */
+    --font-6xl: 64.5px;       /* src: --font-6xl */
+    --font-8xl: 77.4px;       /* src: --font-8xl */
+    --font-10xl: 92.88px;     /* src: --font-10xl */
+    --font-12xl: 111.45px;    /* src: --font-12xl */
+    --font-14xl: 133.74px;    /* src: --font-14xl */
+    --font-16xl: 160.49px;    /* src: --font-16xl */
+    --font-18xl: 192.59px;    /* src: --font-18xl */
+    --font-20xl: 200px;       /* src: --font-20xl */
+    --font-22xl: 200px;       /* src: --font-22xl */
+    --font-24xl: 200px;       /* src: --font-24xl */
+  }
+}
+
+/* Size ramp at ≥1024px — base 16px, ratio ≈ 1.2. Verbatim from the source's
+   @media (min-width:1024px) :root block (inline <style>, captured 2026-10-20). */
+@media (min-width: 1024px) {
+  :root {
+    --font-xs: 11.11px;       /* src: --font-xs */
+    --font-sm: 13.33px;       /* src: --font-sm */
+    --font-base: 16px;        /* src: --font-base */
+    --font-md: 19.2px;        /* src: --font-md */
+    --font-lg: 23.04px;       /* src: --font-lg */
+    --font-xl: 27.65px;       /* src: --font-xl */
+    --font-2xl: 33.18px;      /* src: --font-2xl */
+    --font-3xl: 39.81px;      /* src: --font-3xl */
+    --font-4xl: 47.78px;      /* src: --font-4xl */
+    --font-5xl: 57.33px;      /* src: --font-5xl */
+    --font-6xl: 68.8px;       /* src: --font-6xl */
+    --font-8xl: 82.56px;      /* src: --font-8xl */
+    --font-10xl: 99.07px;     /* src: --font-10xl */
+    --font-12xl: 118.88px;    /* src: --font-12xl */
+    --font-14xl: 142.66px;    /* src: --font-14xl */
+    --font-16xl: 171.19px;    /* src: --font-16xl */
+    --font-18xl: 200px;       /* src: --font-18xl */
+    --font-20xl: 200px;       /* src: --font-20xl */
+    --font-22xl: 200px;       /* src: --font-22xl */
+    --font-24xl: 200px;       /* src: --font-24xl */
+  }
 }
 
 /* ==========================================================================
@@ -321,13 +406,16 @@
    --vermilion-100 --abyss-100 --abyss-300 --abyss-700 --abyss-900
    --bone-100 --bone-300 --mint-100 --mint-300 --mint-700 --mint-900
    --cobalt-100 --cobalt-500 --cobalt-700 --cobalt-900
-   --transparent --accent-deep --tint-bar-deep --gradient-accent --z-sticky
-   --font-5xl --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
-   --font-22xl --font-24xl --t-h2-lg --lh-wide --tr-caps-neg
-   --s-1-5 --s-2-5 --s-9 --s-11 --s-14 --s-24 --s-40 --s-64
+   --transparent --accent-deep --gradient-accent --z-sticky
+   --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
+   --font-22xl --font-24xl --t-h2-lg --lh-wide 
+   --s-1-5 --s-2-5 --s-9 --s-11 --s-64
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
    --r-xl --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
+   --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
+   --d-reveal --ease-reveal --d-rotate --ease-overshoot --d-marquee --d-marquee-long --ease-linear
+   --z-raise --z-float --z-header --z-top --float-fill  (rendered on the site, no component in the system yet)
    ========================================================================== */
 
 /* ==========================================================================
@@ -585,23 +673,23 @@ html, body { background: var(--ground); color: var(--ink); }
 /* --------------------------------------------------------------------------
    2 · HEADINGS · PARAGRAPH · QUOTE
    -------------------------------------------------------------------------- */
-.h1 {                                                      /* src: .headings-main n=36 */
+.h1 {                                                      /* src: rendered hero H1 (home, 2026-10-20) — the instance the site shows; the component sheet's default (.headings-main n=36) is 4xl, 600, lh 1.05, -4px at desktop */
   margin: var(--s-0); padding: var(--s-0);
   background-color: transparent;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: var(--t-h1);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tr-tight);
-  line-height: var(--lh-tight);
+  line-height: var(--lh-label);
   text-transform: none;
   text-align: start;
   overflow-wrap: anywhere;                                 /* DERIVED: a 104px Space Mono word must break on a phone column; the source has no wrap rule */
 }
 .h1:hover { color: var(--accent); }                        /* src: .headings-main:hover n=2 — the title repaints on hover (a linked title) */
 .h1:focus { border: var(--bw-1) solid var(--border-accent); border-radius: var(--r-sm); } /* src: .headings-main:focus n=2 */
-@media (min-width: 700px)  { .h1 { font-size: var(--t-h1-md); line-height: var(--lh-heading); } .h1:focus { border-radius: var(--r-md); } }
-@media (min-width: 1024px) { .h1 { font-size: var(--t-h1-lg); line-height: var(--lh-display); letter-spacing: var(--tr-display); } }
+@media (min-width: 700px)  { .h1 { font-size: var(--t-h1-md); line-height: var(--lh-title); letter-spacing: var(--tr-caps-neg); } .h1:focus { border-radius: var(--r-md); } }
+@media (min-width: 1024px) { .h1 { font-size: var(--t-h1-lg); line-height: var(--lh-display); } }
 
 .h2 {                                                      /* src: cards *-title, modal column (n-weight 134): Space Mono 4xl 700 ink */
   margin: var(--s-0); padding: var(--s-0);
@@ -659,13 +747,13 @@ html, body { background: var(--ground); color: var(--ink); }
   font-size: var(--t-lead);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tr-normal);
-  line-height: var(--lh-lead);
+  line-height: var(--lh-ghost);                            /* src: rendered lede (home, 2026-10-20) 1.556; the sheet's default is --lh-lead (1.667) */
 }
 .lead.is-ink { color: var(--ink); }                        /* src: .paragraph-main second key n=6 — ink variant */
-@media (min-width: 700px)  { .lead { font-weight: var(--fw-regular); } }
-@media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); } }
+@media (min-width: 700px)  { .lead { font-weight: var(--fw-light); } }    /* src: rendered 300 at 768 and 1440px; the sheet's default is 400 */
+@media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-snug); } }
 
-.text {                                                    /* src: .contentimage-left-paragraph · .basic-white---full-main n=2 */
+.text {                                                    /* src: .contentimage-left-paragraph. The article body (.basic-white---full-main) is .text-article (§ 13) */
   width: 100%;
   margin: var(--s-2) var(--s-0);
   padding: var(--s-2) var(--s-0) var(--s-4);
@@ -725,7 +813,8 @@ html, body { background: var(--ground); color: var(--ink); }
   text-wrap: balance;
   /* DIVERGENCE: line-height 1 (15 uses) sits below --lh-display; not a scale step — not declared */
 }
-@media (min-width: 700px) { .pull-quote { font-size: var(--t-pull-md); } }
+@media (min-width: 700px) { .pull-quote { margin-bottom: var(--s-4); font-size: var(--t-pull-md); line-height: var(--lh-heading); letter-spacing: var(--tr-tight); } } /* src: article deck at 768px: 3xl, 1.125, -1px */
+@media (min-width: 1024px) { .pull-quote { letter-spacing: var(--tr-snug); } }  /* src: article deck at 1440px: -0.5px */
 .serif {                                                   /* src: .cardslist-right-cards-paragraph (Cormorant, 300) n=5 · .small-serif-main */
   color: var(--ink); font-family: var(--font-serif); font-weight: var(--fw-light);
   font-size: var(--t-h3-md); line-height: var(--lh-label);
@@ -1444,7 +1533,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .table .is-num { font-family: var(--font-display); text-align: end; }
 
 /* 11.9 · Avatar — a circle; initials in the accent on the raised wash */
-.avatar {                                                  /* DERIVED: no source component — built from the tokens */
+.avatar {                                                  /* src: .contentauthor-information-*-image — round (9999px = --r-full), z-30, 48 / 56 / 64px in the byline (2026-10-20). Initials and the sizes below stay derived */
   display: inline-flex; align-items: center; justify-content: center;
   flex: none;
   width: var(--s-10); height: var(--s-10);
@@ -1503,19 +1592,19 @@ html, body { background: var(--ground); color: var(--ink); }
 .pagination-link[aria-current="page"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); }
 .pagination-gap { display: inline-flex; align-items: center; min-height: var(--nav-size); padding: var(--s-1) var(--s-2); color: var(--ink-muted); }
 
-/* 11.13 · Breadcrumb — a Fira Code trail; the separator is the accent */
-.breadcrumb {                                              /* DERIVED: no source component — built from the tokens */
+/* 11.13 · Breadcrumb — the article trail; links and separator in the accent, the current page in ink */
+.breadcrumb {                                              /* src: the article page trail (Home / Article / title), 2026-10-20: 14px, 400, accent, sentence case, "/" in the accent */
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
-  margin: var(--s-0); padding: var(--s-0);
+  margin: var(--s-0); padding: var(--s-0);                 /* the site's trail sits in a --s-3 --s-4 wrapper; the padding is the host's */
   list-style: none;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--t-small);
-  letter-spacing: var(--tr-wide);
-  text-transform: uppercase;
+  color: var(--ink);
+  font-family: var(--font-display);                        /* DIVERGENCE: the site renders the trail in the platform's system-ui stack, outside the four families; Space Mono, the body default, is declared */
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
 }
-.breadcrumb a { color: var(--ink-muted); text-decoration: none; transition: var(--transition-all); }
-.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb a { color: var(--accent); text-decoration: none; transition: var(--transition-all); }
+.breadcrumb a:hover { color: var(--accent-2); }             /* DERIVED: the hover the source gives every accent link (press turns mint) */
 .breadcrumb [aria-current="page"] { color: var(--ink); }
 .breadcrumb-sep { color: var(--accent); }
 
@@ -1533,6 +1622,156 @@ html, body { background: var(--ground); color: var(--ink); }
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   13 · ARTICLE — the long-form page (second evidence, 2026-10-20)
+   Measured on /it/article/harness-designer-ai-designer at 375, 768 and
+   1440px. Every family below is evidenced; where the source writes a
+   line-height in px, the nearest step is declared and the px recorded.
+   ========================================================================== */
+
+/* 13.1 · Article title — the H1 of a long-form page */
+.article-title {                                           /* src: .cs-section-title-mono-main — Space Mono 700, 2xl → 4xl → 8xl, -1px */
+  margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-article-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-label);                            /* DIVERGENCE: 36 / 52 / 88px in the source (1.24 / 1.16 / 1.07) */
+  overflow-wrap: anywhere;                                 /* DERIVED: as .h1 */
+  /* Not transcribed: the source changes the line-height on :hover and :focus (40 / 56 / 88px), a layout shift (DESIGN.md § Accessibility, known issue 7) */
+}
+@media (min-width: 700px)  { .article-title { margin-bottom: var(--s-4); font-size: var(--t-article-title-md); line-height: var(--lh-heading); } }
+@media (min-width: 1024px) { .article-title { margin-bottom: var(--s-0); font-size: var(--t-article-title-lg); line-height: var(--lh-tight); } }
+
+/* 13.2 · Article heading — the section title inside the body */
+.article-heading {                                         /* src: .article-inner-title-mono-main — Space Mono 700, the .h3 triplet, -1px, 32 / 16 margin */
+  margin: var(--s-8) var(--s-0) var(--s-4); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-btn);                              /* src: 1.4 at 375px */
+}
+@media (min-width: 700px)  { .article-heading { font-size: var(--t-h3-md); line-height: var(--lh-label); } }    /* src: 1.25 at 768px */
+@media (min-width: 1024px) { .article-heading { font-size: var(--t-h3-lg); line-height: var(--lh-compact); } } /* src: 1.286 at 1440px */
+
+/* 13.3 · Article text — the long-form body, its links, emphasis and code */
+.text-article {                                            /* src: .basic-white---full-main — Open Sans 300 ink, md → md → lg */
+  margin: var(--s-2) var(--s-0);
+  padding: var(--s-2) var(--s-0) var(--s-4);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-article);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-btn);                              /* DIVERGENCE: 24px at 375 (1.43), 32px at 1440 (1.39) */
+  text-wrap: pretty;
+}
+@media (min-width: 700px)  { .text-article { margin: var(--s-0); padding: var(--s-4) var(--s-0) var(--s-6); line-height: var(--lh-normal); } } /* src: 27px on 18px */
+@media (min-width: 1024px) { .text-article { padding: var(--s-6) var(--s-0) var(--s-10); font-size: var(--t-article-lg); line-height: var(--lh-btn); } }
+.text-article strong, .text-article b { font-weight: var(--fw-regular); }  /* src: strong renders 400 on the 300 body (bolder), not 600 */
+.text-article code { font-family: var(--font-mono); }                      /* APPLIED FIX: the source sets code in ui-monospace, not Fira Code (DESIGN.md § Accessibility, known issue 6) */
+.link, .text-article a {                                   /* src: .basic-white---full-main a — ink text, accent underline */
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  transition: var(--transition-all);
+}
+.link:hover, .text-article a:hover { text-decoration-color: var(--ink); }  /* src: a:hover text-decoration-color: rgb(var(--color-2-rgb)/1) */
+
+/* 13.4 · Byline — the author bar */
+.byline {                                                  /* src: .contentauthor-information-*-wrapper — the deep bar under a 12px blur */
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-5) var(--s-4) var(--s-10);
+  background-color: rgb(var(--ground-rgb) / var(--tint-bar-deep));
+  backdrop-filter: blur(var(--blur-bar));
+  transition: padding var(--d-quick) var(--ease-standard);  /* src: transition-property: padding */
+}
+@media (min-width: 700px)  { .byline { gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-10); } }
+@media (min-width: 1024px) { .byline { gap: var(--s-5); padding: var(--s-8) var(--s-40) var(--s-14); } }
+.byline .avatar { position: relative; z-index: var(--z-media); width: var(--s-12); height: var(--s-12); }  /* src: 48px, z-30 */
+@media (min-width: 700px)  { .byline .avatar { width: var(--s-14); height: var(--s-14); } }  /* src: 56px */
+@media (min-width: 1024px) { .byline .avatar { width: var(--s-16); height: var(--s-16); } }  /* src: 64px */
+.byline-text { display: flex; flex-direction: column; gap: var(--s-1); min-width: var(--s-0); }  /* src: *-text_container gap 4px */
+.byline-label, .byline-date {                              /* src: *-after_title — Fira Code, xs → sm, bone-700, -0.5px */
+  margin: var(--s-0);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-btn-sm);                           /* DIVERGENCE: 1.833 at 375px; 2 at 768 and 1440px */
+}
+@media (min-width: 700px) { .byline-label, .byline-date { font-size: var(--t-caption); } }
+.byline-name {                                             /* src: author headings-main — Space Mono 700, lg → lg → xl */
+  margin: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-byline);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+}
+@media (min-width: 700px)  { .byline-name { letter-spacing: var(--tr-wide); } }                                  /* src: +1px */
+@media (min-width: 1024px) { .byline-name { font-size: var(--t-byline-lg); line-height: var(--lh-label); } }
+
+/* 13.5 · Table of contents — sticky beside the body from 700px */
+.toc {                                                     /* src: .contentlong-form-toc_container — zero width below 700px */
+  display: none;
+}
+@media (min-width: 700px) {
+  .toc {
+    display: flex; flex-direction: column; row-gap: var(--s-3);
+    position: sticky; top: var(--s-32);                    /* DIVERGENCE: 144px at 768px, off the spacing scale */
+    padding: var(--s-4) var(--s-28) var(--s-4) var(--s-4);
+    background-color: var(--ground-bar);
+    backdrop-filter: blur(var(--blur-bar));
+    z-index: var(--z-bar);
+  }
+}
+@media (min-width: 1024px) {
+  .toc {
+    top: var(--s-56);
+    margin-inline: var(--s-24);
+    padding: var(--s-4) var(--s-8) var(--s-4) var(--s-4);
+    border: var(--bw-1) solid rgb(var(--ink-rgb) / var(--tint-bar));
+    z-index: var(--z-overlay);
+  }
+}
+.toc-title {                                               /* src: .contentlong-form-toc_title — Space Mono sm uppercase accent */
+  margin: var(--s-0); padding: var(--s-0) var(--s-0) var(--s-2);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) { .toc-title { font-weight: var(--fw-bold); } }
+.toc-link {                                                /* src: .contentlong-form-toc_item — Fira Code 600 ink at 0.7 */
+  display: block;
+  padding: var(--s-2) var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-normal);                           /* DIVERGENCE: 1.875 in the source */
+  opacity: var(--tint-idle);
+  text-decoration: none;
+  transition: var(--transition-all);
+}
+.toc-link:hover { color: var(--accent); opacity: 1; }      /* src: :hover color --color-0 */
+.toc-link:active { color: var(--accent-2); }               /* src: :active color --color-3 */
+.toc-link[aria-current="true"] {                           /* src: [aria-current="true"] — the entry in view */
+  color: var(--accent-2);
+  font-size: var(--t-small);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-btn);                              /* DIVERGENCE: 1.375 in the source */
+  opacity: 1;
 }
 
 /* ---- state simulation for the Anatomy stage: every :hover / :focus / :active rule of components.css, re-emitted on .sim-hover / .sim-focus / .sim-active (generated) ---- */
@@ -1777,7 +2016,7 @@ html, body { background: var(--ground); color: var(--ink); }
 <div class="doc-app">
 <aside class="doc-sidebar" id="sidebar" aria-label="Design system navigation">
 <div class="doc-brand"><svg class="doc-brand-mark" aria-hidden="true" focusable="false"><use href="#cf-mark"/></svg><div class="doc-brand-text"><span class="doc-brand-name">CarloFrinolli</span><span class="doc-brand-meta">v1.0.0 · design system</span></div></div>
-<div class="doc-nav-group"><div class="doc-nav-label">Start</div><a class="doc-nav-item" href="#overview" data-target="overview"><span class="num">·</span>Overview</a></div><div class="doc-nav-group"><div class="doc-nav-label">Foundations</div><a class="doc-nav-item" href="#color" data-target="color"><span class="num">01</span>Colors</a><a class="doc-nav-item" href="#type" data-target="type"><span class="num">02</span>Typography</a><a class="doc-nav-item" href="#spacing" data-target="spacing"><span class="num">03</span>Spacing</a><a class="doc-nav-item" href="#radius" data-target="radius"><span class="num">04</span>Radius</a><a class="doc-nav-item" href="#shadow" data-target="shadow"><span class="num">05</span>Shadow</a><a class="doc-nav-item" href="#motion" data-target="motion"><span class="num">06</span>Motion</a><a class="doc-nav-item" href="#layout" data-target="layout"><span class="num">07</span>Layout</a></div><div class="doc-nav-group"><div class="doc-nav-label">Components</div><a class="doc-nav-item" href="#button" data-target="button"><span class="num">08</span>Button</a><a class="doc-nav-item" href="#headings" data-target="headings"><span class="num">09</span>Headings</a><a class="doc-nav-item" href="#paragraph" data-target="paragraph"><span class="num">10</span>Paragraph and quote</a><a class="doc-nav-item" href="#card" data-target="card"><span class="num">11</span>Card</a><a class="doc-nav-item" href="#forms" data-target="forms"><span class="num">12</span>Form controls</a><a class="doc-nav-item" href="#form-banner" data-target="form-banner"><span class="num">13</span>Form banner</a><a class="doc-nav-item" href="#header" data-target="header"><span class="num">14</span>Header</a><a class="doc-nav-item" href="#footer" data-target="footer"><span class="num">15</span>Footer</a><a class="doc-nav-item" href="#notice" data-target="notice"><span class="num">16</span>Notice bar</a><a class="doc-nav-item" href="#dataviz" data-target="dataviz"><span class="num">17</span>Data viz</a><a class="doc-nav-item" href="#section" data-target="section"><span class="num">18</span>Section shell</a></div><div class="doc-nav-group"><div class="doc-nav-label">Derived</div><a class="doc-nav-item" href="#badge" data-target="badge"><span class="num">19</span>Badge</a><a class="doc-nav-item" href="#chip" data-target="chip"><span class="num">20</span>Chip</a><a class="doc-nav-item" href="#alert" data-target="alert"><span class="num">21</span>Alert</a><a class="doc-nav-item" href="#toast" data-target="toast"><span class="num">22</span>Toast</a><a class="doc-nav-item" href="#modal" data-target="modal"><span class="num">23</span>Modal</a><a class="doc-nav-item" href="#tooltip" data-target="tooltip"><span class="num">24</span>Tooltip</a><a class="doc-nav-item" href="#tabs" data-target="tabs"><span class="num">25</span>Tabs</a><a class="doc-nav-item" href="#table" data-target="table"><span class="num">26</span>Table</a><a class="doc-nav-item" href="#avatar" data-target="avatar"><span class="num">27</span>Avatar</a><a class="doc-nav-item" href="#skeleton" data-target="skeleton"><span class="num">28</span>Skeleton</a><a class="doc-nav-item" href="#divider" data-target="divider"><span class="num">29</span>Divider</a><a class="doc-nav-item" href="#pagination" data-target="pagination"><span class="num">30</span>Pagination</a><a class="doc-nav-item" href="#breadcrumb" data-target="breadcrumb"><span class="num">31</span>Breadcrumb</a></div><div class="doc-nav-group"><div class="doc-nav-label">Meta</div><a class="doc-nav-item" href="#accessibility" data-target="accessibility"><span class="num">·</span>Accessibility</a><a class="doc-nav-item" href="#changelog" data-target="changelog"><span class="num">·</span>Changelog</a></div>
+<div class="doc-nav-group"><div class="doc-nav-label">Start</div><a class="doc-nav-item" href="#overview" data-target="overview"><span class="num">·</span>Overview</a></div><div class="doc-nav-group"><div class="doc-nav-label">Foundations</div><a class="doc-nav-item" href="#color" data-target="color"><span class="num">01</span>Colors</a><a class="doc-nav-item" href="#type" data-target="type"><span class="num">02</span>Typography</a><a class="doc-nav-item" href="#spacing" data-target="spacing"><span class="num">03</span>Spacing</a><a class="doc-nav-item" href="#radius" data-target="radius"><span class="num">04</span>Radius</a><a class="doc-nav-item" href="#shadow" data-target="shadow"><span class="num">05</span>Shadow</a><a class="doc-nav-item" href="#motion" data-target="motion"><span class="num">06</span>Motion</a><a class="doc-nav-item" href="#layout" data-target="layout"><span class="num">07</span>Layout</a></div><div class="doc-nav-group"><div class="doc-nav-label">Components</div><a class="doc-nav-item" href="#button" data-target="button"><span class="num">08</span>Button</a><a class="doc-nav-item" href="#headings" data-target="headings"><span class="num">09</span>Headings</a><a class="doc-nav-item" href="#paragraph" data-target="paragraph"><span class="num">10</span>Paragraph and quote</a><a class="doc-nav-item" href="#card" data-target="card"><span class="num">11</span>Card</a><a class="doc-nav-item" href="#forms" data-target="forms"><span class="num">12</span>Form controls</a><a class="doc-nav-item" href="#form-banner" data-target="form-banner"><span class="num">13</span>Form banner</a><a class="doc-nav-item" href="#header" data-target="header"><span class="num">14</span>Header</a><a class="doc-nav-item" href="#footer" data-target="footer"><span class="num">15</span>Footer</a><a class="doc-nav-item" href="#notice" data-target="notice"><span class="num">16</span>Notice bar</a><a class="doc-nav-item" href="#dataviz" data-target="dataviz"><span class="num">17</span>Data viz</a><a class="doc-nav-item" href="#section" data-target="section"><span class="num">18</span>Section shell</a><a class="doc-nav-item" href="#article" data-target="article"><span class="num">19</span>Article</a></div><div class="doc-nav-group"><div class="doc-nav-label">Derived</div><a class="doc-nav-item" href="#badge" data-target="badge"><span class="num">20</span>Badge</a><a class="doc-nav-item" href="#chip" data-target="chip"><span class="num">21</span>Chip</a><a class="doc-nav-item" href="#alert" data-target="alert"><span class="num">22</span>Alert</a><a class="doc-nav-item" href="#toast" data-target="toast"><span class="num">23</span>Toast</a><a class="doc-nav-item" href="#modal" data-target="modal"><span class="num">24</span>Modal</a><a class="doc-nav-item" href="#tooltip" data-target="tooltip"><span class="num">25</span>Tooltip</a><a class="doc-nav-item" href="#tabs" data-target="tabs"><span class="num">26</span>Tabs</a><a class="doc-nav-item" href="#table" data-target="table"><span class="num">27</span>Table</a><a class="doc-nav-item" href="#avatar" data-target="avatar"><span class="num">28</span>Avatar</a><a class="doc-nav-item" href="#skeleton" data-target="skeleton"><span class="num">29</span>Skeleton</a><a class="doc-nav-item" href="#divider" data-target="divider"><span class="num">30</span>Divider</a><a class="doc-nav-item" href="#pagination" data-target="pagination"><span class="num">31</span>Pagination</a><a class="doc-nav-item" href="#breadcrumb" data-target="breadcrumb"><span class="num">32</span>Breadcrumb</a></div><div class="doc-nav-group"><div class="doc-nav-label">Meta</div><a class="doc-nav-item" href="#accessibility" data-target="accessibility"><span class="num">·</span>Accessibility</a><a class="doc-nav-item" href="#changelog" data-target="changelog"><span class="num">·</span>Changelog</a></div>
 <div class="doc-sidebar-foot">Build 2026.10 · Carlo Frinolli</div>
 </aside>
 <div class="doc-scrim" id="scrim" aria-hidden="true"></div>
@@ -1788,7 +2027,7 @@ html, body { background: var(--ground); color: var(--ink); }
 <div class="doc-meta"><div class="mk"><span class="k">Version</span><span class="v">1.0.0</span></div><div class="mk"><span class="k">Theme</span><span class="v">Dark</span></div><div class="mk"><span class="k">Typeface</span><span class="v">Space Mono</span></div><div class="mk"><span class="k">Primary</span><span class="v">#FF4500 — Vermilion</span></div><div class="mk"><span class="k">Updated</span><span class="v">Oct 19, 2026</span></div></div></div>
 <div class="doc-prose"><p>Carlo Frinolli is a design leader who builds: Head of Design at Loquis, founder and CDO of Ekitai, host of WUDRome since 2014 and a Mozilla Rep from 2011 to 2017. Before that, Head of Design at Caffeina and founder of NOIS3, the studio behind work for Airbnb, WFP and Accredia. His site says it in four words, <em>design leader who builds</em>; this system is that site, read back as a contract.</p>
 <p>CarloFrinolli is a specification and a contract. The CSS of the site is the evidence; <code>tokens.css</code> is the token layer read off it; <code>components.css</code> is the component layer. Two provenances run through every file: <strong>evidenced</strong>, measured from a rule of the site and traced with a <code>src:</code> comment, and <strong>derived</strong>, built from the tokens where the site shows nothing, marked <code>DERIVED</code> in the CSS and in the registry. A derived component introduces no value.</p>
-<p>19 evidenced families. 13 derived families. 165 classes. 201 Figma Variables. Five checks in the gate. Five defects of the source addressed, with the source value kept on record at every rule.</p></div>
+<p>22 evidenced families. 11 derived families. 177 classes. 224 Figma Variables. Five checks in the gate. Seven defects of the source addressed, with the source value kept on record at every rule. Read off two pages of the site: the home (2026-10-19) and an article (2026-10-20).</p></div>
 <div class="doc-sub"><h3>The mark</h3><span class="num">§ 00.1</span></div>
 <div class="doc-prose"><p>The symbol of carlofrinolli.it: an F drawn as a path of nodes, one loose node at its foot. One vector, two inks: vermilion on the ground, bone beside the name. The shell renders it in the rail; <code>assets/favicon.svg</code> carries the vermilion one on the ground.</p></div>
 <div class="doc-marks"><div class="doc-mark-tile is-accent"><svg aria-hidden="true" focusable="false"><use href="#cf-mark"/></svg><span class="spec-meta">--accent · favicon, the ground</span></div><div class="doc-mark-tile is-ink"><svg aria-hidden="true" focusable="false"><use href="#cf-mark"/></svg><span class="spec-meta">--ink · beside the name</span></div></div>
@@ -1827,44 +2066,44 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="doc-sub"><h3>Roles · ground and ink</h3><span class="num">§ 01.6</span></div><p class="doc-sub-desc">What a surface is and what sits on it. Four tokens carry nearly every pixel of the site.</p><div class="doc-grid"><div class="swatch"><div class="swatch-fill" style="background:var(--ground)"></div><div class="swatch-meta"><span class="name">ground</span>The page and every section</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ink)"></div><div class="swatch-meta"><span class="name">ink</span>Text, hairlines</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ink-muted)"></div><div class="swatch-meta"><span class="name">ink-muted</span>Secondary text, captions</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ink-faint)"></div><div class="swatch-meta"><span class="name">ink-faint</span>Hairlines, the divider</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ink-on-accent)"></div><div class="swatch-meta"><span class="name">ink-on-accent</span>Text on an accent fill</div></div></div>
 <div class="doc-sub"><h3>Roles · accent and press</h3><span class="num">§ 01.7</span></div><p class="doc-sub-desc">The two chromatic roles. The accent speaks; the press answers.</p><div class="doc-grid"><div class="swatch"><div class="swatch-fill" style="background:var(--accent)"></div><div class="swatch-meta"><span class="name">accent</span>Eyebrows, labels, the lede, every button edge</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--accent-deep)"></div><div class="swatch-meta"><span class="name">accent-deep</span>The deep hover, three rules</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--accent-2)"></div><div class="swatch-meta"><span class="name">accent-2</span>The press colour; success</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--border)"></div><div class="swatch-meta"><span class="name">border</span>1px edges, 4px on the stacked card</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--border-accent)"></div><div class="swatch-meta"><span class="name">border-accent</span>The button edge</div></div></div>
 <div class="doc-sub"><h3>Roles · feedback</h3><span class="num">§ 01.8</span></div><p class="doc-sub-desc">Success is the press colour; danger is the accent, the site has no second red; info is derived from the unused cobalt. The width of the edge, not a new hue, carries the error state.</p><div class="doc-grid"><div class="swatch"><div class="swatch-fill" style="background:var(--success)"></div><div class="swatch-meta"><span class="name">success</span>Success message fill</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--danger)"></div><div class="swatch-meta"><span class="name">danger</span>Error text and edge (the accent)</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--info)"></div><div class="swatch-meta"><span class="name">info</span>The info alert (derived)</div></div></div>
-<div class="doc-sub"><h3>Tints · alpha</h3><span class="num">§ 01.9</span></div><p class="doc-sub-desc">A colour with an alpha is a token colour times a tint: rgb(var(--hue-rgb) / var(--tint-*)). Seven alphas in the sheet, three materials built from them.</p><div class="doc-grid"><div class="swatch"><div class="swatch-fill" style="background:var(--surface-wash)"></div><div class="swatch-meta"><span class="name">surface-wash</span>--ink at --tint-faint (0.05): the image well, the alert</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--surface-raised)"></div><div class="swatch-meta"><span class="name">surface-raised</span>--ink at --tint-fill (0.1): pressed stack, avatar, track</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ground-bar)"></div><div class="swatch-meta"><span class="name">ground-bar</span>--ground at --tint-bar (0.8): the header</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--scrim)"></div><div class="swatch-meta"><span class="name">scrim</span>--ground at --tint-bar: behind a modal (derived)</div></div></div><div class="table-scroll" style="margin-top:var(--s-4)"><table class="table"><thead><tr><th>Tint</th><th class="is-num">Alpha</th><th>Where the sheet applies it</th></tr></thead><tbody><tr><td>--tint-faint</td><td class="is-num">0.05</td><td>The image well wash, the stacked card on hover</td></tr><tr><td>--tint-fill</td><td class="is-num">0.1</td><td>The stacked card when pressed</td></tr><tr><td>--tint-text-dim</td><td class="is-num">0.4</td><td>One dim text; every disabled control (derived)</td></tr><tr><td>--tint-text-soft</td><td class="is-num">0.6</td><td>Soft text, 17 rules</td></tr><tr><td>--tint-bar</td><td class="is-num">0.8</td><td>The header and the table of contents</td></tr><tr><td>--tint-bar-deep</td><td class="is-num">0.85</td><td>Four bar rules</td></tr><tr><td>--tint-bar-solid</td><td class="is-num">0.9</td><td>The mobile header</td></tr></tbody></table></div>
+<div class="doc-sub"><h3>Tints · alpha</h3><span class="num">§ 01.9</span></div><p class="doc-sub-desc">A colour with an alpha is a token colour times a tint: rgb(var(--hue-rgb) / var(--tint-*)). Seven alphas in the sheet, three materials built from them.</p><div class="doc-grid"><div class="swatch"><div class="swatch-fill" style="background:var(--surface-wash)"></div><div class="swatch-meta"><span class="name">surface-wash</span>--ink at --tint-faint (0.05): the image well, the alert</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--surface-raised)"></div><div class="swatch-meta"><span class="name">surface-raised</span>--ink at --tint-fill (0.1): pressed stack, avatar, track</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--ground-bar)"></div><div class="swatch-meta"><span class="name">ground-bar</span>--ground at --tint-bar (0.8): the header</div></div><div class="swatch"><div class="swatch-fill" style="background:var(--scrim)"></div><div class="swatch-meta"><span class="name">scrim</span>--ground at --tint-bar: behind a modal (derived)</div></div></div><div class="table-scroll" style="margin-top:var(--s-4)"><table class="table"><thead><tr><th>Tint</th><th class="is-num">Alpha</th><th>Where the sheet applies it</th></tr></thead><tbody><tr><td>--tint-faint</td><td class="is-num">0.05</td><td>The image well wash, the stacked card on hover</td></tr><tr><td>--tint-fill</td><td class="is-num">0.1</td><td>The stacked card when pressed</td></tr><tr><td>--tint-text-dim</td><td class="is-num">0.4</td><td>One dim text; every disabled control (derived)</td></tr><tr><td>--tint-text-soft</td><td class="is-num">0.6</td><td>Soft text, 17 rules</td></tr><tr><td>--tint-bar</td><td class="is-num">0.8</td><td>The header and the table of contents</td></tr><tr><td>--tint-bar-deep</td><td class="is-num">0.85</td><td>The byline bar</td></tr><tr><td>--tint-idle</td><td class="is-num">0.7</td><td>TOC entries not in view</td></tr><tr><td>--tint-veil</td><td class="is-num">0.2</td><td>The back-to-top fill, black (rendered)</td></tr><tr><td>--tint-bar-solid</td><td class="is-num">0.9</td><td>The mobile header</td></tr></tbody></table></div>
 <div class="doc-sub"><h3>Usage matrix</h3><span class="num">§ 01.10</span></div><p class="doc-sub-desc">One row per role: the value, the name the site gives it (the root declares five ramps as --color-0 to --color-4; the hue names are this document's), sanctioned use, and the misuse to refuse.</p><div class="table-scroll"><table class="table"><thead><tr><th>Token</th><th>Value</th><th>Source</th><th>Use</th><th>Don't</th></tr></thead><tbody><tr><td><code class="doc-code-inline">--ground</code></td><td>abyss-500</td><td><code class="doc-code-inline">--color-1</code></td><td>The page, every section, text on an accent fill</td><td>A card surface: cards are transparent on the ground</td></tr><tr><td><code class="doc-code-inline">--ink</code></td><td>bone-500</td><td><code class="doc-code-inline">--color-2</code></td><td>Body text, headings, 1px edges</td><td>Pure white (#FFF) in its place</td></tr><tr><td><code class="doc-code-inline">--ink-muted</code></td><td>bone-700</td><td><code class="doc-code-inline">--color-2-700</code></td><td>Captions, secondary text, metadata</td><td>Running text</td></tr><tr><td><code class="doc-code-inline">--accent</code></td><td>vermilion-500</td><td><code class="doc-code-inline">--color-0</code></td><td>Eyebrows, labels, the lede, button edges, the one filled button</td><td>Body text; a second fill on the same screen</td></tr><tr><td><code class="doc-code-inline">--accent-2</code></td><td>mint-500</td><td><code class="doc-code-inline">--color-3</code></td><td>Press and focus states, the success message</td><td>A resting state; decoration</td></tr><tr><td><code class="doc-code-inline">--danger</code></td><td>vermilion-500</td><td><code class="doc-code-inline">--color-0</code></td><td>Error text and the 2px error edge</td><td>Expecting a red: the site has none</td></tr><tr><td><code class="doc-code-inline">--info</code></td><td>cobalt-300</td><td><code class="doc-code-inline">--color-4-300</code></td><td>The info alert, derived</td><td>Anything the site shows: it never uses cobalt</td></tr></tbody></table></div>
 </section><section class="doc-section" id="type" data-title="Four voices, one each.">
-<div class="doc-head"><p class="eyebrow-mono">§ 02 · Foundations</p><h2 class="doc-title">Four voices, <span class="accent">one each.</span></h2><p class="doc-lede">Space Mono speaks; Open Sans reads; Cormorant quotes; Fira Code annotates. A role does not borrow another's face. The ramp is the site's: base 14px, ratio about 1.2, every step a declared custom property. Families first, then the roles by register, then the scales they draw from, then the rules that hold them together.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 02 · Foundations</p><h2 class="doc-title">Four voices, <span class="accent">one each.</span></h2><p class="doc-lede">Space Mono speaks; Open Sans reads; Cormorant quotes; Fira Code annotates. A role does not borrow another's face. The ramp is the site's: ratio about 1.2, every step a declared custom property, redeclared at each breakpoint on a base of 14, 15 and 16px. Families first, then the roles by register, then the scales they draw from, then the rules that hold them together.</p></div>
 <div class="doc-sub"><h3>Families</h3><span class="num">§ 02.1</span></div><p class="doc-sub-desc">Four typefaces from Google Fonts, each with one job and the weights the site loads for it. The rule counts are the sheet's.</p><div class="type-fams"><div class="type-fam"><div class="type-fam-head"><span class="type-fam-name">Space Mono</span><span class="spec-meta">--font-display · 722 rules · 400 · 700</span></div><p class="type-fam-sample" style="font-family:var(--font-display);font-weight:var(--fw-bold)">The quick brown fox jumps over the lazy dog</p><p class="type-fam-sample" style="font-family:var(--font-display);font-weight:var(--fw-bold);font-size:var(--t-lead)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ·&amp;@#%</p><p class="doc-sub-desc" style="margin:0">Speaks. Display, headings, buttons, labels, kicker, eyebrow. 400 and 700; upper case on buttons and the kicker.</p></div><div class="type-fam"><div class="type-fam-head"><span class="type-fam-name">Open Sans</span><span class="spec-meta">--font-body · 562 rules · 300 · 400 · 500 · 600</span></div><p class="type-fam-sample" style="font-family:var(--font-body);font-weight:var(--fw-light)">The quick brown fox jumps over the lazy dog</p><p class="type-fam-sample" style="font-family:var(--font-body);font-weight:var(--fw-light);font-size:var(--t-lead)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ·&amp;@#%</p><p class="doc-sub-desc" style="margin:0">Reads. Body, lede, small text, captions, inputs and help. 300 is the running weight.</p></div><div class="type-fam"><div class="type-fam-head"><span class="type-fam-name">Cormorant Garamond</span><span class="spec-meta">--font-serif · 36 rules · 300 · 400 · 500</span></div><p class="type-fam-sample" style="font-family:var(--font-serif);font-weight:var(--fw-regular)">The quick brown fox jumps over the lazy dog</p><p class="type-fam-sample" style="font-family:var(--font-serif);font-weight:var(--fw-regular);font-size:var(--t-lead)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ·&amp;@#%</p><p class="doc-sub-desc" style="margin:0">Quotes. The quote, the pull quote, the serif paragraph. Never a heading, never a label.</p></div><div class="type-fam"><div class="type-fam-head"><span class="type-fam-name">Fira Code</span><span class="spec-meta">--font-mono · 24 rules · 400</span></div><p class="type-fam-sample" style="font-family:var(--font-mono)">The quick brown fox jumps over the lazy dog</p><p class="type-fam-sample" style="font-family:var(--font-mono);font-size:var(--t-lead)">ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz 0123456789 ·&amp;@#%</p><p class="doc-sub-desc" style="margin:0">Annotates. The mono eyebrow, the mono caption, the table of contents. Upper case, tracked.</p></div></div>
-<div class="doc-sub"><h3>Display roles</h3><span class="num">§ 02.2</span></div><p class="doc-sub-desc">Headings, quotes and the two accent lines around a title. Each row names its class and the tokens it reads: face, size, weight, leading, tracking. Arrows are the breakpoints, 700px and 1024px.</p><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H1 · <code class="doc-code-inline">.h1</code></span><span class="type-row-tokens">--font-display · --t-h1 → -md → -lg · --fw-semibold · --lh-tight → heading → display · --tr-tight → display</span></div><p class="h1 spec-sample" style="margin:0">Alchemy</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H2 · <code class="doc-code-inline">.h2</code></span><span class="type-row-tokens">--font-display · --t-h2 · --fw-bold · --lh-normal · --tr-tight</span></div><p class="h2 spec-sample" style="margin:0">Potion</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H3 · <code class="doc-code-inline">.h3</code></span><span class="type-row-tokens">--font-display · --t-h3 → -md → -lg · --fw-bold · --lh-normal · --tr-normal</span></div><p class="h3 spec-sample" style="margin:0">Witchcraft, in three sizes</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Quote · <code class="doc-code-inline">.quote</code></span><span class="type-row-tokens">--font-serif · --t-quote → -md → -lg · --fw-regular · --lh-snug → tight → display · --tr-normal → snug</span></div><p class="quote spec-sample" style="margin:0">Magic is a method.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Pull quote · <code class="doc-code-inline">.pull-quote</code></span><span class="type-row-tokens">--font-serif · --t-pull → -md · --fw-medium · divergence: 1 · --tr-snug</span></div><p class="pull-quote spec-sample" style="margin:0">A pull quote in the case-study size.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Kicker · <code class="doc-code-inline">.kicker</code></span><span class="type-row-tokens">--font-display · --t-h3-md · --fw-bold · --lh-normal · --tr-normal · uppercase · --accent</span></div><p class="kicker spec-sample" style="margin:0">After the title</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Eyebrow · <code class="doc-code-inline">.eyebrow</code></span><span class="type-row-tokens">--font-display · --t-eyebrow → -lg · --fw-regular · --lh-normal · --tr-normal · --accent</span></div><p class="eyebrow spec-sample" style="margin:0">Before the title</p></div>
-<div class="doc-sub"><h3>Text roles</h3><span class="num">§ 02.3</span></div><p class="doc-sub-desc">Running copy, the lines around it, and the two UI registers, labels and buttons. One size each unless noted.</p><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Lede · <code class="doc-code-inline">.lead</code></span><span class="type-row-tokens">--font-body · --t-lead → -lg · --fw-medium → regular · --lh-lead → normal · --tr-normal · --accent · .is-ink</span></div><p class="lead spec-sample" style="margin:0">The first paragraph is a claim, set apart by colour.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Body · <code class="doc-code-inline">.text</code></span><span class="type-row-tokens">--font-body · --t-body · --fw-light · --lh-normal · --tr-normal</span></div><p class="text spec-sample" style="margin:0">Running text in Open Sans 300, on the ground, with the line-height of the body.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Small · <code class="doc-code-inline">.text-small</code></span><span class="type-row-tokens">--font-body · --t-small · --fw-regular · --lh-loose · --tr-snug</span></div><p class="text-small spec-sample" style="margin:0">Card paragraph, metadata, footer.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Caption · <code class="doc-code-inline">.caption</code></span><span class="type-row-tokens">--font-body · --t-caption · --fw-regular · --lh-loose · --tr-snug · --caption-ink</span></div><p class="caption spec-sample" style="margin:0">A caption under an image.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Eyebrow mono · <code class="doc-code-inline">.eyebrow-mono</code></span><span class="type-row-tokens">--font-mono · --t-caption · --fw-regular · --lh-normal · --tr-wide · uppercase · --accent</span></div><p class="eyebrow-mono spec-sample" style="margin:0">Case study 04</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Caption mono · <code class="doc-code-inline">.caption-mono</code></span><span class="type-row-tokens">--font-mono · --t-micro → caption · --fw-regular · divergence: 1.833 · --tr-snug · --ink-muted</span></div><p class="caption-mono spec-sample" style="margin:0">fig. 04 · the gate, 2026</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Label · <code class="doc-code-inline">.label</code></span><span class="type-row-tokens">--font-display · --t-label · .label-sm --t-label-sm · --fw-semibold · --lh-label · --tr-wide · --accent</span></div><p class="label spec-sample" style="margin:0">Email address</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Button · <code class="doc-code-inline">.btn</code></span><span class="type-row-tokens">--font-display · --t-btn · .btn-sm --t-btn-sm · --fw-bold · --lh-btn · -sm --lh-btn-sm · --tr-snug · uppercase</span></div><p class="spec-sample" style="margin:0;font-family:var(--font-display);font-size:var(--t-btn);font-weight:var(--fw-bold);letter-spacing:var(--tr-snug);line-height:var(--lh-btn);text-transform:uppercase">See the work</p></div>
-<div class="doc-sub"><h3>Size ramp</h3><span class="num">§ 02.4</span></div><p class="doc-sub-desc">The steps the sheet reads, with their rule counts and the roles that resolve to them.</p><div class="table-scroll"><table class="table"><thead><tr><th>Token</th><th class="is-num">Size</th><th class="is-num">Rules</th><th>Roles that reach it</th></tr></thead><tbody>
-<tr><td><code class="doc-code-inline">--font-xs</code></td><td class="is-num">10px</td><td class="is-num">7</td><td>--t-micro: the mono caption</td></tr>
-<tr><td><code class="doc-code-inline">--font-sm</code></td><td class="is-num">11.67px</td><td class="is-num">330</td><td>--t-small, --t-caption, --t-btn-sm</td></tr>
-<tr><td><code class="doc-code-inline">--font-base</code></td><td class="is-num">14px</td><td class="is-num">145</td><td>--t-body: body, inputs. The base of the ramp</td></tr>
-<tr><td><code class="doc-code-inline">--font-md</code></td><td class="is-num">16.8px</td><td class="is-num">112</td><td>--t-lead, --t-btn-ghost</td></tr>
-<tr><td><code class="doc-code-inline">--font-lg</code></td><td class="is-num">20.16px</td><td class="is-num">127</td><td>--t-h3, --t-eyebrow, --t-btn, --t-label-sm</td></tr>
-<tr><td><code class="doc-code-inline">--font-xl</code></td><td class="is-num">24.19px</td><td class="is-num">190</td><td>--t-h3-md, --t-lead-lg, --t-pull, --t-label. The most used step</td></tr>
-<tr><td><code class="doc-code-inline">--font-2xl</code></td><td class="is-num">29.03px</td><td class="is-num">127</td><td>--t-h3-lg, --t-eyebrow-lg</td></tr>
-<tr><td><code class="doc-code-inline">--font-3xl</code></td><td class="is-num">34.84px</td><td class="is-num">72</td><td>--t-pull-md</td></tr>
-<tr><td><code class="doc-code-inline">--font-4xl</code></td><td class="is-num">41.8px</td><td class="is-num">50</td><td>--t-h1, --t-h2, --t-quote</td></tr>
-<tr><td><code class="doc-code-inline">--font-5xl</code></td><td class="is-num">50.16px</td><td class="is-num">16</td><td>no role: the site uses it in rules this system does not transcribe</td></tr>
-<tr><td><code class="doc-code-inline">--font-6xl</code></td><td class="is-num">60.2px</td><td class="is-num">15</td><td>no role</td></tr>
-<tr><td><code class="doc-code-inline">--font-8xl</code></td><td class="is-num">72.24px</td><td class="is-num">29</td><td>--t-h1-md</td></tr>
-<tr><td><code class="doc-code-inline">--font-10xl</code></td><td class="is-num">86.68px</td><td class="is-num">22</td><td>--t-quote-md</td></tr>
-<tr><td><code class="doc-code-inline">--font-12xl</code></td><td class="is-num">104.02px</td><td class="is-num">22</td><td>--t-h1-lg, --t-h2-lg, --t-quote-lg</td></tr>
-<tr><td><code class="doc-code-inline">--font-14xl</code></td><td class="is-num">124.83px</td><td class="is-num">7</td><td>no role</td></tr>
-</tbody></table></div><div class="doc-prose" style="margin-top:var(--s-4)"><p>Base 14px, ratio about 1.2, every step a declared custom property of the site. The root also declares 7xl, 9xl, 11xl, 13xl, 16xl, 20xl and 24xl; no rule reads them, 20xl and 24xl both clamp to 200px. They stay in <code>tokens.css</code> as declared and have no place here.</p></div>
+<div class="doc-sub"><h3>Display roles</h3><span class="num">§ 02.2</span></div><p class="doc-sub-desc">Headings, quotes and the two accent lines around a title. Each row names its class and the tokens it reads: face, size, weight, leading, tracking. Arrows are the breakpoints, 700px and 1024px.</p><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H1 · <code class="doc-code-inline">.h1</code></span><span class="type-row-tokens">--font-display · --t-h1 → -md → -lg · --fw-bold · --lh-label → title → display · --tr-tight → caps-neg · the rendered hero</span></div><p class="h1 spec-sample" style="margin:0">Alchemy</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H2 · <code class="doc-code-inline">.h2</code></span><span class="type-row-tokens">--font-display · --t-h2 · --fw-bold · --lh-normal · --tr-tight</span></div><p class="h2 spec-sample" style="margin:0">Potion</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">H3 · <code class="doc-code-inline">.h3</code></span><span class="type-row-tokens">--font-display · --t-h3 → -md → -lg · --fw-bold · --lh-normal · --tr-normal</span></div><p class="h3 spec-sample" style="margin:0">Witchcraft, in three sizes</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Quote · <code class="doc-code-inline">.quote</code></span><span class="type-row-tokens">--font-serif · --t-quote → -md → -lg · --fw-regular · --lh-snug → tight → display · --tr-normal → snug</span></div><p class="quote spec-sample" style="margin:0">Magic is a method.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Pull quote · <code class="doc-code-inline">.pull-quote</code></span><span class="type-row-tokens">--font-serif · --t-pull → -md · --fw-medium · divergence: 1 → --lh-heading · --tr-snug → tight → snug · also the article deck</span></div><p class="pull-quote spec-sample" style="margin:0">A pull quote in the case-study size.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Kicker · <code class="doc-code-inline">.kicker</code></span><span class="type-row-tokens">--font-display · --t-h3-md · --fw-bold · --lh-normal · --tr-normal · uppercase · --accent</span></div><p class="kicker spec-sample" style="margin:0">After the title</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Eyebrow · <code class="doc-code-inline">.eyebrow</code></span><span class="type-row-tokens">--font-display · --t-eyebrow → -lg · --fw-regular · --lh-normal · --tr-normal · --accent</span></div><p class="eyebrow spec-sample" style="margin:0">Before the title</p></div>
+<div class="doc-sub"><h3>Text roles</h3><span class="num">§ 02.3</span></div><p class="doc-sub-desc">Running copy, the lines around it, and the two UI registers, labels and buttons. One size each unless noted.</p><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Lede · <code class="doc-code-inline">.lead</code></span><span class="type-row-tokens">--font-body · --t-lead → -lg · --fw-medium → light · --lh-ghost → normal · --tr-normal → snug · --accent · .is-ink</span></div><p class="lead spec-sample" style="margin:0">The first paragraph is a claim, set apart by colour.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Body · <code class="doc-code-inline">.text</code></span><span class="type-row-tokens">--font-body · --t-body · --fw-light · --lh-normal · --tr-normal</span></div><p class="text spec-sample" style="margin:0">Running text in Open Sans 300, on the ground, with the line-height of the body.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Small · <code class="doc-code-inline">.text-small</code></span><span class="type-row-tokens">--font-body · --t-small · --fw-regular · --lh-loose · --tr-snug</span></div><p class="text-small spec-sample" style="margin:0">Card paragraph, metadata, footer.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Caption · <code class="doc-code-inline">.caption</code></span><span class="type-row-tokens">--font-body · --t-caption · --fw-regular · --lh-loose · --tr-snug · --caption-ink</span></div><p class="caption spec-sample" style="margin:0">A caption under an image.</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Eyebrow mono · <code class="doc-code-inline">.eyebrow-mono</code></span><span class="type-row-tokens">--font-mono · --t-caption · --fw-regular · --lh-normal · --tr-wide · uppercase · --accent</span></div><p class="eyebrow-mono spec-sample" style="margin:0">Case study 04</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Caption mono · <code class="doc-code-inline">.caption-mono</code></span><span class="type-row-tokens">--font-mono · --t-micro → caption · --fw-regular · divergence: 1.833 · --tr-snug · --ink-muted</span></div><p class="caption-mono spec-sample" style="margin:0">fig. 04 · the gate, 2026</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Label · <code class="doc-code-inline">.label</code></span><span class="type-row-tokens">--font-display · --t-label · .label-sm --t-label-sm · --fw-semibold · --lh-label · --tr-wide · --accent</span></div><p class="label spec-sample" style="margin:0">Email address</p></div><div class="spec type-row"><div class="type-row-meta"><span class="spec-meta">Button · <code class="doc-code-inline">.btn</code></span><span class="type-row-tokens">--font-display · --t-btn · .btn-sm --t-btn-sm · --fw-bold · --lh-btn · -sm --lh-btn-sm · --tr-snug · uppercase</span></div><p class="spec-sample" style="margin:0;font-family:var(--font-display);font-size:var(--t-btn);font-weight:var(--fw-bold);letter-spacing:var(--tr-snug);line-height:var(--lh-btn);text-transform:uppercase">See the work</p></div>
+<div class="doc-sub"><h3>Size ramp</h3><span class="num">§ 02.4</span></div><p class="doc-sub-desc">The steps the sheet reads, at each of the three widths, with their rule counts and the roles that resolve to them. A role names a step once; the width picks the value.</p><div class="table-scroll"><table class="table"><thead><tr><th>Token</th><th class="is-num">Base</th><th class="is-num">≥700</th><th class="is-num">≥1024</th><th class="is-num">Rules</th><th>Roles that reach it</th></tr></thead><tbody>
+<tr><td><code class="doc-code-inline">--font-xs</code></td><td class="is-num">10px</td><td class="is-num">10.42px</td><td class="is-num">11.11px</td><td class="is-num">7</td><td>--t-micro: the mono caption</td></tr>
+<tr><td><code class="doc-code-inline">--font-sm</code></td><td class="is-num">11.67px</td><td class="is-num">12.5px</td><td class="is-num">13.33px</td><td class="is-num">330</td><td>--t-small, --t-caption, --t-btn-sm</td></tr>
+<tr><td><code class="doc-code-inline">--font-base</code></td><td class="is-num">14px</td><td class="is-num">15px</td><td class="is-num">16px</td><td class="is-num">145</td><td>--t-body: body, inputs. The base of the ramp</td></tr>
+<tr><td><code class="doc-code-inline">--font-md</code></td><td class="is-num">16.8px</td><td class="is-num">18px</td><td class="is-num">19.2px</td><td class="is-num">112</td><td>--t-lead, --t-btn-ghost, --t-article</td></tr>
+<tr><td><code class="doc-code-inline">--font-lg</code></td><td class="is-num">20.16px</td><td class="is-num">21.6px</td><td class="is-num">23.04px</td><td class="is-num">127</td><td>--t-h3, --t-eyebrow, --t-btn, --t-label-sm, --t-lead-lg, --t-byline, --t-article-lg</td></tr>
+<tr><td><code class="doc-code-inline">--font-xl</code></td><td class="is-num">24.19px</td><td class="is-num">25.92px</td><td class="is-num">27.65px</td><td class="is-num">190</td><td>--t-h3-md, --t-pull, --t-label, --t-byline-lg. The most used step</td></tr>
+<tr><td><code class="doc-code-inline">--font-2xl</code></td><td class="is-num">29.03px</td><td class="is-num">31.1px</td><td class="is-num">33.18px</td><td class="is-num">127</td><td>--t-h3-lg, --t-eyebrow-lg, --t-article-title</td></tr>
+<tr><td><code class="doc-code-inline">--font-3xl</code></td><td class="is-num">34.84px</td><td class="is-num">37.32px</td><td class="is-num">39.81px</td><td class="is-num">72</td><td>--t-pull-md</td></tr>
+<tr><td><code class="doc-code-inline">--font-4xl</code></td><td class="is-num">41.8px</td><td class="is-num">44.79px</td><td class="is-num">47.78px</td><td class="is-num">50</td><td>--t-h2, --t-quote, --t-article-title-md</td></tr>
+<tr><td><code class="doc-code-inline">--font-5xl</code></td><td class="is-num">50.16px</td><td class="is-num">53.75px</td><td class="is-num">57.33px</td><td class="is-num">16</td><td>--t-h1: the rendered hero at base</td></tr>
+<tr><td><code class="doc-code-inline">--font-6xl</code></td><td class="is-num">60.2px</td><td class="is-num">64.5px</td><td class="is-num">68.8px</td><td class="is-num">15</td><td>no role</td></tr>
+<tr><td><code class="doc-code-inline">--font-8xl</code></td><td class="is-num">72.24px</td><td class="is-num">77.4px</td><td class="is-num">82.56px</td><td class="is-num">29</td><td>--t-h1-md, --t-article-title-lg</td></tr>
+<tr><td><code class="doc-code-inline">--font-10xl</code></td><td class="is-num">86.68px</td><td class="is-num">92.88px</td><td class="is-num">99.07px</td><td class="is-num">22</td><td>--t-quote-md</td></tr>
+<tr><td><code class="doc-code-inline">--font-12xl</code></td><td class="is-num">104.02px</td><td class="is-num">111.45px</td><td class="is-num">118.88px</td><td class="is-num">22</td><td>--t-h1-lg, --t-h2-lg, --t-quote-lg</td></tr>
+<tr><td><code class="doc-code-inline">--font-14xl</code></td><td class="is-num">124.83px</td><td class="is-num">133.74px</td><td class="is-num">142.66px</td><td class="is-num">7</td><td>no role</td></tr>
+</tbody></table></div><div class="doc-prose" style="margin-top:var(--s-4)"><p>Ratio about 1.2, every step a declared custom property of the site. The site redeclares all twenty steps inside <code>@media (min-width: 700px)</code> and <code>(min-width: 1024px)</code>, in an inline style outside the component sheet; the second evidence (the article page, 2026-10-20) is where they were found. <code>tokens.css</code> carries the three blocks, so the system scales as the site does. The root also declares 7xl, 9xl, 11xl, 13xl, 16xl, 20xl and 24xl; no rule reads them, 20xl and 24xl both clamp to 200px. They stay in <code>tokens.css</code> as declared and have no place here.</p></div>
 <div class="doc-sub"><h3>Weights</h3><span class="num">§ 02.5</span></div><p class="doc-sub-desc">Five weights across the four faces. Each tile shows the weight on the face that carries it.</p><div class="doc-grid"><div class="swatch"><div class="type-weight" style="font-family:var(--font-body);font-weight:var(--fw-light)">Aa</div><div class="swatch-meta"><span class="name">fw-light</span><span class="hex">300</span>Open Sans body, Cormorant paragraph. 130 rules</div></div><div class="swatch"><div class="type-weight" style="font-family:var(--font-body);font-weight:var(--fw-regular)">Aa</div><div class="swatch-meta"><span class="name">fw-regular</span><span class="hex">400</span>Open Sans small text, the eyebrow. 513 rules</div></div><div class="swatch"><div class="type-weight" style="font-family:var(--font-body);font-weight:var(--fw-medium)">Aa</div><div class="swatch-meta"><span class="name">fw-medium</span><span class="hex">500</span>The lede at base, the pull quote. 16 rules</div></div><div class="swatch"><div class="type-weight" style="font-family:var(--font-display);font-weight:var(--fw-semibold)">Aa</div><div class="swatch-meta"><span class="name">fw-semibold</span><span class="hex">600</span>H1, labels, the accent fill button. 170 rules</div></div><div class="swatch"><div class="type-weight" style="font-family:var(--font-display);font-weight:var(--fw-bold)">Aa</div><div class="swatch-meta"><span class="name">fw-bold</span><span class="hex">700</span>Space Mono everywhere else: buttons, H2, H3, card titles. 507 rules</div></div></div>
 <div class="doc-sub"><h3>Leading and tracking</h3><span class="num">§ 02.6</span></div><p class="doc-sub-desc">Thirteen leadings and eight trackings, every one measured. A value between two steps is a divergence and is declared as such in components.css (the pull quote at 1, the mono caption at 1.833).</p><div class="type-two"><div class="table-scroll"><table class="table"><thead><tr><th>Leading</th><th class="is-num">Value</th><th>Where</th></tr></thead><tbody>
-<tr><td>--lh-display</td><td class="is-num">0.909</td><td>H1 and the quote at desktop</td></tr><tr><td>--lh-tight</td><td class="is-num">1.05</td><td>H1 at base, the quote at tablet</td></tr><tr><td>--lh-heading</td><td class="is-num">1.125</td><td>H1 at tablet</td></tr><tr><td>--lh-snug</td><td class="is-num">1.2</td><td>The quote at base, card titles</td></tr><tr><td>--lh-label</td><td class="is-num">1.25</td><td>Labels, the serif paragraph</td></tr><tr><td>--lh-compact</td><td class="is-num">1.286</td><td>The banner title, the before-title</td></tr><tr><td>--lh-btn</td><td class="is-num">1.4</td><td>Every button</td></tr><tr><td>--lh-normal</td><td class="is-num">1.5</td><td>The body default, 441 rules</td></tr><tr><td>--lh-ghost</td><td class="is-num">1.556</td><td>The ghost and link buttons</td></tr><tr><td>--lh-wide</td><td class="is-num">1.6</td><td>Open Sans paragraphs, 36 rules</td></tr><tr><td>--lh-lead</td><td class="is-num">1.667</td><td>The lede at base</td></tr><tr><td>--lh-loose</td><td class="is-num">1.714</td><td>Small text and captions, 279 rules</td></tr><tr><td>--lh-btn-sm</td><td class="is-num">2</td><td>The small button</td></tr>
+<tr><td>--lh-display</td><td class="is-num">0.909</td><td>H1 and the quote at desktop</td></tr><tr><td>--lh-tight</td><td class="is-num">1.05</td><td>H1 at base, the quote at tablet</td></tr><tr><td>--lh-heading</td><td class="is-num">1.125</td><td>H1 at tablet</td></tr><tr><td>--lh-snug</td><td class="is-num">1.2</td><td>The quote at base, card titles</td></tr><tr><td>--lh-label</td><td class="is-num">1.25</td><td>Labels, the serif paragraph</td></tr><tr><td>--lh-compact</td><td class="is-num">1.286</td><td>The banner title, the before-title</td></tr><tr><td>--lh-btn</td><td class="is-num">1.4</td><td>Every button</td></tr><tr><td>--lh-normal</td><td class="is-num">1.5</td><td>The body default, 441 rules</td></tr><tr><td>--lh-ghost</td><td class="is-num">1.556</td><td>The ghost and link buttons</td></tr><tr><td>--lh-wide</td><td class="is-num">1.6</td><td>Open Sans paragraphs, 36 rules</td></tr><tr><td>--lh-lead</td><td class="is-num">1.667</td><td>The lede at base</td></tr><tr><td>--lh-loose</td><td class="is-num">1.714</td><td>Small text and captions, 279 rules</td></tr><tr><td>--lh-btn-sm</td><td class="is-num">2</td><td>The small button, the byline date</td></tr><tr><td>--lh-title</td><td class="is-num">1.313</td><td>H1 at tablet, as the hero renders</td></tr>
 </tbody></table></div><div class="table-scroll"><table class="table"><thead><tr><th>Tracking</th><th class="is-num">Value</th><th>Where</th></tr></thead><tbody>
-<tr><td>--tr-display</td><td class="is-num">-4px</td><td>H1 at desktop, 12 rules</td></tr><tr><td>--tr-caps-neg</td><td class="is-num">-3px</td><td>Card titles, 23 rules</td></tr><tr><td>--tr-tight</td><td class="is-num">-1px</td><td>H1 and H2 at base, 70 rules</td></tr><tr><td>--tr-snug</td><td class="is-num">-0.5px</td><td>Every button, small text, captions. 400 rules</td></tr><tr><td>--tr-normal</td><td class="is-num">0</td><td>Body, H3, eyebrow. 593 rules</td></tr><tr><td>--tr-wide</td><td class="is-num">1px</td><td>Labels, the mono eyebrow, the select</td></tr><tr><td>--tr-caps</td><td class="is-num">3px</td><td>Upper-case runs, 25 rules</td></tr><tr><td>--tr-caps-wide</td><td class="is-num">6px</td><td>The numeral cards, 33 rules</td></tr>
+<tr><td>--tr-display</td><td class="is-num">-4px</td><td>The sheet's H1 at desktop, 12 rules; the rendered hero uses -3px</td></tr><tr><td>--tr-caps-neg</td><td class="is-num">-3px</td><td>H1 from tablet, card titles. 23 rules</td></tr><tr><td>--tr-tight</td><td class="is-num">-1px</td><td>H1 and H2 at base, 70 rules</td></tr><tr><td>--tr-snug</td><td class="is-num">-0.5px</td><td>Every button, small text, captions. 400 rules</td></tr><tr><td>--tr-normal</td><td class="is-num">0</td><td>Body, H3, eyebrow. 593 rules</td></tr><tr><td>--tr-wide</td><td class="is-num">1px</td><td>Labels, the mono eyebrow, the select</td></tr><tr><td>--tr-caps</td><td class="is-num">3px</td><td>Upper-case runs, 25 rules</td></tr><tr><td>--tr-caps-wide</td><td class="is-num">6px</td><td>The numeral cards, 33 rules</td></tr>
 </tbody></table></div></div>
 <div class="doc-sub"><h3>Pairing rules</h3><span class="num">§ 02.7</span></div><p class="doc-sub-desc">What the counts say when read as rules. Pair inside them.</p><div class="doc-prose"><ol class="type-rules">
 <li><strong>One face per role.</strong> Space Mono speaks, Open Sans reads, Cormorant quotes, Fira Code annotates. A heading is never Open Sans; a paragraph is never Space Mono. The 722 / 562 / 36 / 24 split is the site's.</li>
-<li><strong>Space Mono is bold or regular, nothing between.</strong> 700 on buttons, H2, H3 and card titles; 600 on H1 and labels; 400 only on the eyebrow. No 300, no 500.</li>
-<li><strong>Open Sans runs light.</strong> Body at 300; 400 for small text and captions; 500 only on the lede at base, which drops to 400 at tablet.</li>
-<li><strong>Tracking follows size, downwards.</strong> Body 0; buttons and small text -0.5px; H1 -1px, then -4px at desktop. Positive tracking only on upper case: labels 1px, caps 3px, the numerals 6px.</li>
+<li><strong>Space Mono is bold or regular, nothing between.</strong> 700 on H1, buttons, H2, H3, card and article titles; 600 on labels and the TOC; 400 only on the eyebrow. No 300, no 500.</li>
+<li><strong>Open Sans runs light.</strong> Body and the article at 300; 400 for small text, captions and emphasis inside a 300 body; 500 only on the lede at base, which drops to 300 at tablet.</li>
+<li><strong>Tracking follows size, downwards.</strong> Body 0; buttons and small text -0.5px; H1 -1px, then -3px from tablet; article titles -1px. Positive tracking only on upper case: labels 1px, caps 3px, the numerals 6px.</li>
 <li><strong>Upper case is a register, not a style.</strong> Buttons, the kicker, the mono eyebrow, labels in the select. Never a heading, never a paragraph.</li>
 <li><strong>The accent is a type colour.</strong> Eyebrow, kicker, lede, labels, the mono eyebrow. Running text stays ink; the lede takes <code>.is-ink</code> where it follows an accent heading.</li>
-<li><strong>Three breakpoints, three sizes.</strong> H1, H3, the quote, the eyebrow and the lede step at 700px and 1024px by token (<code>-md</code>, <code>-lg</code>); H2, the kicker and every text role hold one size.</li>
+<li><strong>Three breakpoints, three ramps.</strong> Every step grows with the width (base 14, 15, 16px). On top, H1, H3, the quote, the eyebrow, the lede and the article roles change step at 700px and 1024px by token (<code>-md</code>, <code>-lg</code>).</li>
 </ol></div>
 </section><section class="doc-section" id="spacing" data-title="The 4px grid, in rem.">
 <div class="doc-head"><p class="eyebrow-mono">§ 03 · Foundations</p><h2 class="doc-title">The 4px grid, in rem.</h2><p class="doc-lede">28 positive atoms and one negative, measured on every padding, margin and gap of the site. Name = px ÷ 4. The scale has no step below 2px.</p></div>
@@ -1874,11 +2113,11 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="doc-grid"><div class="tile"><div class="shape" style="border-radius:var(--r-none)"></div><span class="name">--r-none</span><span>0px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xs)"></div><span class="name">--r-xs</span><span>2px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-sm)"></div><span class="name">--r-sm</span><span>4px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-md)"></div><span class="name">--r-md</span><span>6px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-lg)"></div><span class="name">--r-lg</span><span>8px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xl)"></div><span class="name">--r-xl</span><span>12px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-2xl)"></div><span class="name">--r-2xl</span><span>16px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-full)"></div><span class="name">--r-full</span><span>9999px</span></div></div>
 </section><section class="doc-section" id="shadow" data-title="Shadow is not a material.">
 <div class="doc-head"><p class="eyebrow-mono">§ 05 · Foundations</p><h2 class="doc-title">Shadow is not a material.</h2><p class="doc-lede">Three values, 8 uses in 5 197 rules. The one visible shadow is a hard ink offset. The one material is the bar: the ground at 80 % under a 12px blur; the derived scrim reuses it.</p></div>
-<div class="doc-grid is-wide"><div class="tile"><div class="shadow" style="box-shadow:var(--sh-hard)"></div><span class="name">--sh-hard</span><span>The article card; the toast and the modal</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-inset)"></div><span class="name">--sh-inset</span><span>Generator default; unused</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-lift)"></div><span class="name">--sh-lift</span><span>Generator default; unused</span></div></div>
+<div class="doc-grid is-wide"><div class="tile"><div class="shadow" style="box-shadow:var(--sh-hard)"></div><span class="name">--sh-hard</span><span>The article card; the toast and the modal</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-inset)"></div><span class="name">--sh-inset</span><span>Generator default; unused</span></div><div class="tile"><div class="shadow" style="box-shadow:var(--sh-lift)"></div><span class="name">--sh-lift</span><span>A floating layer on the article page (rendered); no component</span></div></div>
 </section><section class="doc-section" id="motion" data-title="One move: the gap opens.">
 <div class="doc-head"><p class="eyebrow-mono">§ 06 · Foundations</p><h2 class="doc-title">One move: <span class="accent">the gap opens.</span></h2><p class="doc-lede">One duration, one easing, no others: 113 transitions in the site, all 0.15s on cubic-bezier(0.4, 0, 0.2, 1), on all. Hover does not lift, glow or scale; it moves the icon away from the label and repaints edge and text. Press turns mint.</p></div>
 <div class="motion-demo" id="motion-demo"><svg class="motion-curve" viewBox="0 0 100 100" aria-hidden="true"><rect x="0.5" y="0.5" width="99" height="99" fill="none" stroke="var(--ink-faint)"/><path d="M0 100 C 40 100, 20 0, 100 0" fill="none" stroke="var(--accent)" stroke-width="2"/></svg><div class="motion-track"><div class="motion-ball"></div></div><div class="kit-row" style="justify-content:flex-start"><button class="btn btn-primary btn-sm" type="button" id="motion-play">Play</button><span class="spec-meta">--d-quick 150ms · --ease-standard · under prefers-reduced-motion: reduce the duration is --d-reduced (0s)</span></div></div>
-<div class="doc-prose" style="margin-top:var(--s-4)"><p>24 keyframes exist in the site's bundle; no component references one. They are not a motion scale, and the derived set adds none.</p></div>
+<div class="doc-prose" style="margin-top:var(--s-4)"><p>24 keyframes exist in the site's bundle; no component references one. The page itself moves three ways, outside the component sheet, and the system keeps them as tokens only: every section <strong>reveals</strong> on scroll (<code>--d-reveal</code> 800ms, <code>--ease-reveal</code> ease-out, opacity and a short rise); the home hero <strong>rotates</strong> a word on <code>--d-rotate</code> 12.5s with <code>--ease-overshoot</code>, the one curve that overshoots; two <strong>marquees</strong> loop on <code>--d-marquee</code> 20s and <code>--d-marquee-long</code> 91s, <code>--ease-linear</code>. Under reduce they stop.</p></div>
 </section><section class="doc-section" id="layout" data-title="Two widths, twelve columns.">
 <div class="doc-head"><p class="eyebrow-mono">§ 07 · Foundations</p><h2 class="doc-title">Two widths, twelve columns.</h2><p class="doc-lede">Every @media in the site is min-width 700px or 1024px, mobile-first. The grid is twelve percentage columns; the text container is eleven of them.</p></div>
 <div class="table-scroll"><table class="table"><thead><tr><th>Token</th><th class="is-num">Value</th><th>Use</th></tr></thead><tbody>
@@ -1888,7 +2127,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <tr><td>--content-max-read</td><td class="is-num">860px</td><td>Reading column</td></tr>
 <tr><td>--content-max-form</td><td class="is-num">700px</td><td>Form banner; the modal</td></tr>
 <tr><td>--col-11</td><td class="is-num">91.6667%</td><td>Text container, image</td></tr>
-<tr><td>--z-sticky · --z-bar · --z-overlay</td><td class="is-num">40 · 50 · 100</td><td>The three layers; the derived overlays share 100</td></tr>
+<tr><td>--z-sticky · --z-bar · --z-overlay</td><td class="is-num">40 · 50 · 100</td><td>The sheet's three layers; the derived overlays and the article TOC at desktop share 100</td></tr><tr><td>--z-raise · --z-media</td><td class="is-num">20 · 30</td><td>The header logo; every image container and the byline avatar (rendered)</td></tr><tr><td>--z-float · --z-header · --z-top</td><td class="is-num">850 · 1000 · 1050</td><td>Back-to-top, the fixed header, a floating layer (rendered)</td></tr>
 </tbody></table></div>
 </section><section class="doc-section" id="button" data-title="Action, squared.">
 <div class="doc-head"><p class="eyebrow-mono">§ 08 · Components · <span class="prov">evidenced</span></p><h2 class="doc-title">Action, squared.</h2><p class="doc-lede">The outline square is the primary: the site's most-shared button key (n=28). The filled accent is the one fill and drains to the outline on hover. Six variants, one extra size, one extra shape.</p></div>
@@ -2067,8 +2306,26 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="tab-panel" role="tabpanel" id="kit-section-c" aria-labelledby="kit-section-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-section-code">Copy</button></div><pre class="kit-code" id="kit-section-code">&lt;section class=&quot;section section-ground&quot;&gt;&lt;h2 class=&quot;h2&quot;&gt;A section&lt;/h2&gt;&lt;/section&gt;
 &lt;div class=&quot;media-well&quot;&gt;&lt;img src=&quot;figure.png&quot; alt=&quot;The figure&quot;&gt;&lt;/div&gt;</pre></div>
 </div></div>
+</section><section class="doc-section" id="article" data-title="The long form.">
+<div class="doc-head"><p class="eyebrow-mono">§ 19 · Components · <span class="prov">evidenced</span></p><h2 class="doc-title">The long form.</h2><p class="doc-lede">The article page, measured at 375, 768 and 1440px: a Space Mono title, the serif deck, a deep author bar, a sticky table of contents and an Open Sans 300 body whose links are underlined in the accent.</p></div>
+<div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A piece meant to be read top to bottom: .article-title, .pull-quote as the deck, .text-article for the body.</li><li>Who wrote it and when: .byline.</li><li>More than three sections: .toc beside the body from 700px.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A landing block or a card: .h1, .lead and .text, § 09 and § 10.</li></ul></div></div><div class="kit" data-kit="article">
+<div class="kit-stage "><div class="kit-col"><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#article">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="#article">Article</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">The crucible</li></ol></nav><h1 class="article-title">The crucible, not the potion</h1><p class="pull-quote">What we design now is the vessel the work grows in.</p><div class="byline"><span class="avatar" aria-label="Dana Vale">DV</span><div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Dana Vale</p><p class="byline-date">13 Oct 2026</p></div></div><h2 class="article-heading">What changed</h2><p class="text-article">The body runs light, at the reading size. A <a href="#article">link</a> is underlined in the accent and turns ink on hover; <strong>emphasis</strong> is one step heavier, and <code>code</code> sits in the mono.</p><nav class="toc" aria-label="Contents" style="position:static"><p class="toc-title">Contents</p><a class="toc-link" href="#article" aria-current="true">What changed</a><a class="toc-link" href="#article">The vessel</a><a class="toc-link" href="#article">Open questions</a></nav></div></div>
+<div class="kit-panel">
+<div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-article-a-tab" aria-selected="true" aria-controls="kit-article-a">Anatomy</button><button class="tab" role="tab" id="kit-article-c-tab" aria-selected="false" aria-controls="kit-article-c" tabindex="-1">Code</button></div>
+<div class="tab-panel" role="tabpanel" id="kit-article-a" aria-labelledby="kit-article-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Title</span><span class="kit-main">--font-display --t-article-title → -md → -lg · --fw-bold · --tr-tight · --lh-label → heading → tight</span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Deck</span><span class="kit-main">.pull-quote · --font-serif --t-pull → -md · --fw-medium · --lh-heading from 700px</span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Byline</span><span class="kit-main">ground at --tint-bar-deep · --blur-bar · avatar --s-12 → 14 → 16 round<span class="state">name --t-byline → -lg 700 · date --font-mono --t-micro → --t-caption --ink-muted</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Heading</span><span class="kit-main">--t-h3 → -md → -lg · --fw-bold · --tr-tight · --s-8 above, --s-4 below</span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Body</span><span class="kit-main">--font-body --t-article → -lg · --fw-light<span class="state">a: --ink, underline --accent → --ink · strong --fw-regular · code --font-mono</span></span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Contents</span><span class="kit-main">hidden below 700px · sticky · --ground-bar --blur-bar · 1px ink at 0.8 from 1024px<span class="state">link --font-mono 600 at --tint-idle · hover --accent · current --accent-2 700</span></span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-article-c" aria-labelledby="kit-article-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-article-code">Copy</button></div><pre class="kit-code" id="kit-article-code">&lt;h1 class=&quot;article-title&quot;&gt;Title of the piece&lt;/h1&gt;
+&lt;p class=&quot;pull-quote&quot;&gt;The deck, in the serif.&lt;/p&gt;
+&lt;div class=&quot;byline&quot;&gt;
+  &lt;span class=&quot;avatar&quot;&gt;&lt;img class=&quot;avatar-img&quot; src=&quot;author.jpg&quot; alt=&quot;Author name&quot;&gt;&lt;/span&gt;
+  &lt;div class=&quot;byline-text&quot;&gt;&lt;p class=&quot;byline-label&quot;&gt;Written by&lt;/p&gt;&lt;p class=&quot;byline-name&quot;&gt;Author name&lt;/p&gt;&lt;p class=&quot;byline-date&quot;&gt;13 Oct 2026&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;nav class=&quot;toc&quot; aria-label=&quot;Contents&quot;&gt;&lt;p class=&quot;toc-title&quot;&gt;Contents&lt;/p&gt;&lt;a class=&quot;toc-link&quot; href=&quot;#one&quot; aria-current=&quot;true&quot;&gt;One&lt;/a&gt;&lt;/nav&gt;
+&lt;h2 class=&quot;article-heading&quot; id=&quot;one&quot;&gt;Section&lt;/h2&gt;
+&lt;p class=&quot;text-article&quot;&gt;Body with &lt;a href=&quot;/source&quot;&gt;a link&lt;/a&gt;, &lt;strong&gt;emphasis&lt;/strong&gt; and &lt;code&gt;code&lt;/code&gt;.&lt;/p&gt;</pre></div>
+</div></div>
+<div class="doc-prose" style="margin-top:var(--s-4)"><p>Two defects of the article page are fixed here: code is set in Fira Code (the site falls back to the system mono), and the title keeps one leading per width (the site changes it on hover, which moves the page).</p></div>
 </section><section class="doc-section" id="badge" data-title="Badge.">
-<div class="doc-head"><p class="eyebrow-mono">§ 19 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Badge.</h2><p class="doc-lede">A static label in the display face: Space Mono small, bold, uppercase, on a 1px accent edge, square. No hover, no focus.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 20 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Badge.</h2><p class="doc-lede">A static label in the display face: Space Mono small, bold, uppercase, on a 1px accent edge, square. No hover, no focus.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A fact beside a title: live, shipped, archive.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A pressable filter: Chip.</li></ul></div></div><div class="kit" data-kit="badge">
 <div class="kit-stage "><div class="kit-row"><span class="badge">Live</span><span class="badge badge-filled">Featured</span><span class="badge badge-accent">Shipped</span><span class="badge badge-muted">Archive</span></div></div>
 <div class="kit-panel">
@@ -2080,7 +2337,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;span class=&quot;badge badge-muted&quot;&gt;Archive&lt;/span&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="chip" data-title="Chip.">
-<div class="doc-head"><p class="eyebrow-mono">§ 20 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Chip.</h2><p class="doc-lede">A pressable label on a pill: Open Sans small on a 1px ink edge. Hover borrows the accent edge, press turns mint, a selected chip takes the raised wash.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 21 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Chip.</h2><p class="doc-lede">A pressable label on a pill: Open Sans small on a 1px ink edge. Hover borrows the accent edge, press turns mint, a selected chip takes the raised wash.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A filter the reader toggles (aria-pressed).</li><li>A tag that opens its list (a link).</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A static fact: Badge.</li></ul></div></div><div class="kit" data-kit="chip">
 <div class="kit-stage "><div class="kit-row"><button class="chip" type="button" aria-pressed="true">Design systems</button><a class="chip" href="#chip">Motion</a><span class="chip">Tooling <button class="chip-dismiss" type="button" aria-label="Remove Tooling">×</button></span></div><div class="kit-states"><div class="kit-state"><button class="chip " type="button">Chip</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="chip sim-hover" type="button">Chip</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="chip sim-focus" type="button">Chip</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="chip sim-active" type="button">Chip</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="chip " type="button" disabled>Chip</button><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
@@ -2091,7 +2348,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;span class=&quot;chip&quot;&gt;Tooling &lt;button class=&quot;chip-dismiss&quot; type=&quot;button&quot; aria-label=&quot;Remove Tooling&quot;&gt;×&lt;/button&gt;&lt;/span&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="alert" data-title="Alert.">
-<div class="doc-head"><p class="eyebrow-mono">§ 21 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Alert.</h2><p class="doc-lede">An inline message. The hue is on the start edge and the title, never on the fill alone; the fill is the wash.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 22 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Alert.</h2><p class="doc-lede">An inline message. The hue is on the start edge and the title, never on the fill alone; the fill is the wash.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A result or a note in the flow of a page or a form.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A message that arrives while the reader is elsewhere: Toast.</li></ul></div></div><div class="kit" data-kit="alert">
 <div class="kit-stage "><div class="kit-col"><div class="alert"><p class="alert-title">Note</p><p class="alert-body">A plain alert on the wash.</p></div><div class="alert alert-success" role="status"><p class="alert-title">Sent</p><p class="alert-body">The message is on its way.</p></div><div class="alert alert-danger" role="alert"><p class="alert-title">Not sent</p><p class="alert-body">The address did not resolve.</p></div><div class="alert alert-info"><p class="alert-title">Note</p><p class="alert-body">Replies take a day.</p></div></div></div>
 <div class="kit-panel">
@@ -2102,7 +2359,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;div class=&quot;alert alert-info&quot;&gt;&lt;p class=&quot;alert-title&quot;&gt;Note&lt;/p&gt;&lt;p class=&quot;alert-body&quot;&gt;Replies take a day.&lt;/p&gt;&lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="toast" data-title="Toast.">
-<div class="doc-head"><p class="eyebrow-mono">§ 22 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Toast.</h2><p class="doc-lede">An alert that arrives at the corner, on the ground with a 2px ink edge and the hard offset. Never dismissed on a timer.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 23 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Toast.</h2><p class="doc-lede">An alert that arrives at the corner, on the ground with a 2px ink edge and the hard offset. Never dismissed on a timer.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A confirmation after an action the reader has moved on from.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A message in the flow: Alert.</li></ul></div></div><div class="kit" data-kit="toast">
 <div class="kit-stage "><div class="toast-region" aria-live="polite"><div class="toast" role="status"><div class="toast-body"><p class="alert-title">Saved</p><p style="margin:0">Your note is kept.</p></div><button class="toast-dismiss" type="button" aria-label="Dismiss">×</button></div><div class="toast toast-success" role="status"><div class="toast-body"><p class="alert-title">Sent</p><p style="margin:0">On its way.</p></div><button class="toast-dismiss" type="button" aria-label="Dismiss">×</button></div><div class="toast toast-danger" role="alert"><div class="toast-body"><p class="alert-title">Failed</p><p style="margin:0">Try again.</p></div><button class="toast-dismiss" type="button" aria-label="Dismiss">×</button></div></div></div>
 <div class="kit-panel">
@@ -2116,7 +2373,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="modal" data-title="Modal.">
-<div class="doc-head"><p class="eyebrow-mono">§ 23 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Modal.</h2><p class="doc-lede">A dialog on the ground, edged in the accent, with the hard offset, over the bar material as a veil. The browser traps focus and handles Escape.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 24 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Modal.</h2><p class="doc-lede">A dialog on the ground, edged in the accent, with the hard offset, over the bar material as a veil. The browser traps focus and handles Escape.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A decision that blocks the page: confirm, delete.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>Secondary content that does not block: a section, a card.</li></ul></div></div><div class="kit" data-kit="modal">
 <div class="kit-stage "><dialog class="modal" open aria-labelledby="d-dlg-title"><div class="modal-head"><h2 class="modal-title" id="d-dlg-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close">×</button></div><div class="modal-body">The note and its drafts are removed.</div><div class="modal-foot"><button class="btn btn-ghost" type="button">Keep</button><button class="btn btn-filled" type="button">Delete</button></div></dialog><button class="btn btn-primary btn-sm" type="button" id="modal-open">Open as a modal</button><dialog class="modal" id="live-modal" aria-labelledby="live-title" style="position:fixed;display:none"><div class="modal-head"><h2 class="modal-title" id="live-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close" data-close>×</button></div><div class="modal-body">The note and its drafts are removed.</div><div class="modal-foot"><button class="btn btn-ghost" type="button" data-close>Keep</button><button class="btn btn-filled" type="button" data-close>Delete</button></div></dialog></div>
 <div class="kit-panel">
@@ -2130,7 +2387,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; onclick=&quot;dlg.showModal()&quot;&gt;Delete&lt;/button&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="tooltip" data-title="Tooltip.">
-<div class="doc-head"><p class="eyebrow-mono">§ 24 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Tooltip.</h2><p class="doc-lede">A Fira Code note in the ink with ground text, above its trigger, on hover and on focus-within. It names a glyph; it never holds an action.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 25 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Tooltip.</h2><p class="doc-lede">A Fira Code note in the ink with ground text, above its trigger, on hover and on focus-within. It names a glyph; it never holds an action.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A short name for a control whose glyph is not universal.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>Help the reader needs to read: .help under the field, or an Alert.</li></ul></div></div><div class="kit" data-kit="tooltip">
 <div class="kit-stage is-top"><div class="kit-row"><span class="tooltip-wrap"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="d-tip">Hover me</button><span class="tooltip" role="tooltip" id="d-tip">Opens in a new tab</span></span><span class="tooltip-wrap sim-hover"><button class="btn btn-ghost btn-sm" type="button" aria-describedby="d-tip2">Shown</button><span class="tooltip" role="tooltip" id="d-tip2">Opens in a new tab</span></span></div></div>
 <div class="kit-panel">
@@ -2142,7 +2399,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/span&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="tabs" data-title="Tabs.">
-<div class="doc-head"><p class="eyebrow-mono">§ 25 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Tabs.</h2><p class="doc-lede">A tablist on a hairline rail. Each tab is Space Mono small, bold, uppercase in the muted ink with a transparent bottom edge; the selected tab is the accent with the accent edge.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 26 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Tabs.</h2><p class="doc-lede">A tablist on a hairline rail. Each tab is Space Mono small, bold, uppercase in the muted ink with a transparent bottom edge; the selected tab is the accent with the accent edge.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>Two or more views of one thing, one shown at a time.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>Navigation to another page: links in the header.</li></ul></div></div><div class="kit" data-kit="tabs">
 <div class="kit-stage "><div class="kit-col"><div class="tabs" role="tablist" aria-label="Demo"><button class="tab" role="tab" id="d-t1" aria-selected="true" aria-controls="d-p1">Anatomy</button><button class="tab" role="tab" id="d-t2" aria-selected="false" aria-controls="d-p2" tabindex="-1">Code</button><button class="tab" role="tab" id="d-t3" aria-selected="false" aria-controls="d-p3" tabindex="-1">Notes</button></div><div class="tab-panel" role="tabpanel" id="d-p1" aria-labelledby="d-t1"><p class="text" style="margin:0;padding:0">The first view.</p></div><div class="tab-panel" role="tabpanel" id="d-p2" aria-labelledby="d-t2" hidden><p class="text" style="margin:0;padding:0">The second view.</p></div><div class="tab-panel" role="tabpanel" id="d-p3" aria-labelledby="d-t3" hidden><p class="text" style="margin:0;padding:0">The third view.</p></div></div><div class="kit-states"><div class="kit-state"><button class="tab " type="button">Tab</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="tab sim-hover" type="button">Tab</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="tab sim-focus" type="button">Tab</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="tab sim-active" type="button">Tab</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="tab " type="button" disabled>Tab</button><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
@@ -2156,7 +2413,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;div class=&quot;tab-panel&quot; role=&quot;tabpanel&quot; id=&quot;p2&quot; aria-labelledby=&quot;t2&quot; hidden&gt;…&lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="table" data-title="Table.">
-<div class="doc-head"><p class="eyebrow-mono">§ 26 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Table.</h2><p class="doc-lede">Open Sans cells on ink-faint rows; heads in Space Mono small, uppercase, in the accent over a 2px accent rule. A hovered row takes the wash.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 27 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Table.</h2><p class="doc-lede">Open Sans cells on ink-faint rows; heads in Space Mono small, uppercase, in the accent over a 2px accent rule. A hovered row takes the wash.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>Rows of records with the same columns.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A list of cards: § 11. Key and value pairs: a definition list in .text.</li></ul></div></div><div class="kit" data-kit="table">
 <div class="kit-stage "><div class="table-scroll"><table class="table"><thead><tr><th>Project</th><th>Year</th><th class="is-num">Weeks</th></tr></thead><tbody><tr><td>Potion</td><td>2024</td><td class="is-num">12</td></tr><tr><td>Witchcraft</td><td>2023</td><td class="is-num">8</td></tr><tr><td>Alchemy</td><td>2022</td><td class="is-num">20</td></tr></tbody></table></div></div>
 <div class="kit-panel">
@@ -2168,7 +2425,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/table&gt;&lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="avatar" data-title="Avatar.">
-<div class="doc-head"><p class="eyebrow-mono">§ 27 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Avatar.</h2><p class="doc-lede">A circle on the raised wash with Space Mono initials in the accent, in three sizes. A group overlaps by --s-2 with a ground edge.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 28 · Components · <span class="prov">evidenced</span></p><h2 class="doc-title">Avatar.</h2><p class="doc-lede">A circle: the article byline shows the author round, 48, 56 and 64px across the widths. Initials on the raised wash, the three sizes and the overlapping group are derived from the tokens.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A person beside a quote, a comment, a row.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A logo or a mark: an image in its own box.</li></ul></div></div><div class="kit" data-kit="avatar">
 <div class="kit-stage "><div class="kit-row"><span class="avatar avatar-sm" aria-label="Dana Vale">DV</span><span class="avatar" aria-label="Dana Vale">DV</span><span class="avatar avatar-lg" aria-label="Dana Vale">DV</span><div class="avatar-group"><span class="avatar" aria-label="Dana Vale">DV</span><span class="avatar" aria-label="Ivo Mar">IM</span><span class="avatar" aria-label="Lia Orr">LO</span></div></div></div>
 <div class="kit-panel">
@@ -2179,7 +2436,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;div class=&quot;avatar-group&quot;&gt;&lt;span class=&quot;avatar&quot; aria-label=&quot;Dana Vale&quot;&gt;DV&lt;/span&gt;&lt;span class=&quot;avatar&quot; aria-label=&quot;Ivo Mar&quot;&gt;IM&lt;/span&gt;&lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="skeleton" data-title="Skeleton.">
-<div class="doc-head"><p class="eyebrow-mono">§ 28 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Skeleton.</h2><p class="doc-lede">Placeholders in the raised wash, square or round. Static: the site declares a pulse keyframe but no component references it.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 29 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Skeleton.</h2><p class="doc-lede">Placeholders in the raised wash, square or round. Static: the site declares a pulse keyframe but no component references it.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>The shape of content that is loading, where the layout is known.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>An unknown wait: say so in text.</li></ul></div></div><div class="kit" data-kit="skeleton">
 <div class="kit-stage "><div class="kit-col"><div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="kit-row" style="justify-content:flex-start"><div class="skeleton-circle"></div><div class="skeleton-line" style="flex:1"></div></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div></div></div>
 <div class="kit-panel">
@@ -2192,7 +2449,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="divider" data-title="Divider.">
-<div class="doc-head"><p class="eyebrow-mono">§ 29 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Divider.</h2><p class="doc-lede">The top rule the site draws in --ink-faint (8 rules), as a component: a horizontal rule, a vertical one between inline items, a labelled one in Fira Code micro.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 30 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Divider.</h2><p class="doc-lede">The top rule the site draws in --ink-faint (8 rules), as a component: a horizontal rule, a vertical one between inline items, a labelled one in Fira Code micro.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A break between two blocks that the spacing alone does not make.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A break the grid already makes: nothing.</li></ul></div></div><div class="kit" data-kit="divider">
 <div class="kit-stage "><div class="kit-col"><p class="text" style="margin:0;padding:0">Before.</p><hr class="divider"><p class="text" style="margin:0;padding:0">After.</p><div class="divider-label">Earlier</div><div class="kit-row" style="justify-content:flex-start"><span class="text-small">One</span><span class="divider-vertical"></span><span class="text-small">Two</span></div></div></div>
 <div class="kit-panel">
@@ -2203,7 +2460,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;span class=&quot;divider-vertical&quot;&gt;&lt;/span&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="pagination" data-title="Pagination.">
-<div class="doc-head"><p class="eyebrow-mono">§ 30 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Pagination.</h2><p class="doc-lede">Square targets at the touch size, Space Mono small, bold, uppercase. The current page is the inverted button.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 31 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Pagination.</h2><p class="doc-lede">Square targets at the touch size, Space Mono small, bold, uppercase. The current page is the inverted button.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A list that spans pages.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A list that fits one page: nothing. Steps of a process: off-system.</li></ul></div></div><div class="kit" data-kit="pagination">
 <div class="kit-stage "><nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="#pagination" aria-current="page">1</a></li><li><a class="pagination-link" href="#pagination">2</a></li><li><a class="pagination-link" href="#pagination">3</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="#pagination">9</a></li></ul></nav><div class="kit-states"><div class="kit-state"><a class="pagination-link " href="#pagination">2</a><span class="kit-state-label">default</span></div><div class="kit-state"><a class="pagination-link sim-hover" href="#pagination">2</a><span class="kit-state-label">hover</span></div><div class="kit-state"><a class="pagination-link sim-focus" href="#pagination">2</a><span class="kit-state-label">focus</span></div><div class="kit-state"><a class="pagination-link sim-active" href="#pagination">2</a><span class="kit-state-label">active</span></div><div class="kit-state"><a class="pagination-link " href="#pagination" aria-disabled="true">2</a><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
@@ -2217,12 +2474,12 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/ul&gt;&lt;/nav&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="breadcrumb" data-title="Breadcrumb.">
-<div class="doc-head"><p class="eyebrow-mono">§ 31 · Components · <span class="prov is-derived">derived</span></p><h2 class="doc-title">Breadcrumb.</h2><p class="doc-lede">A Fira Code trail in the muted ink; the separator is the accent; the current page is the ink.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 32 · Components · <span class="prov">evidenced</span></p><h2 class="doc-title">Breadcrumb.</h2><p class="doc-lede">The article trail: links and the slash in the accent, the current page in ink, sentence case at the body size. Hover turns the link mint.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A page three or more levels deep.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A two-level site: the header is enough.</li></ul></div></div><div class="kit" data-kit="breadcrumb">
 <div class="kit-stage "><nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="#breadcrumb">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="#breadcrumb">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">Potion</li></ol></nav></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-breadcrumb-a-tab" aria-selected="true" aria-controls="kit-breadcrumb-a">Anatomy</button><button class="tab" role="tab" id="kit-breadcrumb-c-tab" aria-selected="false" aria-controls="kit-breadcrumb-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-breadcrumb-a" aria-labelledby="kit-breadcrumb-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Trail</span><span class="kit-main">--font-mono --t-small uppercase --tr-wide --ink-muted · gap --s-2</span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Link</span><span class="kit-main">--ink-muted<span class="state">hover --accent</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Separator</span><span class="kit-main">--accent</span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Current</span><span class="kit-main">aria-current → --ink</span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-breadcrumb-a" aria-labelledby="kit-breadcrumb-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Trail</span><span class="kit-main">--font-display --t-body --fw-regular --ink · gap --s-2</span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Link</span><span class="kit-main">--accent<span class="state">hover --accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Separator</span><span class="kit-main">--accent</span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Current</span><span class="kit-main">aria-current → --ink</span></div></div>
 <div class="tab-panel" role="tabpanel" id="kit-breadcrumb-c" aria-labelledby="kit-breadcrumb-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-breadcrumb-code">Copy</button></div><pre class="kit-code" id="kit-breadcrumb-code">&lt;nav aria-label=&quot;Breadcrumb&quot;&gt;&lt;ol class=&quot;breadcrumb&quot;&gt;
   &lt;li&gt;&lt;a href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;breadcrumb-sep&quot; aria-hidden=&quot;true&quot;&gt;/&lt;/li&gt;
   &lt;li&gt;&lt;a href=&quot;/work&quot;&gt;Work&lt;/a&gt;&lt;/li&gt;&lt;li class=&quot;breadcrumb-sep&quot; aria-hidden=&quot;true&quot;&gt;/&lt;/li&gt;
@@ -2241,7 +2498,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="doc-prose"><p>The pairs the gate recomputes on every run: ink on ground 17.06 : 1, accent on ground 5.09 : 1, ink-on-accent on accent 5.09 : 1. One limit no token can fix: --danger is the accent, so an error is carried by the edge's width and by text, never by colour alone.</p></div>
 </section><section class="doc-section" id="changelog" data-title="Changelog.">
 <div class="doc-head"><p class="eyebrow-mono">Meta</p><h2 class="doc-title">Changelog.</h2><p class="doc-lede">One stream, strict SemVer. The version line in DESIGN.md is the source of truth.</p></div>
-<div class="doc-prose"><p><strong>v1.0.0 — 2026.10.19.</strong> Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19). 75 root properties, 5 197 component rules measured. 19 evidenced families transcribed with src: traces; 13 derived families built from the tokens. The six-button grammar. theme.css with the focus ring, selection and reduced motion. Derived tokens, all aliases: --focus-width, --focus-offset, --focus-ring, --opacity-disabled, --scrim, --info, --d-reduced. Applied fixes: --caption-ink to --ink-muted; data-viz wrappers transparent. Dropped: --swiper-theme-color. The gate, the skill, the Figma spec.</p></div>
+<div class="doc-prose"><p><strong>v1.0.0 — 2026.10.19.</strong> Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked on an article page at three widths (2026-10-20). 75 root properties, 5 197 component rules measured; the size ramp redeclared at 700 and 1024px. 22 evidenced families transcribed with src: traces, the article family among them; 11 derived families built from the tokens. H1 and lede follow the rendered hero; five rendered z-index layers, two tints and three page motions kept as tokens. The six-button grammar. theme.css with the focus ring, selection and reduced motion. Derived tokens, all aliases: --focus-width, --focus-offset, --focus-ring, --opacity-disabled, --scrim, --info, --d-reduced. Applied fixes: --caption-ink to --ink-muted; data-viz wrappers transparent; code in the mono; one title leading per width. Dropped: --swiper-theme-color. The gate, the skill, the Figma spec.</p></div>
 </section>
 <footer class="doc-footer"><span>CarloFrinolli design system · v1.0.0 · 2026.10.19</span><span>Licensed MIT</span></footer>
 </main>

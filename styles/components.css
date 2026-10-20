@@ -181,23 +181,23 @@
 /* --------------------------------------------------------------------------
    2 · HEADINGS · PARAGRAPH · QUOTE
    -------------------------------------------------------------------------- */
-.h1 {                                                      /* src: .headings-main n=36 */
+.h1 {                                                      /* src: rendered hero H1 (home, 2026-10-20) — the instance the site shows; the component sheet's default (.headings-main n=36) is 4xl, 600, lh 1.05, -4px at desktop */
   margin: var(--s-0); padding: var(--s-0);
   background-color: transparent;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: var(--t-h1);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tr-tight);
-  line-height: var(--lh-tight);
+  line-height: var(--lh-label);
   text-transform: none;
   text-align: start;
   overflow-wrap: anywhere;                                 /* DERIVED: a 104px Space Mono word must break on a phone column; the source has no wrap rule */
 }
 .h1:hover { color: var(--accent); }                        /* src: .headings-main:hover n=2 — the title repaints on hover (a linked title) */
 .h1:focus { border: var(--bw-1) solid var(--border-accent); border-radius: var(--r-sm); } /* src: .headings-main:focus n=2 */
-@media (min-width: 700px)  { .h1 { font-size: var(--t-h1-md); line-height: var(--lh-heading); } .h1:focus { border-radius: var(--r-md); } }
-@media (min-width: 1024px) { .h1 { font-size: var(--t-h1-lg); line-height: var(--lh-display); letter-spacing: var(--tr-display); } }
+@media (min-width: 700px)  { .h1 { font-size: var(--t-h1-md); line-height: var(--lh-title); letter-spacing: var(--tr-caps-neg); } .h1:focus { border-radius: var(--r-md); } }
+@media (min-width: 1024px) { .h1 { font-size: var(--t-h1-lg); line-height: var(--lh-display); } }
 
 .h2 {                                                      /* src: cards *-title, modal column (n-weight 134): Space Mono 4xl 700 ink */
   margin: var(--s-0); padding: var(--s-0);
@@ -255,13 +255,13 @@
   font-size: var(--t-lead);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tr-normal);
-  line-height: var(--lh-lead);
+  line-height: var(--lh-ghost);                            /* src: rendered lede (home, 2026-10-20) 1.556; the sheet's default is --lh-lead (1.667) */
 }
 .lead.is-ink { color: var(--ink); }                        /* src: .paragraph-main second key n=6 — ink variant */
-@media (min-width: 700px)  { .lead { font-weight: var(--fw-regular); } }
-@media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); } }
+@media (min-width: 700px)  { .lead { font-weight: var(--fw-light); } }    /* src: rendered 300 at 768 and 1440px; the sheet's default is 400 */
+@media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-snug); } }
 
-.text {                                                    /* src: .contentimage-left-paragraph · .basic-white---full-main n=2 */
+.text {                                                    /* src: .contentimage-left-paragraph. The article body (.basic-white---full-main) is .text-article (§ 13) */
   width: 100%;
   margin: var(--s-2) var(--s-0);
   padding: var(--s-2) var(--s-0) var(--s-4);
@@ -321,7 +321,8 @@
   text-wrap: balance;
   /* DIVERGENCE: line-height 1 (15 uses) sits below --lh-display; not a scale step — not declared */
 }
-@media (min-width: 700px) { .pull-quote { font-size: var(--t-pull-md); } }
+@media (min-width: 700px) { .pull-quote { margin-bottom: var(--s-4); font-size: var(--t-pull-md); line-height: var(--lh-heading); letter-spacing: var(--tr-tight); } } /* src: article deck at 768px: 3xl, 1.125, -1px */
+@media (min-width: 1024px) { .pull-quote { letter-spacing: var(--tr-snug); } }  /* src: article deck at 1440px: -0.5px */
 .serif {                                                   /* src: .cardslist-right-cards-paragraph (Cormorant, 300) n=5 · .small-serif-main */
   color: var(--ink); font-family: var(--font-serif); font-weight: var(--fw-light);
   font-size: var(--t-h3-md); line-height: var(--lh-label);
@@ -1040,7 +1041,7 @@
 .table .is-num { font-family: var(--font-display); text-align: end; }
 
 /* 11.9 · Avatar — a circle; initials in the accent on the raised wash */
-.avatar {                                                  /* DERIVED: no source component — built from the tokens */
+.avatar {                                                  /* src: .contentauthor-information-*-image — round (9999px = --r-full), z-30, 48 / 56 / 64px in the byline (2026-10-20). Initials and the sizes below stay derived */
   display: inline-flex; align-items: center; justify-content: center;
   flex: none;
   width: var(--s-10); height: var(--s-10);
@@ -1099,19 +1100,19 @@
 .pagination-link[aria-current="page"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); }
 .pagination-gap { display: inline-flex; align-items: center; min-height: var(--nav-size); padding: var(--s-1) var(--s-2); color: var(--ink-muted); }
 
-/* 11.13 · Breadcrumb — a Fira Code trail; the separator is the accent */
-.breadcrumb {                                              /* DERIVED: no source component — built from the tokens */
+/* 11.13 · Breadcrumb — the article trail; links and separator in the accent, the current page in ink */
+.breadcrumb {                                              /* src: the article page trail (Home / Article / title), 2026-10-20: 14px, 400, accent, sentence case, "/" in the accent */
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2);
-  margin: var(--s-0); padding: var(--s-0);
+  margin: var(--s-0); padding: var(--s-0);                 /* the site's trail sits in a --s-3 --s-4 wrapper; the padding is the host's */
   list-style: none;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--t-small);
-  letter-spacing: var(--tr-wide);
-  text-transform: uppercase;
+  color: var(--ink);
+  font-family: var(--font-display);                        /* DIVERGENCE: the site renders the trail in the platform's system-ui stack, outside the four families; Space Mono, the body default, is declared */
+  font-size: var(--t-body);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-normal);
 }
-.breadcrumb a { color: var(--ink-muted); text-decoration: none; transition: var(--transition-all); }
-.breadcrumb a:hover { color: var(--accent); }
+.breadcrumb a { color: var(--accent); text-decoration: none; transition: var(--transition-all); }
+.breadcrumb a:hover { color: var(--accent-2); }             /* DERIVED: the hover the source gives every accent link (press turns mint) */
 .breadcrumb [aria-current="page"] { color: var(--ink); }
 .breadcrumb-sep { color: var(--accent); }
 
@@ -1129,4 +1130,154 @@
   opacity: var(--opacity-disabled);
   cursor: not-allowed;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   13 · ARTICLE — the long-form page (second evidence, 2026-10-20)
+   Measured on /it/article/harness-designer-ai-designer at 375, 768 and
+   1440px. Every family below is evidenced; where the source writes a
+   line-height in px, the nearest step is declared and the px recorded.
+   ========================================================================== */
+
+/* 13.1 · Article title — the H1 of a long-form page */
+.article-title {                                           /* src: .cs-section-title-mono-main — Space Mono 700, 2xl → 4xl → 8xl, -1px */
+  margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-article-title);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-label);                            /* DIVERGENCE: 36 / 52 / 88px in the source (1.24 / 1.16 / 1.07) */
+  overflow-wrap: anywhere;                                 /* DERIVED: as .h1 */
+  /* Not transcribed: the source changes the line-height on :hover and :focus (40 / 56 / 88px), a layout shift (DESIGN.md § Accessibility, known issue 7) */
+}
+@media (min-width: 700px)  { .article-title { margin-bottom: var(--s-4); font-size: var(--t-article-title-md); line-height: var(--lh-heading); } }
+@media (min-width: 1024px) { .article-title { margin-bottom: var(--s-0); font-size: var(--t-article-title-lg); line-height: var(--lh-tight); } }
+
+/* 13.2 · Article heading — the section title inside the body */
+.article-heading {                                         /* src: .article-inner-title-mono-main — Space Mono 700, the .h3 triplet, -1px, 32 / 16 margin */
+  margin: var(--s-8) var(--s-0) var(--s-4); padding: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-h3);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-tight);
+  line-height: var(--lh-btn);                              /* src: 1.4 at 375px */
+}
+@media (min-width: 700px)  { .article-heading { font-size: var(--t-h3-md); line-height: var(--lh-label); } }    /* src: 1.25 at 768px */
+@media (min-width: 1024px) { .article-heading { font-size: var(--t-h3-lg); line-height: var(--lh-compact); } } /* src: 1.286 at 1440px */
+
+/* 13.3 · Article text — the long-form body, its links, emphasis and code */
+.text-article {                                            /* src: .basic-white---full-main — Open Sans 300 ink, md → md → lg */
+  margin: var(--s-2) var(--s-0);
+  padding: var(--s-2) var(--s-0) var(--s-4);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-article);
+  font-weight: var(--fw-light);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-btn);                              /* DIVERGENCE: 24px at 375 (1.43), 32px at 1440 (1.39) */
+  text-wrap: pretty;
+}
+@media (min-width: 700px)  { .text-article { margin: var(--s-0); padding: var(--s-4) var(--s-0) var(--s-6); line-height: var(--lh-normal); } } /* src: 27px on 18px */
+@media (min-width: 1024px) { .text-article { padding: var(--s-6) var(--s-0) var(--s-10); font-size: var(--t-article-lg); line-height: var(--lh-btn); } }
+.text-article strong, .text-article b { font-weight: var(--fw-regular); }  /* src: strong renders 400 on the 300 body (bolder), not 600 */
+.text-article code { font-family: var(--font-mono); }                      /* APPLIED FIX: the source sets code in ui-monospace, not Fira Code (DESIGN.md § Accessibility, known issue 6) */
+.link, .text-article a {                                   /* src: .basic-white---full-main a — ink text, accent underline */
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  transition: var(--transition-all);
+}
+.link:hover, .text-article a:hover { text-decoration-color: var(--ink); }  /* src: a:hover text-decoration-color: rgb(var(--color-2-rgb)/1) */
+
+/* 13.4 · Byline — the author bar */
+.byline {                                                  /* src: .contentauthor-information-*-wrapper — the deep bar under a 12px blur */
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-5) var(--s-4) var(--s-10);
+  background-color: rgb(var(--ground-rgb) / var(--tint-bar-deep));
+  backdrop-filter: blur(var(--blur-bar));
+  transition: padding var(--d-quick) var(--ease-standard);  /* src: transition-property: padding */
+}
+@media (min-width: 700px)  { .byline { gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-10); } }
+@media (min-width: 1024px) { .byline { gap: var(--s-5); padding: var(--s-8) var(--s-40) var(--s-14); } }
+.byline .avatar { position: relative; z-index: var(--z-media); width: var(--s-12); height: var(--s-12); }  /* src: 48px, z-30 */
+@media (min-width: 700px)  { .byline .avatar { width: var(--s-14); height: var(--s-14); } }  /* src: 56px */
+@media (min-width: 1024px) { .byline .avatar { width: var(--s-16); height: var(--s-16); } }  /* src: 64px */
+.byline-text { display: flex; flex-direction: column; gap: var(--s-1); min-width: var(--s-0); }  /* src: *-text_container gap 4px */
+.byline-label, .byline-date {                              /* src: *-after_title — Fira Code, xs → sm, bone-700, -0.5px */
+  margin: var(--s-0);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-btn-sm);                           /* DIVERGENCE: 1.833 at 375px; 2 at 768 and 1440px */
+}
+@media (min-width: 700px) { .byline-label, .byline-date { font-size: var(--t-caption); } }
+.byline-name {                                             /* src: author headings-main — Space Mono 700, lg → lg → xl */
+  margin: var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: var(--t-byline);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-normal);
+}
+@media (min-width: 700px)  { .byline-name { letter-spacing: var(--tr-wide); } }                                  /* src: +1px */
+@media (min-width: 1024px) { .byline-name { font-size: var(--t-byline-lg); line-height: var(--lh-label); } }
+
+/* 13.5 · Table of contents — sticky beside the body from 700px */
+.toc {                                                     /* src: .contentlong-form-toc_container — zero width below 700px */
+  display: none;
+}
+@media (min-width: 700px) {
+  .toc {
+    display: flex; flex-direction: column; row-gap: var(--s-3);
+    position: sticky; top: var(--s-32);                    /* DIVERGENCE: 144px at 768px, off the spacing scale */
+    padding: var(--s-4) var(--s-28) var(--s-4) var(--s-4);
+    background-color: var(--ground-bar);
+    backdrop-filter: blur(var(--blur-bar));
+    z-index: var(--z-bar);
+  }
+}
+@media (min-width: 1024px) {
+  .toc {
+    top: var(--s-56);
+    margin-inline: var(--s-24);
+    padding: var(--s-4) var(--s-8) var(--s-4) var(--s-4);
+    border: var(--bw-1) solid rgb(var(--ink-rgb) / var(--tint-bar));
+    z-index: var(--z-overlay);
+  }
+}
+.toc-title {                                               /* src: .contentlong-form-toc_title — Space Mono sm uppercase accent */
+  margin: var(--s-0); padding: var(--s-0) var(--s-0) var(--s-2);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) { .toc-title { font-weight: var(--fw-bold); } }
+.toc-link {                                                /* src: .contentlong-form-toc_item — Fira Code 600 ink at 0.7 */
+  display: block;
+  padding: var(--s-2) var(--s-0);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--t-body);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-normal);                           /* DIVERGENCE: 1.875 in the source */
+  opacity: var(--tint-idle);
+  text-decoration: none;
+  transition: var(--transition-all);
+}
+.toc-link:hover { color: var(--accent); opacity: 1; }      /* src: :hover color --color-0 */
+.toc-link:active { color: var(--accent-2); }               /* src: :active color --color-3 */
+.toc-link[aria-current="true"] {                           /* src: [aria-current="true"] — the entry in view */
+  color: var(--accent-2);
+  font-size: var(--t-small);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-btn);                              /* DIVERGENCE: 1.375 in the source */
+  opacity: 1;
 }

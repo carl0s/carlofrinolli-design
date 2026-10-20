@@ -2,19 +2,19 @@
 
 Generated from `styles/tokens.css` (every `:root` declaration, in file order). Regenerate on every release; never hand-edit. Direction is one-way: `tokens.css` → Figma. On conflict, `DESIGN.md` wins.
 
-**Conventions.** One Figma file, eight collections, one mode (the system is dark, single theme). The slash-separated name mirrors the token hierarchy; Figma renders `/` as a folder. An alias Variable points at the Variable named in its value. Lengths are in px (the source's rem × 16, since `html` sets no font-size). The `-rgb` twins of the colour primitives are not projected: Figma carries the triplet inside the Color. Durations are in ms. A gradient is not a Variable type in Figma: `--gradient-accent` becomes a colour style whose two stops are bound to the Variables named. Bind every fill, stroke, corner radius, padding, gap and effect on a generated node to a Variable; no raw values.
+**Conventions.** One Figma file, eight collections. One colour mode (the system is dark, single theme); the Type collection carries three modes, `base`, `md` (from 700px) and `lg` (from 1024px), because the size ramp is redeclared at each breakpoint: a `type/size/*` Variable lists its three values and the `type/role/*` aliases follow the frame's mode. The slash-separated name mirrors the token hierarchy; Figma renders `/` as a folder. An alias Variable points at the Variable named in its value. Lengths are in px (the source's rem × 16, since `html` sets no font-size). The `-rgb` twins of the colour primitives are not projected: Figma carries the triplet inside the Color. Durations are in ms. A gradient is not a Variable type in Figma: `--gradient-accent` becomes a colour style whose two stops are bound to the Variables named. Bind every fill, stroke, corner radius, padding, gap and effect on a generated node to a Variable; no raw values.
 
 | Collection | Variables |
 |---|---|
 | Color primitives | 27 |
-| Color roles | 31 |
-| Type | 76 |
-| Spacing | 42 |
+| Color roles | 34 |
+| Type | 84 |
+| Spacing | 47 |
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
-| Motion | 6 |
-| **Total** | **201** |
+| Motion | 13 |
+| **Total** | **224** |
 
 ## Color primitives
 
@@ -81,6 +81,9 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/role/surface-wash` | `--surface-wash` | Color (alias + alpha) | color/role/ink at color/opacity/faint | evidenced | src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) |
 | `color/role/surface-raised` | `--surface-raised` | Color (alias + alpha) | color/role/ink at color/opacity/fill | evidenced | src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) |
 | `color/role/scrim` | `--scrim` | Color (alias + alpha) | color/role/ground at color/opacity/bar | derived | DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value |
+| `color/opacity/idle` | `--tint-idle` | Number | 0.7 | evidenced | src: .contentlong-form-toc_item opacity: 0.7 — the TOC entries not in view (article page) |
+| `color/opacity/veil` | `--tint-veil` | Number | 0.2 | evidenced | src: the back-to-top button bg-black/20 (rendered, 2026-10-20) |
+| `color/role/float-fill` | `--float-fill` | Color (alias + alpha) | color/black at color/opacity/veil | evidenced | src: the back-to-top button background |
 | `color/opacity/opacity-disabled` | `--opacity-disabled` | Number | color/opacity/text-dim | derived | DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule |
 | `color/role/focus-ring` | `--focus-ring` | Color (alias) | color/role/accent | derived | DERIVED: the accent, 5.09 : 1 on --ground |
 
@@ -92,27 +95,27 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `type/family/body` | `--font-body` | String | Open Sans | evidenced | src: font-family: "Open Sans", sans-serif — 562 rules · paragraph-main, image_caption, inputs |
 | `type/family/serif` | `--font-serif` | String | Cormorant Garamond | evidenced | src: 36 rules · quotes---centered-main, cs-pull-quote-main, serif-* |
 | `type/family/mono` | `--font-mono` | String | Fira Code | evidenced | src: 24 rules · bannerform-before_title, cs-caption-mono-main, cs-eyebrow-mono-accent-main, toc_item |
-| `type/size/xs` | `--font-xs` | Number | 10 | evidenced | src: --font-xs · used 7 |
-| `type/size/sm` | `--font-sm` | Number | 11.67 | evidenced | src: --font-sm · used 330 |
-| `type/size/base` | `--font-base` | Number | 14 | evidenced | src: --font-base · used 145 |
-| `type/size/md` | `--font-md` | Number | 16.8 | evidenced | src: --font-md · used 112 |
-| `type/size/lg` | `--font-lg` | Number | 20.16 | evidenced | src: --font-lg · used 127 |
-| `type/size/xl` | `--font-xl` | Number | 24.19 | evidenced | src: --font-xl · used 190 |
-| `type/size/2xl` | `--font-2xl` | Number | 29.03 | evidenced | src: --font-2xl · used 127 |
-| `type/size/3xl` | `--font-3xl` | Number | 34.84 | evidenced | src: --font-3xl · used 72 |
-| `type/size/4xl` | `--font-4xl` | Number | 41.8 | evidenced | src: --font-4xl · used 50 |
-| `type/size/5xl` | `--font-5xl` | Number | 50.16 | evidenced | src: --font-5xl · used 16 |
-| `type/size/6xl` | `--font-6xl` | Number | 60.2 | evidenced | src: --font-6xl · used 15 |
-| `type/size/8xl` | `--font-8xl` | Number | 72.24 | evidenced | src: --font-8xl · used 29 |
-| `type/size/10xl` | `--font-10xl` | Number | 86.68 | evidenced | src: --font-10xl · used 22 |
-| `type/size/12xl` | `--font-12xl` | Number | 104.02 | evidenced | src: --font-12xl · used 22 |
-| `type/size/14xl` | `--font-14xl` | Number | 124.83 | evidenced | src: --font-14xl · used 7 |
-| `type/size/16xl` | `--font-16xl` | Number | 149.79 | evidenced | src: --font-16xl · used 0 |
-| `type/size/18xl` | `--font-18xl` | Number | 179.75 | evidenced | src: --font-18xl · used 0 |
-| `type/size/20xl` | `--font-20xl` | Number | 200 | evidenced | src: --font-20xl · used 0 |
-| `type/size/22xl` | `--font-22xl` | Number | 200 | evidenced | src: --font-22xl · used 0 (same value as 20xl) |
-| `type/size/24xl` | `--font-24xl` | Number | 200 | evidenced | src: --font-24xl · used 0 (same value as 20xl) |
-| `type/role/h1` | `--t-h1` | Number (alias) | type/size/4xl (41.8) | evidenced | src: .headings-main font-size (n=36) |
+| `type/size/xs` | `--font-xs` | Number | 10 / 10.42 / 11.11 (modes base / md / lg) | evidenced | src: --font-xs · used 7 |
+| `type/size/sm` | `--font-sm` | Number | 11.67 / 12.5 / 13.33 (modes base / md / lg) | evidenced | src: --font-sm · used 330 |
+| `type/size/base` | `--font-base` | Number | 14 / 15 / 16 (modes base / md / lg) | evidenced | src: --font-base · used 145 |
+| `type/size/md` | `--font-md` | Number | 16.8 / 18 / 19.2 (modes base / md / lg) | evidenced | src: --font-md · used 112 |
+| `type/size/lg` | `--font-lg` | Number | 20.16 / 21.6 / 23.04 (modes base / md / lg) | evidenced | src: --font-lg · used 127 |
+| `type/size/xl` | `--font-xl` | Number | 24.19 / 25.92 / 27.65 (modes base / md / lg) | evidenced | src: --font-xl · used 190 |
+| `type/size/2xl` | `--font-2xl` | Number | 29.03 / 31.1 / 33.18 (modes base / md / lg) | evidenced | src: --font-2xl · used 127 |
+| `type/size/3xl` | `--font-3xl` | Number | 34.84 / 37.32 / 39.81 (modes base / md / lg) | evidenced | src: --font-3xl · used 72 |
+| `type/size/4xl` | `--font-4xl` | Number | 41.8 / 44.79 / 47.78 (modes base / md / lg) | evidenced | src: --font-4xl · used 50 |
+| `type/size/5xl` | `--font-5xl` | Number | 50.16 / 53.75 / 57.33 (modes base / md / lg) | evidenced | src: --font-5xl · used 16 |
+| `type/size/6xl` | `--font-6xl` | Number | 60.2 / 64.5 / 68.8 (modes base / md / lg) | evidenced | src: --font-6xl · used 15 |
+| `type/size/8xl` | `--font-8xl` | Number | 72.24 / 77.4 / 82.56 (modes base / md / lg) | evidenced | src: --font-8xl · used 29 |
+| `type/size/10xl` | `--font-10xl` | Number | 86.68 / 92.88 / 99.07 (modes base / md / lg) | evidenced | src: --font-10xl · used 22 |
+| `type/size/12xl` | `--font-12xl` | Number | 104.02 / 111.45 / 118.88 (modes base / md / lg) | evidenced | src: --font-12xl · used 22 |
+| `type/size/14xl` | `--font-14xl` | Number | 124.83 / 133.74 / 142.66 (modes base / md / lg) | evidenced | src: --font-14xl · used 7 |
+| `type/size/16xl` | `--font-16xl` | Number | 149.79 / 160.49 / 171.19 (modes base / md / lg) | evidenced | src: --font-16xl · used 0 |
+| `type/size/18xl` | `--font-18xl` | Number | 179.75 / 192.59 / 200 (modes base / md / lg) | evidenced | src: --font-18xl · used 0 |
+| `type/size/20xl` | `--font-20xl` | Number | 200 / 200 / 200 (modes base / md / lg) | evidenced | src: --font-20xl · used 0 |
+| `type/size/22xl` | `--font-22xl` | Number | 200 / 200 / 200 (modes base / md / lg) | evidenced | src: --font-22xl · used 0 (same value as 20xl) |
+| `type/size/24xl` | `--font-24xl` | Number | 200 / 200 / 200 (modes base / md / lg) | evidenced | src: --font-24xl · used 0 (same value as 20xl) |
+| `type/role/h1` | `--t-h1` | Number (alias) | type/size/5xl (50.16) | evidenced | src: rendered hero H1 (home, 2026-10-20) at 375px — the instance override; the component sheet's default is --font-4xl (.headings-main n=36) |
 | `type/role/h1-md` | `--t-h1-md` | Number (alias) | type/size/8xl (72.24) | evidenced | src: @media (min-width:700px) .headings-main |
 | `type/role/h1-lg` | `--t-h1-lg` | Number (alias) | type/size/12xl (104.02) | evidenced | src: @media (min-width:1024px) .headings-main |
 | `type/role/h2` | `--t-h2` | Number (alias) | type/size/4xl (41.8) | evidenced | src: cards *-title base, modal value (28 of 134) |
@@ -128,7 +131,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `type/role/pull` | `--t-pull` | Number (alias) | type/size/xl (24.19) | evidenced | src: .cs-pull-quote-main base |
 | `type/role/pull-md` | `--t-pull-md` | Number (alias) | type/size/3xl (34.84) | evidenced | src: @media (min-width:700px) .cs-pull-quote-main |
 | `type/role/lead` | `--t-lead` | Number (alias) | type/size/md (16.8) | evidenced | src: .paragraph-main base (n=13) |
-| `type/role/lead-lg` | `--t-lead-lg` | Number (alias) | type/size/xl (24.19) | evidenced | src: @media (min-width:1024px) .paragraph-main |
+| `type/role/lead-lg` | `--t-lead-lg` | Number (alias) | type/size/lg (20.16) | evidenced | src: rendered lede (home, 2026-10-20) at 1440px: 24px raw, nearest step --font-lg (23.04). The component sheet's default is --font-xl |
 | `type/role/body` | `--t-body` | Number (alias) | type/size/base (14) | evidenced | src: .contentimage-left-paragraph · .basic-input-text-description · input/select/textarea text |
 | `type/role/small` | `--t-small` | Number (alias) | type/size/sm (11.67) | evidenced | src: Open Sans × --font-sm — 67 base + 64 + 67 mq; cards *-paragraph modal (31/104) · footer-bottom_footer_text |
 | `type/role/caption` | `--t-caption` | Number (alias) | type/size/sm (11.67) | evidenced | src: *-image_caption font-size · .cs-caption-mono-main ≥700px |
@@ -138,6 +141,13 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `type/role/btn-ghost` | `--t-btn-ghost` | Number (alias) | type/size/md (16.8) | evidenced | src: .no-borders---negative-main · .basic---no-borders-main |
 | `type/role/label` | `--t-label` | Number (alias) | type/size/xl (24.19) | evidenced | src: .input-text-basic-label · .checkbox-basic-label · .radio-basic-label |
 | `type/role/label-sm` | `--t-label-sm` | Number (alias) | type/size/lg (20.16) | evidenced | src: .textarea-basic-label · .basic-input-text-label |
+| `type/role/article-title` | `--t-article-title` | Number (alias) | type/size/2xl (29.03) | evidenced | src: .cs-section-title-mono-main at 375px (article page) |
+| `type/role/article-title-md` | `--t-article-title-md` | Number (alias) | type/size/4xl (41.8) | evidenced | src: idem at 768px |
+| `type/role/article-title-lg` | `--t-article-title-lg` | Number (alias) | type/size/8xl (72.24) | evidenced | src: idem at 1440px |
+| `type/role/article` | `--t-article` | Number (alias) | type/size/md (16.8) | evidenced | src: .basic-white---full-main (article body) at 375 and 768px |
+| `type/role/article-lg` | `--t-article-lg` | Number (alias) | type/size/lg (20.16) | evidenced | src: idem at 1440px |
+| `type/role/byline` | `--t-byline` | Number (alias) | type/size/lg (20.16) | evidenced | src: .contentauthor-information headings-main (author name) at 375 and 768px |
+| `type/role/byline-lg` | `--t-byline-lg` | Number (alias) | type/size/xl (24.19) | evidenced | src: idem at 1440px |
 | `type/weight/light` | `--fw-light` | Number | 300 | evidenced | src: 130 rules · Open Sans body (58), Cormorant (21) |
 | `type/weight/regular` | `--fw-regular` | Number | 400 | evidenced | src: 513 rules · Open Sans (251), before_title (47) |
 | `type/weight/medium` | `--fw-medium` | Number | 500 | evidenced | src: 16 rules · .paragraph-main base, .basic-orange-main |
@@ -156,6 +166,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `type/lineHeight/lead` | `--lh-lead` | Number | 1.667 | evidenced | src: .paragraph-main base — 23 |
 | `type/lineHeight/loose` | `--lh-loose` | Number | 1.714 | evidenced | src: *-image_caption · Open Sans × --font-sm — 279 |
 | `type/lineHeight/btn-sm` | `--lh-btn-sm` | Number | 2 | evidenced | src: .basic---small---white-main · .button-main small — 25 |
+| `type/lineHeight/title` | `--lh-title` | Number | 1.313 | evidenced | src: rendered hero H1 at ≥700px (inline instance rule, line-height:1.313) |
 | `type/tracking/normal` | `--tr-normal` | Number | 0 | evidenced | src: letter-spacing: 0px — 593 |
 | `type/tracking/snug` | `--tr-snug` | Number | -0.5 | evidenced | src: -0.5px — 400 (Open Sans 202, Space Mono 80; every button) |
 | `type/tracking/tight` | `--tr-tight` | Number | -1 | evidenced | src: -1px — 70 (.headings-main base) |
@@ -210,7 +221,12 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `layout/nav-size` | `--nav-size` | Number | 44 | evidenced | src: --swiper-navigation-size — the one 44px in the source; DERIVED role: the touch target of the overlay set (modal close, toast dismiss) |
 | `layout/z/sticky` | `--z-sticky` | Number | 40 | evidenced | src: z-index: 40 — 3 |
 | `layout/z/bar` | `--z-bar` | Number | 50 | evidenced | src: z-index: 50 — 4 |
-| `layout/z/overlay` | `--z-overlay` | Number | 100 | evidenced | src: z-index: 100 — 2. DERIVED role: modal, toast and tooltip share it; the source has no layer between |
+| `layout/z/overlay` | `--z-overlay` | Number | 100 | evidenced | src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast and tooltip share it |
+| `layout/z/raise` | `--z-raise` | Number | 20 | evidenced | src: .header-image z-20 (rendered, 2026-10-20) |
+| `layout/z/media` | `--z-media` | Number | 30 | evidenced | src: every content image container and the byline avatar, z-30 (rendered, 2026-10-20) |
+| `layout/z/float` | `--z-float` | Number | 850 | evidenced | src: the back-to-top button, z-[850] (rendered, 2026-10-20) |
+| `layout/z/header` | `--z-header` | Number | 1000 | evidenced | src: the fixed <header>, z 1000 (rendered, 2026-10-20) |
+| `layout/z/top` | `--z-top` | Number | 1050 | evidenced | src: a shadow-lg layer on the article page, z 1050 (rendered, 2026-10-20); the element was not identified |
 
 ## Radius
 
@@ -256,6 +272,13 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `motion/easing/decel` | `--ease-decel` | String | cubic-bezier(0, 0, 0.2, 1) | evidenced | src: @keyframes bounce 50% animation-timing-function — keyframe only |
 | `motion/transition/all` | `--transition-all` | String (alias) | all motion/duration/quick motion/easing/standard | evidenced | src: transition-property: all + the pair above |
 | `motion/duration/reduced` | `--d-reduced` | Number (ms) | 0 | derived | DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale |
+| `motion/duration/reveal` | `--d-reveal` | Number (ms) | 800 | evidenced | src: rendered — opacity + transform on scroll (the platform's wireframe container), every section |
+| `motion/easing/reveal` | `--ease-reveal` | String | ease-out | evidenced | src: idem — the CSS keyword, verbatim |
+| `motion/duration/rotate` | `--d-rotate` | Number (ms) | 12500 | evidenced | src: rendered — .animate-text-slide-5, the word rotator of the home hero (BUILDS / HACKS / SHIPS …), infinite |
+| `motion/easing/overshoot` | `--ease-overshoot` | String | cubic-bezier(0.83, -0.5, 0.6, 1.65) | evidenced | src: idem — the rotator's curve, overshooting both ends |
+| `motion/duration/marquee` | `--d-marquee` | Number (ms) | 20000 | evidenced | src: rendered — ekm-loop, the short marquee, linear, infinite |
+| `motion/duration/marquee-long` | `--d-marquee-long` | Number (ms) | 91000 | evidenced | src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) |
+| `motion/easing/linear` | `--ease-linear` | String | linear | evidenced | src: idem — the marquee's timing, the CSS keyword |
 
 ## Component bindings
 

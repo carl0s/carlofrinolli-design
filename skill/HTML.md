@@ -26,6 +26,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
 | Data viz | evidenced | `.kpi` `.kpi-title` `.kpi-grid` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-grid` `.stats-value` `.stats-label` `.stats-icon` · `.progress-block` `.progress-title` `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` |
 | Section shell | evidenced | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` |
+| Article | evidenced | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
 | Chip | derived | `.chip` `.chip-dismiss` |
 | Alert | derived | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-info` |
@@ -34,11 +35,11 @@ The class list of `styles/components.css` and one example per component. Read af
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table-scroll` `.table` `.is-num` |
-| Avatar | derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
+| Avatar | evidenced (round); sizes derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
 | Skeleton | derived | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
-| Breadcrumb | derived | `.breadcrumb` `.breadcrumb-sep` |
+| Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
 
 ## One example per component
 
@@ -228,6 +229,17 @@ The class list of `styles/components.css` and one example per component. Read af
 <div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
 <hr class="divider">
 <div class="divider-label">Earlier</div>
+```
+
+### Article
+
+```html
+<h1 class="article-title">Title of the piece</h1>
+<p class="pull-quote">The deck, in the serif.</p>
+<div class="byline"><span class="avatar"><img class="avatar-img" src="author.jpg" alt="Author name"></span><div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div></div>
+<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><a class="toc-link" href="#one" aria-current="true">One</a><a class="toc-link" href="#two">Two</a></nav>
+<h2 class="article-heading" id="one">Section</h2>
+<p class="text-article">Body with <a href="/source">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
 ```
 
 ### Pagination · Breadcrumb
