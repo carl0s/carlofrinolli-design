@@ -70,10 +70,10 @@
 .btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
 .btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
 
-.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20) */
+.btn-pill { border-radius: var(--r-pill); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
 
-.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the source) */
-  border-radius: var(--r-full);
+.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: --r-pill decides) */
+  border-radius: var(--r-pill);
   border: var(--bw-2) solid var(--border-accent);          /* src writes `border: 2px rgb(...)` with no style; solid on :hover/:focus/:active */
   background-color: var(--accent);
   color: var(--ink-on-accent);
@@ -96,8 +96,8 @@
   padding-right: var(--s-4);
 }
 
-.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill */
-  border-radius: var(--r-full);
+.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; --r-pill decides) */
+  border-radius: var(--r-pill);
   border: var(--bw-2) solid var(--border-accent-2);
   background-color: var(--accent-2);
   color: var(--ink-on-accent);
@@ -129,6 +129,59 @@
 .btn-ghost.on-accent { color: var(--ink-on-accent); }      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
 .btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
 
+/* Round icon button — evidenced (article TOC share row, back-to-top on every page; rendered 2026-10-20).
+   38px circle, 1px ink edge at 0.3, the icon in ink at 20px; hover lays the raised wash. */
+.btn-round {                                               /* src: .toc-share [data-toc-share-button] — 38 × 38, border 1px rgb(color-2 / 0.3), radius 9999px */
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none;
+  width: calc(var(--s-9) + 2 * var(--bw-1));               /* 38px rendered: a 36px face inside a 1px edge */
+  height: calc(var(--s-9) + 2 * var(--bw-1));
+  padding: var(--s-0);
+  border: var(--bw-1) solid var(--border-soft);
+  border-radius: var(--r-full);
+  background-color: transparent;
+  color: var(--ink);
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-all);
+}
+.btn-round:hover { background-color: var(--surface-raised); color: var(--ink); } /* src: :hover bg rgb(color-2 / 0.1), color color-2 */
+.btn-round svg { width: var(--s-5); height: var(--s-5); }   /* src: the icon, 20px */
+.btn-round-row { display: flex; flex-wrap: wrap; gap: var(--s-2); }               /* src: .toc-share — a row, gap 8px */
+.btn-round.is-float {                                      /* src: the back-to-top button — fixed bottom-4 right-4, z-850, 40 × 40, bg black/20, hover black/40, white icon */
+  position: fixed;
+  right: var(--s-4); bottom: var(--s-4);
+  z-index: var(--z-float);
+  width: var(--s-10); height: var(--s-10);
+  border: none;
+  background-color: var(--float-fill);
+  color: var(--ink);
+}
+.btn-round.is-float:hover { background-color: var(--float-fill-hover); }
+
+/* Icon button — DERIVED: no source component — built from the outline button.
+   The square sibling of .btn-round: a 2px accent edge at the touch size, the
+   button's own states (focus inverts, press turns mint). */
+.btn-icon {                                                /* DERIVED: no source component — built from the tokens */
+  display: inline-flex; align-items: center; justify-content: center;
+  flex: none;
+  width: var(--nav-size); height: var(--nav-size);
+  padding: var(--s-0);
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  background-color: transparent;
+  color: var(--accent);
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition-all);
+}
+.btn-icon svg { width: var(--s-5); height: var(--s-5); }
+.btn-icon:hover  { border-color: var(--border); color: var(--ink); }
+.btn-icon:focus  { background-color: var(--accent); color: var(--ink-on-accent); }
+.btn-icon:active { border-color: var(--border-accent-2); color: var(--accent-2); background-color: transparent; }
+
 .btn-link {                                                /* src: .basic---orange-icon-main n=3 — label + icon, no edge */
   border: none;
   border-radius: var(--r-none);
@@ -159,8 +212,8 @@
   .btn-secondary:hover { gap: var(--s-8); }
 }
 
-.btn-sm {                                                  /* src: .basic---small---white-main n=2 */
-  border-radius: var(--r-full);
+.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; --r-pill decides) */
+  border-radius: var(--r-pill);
   padding: var(--s-0-5) var(--s-3-5);
   color: var(--ink);
   font-size: var(--t-btn-sm);
@@ -378,15 +431,15 @@
 .card-text    { display: flex; flex-flow: column; gap: var(--s-0); width: var(--col-11); } /* src: *-text_container width 91.6667% */
 
 /* 3.1 · Timeline card — an edged card with a numbered disc */
-.card-timeline {                                           /* src: .cardstimeline-*-card modal (8 of 10): border 1px accent · padding .75 .75 .5 · margin 1rem 0 · radius 8px (5/8) */
+.card-timeline {                                           /* src: .cardstimeline-*-card modal (8 of 10): border 1px accent · padding .75 .75 .5 · margin 1rem 0 — rendered square on /chi-sono (2026-10-20); the sheet's 8px (5/8) and 16px ≥1024 never render */
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-lg);
+  border-radius: var(--r-none);
   padding: var(--s-3) var(--s-3) var(--s-2);
   margin: var(--s-4) var(--s-0);
   gap: var(--s-0);
 }
-@media (min-width: 1024px) {                               /* src: @media ≥1024px .cardstimeline-*-card: border 2px · padding 1.5rem 2rem · gap 1.5rem · radius 16px (1) / 0 (1) */
-  .card-timeline { border-width: var(--bw-2); padding: var(--s-6) var(--s-8); gap: var(--s-6); border-radius: var(--r-2xl); }
+@media (min-width: 1024px) {                               /* src: @media ≥1024px .cardstimeline-*-card: border 2px · padding 1.5rem 2rem · gap 1.5rem (radius stays square, rendered) */
+  .card-timeline { border-width: var(--bw-2); padding: var(--s-6) var(--s-8); gap: var(--s-6); }
 }
 .card-timeline-num {                                       /* src: .cardstimeline-cards-number n=6 */
   display: inline-flex; align-items: center; justify-content: center; /* DERIVED: the disc is centred by flex; the source sets its height by a line-height off the scale (see DIVERGENCE) */
@@ -442,7 +495,8 @@
   border-radius: var(--r-none);
   transition: var(--transition-all);                       /* DERIVED: the source transitions the media, not the tile; the tile's radius change rides the same pair */
 }
-.card-gallery:hover, .card-gallery:focus, .card-gallery:active { background-color: var(--ground); border-radius: var(--r-lg); } /* src: :hover/:focus/:active (3 each) */
+.card-gallery:hover, .card-gallery:focus, .card-gallery:active { background-color: var(--ground); border-radius: var(--r-lg); } /* src: :hover/:focus/:active (3 each) — 8px below 700px, rendered */
+@media (min-width: 700px) { .card-gallery:hover, .card-gallery:focus, .card-gallery:active { border-radius: var(--r-xl); } } /* src: rendered (home, 2026-10-20) — 12px from 700px */
 @media (min-width: 1024px) { .card-gallery { gap: var(--s-6) var(--s-0); padding: var(--s-4); } }
 
 /* 3.5 · Article card (slider) — the only shadow in the system: a hard ink offset */
@@ -516,7 +570,7 @@
   line-height: var(--lh-ghost);
 }
 .help.is-error { color: var(--danger); font-weight: var(--fw-regular); } /* DERIVED: the error line under a field — the .form-error register (accent, Open Sans) on the help part */
-.input {                                                   /* src: .input-text-basic-input n=1 */
+.input {                                                   /* src: .input-text-basic-input n=1 — radius 6 / 6 / 12px across the widths (rendered, four pages, 2026-10-20) */
   width: 100%;
   margin: var(--s-0);
   padding: var(--s-4);
@@ -537,7 +591,7 @@
   font-weight: var(--fw-regular);
   line-height: var(--lh-normal);
 }
-.textarea {                                                /* src: .textarea-basic-input n=1 */
+.textarea {                                                /* src: .textarea-basic-input n=1 — radius 6 / 8 / 16px across the widths (rendered, /contattami, 2026-10-20) */
   width: 100%;
   margin: var(--s-0);
   padding: var(--s-2);
@@ -550,7 +604,7 @@
   font-weight: var(--fw-regular);
   letter-spacing: var(--tr-normal);
 }
-.select {                                                  /* src: .basic-select-input n=2 */
+.select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
   padding: var(--s-2);
@@ -565,6 +619,8 @@
   line-height: var(--lh-normal);
   text-transform: uppercase;
 }
+@media (min-width: 700px)  { .textarea { border-radius: var(--r-lg); } }                                   /* src: rendered — 8px */
+@media (min-width: 1024px) { .input, .select { border-radius: var(--r-xl); } .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
 .select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
 .select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
 .input[aria-invalid="true"], .textarea[aria-invalid="true"], .select[aria-invalid="true"] { border-width: var(--bw-2); border-color: var(--danger); } /* DERIVED: the error edge. --danger is the accent (the source has one hue for both), so the error is carried by the width (--bw-1 → --bw-2) and by .help.is-error, never by colour alone */
@@ -1073,9 +1129,14 @@
           mask-image: radial-gradient(circle at calc(var(--s-16) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-16) / 2 + var(--bw-2)), var(--ink) calc(var(--s-16) / 2 + var(--bw-2)));
 }
 
-/* 11.10 · Skeleton — a placeholder in the raised wash; static (the source references no keyframe) */
+/* 11.10 · Skeleton — evidenced shape and motion (home, article, case study: 4px, Tailwind animate-pulse), AUTHORED fill: the wash of the ink it stands in for (rule L10) */
 .skeleton-stack { display: flex; flex-direction: column; gap: var(--s-2); }  /* DERIVED: no source component — built from the tokens */
-.skeleton-line, .skeleton-circle, .skeleton-block { background-color: var(--surface-raised); border-radius: var(--r-none); } /* DERIVED */
+.skeleton-line, .skeleton-circle, .skeleton-block {      /* src: .animate-pulse.rounded — 4px, pulse 2s; the site fills with the accent at 0.1, the system with the ink's own wash (authored, L10) */
+  background-color: var(--surface-raised);
+  border-radius: var(--r-sm);
+  animation: skeleton-pulse var(--d-pulse) var(--ease-pulse) infinite;
+}
+@keyframes skeleton-pulse { 50% { opacity: 0.5; } }        /* src: @keyframes pulse, verbatim — stops under reduced motion (theme.css) */
 .skeleton-line   { height: var(--s-4); width: 100%; }
 .skeleton-line.is-short { width: var(--col-11); }
 .skeleton-circle { width: var(--s-10); height: var(--s-10); border-radius: var(--r-full); }

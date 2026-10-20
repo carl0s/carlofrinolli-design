@@ -26,7 +26,7 @@ def fig(name):
     if m: return f"color/{m.group(1)}/{m.group(2)}"
     if n in ("black", "transparent"): return f"color/{n}"
     if n.startswith("tint-") or n == "opacity-disabled": return "color/opacity/" + n.replace("tint-", "")
-    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","info","caption-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill"):
+    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","info","caption-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill","float-fill-hover","border-soft"):
         return "color/role/" + n
     if n in ("font-display", "font-body", "font-serif", "font-mono"): return "type/family/" + n[5:]
     if n.startswith("font-"): return "type/size/" + n[5:]

@@ -7,14 +7,14 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Collection | Variables |
 |---|---|
 | Color primitives | 27 |
-| Color roles | 34 |
+| Color roles | 37 |
 | Type | 84 |
 | Spacing | 47 |
-| Radius | 8 |
+| Radius | 9 |
 | Border | 5 |
 | Shadow | 6 |
-| Motion | 14 |
-| **Total** | **225** |
+| Motion | 16 |
+| **Total** | **231** |
 
 ## Color primitives
 
@@ -84,6 +84,9 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/opacity/idle` | `--tint-idle` | Number | 0.7 | evidenced | src: .contentlong-form-toc_item opacity: 0.7 — the TOC entries not in view (article page) |
 | `color/opacity/veil` | `--tint-veil` | Number | 0.2 | evidenced | src: the back-to-top button bg-black/20 (rendered, 2026-10-20) |
 | `color/role/float-fill` | `--float-fill` | Color (alias + alpha) | color/black at color/opacity/veil | evidenced | src: the back-to-top button background |
+| `color/role/float-fill-hover` | `--float-fill-hover` | Color (alias + alpha) | color/black at color/opacity/text-dim | evidenced | src: the back-to-top button hover:bg-black/40 (rendered, 2026-10-20) |
+| `color/opacity/edge` | `--tint-edge` | Number | 0.3 | evidenced | src: the share buttons' edge, rgb(var(--color-2-rgb) / 0.3) (article TOC, rendered 2026-10-20) |
+| `color/role/border-soft` | `--border-soft` | Color (alias + alpha) | color/role/ink at color/opacity/edge | evidenced | src: idem — the 1px edge of the round share button |
 | `color/opacity/opacity-disabled` | `--opacity-disabled` | Number | color/opacity/text-dim | derived | DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule |
 | `color/role/focus-ring` | `--focus-ring` | Color (alias) | color/role/accent | derived | DERIVED: the accent, 5.09 : 1 on --ground |
 
@@ -233,13 +236,14 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Variable | Token | Type | Value | Provenance | Source |
 |---|---|---|---|---|---|
 | `radius/none` | `--r-none` | Number | 0 | evidenced | src: 3 469 · .button-main (n=28) · every card surface |
-| `radius/xs` | `--r-xs` | Number | 2 | evidenced | src: 48 · *-image_container:hover |
-| `radius/sm` | `--r-sm` | Number | 4 | evidenced | src: 6 · .headings-main:focus |
-| `radius/md` | `--r-md` | Number | 6 | evidenced | src: 28 · .input-text-basic-input · .textarea-basic-input · .basic-select-input |
-| `radius/lg` | `--r-lg` | Number | 8 | evidenced | src: 38 · .cardstimeline-*-card · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover |
-| `radius/xl` | `--r-xl` | Number | 12 | evidenced | src: 29 |
-| `radius/2xl` | `--r-2xl` | Number | 16 | evidenced | src: 7 · @media ≥1024px .cardstimeline-*-card |
-| `radius/full` | `--r-full` | Number | 9999 | evidenced | src: 175 · .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message · timeline number |
+| `radius/xs` | `--r-xs` | Number | 2 | evidenced | src: 48 · *-image_container:hover — rendered: the image on focus and press |
+| `radius/sm` | `--r-sm` | Number | 4 | evidenced | src: 6 · .headings-main:focus — rendered: the loading skeleton (Tailwind .rounded), home, article, case study |
+| `radius/md` | `--r-md` | Number | 6 | evidenced | src: 28 · .input-text-basic-input · .textarea-basic-input · .basic-select-input — rendered: every field below 1024px |
+| `radius/lg` | `--r-lg` | Number | 8 | evidenced | src: 38 · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover — rendered: the gallery card in hover below 700px, the textarea from 700px. The sheet's timeline card radius never renders |
+| `radius/xl` | `--r-xl` | Number | 12 | evidenced | src: 29 — rendered: the gallery card in hover from 700px, input and select from 1024px |
+| `radius/2xl` | `--r-2xl` | Number | 16 | evidenced | src: 7 — rendered: the textarea from 1024px. The sheet's timeline card at ≥1024px never renders |
+| `radius/pill` | `--r-pill` | Number (alias) | radius/full | evidenced | AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. Two versions ship: pill (the component sheet, default) and square (the rendered site): set data-shape="square" on <html> |
+| `radius/full` | `--r-full` | Number | 9999 | evidenced | src: 175 — rendered: the avatar, the timeline disc, the share and back-to-top buttons. In the sheet only (instances render square): .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message |
 
 ## Border
 
@@ -276,6 +280,8 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `motion/easing/reveal` | `--ease-reveal` | String | ease-out | evidenced | src: idem — the CSS keyword, verbatim |
 | `motion/duration/rotate` | `--d-rotate` | Number (ms) | 12500 | evidenced | src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word |
 | `motion/easing/overshoot` | `--ease-overshoot` | String | cubic-bezier(0.83, -0.5, 0.6, 1.65) | evidenced | src: idem — the rotator's curve, overshooting both ends |
+| `motion/duration/pulse` | `--d-pulse` | Number (ms) | 2000 | evidenced | src: rendered — the loading skeleton, Tailwind animate-pulse (home, article, case study) |
+| `motion/easing/pulse` | `--ease-pulse` | String | cubic-bezier(0.4, 0, 0.6, 1) | evidenced | src: idem — animate-pulse's curve, verbatim |
 | `motion/duration/word` | `--d-word` | Number (ms) | 2500 | evidenced | src: rendered — one word of the rotator: text-slide-N runs N × 2.5s (2s dwell, 0.5s move), N = 2 … 8 |
 | `motion/duration/marquee` | `--d-marquee` | Number (ms) | 20000 | evidenced | src: rendered — ekm-loop, the short marquee, linear, infinite |
 | `motion/duration/marquee-long` | `--d-marquee-long` | Number (ms) | 91000 | evidenced | src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) |

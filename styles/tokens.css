@@ -113,6 +113,9 @@
   --tint-idle:   0.7;    /* src: .contentlong-form-toc_item opacity: 0.7 — the TOC entries not in view (article page) */
   --tint-veil:   0.2;    /* src: the back-to-top button bg-black/20 (rendered, 2026-10-20) */
   --float-fill:  rgb(var(--black-rgb) / var(--tint-veil));        /* src: the back-to-top button background */
+  --float-fill-hover: rgb(var(--black-rgb) / var(--tint-text-dim)); /* src: the back-to-top button hover:bg-black/40 (rendered, 2026-10-20) */
+  --tint-edge:   0.3;    /* src: the share buttons' edge, rgb(var(--color-2-rgb) / 0.3) (article TOC, rendered 2026-10-20) */
+  --border-soft: rgb(var(--ink-rgb) / var(--tint-edge));         /* src: idem — the 1px edge of the round share button */
   --opacity-disabled: var(--tint-text-dim);                         /* DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule */
 
   /* ------------------------------------------------------------------
@@ -280,13 +283,14 @@
      5 · SHAPE · radius (8 distinct values) · border width (3)
      ------------------------------------------------------------------ */
   --r-none: 0px;     /* src: 3 469 · .button-main (n=28) · every card surface */
-  --r-xs:   2px;     /* src: 48 · *-image_container:hover */
-  --r-sm:   4px;     /* src: 6 · .headings-main:focus */
-  --r-md:   6px;     /* src: 28 · .input-text-basic-input · .textarea-basic-input · .basic-select-input */
-  --r-lg:   8px;     /* src: 38 · .cardstimeline-*-card · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover */
-  --r-xl:   12px;    /* src: 29 */
-  --r-2xl:  16px;    /* src: 7 · @media ≥1024px .cardstimeline-*-card */
-  --r-full: 9999px;  /* src: 175 · .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message · timeline number */
+  --r-xs:   2px;     /* src: 48 · *-image_container:hover — rendered: the image on focus and press */
+  --r-sm:   4px;     /* src: 6 · .headings-main:focus — rendered: the loading skeleton (Tailwind .rounded), home, article, case study */
+  --r-md:   6px;     /* src: 28 · .input-text-basic-input · .textarea-basic-input · .basic-select-input — rendered: every field below 1024px */
+  --r-lg:   8px;     /* src: 38 · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover — rendered: the gallery card in hover below 700px, the textarea from 700px. The sheet's timeline card radius never renders */
+  --r-xl:   12px;    /* src: 29 — rendered: the gallery card in hover from 700px, input and select from 1024px */
+  --r-2xl:  16px;    /* src: 7 — rendered: the textarea from 1024px. The sheet's timeline card at ≥1024px never renders */
+  --r-pill: var(--r-full); /* AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. Two versions ship: pill (the component sheet, default) and square (the rendered site): set data-shape="square" on <html> */
+  --r-full: 9999px;  /* src: 175 — rendered: the avatar, the timeline disc, the share and back-to-top buttons. In the sheet only (instances render square): .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message */
 
   --bw-1: 1px;  /* src: border: 1px solid … — 51 · inputs, article cards, accordion rows */
   --bw-2: 2px;  /* src: border: 2px solid … — 111 · every bordered button · stacked card hover */
@@ -322,11 +326,19 @@
   --ease-reveal:    ease-out;                       /* src: idem — the CSS keyword, verbatim */
   --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word */
   --ease-overshoot: cubic-bezier(0.83, -0.5, 0.6, 1.65); /* src: idem — the rotator's curve, overshooting both ends */
+  --d-pulse:        2s;                             /* src: rendered — the loading skeleton, Tailwind animate-pulse (home, article, case study) */
+  --ease-pulse:     cubic-bezier(0.4, 0, 0.6, 1);  /* src: idem — animate-pulse's curve, verbatim */
   --d-word:         2.5s;                           /* src: rendered — one word of the rotator: text-slide-N runs N × 2.5s (2s dwell, 0.5s move), N = 2 … 8 */
   --d-marquee:      20s;                            /* src: rendered — ekm-loop, the short marquee, linear, infinite */
   --d-marquee-long: 91s;                            /* src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) */
   --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */
 }
+
+/* The button shape, two versions — AUTHORED (2026-10-20). The component
+   sheet draws the filled, accent and small buttons as pills; the rendered
+   site forces every instance square. The default is the sheet; this switch
+   is the site. One attribute on <html>, nothing else changes. */
+:root[data-shape="square"] { --r-pill: var(--r-none); }
 
 /* Size ramp at ≥700px — base 15px, ratio ≈ 1.2. Verbatim from the source's
    @media (min-width:700px) :root block (inline <style>, captured 2026-10-20). */
@@ -398,8 +410,8 @@
    --s-1-5 --s-2-5 --s-9 --s-11 --s-64
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
-   --r-xl --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
+   --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
    --d-reveal --ease-reveal --d-rotate --ease-overshoot --d-marquee --d-marquee-long --ease-linear
-   --z-raise --z-float --z-header --z-top --float-fill  (rendered on the site, no component in the system yet)
+   --z-raise --z-header --z-top  (rendered on the site, no component in the system yet)
    ========================================================================== */

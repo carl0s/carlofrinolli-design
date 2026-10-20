@@ -12,7 +12,7 @@ The class list of `styles/components.css` and one example per component. Read af
 
 ## Class list
 
-| Component | Provenance | Classes |
+| Component | Origin | Classes |
 |---|---|---|
 | Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` |
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
@@ -36,11 +36,13 @@ The class list of `styles/components.css` and one example per component. Read af
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table-scroll` `.table` `.is-num` |
 | Avatar | evidenced (round); sizes, ink initials and the masked group derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
-| Skeleton | derived | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
+| Skeleton | canonical (shape, pulse) · authored (fill, L10) | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
 | Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
 | Rotator | evidenced; a11y warning (reduced motion, no pause) | `.rotator` `.rotator-list` `.is-2` … `.is-8` |
+| Round button | canonical | `.btn-round` `.btn-round-row` `.btn-round.is-float` |
+| Icon button | derived | `.btn-icon` |
 
 ## One example per component
 
@@ -250,6 +252,16 @@ The class list of `styles/components.css` and one example per component. Read af
 <nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li><li><a class="pagination-link" href="?p=2">2</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="?p=9">9</a></li></ul></nav>
 <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/work">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">Potion</li></ol></nav>
 ```
+
+### Round button · Icon button
+
+```html
+<div class="btn-round-row"><a class="btn-round" href="https://www.linkedin.com/sharing/share-offsite/?url=…" aria-label="Share on LinkedIn"><svg aria-hidden="true">…</svg></a><button class="btn-round" type="button" aria-label="Copy link"><svg aria-hidden="true">…</svg></button></div>
+<button class="btn-round is-float" type="button" aria-label="Scroll to top"><svg aria-hidden="true">…</svg></button>
+<button class="btn-icon" type="button" aria-label="Copy link"><svg aria-hidden="true">…</svg></button>
+```
+
+The round one is the site's; `.btn-icon` is the square, derived sibling. Every icon button has `aria-label`.
 
 ### Rotator
 
