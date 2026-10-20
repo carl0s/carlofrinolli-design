@@ -99,7 +99,7 @@ rounded:
 
 This is a **specification + a contract**. The CSS of the site is the evidence; `tokens.css` is the token layer read off it; `components.css` is the component layer. Where this file and `components.css` disagree, this file wins and the CSS is corrected. Each scale carries its measurement (how many distinct values the source uses, how many times).
 
-Every component carries an **origin**, the same five the DS manager shows under each component (2026-10-20). **Evidenced**, in the rest of this file, means canonical or arbitrated: read off the site.
+Every part carries an **origin**, as in the DS manager. Three name the **source** (canonical, arbitrated, derived); **authored** is an **overstate**, a decision of the author laid on top of a source, never alone. **Evidenced**, in the rest of this file, means canonical or arbitrated: read off the site. The DS manager's fifth chip, *deprecated*, is left out: nothing here is or will be deprecated.
 
 | Origin | Meaning | In `components.css` |
 |---|---|---|
@@ -107,7 +107,6 @@ Every component carries an **origin**, the same five the DS manager shows under 
 | **arbitrated** | Measured from the site, two readings that disagree (the component sheet and the rendered page); the system follows the rendered page and records the sheet's value | `src:` + the value that lost, in the same comment |
 | **authored** | A decision of the author over the evidence: an accessibility fix, a version, a rule. Rides on top of another origin, never alone | `AUTHORED:` or the date of the decision |
 | **derived** | No rule of the site draws it. Built from the tokens and the grammar the evidenced set shows; introduces no value | `/* DERIVED: no source component — built from the tokens */` |
-| **deprecated** | Declared deprecated by the source. None in v1.0.0: the site declares none, and the system never infers one | — |
 
 ### For the human
 
@@ -1255,7 +1254,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
 - Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).
 - Motion read off the running page (`tools/capture-motion.js`, 8 pages): the rotator becomes a component, `.rotator` with `.is-2` … `.is-8` and the source's keyframes verbatim, on `--d-word` and `--ease-overshoot`.
-- Origins under every component (canonical, arbitrated, authored, derived, deprecated), as in the DS manager; the registry's state `canonical` is renamed `specified`.
+- Origins under every specimen (canonical, arbitrated, derived as sources; authored as an overstate), as in the DS manager, without deprecated; the registry's state `canonical` is renamed `specified`.
 - The button shape in two versions (`--r-pill`, `data-shape="square"`); the round button (canonical) and the icon button (derived); the skeleton becomes canonical in shape and pulse, authored in fill (rule L10).
 - Radius read off the rendered pages (seven pages, 2026-10-20): fields soften per width (6 / 6 / 12px, textarea 6 / 8 / 16px), the gallery hover takes 12px from 700px, the timeline card is square; the radius table separates rendered from sheet-only.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke. Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
