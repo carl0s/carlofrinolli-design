@@ -95,7 +95,7 @@ rounded:
 
 ## Overview
 
-**CarloFrinolli** is a dark-ground, accent-forward system: a near-black teal page, near-white text, one vermilion accent that carries eyebrows, every button edge and the lede paragraph, and a mint second accent that appears under the finger (`:active`) and on a success message. Four typefaces, each with one job. Buttons are square at rest and uppercase; cards are flat (no fill, no edge, no radius) with edged variants for timelines and stacks. Motion is one pair: 150 ms on a standard ease-in-out, applied to `all`.
+**CarloFrinolli** is a dark-ground, accent-forward system: a near-black teal page, near-white text, one vermilion accent that carries eyebrows and every button edge, and a mint second accent that appears under the finger (`:active`) and on a success message. Four typefaces, each with one job. Buttons are square at rest and uppercase; cards are flat (no fill, no edge, no radius) with edged variants for timelines and stacks. Motion is one pair: 150 ms on a standard ease-in-out, applied to `all`.
 
 This is a **specification + a contract**. The CSS of the site is the evidence; `tokens.css` is the token layer read off it; `components.css` is the component layer. Where this file and `components.css` disagree, this file wins and the CSS is corrected. Each scale carries its measurement (how many distinct values the source uses, how many times).
 
@@ -125,7 +125,7 @@ Three files, in this order. No build step.
 ### Quick reference · cheat sheet for prompts
 
 ```
-Color:    --ground (#011d22) · --ink (#fcfcfc) · --accent (#ff4500) for eyebrows, button edges, the lede · --accent-2 (#02d2a6) on press and success.
+Color:    --ground (#011d22) · --ink (#fcfcfc) · --accent (#ff4500) for eyebrows, button edges · --accent-2 (#02d2a6) on press and success.
 Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons). Open Sans = body, captions, inputs.
           Cormorant Garamond = quotes. Fira Code = mono eyebrows and captions.
           Ramp --font-xs … --font-14xl, ratio ≈ 1.2, redeclared per width: base 14px / ≥700 15px / ≥1024 16px.
@@ -134,7 +134,7 @@ Radius:   --r-none on buttons and cards. --r-md (6) inputs. --r-lg (8) edged car
 Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
 Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
 Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
-Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: square · .btn-pill.
+Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: square (the site) · .btn-pill (secondary).
 A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98 : 1 · ink-on-accent/accent 5.09 : 1.
 ```
 
@@ -188,7 +188,7 @@ Role aliases on the ramps; no new values.
 |---|---|---|
 | `--vermilion-100` | `#FFAB00` | Declared, 0 uses |
 | `--vermilion-300` | `#FF7800` | One gradient start (a single card title) |
-| `--vermilion-500` | `#FF4500` | **The accent**: eyebrows, after-titles, labels, the lede, button edges and focus fill, numerals, timeline discs, footer icons, error text (654 text + 164 fill + 83 border rules) |
+| `--vermilion-500` | `#FF4500` | **The accent**: eyebrows, after-titles, labels, the accent lede, button edges and focus fill, numerals, timeline discs, footer icons, error text (654 text + 164 fill + 83 border rules) |
 | `--vermilion-700` | `#FF1200` | Text in 3 rules (`--accent-deep`) |
 | `--vermilion-900` | `#FF0021` | The gradient end |
 
@@ -264,7 +264,7 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | Kicker (after-title) | `--t-h3-md` | xl · 700 · uppercase · accent | `*-after_title` (26 uppercase, 37 accent) |
 | Quote | `--t-quote` `--t-quote-md` `--t-quote-lg` | 4xl / 10xl / 12xl · 400 serif · centred | `.quotes---centered-main` |
 | Pull quote · article deck | `--t-pull` `--t-pull-md` | xl / 3xl / 3xl · 500 serif · lh 1 → 1.125 | `.cs-pull-quote-main` (home and article) |
-| Lede | `--t-lead` `--t-lead-lg` | md / md / lg · 500 → 300 · lh 1.556 → 1.5 · **accent** | `.paragraph-main` (n=13 accent, n=6 ink); weight, line-height and the lg step from the rendered hero lede, which is ink |
+| Lede | `--t-lead` `--t-lead-lg` | md / md / lg · 500 → 300 · lh 1.556 → 1.5 · **ink**, `.is-accent` for the accent | `.paragraph-main`: colour, weight, line-height and the lg step from the rendered hero lede; the sheet's default is the accent (n=13 accent, n=6 ink) |
 | Body | `--t-body` | base · 300 · ink | `.contentimage-left-paragraph` |
 | Article title | `--t-article-title` `-md` `-lg` | 2xl / 4xl / 8xl · 700 · `--tr-tight` | `.cs-section-title-mono-main` (article) |
 | Article heading | `--t-h3` triplet | lg / xl / 2xl · 700 · `--tr-tight` · lh 1.4 → 1.25 → 1.286 | `.article-inner-title-mono-main` |
@@ -498,9 +498,11 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 |---|---|---|---|---|
 | Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` | canonical | evidenced | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
 | Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | canonical | evidenced | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
-| Paragraph | `.lead` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | canonical | evidenced | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
+| Paragraph | `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | canonical | evidenced | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
 | Quote | `.quote` `.pull-quote` `.serif` | canonical | evidenced | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
 | Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | canonical | evidenced (article page, 2026-10-20) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
+| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | evidenced (round, the byline image); sizes, initials and group derived | `contentauthor-information-*-image` |
+| Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | evidenced (the article trail) | article page `main` trail |
 | Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | canonical | evidenced | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Card · timeline | `.card-timeline` `.card-timeline-num` | canonical | evidenced | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | canonical | evidenced | `cardsnumerals-*` |
@@ -524,14 +526,12 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Tooltip | `.tooltip-wrap` `.tooltip` | canonical | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | canonical | derived | — |
 | Table | `.table-scroll` `.table` `.is-num` | canonical | derived | — |
-| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | evidenced (round, the byline image); sizes, initials and group derived | `contentauthor-information-*-image` |
 | Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | canonical | derived | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | canonical | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | canonical | derived | — |
-| Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | evidenced (the article trail) | article page `main` trail |
 | Popover · Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 22 evidenced families (133 classes, including the Article family from the second evidence and the avatar and breadcrumb it confirmed), 11 derived families (44 classes). 177 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 22 evidenced families (134 classes, including the Article family from the second evidence and the avatar and breadcrumb it confirmed), 11 derived families (44 classes). 178 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -660,7 +660,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, secondary and small variants; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
 - **Focus inverts; the filled drains.** `:focus` on the primary fills with the accent and sets the text to the ground colour; on `.btn-filled` the fill drains and the text turns accent. `:focus-visible` adds the ring (§ Focus).
 - **Press turns mint.** `:active` sets edge and text to `--accent-2` on every outlined and ghost button.
-- Square by default (`--r-none`, n=28); the filled and the mint button are pills in the source and keep `--r-full`. `.btn-pill` rounds the primary.
+- Square by default (`--r-none`, n=28); the filled and the mint button are pills in the source and keep `--r-full`. `.btn-pill` rounds the primary: a secondary shape, from the sheet's `.basic-main`; the rendered site keeps the basic button square.
 - Width is `100%` in the source on every button key; the host container decides the rendered width [INFERRED: the generator's default].
 - `disabled` is the attribute, read as `:disabled`; `aria-disabled="true"` on a link. One treatment, § 12.
 
@@ -679,7 +679,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 <p class="eyebrow">Before the title</p>
 <p class="eyebrow-mono">Case study 04</p>
 <p class="kicker">After the title</p>
-<p class="lead">The lede, set in the accent.</p>
+<p class="lead">The lede, the first claim of a block.</p>
+<p class="lead is-accent">The lede in the accent.</p>
 <p class="text">Running text in Open Sans 300.</p>
 <p class="text-small text-muted">Metadata.</p>
 <figcaption class="caption">A caption.</figcaption>
@@ -688,7 +689,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 **Rules.**
 - `.h1` is the hero as the site renders it: 5xl → 8xl → 12xl, weight 700, tracking `--tr-tight` then `--tr-caps-neg` from 700px, line-height 1.25 → 1.313 → 0.909. The component sheet's default for `.headings-main` (4xl, 600, `--tr-display` at desktop) is overridden on the page and recorded at the rule. It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
-- `.lead` is `.paragraph-main`: Open Sans `--t-lead`, **in the accent** (n=13); `.lead.is-ink` is the ink twin (n=6). Weight 500 at base, 300 from 700px; `--tr-snug` and `--t-lead-lg` (lg) at desktop, as rendered. The hero's lede on the home renders in ink (`.lead.is-ink`).
+- `.lead` is the opening claim of a block: Open Sans `--t-lead`, **in ink** as the rendered hero shows it; `.lead.is-accent` is the component sheet's default, the accent (n=13). Weight 500 at base, 300 from 700px; `--tr-snug` and `--t-lead-lg` (lg) at desktop.
 - `.eyebrow` precedes a title: Space Mono `--t-eyebrow`, 400, accent, sentence case. `.eyebrow-mono` is the Fira Code uppercase eyebrow of the case-study register. `.kicker` follows the title: Space Mono xl, 700, accent, **uppercase**.
 - `.caption` is `--caption-ink` (the applied fix: `--ink-muted`), Open Sans `--t-caption`.
 - `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size and the article deck (xl → 3xl, 500, line-height 1.125 from 700px); `.serif` is the serif paragraph of a list card.
@@ -967,7 +968,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 Stated only where the CSS evidences them. Each is a measurement first; the sentence after it is a reading. [INFERRED]
 
 #### The accent is a type colour first
-654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers, labels and the lede are set in it. Put the accent in type before putting it in a surface.
+654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers and labels are set in it; the lede only as `.is-accent`. Put the accent in type before putting it in a surface.
 
 - **In:** An accent eyebrow over an ink title · An accent 2px edge on a transparent button
 - **Out:** An accent panel behind body text
@@ -991,7 +992,7 @@ Described from the site's own copy as captured on 2026-10-19; nothing below is a
 - **The vocabulary of the trade is alchemical.** The copy names its work with "alchemy", "potion", "witchcraft" and "magic": design is presented as a craft with recipes and transformations, in the first person, without a product register.
 - **Display lines are uppercase Space Mono.** Titles, buttons and kickers are set in caps; the typeface is the voice, the caps are its volume.
 - **Eyebrows annotate in Fira Code.** The small line above a title reads like a source comment: terse, lowercase or caps, never a sentence.
-- **The lede is in the accent.** The first paragraph of a block is a claim, set apart by colour, not by size.
+- **The lede is a claim, set apart by size.** The first paragraph of a block is ink, one step above the body, as the site renders it; `.lead.is-accent` sets it in the accent.
 - **Quotes are in the serif.** A quotation changes face; nothing else does.
 
 What this file does not do: it does not prescribe sentence length, person, humour or a banned-word list. Those are decisions the author has not shown in the CSS or the copy; they belong to a later release.
@@ -1089,7 +1090,7 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink-muted` on `--ground` | 9.21 : 1 | Secondary text, captions (after the fix), tabs at rest | pass |
 | `--accent-2` on `--ground` | 8.98 : 1 | Pressed button text, the mint badge | pass |
 | `--info` on `--ground` | 8.50 : 1 | The info alert's title | pass |
-| `--accent` on `--ground` | 5.09 : 1 | Eyebrows, labels, the lede, outlined button label, the badge | pass (normal text) |
+| `--accent` on `--ground` | 5.09 : 1 | Eyebrows, labels, the accent lede, outlined button label, the badge | pass (normal text) |
 | `--ink-on-accent` on `--accent` | 5.09 : 1 | Filled button, focused button, timeline disc, filled badge, current page | pass |
 | `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
 | `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
@@ -1197,7 +1198,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 
 **From the second evidence (2026-10-20)**
 - The size ramp is redeclared at ≥700px and ≥1024px; both blocks added to `tokens.css`.
-- `.h1` and `.lead` follow the rendered hero (weight, tracking, line-height, the lede's lg step); the component sheet's defaults are recorded at each rule.
+- `.h1` and `.lead` follow the rendered hero (weight, tracking, line-height, the lede's lg step and its ink colour, with `.is-accent` for the sheet's accent); `.btn-pill` is a secondary shape, the basic button renders square; the component sheet's defaults are recorded at each rule.
 - The Article family: `.article-title`, `.article-heading`, `.text-article`, `.link`, `.byline`, `.toc` and their parts. Avatar and breadcrumb move from derived to evidenced.
 - Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
 - Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).

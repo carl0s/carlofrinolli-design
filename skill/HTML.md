@@ -16,7 +16,7 @@ The class list of `styles/components.css` and one example per component. Read af
 |---|---|---|
 | Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` |
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
-| Paragraph | evidenced | `.lead` `.lead.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
+| Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
 | Card | evidenced | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` `.card-ruled` · `.card-timeline` `.card-timeline-num` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` · `.card-accordion` `.card-accordion-icon` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
@@ -63,7 +63,8 @@ The class list of `styles/components.css` and one example per component. Read af
 <p class="eyebrow">Before the title</p>
 <h1 class="h1">Title</h1>
 <p class="kicker">After the title</p>
-<p class="lead">The lede, set in the accent.</p>
+<p class="lead">The lede, the first claim of a block.</p>
+<p class="lead is-accent">The lede in the accent.</p>
 <p class="text">Running text in Open Sans 300.</p>
 <p class="text-small text-muted">Metadata.</p>
 <p class="eyebrow-mono">Case study 04</p>

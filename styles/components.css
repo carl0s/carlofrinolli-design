@@ -22,7 +22,7 @@
    Base = .button-main (n=28), the most-shared button key in the sheet: a
    square outline. .btn-primary names that same outline square (the base is
    the primary); .btn-filled is the accent fill (.basicfull-main); the pill
-   is a shape modifier.
+   is a secondary shape modifier (the rendered site keeps the basic square).
    -------------------------------------------------------------------------- */
 .btn {                                                     /* src: .button-main n=28 */
   display: inline-flex; align-items: center; justify-content: center;
@@ -70,7 +70,7 @@
 .btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
 .btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
 
-.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 — identical to .button-main except radius */
+.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20) */
 
 .btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the source) */
   border-radius: var(--r-full);
@@ -248,16 +248,16 @@
   text-transform: uppercase;
 }
 
-.lead {                                                    /* src: .paragraph-main n=13 — the lede is set in the accent */
+.lead {                                                    /* src: the rendered hero lede (home, 2026-10-20) is ink; the sheet's .paragraph-main default is the accent (n=13 accent, n=6 ink), kept as .is-accent */
   margin: var(--s-0); padding: var(--s-0);
-  color: var(--accent);
+  color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-lead);
   font-weight: var(--fw-medium);
   letter-spacing: var(--tr-normal);
   line-height: var(--lh-ghost);                            /* src: rendered lede (home, 2026-10-20) 1.556; the sheet's default is --lh-lead (1.667) */
 }
-.lead.is-ink { color: var(--ink); }                        /* src: .paragraph-main second key n=6 — ink variant */
+.lead.is-accent { color: var(--accent); }                 /* src: .paragraph-main n=13 — the component sheet's default, the accent */
 @media (min-width: 700px)  { .lead { font-weight: var(--fw-light); } }    /* src: rendered 300 at 768 and 1440px; the sheet's default is 400 */
 @media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-snug); } }
 
