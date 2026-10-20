@@ -479,7 +479,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.modal` | ≤ `--content-max-form` | `--s-6` per part | `--t-body` 300 | `--r-none` | `--bw-2` accent + `--sh-hard` |
 | `.tooltip` | content | `--s-1 --s-2` | `--t-small` mono | `--r-none` | none |
 | `.tab` | content | `--s-2 --s-4` | `--t-btn-sm` 700 | `--r-none` | `--bw-2` bottom |
-| `.avatar` | `--s-10` (`--s-8` · `--s-16`) | — | `--t-small` 700 | `--r-full` | none (`--bw-2` ground in a group) |
+| `.avatar` | `--s-10` (`--s-8` · `--s-16`) | — | `--t-small` 700 | `--r-full` | none; in a group each is cut where the next sits, `--bw-2` gap, no stroke |
 | `.pagination-link` | ≥ `--nav-size` | `--s-1 --s-2` | `--t-btn-sm` 700 | `--r-none` | `--bw-2` transparent |
 
 ## Components
@@ -503,6 +503,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | canonical | evidenced (article page, 2026-10-20) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | canonical | evidenced (round, the byline image); sizes, initials and group derived | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | canonical | evidenced (the article trail) | article page `main` trail |
+| Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | canonical · a11y warning | evidenced (the home hero, rendered) | `.animate-text-slide-N` (N = 2 … 8) |
 | Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | canonical | evidenced | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Card · timeline | `.card-timeline` `.card-timeline-num` | canonical | evidenced | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | canonical | evidenced | `cardsnumerals-*` |
@@ -531,7 +532,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | canonical | derived | — |
 | Popover · Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 22 evidenced families (134 classes, including the Article family from the second evidence and the avatar and breadcrumb it confirmed), 11 derived families (44 classes). 178 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 23 evidenced families (143 classes, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, and the rotator read off the running home page), 11 derived families (44 classes). 187 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -590,7 +591,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.chip` | default | transparent | `--bw-1 --border` | `--ink` | — | `--r-full` |
 | `.chip` | hover | — | `--border-accent` | `--accent` | — | |
 | `.chip` | active | — | `--border-accent-2` | `--accent-2` | — | |
-| `.chip` | selected | `--surface-raised` | `--border-accent` | `--accent` | — | `aria-pressed="true"` |
+| `.chip` | selected | `--accent` | `--border-accent` | `--ink-on-accent` | — | `aria-pressed="true"` · the inversion (5.09 : 1) |
 | `.alert` | default | `--surface-wash` | `--bw-1 --border` · `--bw-4` start | `--ink` | — | static |
 | `.alert-success` | default | `--accent-2` × `--tint-faint` | `--success` | title `--success` | — | |
 | `.alert-danger` | default | `--accent` × `--tint-faint` | `--danger` | title `--danger` | — | |
@@ -605,7 +606,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.tab` | active | — | — | `--accent-2` | — | |
 | `.tab` | selected | — | `--border-accent` bottom | `--accent` | — | `aria-selected="true"` |
 | `.table` row | hover | `--surface-wash` | — | — | — | |
-| `.avatar` | default | `--surface-raised` | none (`--bw-2 --ground` in a group) | `--accent` | — | `--r-full` · static |
+| `.avatar` | default | `--surface-raised` | none | `--ink` | — | `--r-full` · static · in a group: masked, not stroked |
 | `.pagination-link` | default | transparent | `--bw-2 transparent` | `--ink` | — | ≥ `--nav-size` |
 | `.pagination-link` | hover | — | `--border-accent` | `--accent` | — | |
 | `.pagination-link` | active | — | `--border-accent-2` | `--accent-2` | — | |
@@ -874,7 +875,7 @@ Open Sans `--t-body` 300 cells on `--bw-1 --ink-faint` rows; heads are Space Mon
 
 ### Avatar
 
-Evidenced as a circle (`--r-full`) by the byline image of the article page (48 / 56 / 64px, z `--z-media`). The rest is derived: a circle of `--s-10` on the raised wash with Space Mono initials in the accent; `.avatar-sm` (`--s-8`) and `.avatar-lg` (`--s-16`). `.avatar-img` fills the circle. In `.avatar-group` the circles overlap by `--s-2` and wear a `--bw-2` ground edge. An image avatar carries `alt` with the person's name; an initials avatar carries `aria-label`.
+Evidenced as a circle (`--r-full`) by the byline image of the article page (48 / 56 / 64px, z `--z-media`). The rest is derived: a circle of `--s-10` on the raised wash with Space Mono initials in ink (12.96 : 1; the accent read 3.86 : 1); `.avatar-sm` (`--s-8`) and `.avatar-lg` (`--s-16`). `.avatar-img` fills the circle. In `.avatar-group` the circles step in by `--s-2`, and each one is cut where the next sits, with a `--bw-2` gap (a mask, the path subtraction a designer would draw): nothing overlaps and nothing is stroked, so the group reads on any ground. The cut is drawn for a left-to-right group of one size. An image avatar carries `alt` with the person's name; an initials avatar carries `aria-label`.
 
 ```html
 <span class="avatar" aria-label="Dana Vale">DV</span>
@@ -958,7 +959,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 5. **Write canonical HTML.** Close every element. Double-quote attributes. `<a>` for navigation, `<button>` for actions, `<dialog>` for a modal, `<details>` for an accordion row.
 6. **Don't add filler.** No placeholder copy, no decorative icons.
 7. **Don't decorate with motion.** One pair exists; use it for state change.
-8. **Honour `prefers-reduced-motion: reduce`.** `theme.css` sets every transition to `--d-reduced`; a transition added outside the stylesheet needs the same fallback.
+8. **Honour `prefers-reduced-motion: reduce`.** `theme.css` sets every transition to `--d-reduced`; a transition added outside the stylesheet needs the same fallback. The rotator is the one exemption, flagged: do not add a second. Motion that runs longer than 5 seconds (the rotator, a marquee) needs a pause control on the page (WCAG 2.2.2); the system ships none, so the page that uses it adds one.
 9. **Show your work.** A one-line comment on a non-obvious token choice.
 10. **Reproduce a composite value verbatim.** `--sh-hard` has one layer; `--sh-lift` two; every font stack ends in `sans-serif`.
 11. **Run the gate.** `python3 verify-ds.py` exits 0 before anything ships.
@@ -1027,7 +1028,9 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 **One duration, one easing for components.** 113 `transition-duration`, all `0.15s`; 113 `transition-timing-function`, all `cubic-bezier(0.4, 0, 0.2, 1)`; 113 `transition-property`, all `all`; 0 `animation` declarations in the component sheet.
 
-**Three page motions on top (rendered, 2026-10-20).** The page itself moves, outside the component sheet: every section **reveals** on scroll (`opacity` and `transform`, `--d-reveal` 0.8s `--ease-reveal` ease-out); the home hero **rotates** a word (BUILDS / HACKS / SHIPS …) on `--d-rotate` 12.5s with `--ease-overshoot`, infinite; two **marquees** loop linearly on `--d-marquee` 20s and `--d-marquee-long` 91s. They are tokens in v1.0.0, not components: a builder who wants them writes the keyframe and reads these values. Under reduce they stop (`theme.css`).
+**Three page motions on top (rendered, 2026-10-20).** The page itself moves, outside the component sheet: every section **reveals** on scroll (`opacity` and `transform`, `--d-reveal` 0.8s `--ease-reveal` ease-out); the home hero **rotates** a word (BUILDS / HACKS / SHIPS …), one word every `--d-word` 2.5s with `--ease-overshoot`, infinite — the only spring in the system, it dips before it leaves and overshoots where it lands; two **marquees** loop linearly on `--d-marquee` 20s and `--d-marquee-long` 91s (the site sets six durations, 20 to 128s, one per instance). The rotator is a component, `.rotator` (§ 14 of `components.css`, keyframes verbatim): a window one em high over words set at `--lh-snug`, so each word leaves and lands behind a mask, as on the site (48px window, 57.34px line). The words are uppercase there; a lowercase descender would be cut. The reveal and the marquee stay tokens: a builder who wants them writes the keyframe and reads these values; under reduce they stop (`theme.css`). The rotator does not stop: see § Accessibility, Flagged warnings.
+
+**How these were found.** A stylesheet read sees keyframes, not which ones play: the rotator, the reveal and the marquees live in markup utilities and a scroll library. `tools/capture-motion.js` harvests the running page (`document.getAnimations()`, computed timing, matched rules, `data-sal`, script style writes) and flags infinite motion and overshooting curves. Run on 8 pages on 2026-10-20.
 
 | Duration | ms | Use |
 |---|---|---|
@@ -1035,6 +1038,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | `--d-reduced` | 0 | Every transition under `prefers-reduced-motion: reduce` (derived) |
 | `--d-reveal` | 800 | Section reveal on scroll (rendered) |
 | `--d-rotate` | 12 500 | The hero word rotator, one cycle (rendered) |
+| `--d-word` | 2 500 | One word of the rotator: 2 000 dwell + 500 move; a list of N words runs N × `--d-word` (rendered) |
 | `--d-marquee` · `--d-marquee-long` | 20 000 · 91 000 | The two marquees, one loop (rendered) |
 
 | Easing | Curve | Use |
@@ -1071,8 +1075,9 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Article link | hover | underline accent → ink (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | TOC link | hover · active · current | color · opacity (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Byline | width change | padding (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Rotator | always | transform translateY (spatial), one line per word | N × `--d-word` · `--ease-overshoot` · infinite | **none — keeps playing (flagged)** |
 
-**Reduced motion.** The source has no `prefers-reduced-motion` rule. `theme.css` sets `transition-duration` and `animation-duration` to `--d-reduced` on every element under reduce, and `scroll-behavior` to `auto`. Nothing in the system depends on an animation to be visible: a tooltip, a toast and a modal are shown or hidden, not travelled.
+**Reduced motion.** The source has one `prefers-reduced-motion` rule (a 150ms fade utility). `theme.css` sets `transition-duration` and `animation-duration` to `--d-reduced` on every element under reduce, and `scroll-behavior` to `auto` — every element but `.rotator-list`, exempted by the author's decision and flagged. Nothing in the system depends on an animation to be visible: a tooltip, a toast and a modal are shown or hidden, not travelled.
 
 ## Iconography
 
@@ -1106,19 +1111,22 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 |---|---|---|---|
 | 1 | **Captions are invisible.** `*-image_caption` sets `color: rgb(0 0 0)` on a `#011d22` ground in every card and content family (144 rules) | 1.20 : 1 | `--caption-ink` is re-aliased to `--ink-muted` (9.21 : 1). One token; the source value stays recorded at the token |
 | 2 | **Data-viz is accent on accent.** Title, values and labels are `--accent` on an `--accent` wrapper; the progress fill matches its track | 1.00 : 1 | The wrappers are transparent, so the accent reads on the ground (5.09 : 1); the track takes `--surface-raised`. Source values recorded at each rule |
-| 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays |
+| 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays. On an accent surface (the notice bar, the language switch, the on-accent ghost) the accent ring would read 1.00 : 1, so it takes `--ink-on-accent` there (5.09 : 1) |
 | 4 | **No disabled state** for any control (0 rules) | — | § 12 of `components.css`: `--opacity-disabled`, `cursor: not-allowed`, no pointer events, on every control |
-| 5 | **Small text.** `--t-small` / `--t-caption` are 11.67px, `--t-micro` 10px; `--font-sm` is the most used size (330 rules) | below a 12px floor | The ramp is kept (the values are the site's). The rule: running text is `--t-body` or larger; `--t-small` is for captions, metadata, badges, chips and small buttons; `--t-micro` only for a Fira Code annotation. Raising the step is a MAJOR decision for the author |
+| 5 | **Small text.** `--t-small` / `--t-caption` are 11.67px, `--t-micro` 10px; `--font-sm` is the most used size (330 rules) | below a 12px floor | The ramp is kept (the values are the site's). The rule: running text is `--t-body` or larger; `--t-small` is for captions, metadata, badges, chips and small buttons; `--t-micro` only for a Fira Code annotation. The article byline's label and date are `--t-micro` (10px) below 700px, as the site renders them. Raising the step is a MAJOR decision for the author |
 | 6 | **Code is not in the mono.** `code` in the article body renders in `ui-monospace`, not Fira Code | — | `.text-article code` reads `--font-mono` |
 | 7 | **Hover moves the layout.** `.cs-section-title-mono-main` changes its `line-height` on `:hover` and `:focus` (40 / 56 / 88px) | layout shift | Not transcribed: `.article-title` keeps one line-height per width |
 
-### Flagged pairs
+### Flagged warnings
 
-Pairs kept below AA by decision, reported by the gate as warnings, not failures (the same convention as a source pair below AA in the DS manager: kept as written, with the measure on record).
+Kept below the criterion by decision and reported as warnings, not failures (the same convention as a source value below AA in the DS manager: kept as written, with the measure on record). The gate reports the colour pair; the rest are on record here.
 
-| Pair | Ratio | Where | Why it stays |
+| Warning | Measure | Where | Why it stays |
 |---|---|---|---|
-| `--danger` on `--ground` | 4.39 : 1 | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20): an error must not be the brand colour. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
+| `--danger` on `--ground` | 4.39 : 1 (AA 1.4.3 asks 4.5) | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20): an error must not be the brand colour. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
+| Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
+| The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
+| Infinite motion without a pause | The rotator and the marquees run forever (2.2.2 asks a pause for motion over 5s) | `.rotator`; the marquees (tokens only) | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
 
 ### Focus visibility
 
@@ -1209,6 +1217,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The Article family: `.article-title`, `.article-heading`, `.text-article`, `.link`, `.byline`, `.toc` and their parts. Avatar and breadcrumb move from derived to evidenced.
 - Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
 - Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).
+- Motion read off the running page (`tools/capture-motion.js`, 8 pages): the rotator becomes a component, `.rotator` with `.is-2` … `.is-8` and the source's keyframes verbatim, on `--d-word` and `--ease-overshoot`.
+- Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke. Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**
 - 19 evidenced component families transcribed with `src:` traces; 13 derived families (badge, chip, alert, toast, modal, tooltip, tabs, table, avatar, skeleton, divider, pagination, breadcrumb) built from the tokens.
@@ -1249,7 +1259,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
 | Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
 | Components · popover, drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
-| Motion · page motions as components | partial | Reveal, rotator and marquee are rendered and tokenised; no component in the system plays them |
+| Motion · page motions as components | partial | The rotator is a component (§ 14); reveal and marquee are rendered and tokenised, no component plays them |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |
 | Multi-deploy · React, DTCG | none | HTML and Figma only |

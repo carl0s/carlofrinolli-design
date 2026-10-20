@@ -35,11 +35,12 @@ The class list of `styles/components.css` and one example per component. Read af
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table-scroll` `.table` `.is-num` |
-| Avatar | evidenced (round); sizes derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
+| Avatar | evidenced (round); sizes, ink initials and the masked group derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
 | Skeleton | derived | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
 | Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
+| Rotator | evidenced; a11y warning (reduced motion, no pause) | `.rotator` `.rotator-list` `.is-2` … `.is-8` |
 
 ## One example per component
 
@@ -249,3 +250,11 @@ The class list of `styles/components.css` and one example per component. Read af
 <nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li><li><a class="pagination-link" href="?p=2">2</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="?p=9">9</a></li></ul></nav>
 <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/work">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">Potion</li></ol></nav>
 ```
+
+### Rotator
+
+```html
+<h1 class="h1">Carlo <span class="rotator"><span class="rotator-list is-5"><span>builds</span><span>hacks</span><span>ships</span><span>mentors</span><span>foresees</span><span aria-hidden="true">builds</span></span></span></h1>
+```
+
+The class `is-N` is the number of words (2 to 8); the list repeats the first word last, `aria-hidden`. It keeps playing under reduced motion and runs forever: both are flagged warnings, so the page adds a pause control.

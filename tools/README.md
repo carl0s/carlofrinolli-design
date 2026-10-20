@@ -6,5 +6,6 @@
 | `gen_figma.py` | regenerates `figma/carlofrinolli-figma.md` from `styles/tokens.css` | current |
 | `check-site.py` | headless behaviour check of `index.html` (one page at load, nav click, palette open/search/enter, page errors). Needs Python Playwright + Chromium | the gate for any change to the site |
 | `shot.py`, `interact.py` | headless screenshots at desktop/mobile | helpers |
+| `capture-motion.js` | runtime motion harvest of a live page: what actually plays (`document.getAnimations()`, computed timing), the animation rules that match, scroll-reveal libraries (`data-sal`, `data-aos`), script style writes, the page's reduced-motion rules. Flags infinite motion (WCAG 2.2.2) and overshooting curves (springs). Paste into the browser console or run through Playwright's `page.evaluate`: `await captureMotion({ observeMs: 4000, scroll: true })` | current; run on 8 pages on 2026-10-20 |
 
 Run from the repo root: `python3 tools/check-site.py`.

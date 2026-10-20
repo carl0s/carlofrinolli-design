@@ -890,7 +890,7 @@
 }
 .chip:hover  { border-color: var(--border-accent); color: var(--accent); }
 .chip:active { border-color: var(--border-accent-2); color: var(--accent-2); }
-.chip[aria-pressed="true"] { background-color: var(--surface-raised); border-color: var(--border-accent); color: var(--accent); }
+.chip[aria-pressed="true"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); } /* DERIVED: the inversion of the focused button and the current page, 5.09 : 1 (the accent on the raised wash read 3.86 : 1, applied fix 2026-10-20) */
 .chip-dismiss { padding: var(--s-0); border: none; background-color: transparent; color: inherit; font-family: var(--font-display); font-size: var(--t-small); line-height: var(--lh-normal); cursor: pointer; }
 
 /* 11.3 · Alert — an inline message; the hue is the edge and the title, never the fill alone */
@@ -1040,14 +1040,14 @@
 .table tbody tr:hover { background-color: var(--surface-wash); }
 .table .is-num { font-family: var(--font-display); text-align: end; }
 
-/* 11.9 · Avatar — a circle; initials in the accent on the raised wash */
+/* 11.9 · Avatar — a circle; initials in ink on the raised wash (12.96 : 1 — the accent read 3.86 : 1, applied fix 2026-10-20) */
 .avatar {                                                  /* src: .contentauthor-information-*-image — round (9999px = --r-full), z-30, 48 / 56 / 64px in the byline (2026-10-20). Initials and the sizes below stay derived */
   display: inline-flex; align-items: center; justify-content: center;
   flex: none;
   width: var(--s-10); height: var(--s-10);
   border-radius: var(--r-full);
   background-color: var(--surface-raised);
-  color: var(--accent);
+  color: var(--ink);                                       /* DERIVED: ink, not the accent — the accent on the raised wash fails AA for 11.67px text */
   font-family: var(--font-display);
   font-size: var(--t-small);
   font-weight: var(--fw-bold);
@@ -1058,9 +1058,20 @@
 .avatar-sm { width: var(--s-8); height: var(--s-8); font-size: var(--t-micro); }
 .avatar-lg { width: var(--s-16); height: var(--s-16); font-size: var(--t-h3); }
 .avatar-img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-group { display: flex; }
-.avatar-group .avatar { border: var(--bw-2) solid var(--ground); }
+.avatar-group { display: flex; }                        /* DERIVED: the site has no group. No stroke: each avatar is cut where the next one sits (a path subtraction), so nothing overlaps and the ground shows through the gap */
 .avatar-group .avatar + .avatar { margin-inline-start: calc(-1 * var(--s-2)); }
+.avatar-group .avatar:not(:last-child) {
+  -webkit-mask-image: radial-gradient(circle at calc(var(--s-10) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-10) / 2 + var(--bw-2)), var(--ink) calc(var(--s-10) / 2 + var(--bw-2)));
+          mask-image: radial-gradient(circle at calc(var(--s-10) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-10) / 2 + var(--bw-2)), var(--ink) calc(var(--s-10) / 2 + var(--bw-2)));
+}
+.avatar-group .avatar-sm:not(:last-child) {
+  -webkit-mask-image: radial-gradient(circle at calc(var(--s-8) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-8) / 2 + var(--bw-2)), var(--ink) calc(var(--s-8) / 2 + var(--bw-2)));
+          mask-image: radial-gradient(circle at calc(var(--s-8) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-8) / 2 + var(--bw-2)), var(--ink) calc(var(--s-8) / 2 + var(--bw-2)));
+}
+.avatar-group .avatar-lg:not(:last-child) {
+  -webkit-mask-image: radial-gradient(circle at calc(var(--s-16) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-16) / 2 + var(--bw-2)), var(--ink) calc(var(--s-16) / 2 + var(--bw-2)));
+          mask-image: radial-gradient(circle at calc(var(--s-16) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-16) / 2 + var(--bw-2)), var(--ink) calc(var(--s-16) / 2 + var(--bw-2)));
+}
 
 /* 11.10 · Skeleton — a placeholder in the raised wash; static (the source references no keyframe) */
 .skeleton-stack { display: flex; flex-direction: column; gap: var(--s-2); }  /* DERIVED: no source component — built from the tokens */
@@ -1131,6 +1142,52 @@
   cursor: not-allowed;
   pointer-events: none;
 }
+
+/* Focus on an accent surface — DERIVED (DESIGN.md § Accessibility, known issue 3)
+   The global ring is the accent; on the notice bar, the language switch and
+   the on-accent ghost it would read 1.00 : 1. There it takes the token those
+   surfaces already use for text, --ink-on-accent (5.09 : 1). */
+.notice :focus-visible, .nav-lang:focus-visible, .btn-ghost.on-accent:focus-visible { outline-color: var(--ink-on-accent); }
+
+/* ==========================================================================
+   14 · ROTATOR — the hero word rotator (home, rendered 2026-10-20)
+   src: .animate-text-slide-N, N = 2 … 8 words. The list holds the N words
+   plus the first again; it moves one line every --d-word (2s dwell, 0.5s
+   move) on --ease-overshoot, the system's one spring, forever.
+   A11Y WARNING (flagged, not fixed — author's decision 2026-10-20): it plays
+   under prefers-reduced-motion too (theme.css exempts it) and has no pause
+   control, so it misses WCAG 2.2.2 and 2.3.3. See DESIGN.md § Flagged.
+   ========================================================================== */
+.rotator {                                                 /* src: the rotator's box — inline-flex column, overflow hidden, baseline; h 30 / 42 / 48px (≈ 1em of the hero type at each width; 48px for 47.78px): the window is one em, not one line */
+  display: inline-flex;
+  align-items: flex-start;                                 /* the list keeps its own height, N + 1 lines; the keyframes' percentages are of it */
+  height: calc(1lh / var(--lh-snug));                      /* = 1em: the line is --lh-snug (57.34px for 47.78px, rendered), the window cuts the half-leading off, so the word leaves and lands behind a mask */
+  line-height: var(--lh-snug);
+  overflow: hidden;                                        /* the inline-flex baseline is the first word's: the word sits on the line's baseline */
+}
+.rotator-list {                                            /* src: ul.animate-text-slide-N — the timing is verbatim */
+  margin: var(--s-0);
+  padding: var(--s-0);
+  list-style: none;
+  animation-timing-function: var(--ease-overshoot);
+  animation-iteration-count: infinite;
+}
+.rotator-list > * { display: block; }                      /* src: [&_li]:block — any child here, so the words can be spans inside a heading */
+.rotator-list.is-2 { animation-name: rotator-2; animation-duration: calc(var(--d-word) * 2); }
+.rotator-list.is-3 { animation-name: rotator-3; animation-duration: calc(var(--d-word) * 3); }
+.rotator-list.is-4 { animation-name: rotator-4; animation-duration: calc(var(--d-word) * 4); }
+.rotator-list.is-5 { animation-name: rotator-5; animation-duration: calc(var(--d-word) * 5); }
+.rotator-list.is-6 { animation-name: rotator-6; animation-duration: calc(var(--d-word) * 6); }
+.rotator-list.is-7 { animation-name: rotator-7; animation-duration: calc(var(--d-word) * 7); }
+.rotator-list.is-8 { animation-name: rotator-8; animation-duration: calc(var(--d-word) * 8); }
+/* The keyframes are the source's @keyframes text-slide-N verbatim (translateY(0px) written 0) */
+@keyframes rotator-2 { 0%, 40% { transform: translateY(0); } 50%, 90% { transform: translateY(-33.33%); } 100% { transform: translateY(-66.66%); } }
+@keyframes rotator-3 { 0%, 26.66% { transform: translateY(0); } 33.33%, 60% { transform: translateY(-25%); } 66.66%, 93.33% { transform: translateY(-50%); } 100% { transform: translateY(-75%); } }
+@keyframes rotator-4 { 0%, 20% { transform: translateY(0); } 25%, 45% { transform: translateY(-20%); } 50%, 70% { transform: translateY(-40%); } 75%, 95% { transform: translateY(-60%); } 100% { transform: translateY(-80%); } }
+@keyframes rotator-5 { 0%, 16% { transform: translateY(0); } 20%, 36% { transform: translateY(-16.66%); } 40%, 56% { transform: translateY(-33.33%); } 60%, 76% { transform: translateY(-50%); } 80%, 96% { transform: translateY(-66.66%); } 100% { transform: translateY(-83.33%); } }
+@keyframes rotator-6 { 0%, 13.33% { transform: translateY(0); } 16.66%, 30% { transform: translateY(-14.28%); } 33.33%, 46.66% { transform: translateY(-28.57%); } 50%, 63.33% { transform: translateY(-42.85%); } 66.66%, 80% { transform: translateY(-57.14%); } 83.33%, 96.66% { transform: translateY(-71.42%); } 100% { transform: translateY(-85.71%); } }
+@keyframes rotator-7 { 0%, 11.43% { transform: translateY(0); } 14.28%, 25.71% { transform: translateY(-12.5%); } 28.57%, 40% { transform: translateY(-25%); } 42.85%, 54.28% { transform: translateY(-37.5%); } 57.14%, 68.57% { transform: translateY(-50%); } 71.42%, 82.85% { transform: translateY(-62.5%); } 85.71%, 97.14% { transform: translateY(-75%); } 100% { transform: translateY(-87.5%); } }
+@keyframes rotator-8 { 0%, 10% { transform: translateY(0); } 12.5%, 22.5% { transform: translateY(-11.11%); } 25%, 35% { transform: translateY(-22.22%); } 37.5%, 47.5% { transform: translateY(-33.33%); } 50%, 60% { transform: translateY(-44.44%); } 62.5%, 72.5% { transform: translateY(-55.55%); } 75%, 85% { transform: translateY(-66.66%); } 87.5%, 97.5% { transform: translateY(-77.77%); } 100% { transform: translateY(-88.88%); } }
 
 /* ==========================================================================
    13 · ARTICLE — the long-form page (second evidence, 2026-10-20)

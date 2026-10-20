@@ -13,8 +13,8 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
-| Motion | 13 |
-| **Total** | **224** |
+| Motion | 14 |
+| **Total** | **225** |
 
 ## Color primitives
 
@@ -274,8 +274,9 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `motion/duration/reduced` | `--d-reduced` | Number (ms) | 0 | derived | DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale |
 | `motion/duration/reveal` | `--d-reveal` | Number (ms) | 800 | evidenced | src: rendered — opacity + transform on scroll (the platform's wireframe container), every section |
 | `motion/easing/reveal` | `--ease-reveal` | String | ease-out | evidenced | src: idem — the CSS keyword, verbatim |
-| `motion/duration/rotate` | `--d-rotate` | Number (ms) | 12500 | evidenced | src: rendered — .animate-text-slide-5, the word rotator of the home hero (BUILDS / HACKS / SHIPS …), infinite |
+| `motion/duration/rotate` | `--d-rotate` | Number (ms) | 12500 | evidenced | src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word |
 | `motion/easing/overshoot` | `--ease-overshoot` | String | cubic-bezier(0.83, -0.5, 0.6, 1.65) | evidenced | src: idem — the rotator's curve, overshooting both ends |
+| `motion/duration/word` | `--d-word` | Number (ms) | 2500 | evidenced | src: rendered — one word of the rotator: text-slide-N runs N × 2.5s (2s dwell, 0.5s move), N = 2 … 8 |
 | `motion/duration/marquee` | `--d-marquee` | Number (ms) | 20000 | evidenced | src: rendered — ekm-loop, the short marquee, linear, infinite |
 | `motion/duration/marquee-long` | `--d-marquee-long` | Number (ms) | 91000 | evidenced | src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) |
 | `motion/easing/linear` | `--ease-linear` | String | linear | evidenced | src: idem — the marquee's timing, the CSS keyword |

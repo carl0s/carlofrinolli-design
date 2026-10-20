@@ -320,8 +320,9 @@
   --d-reduced:      0s;                             /* DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale */
   --d-reveal:       0.8s;                           /* src: rendered — opacity + transform on scroll (the platform's wireframe container), every section */
   --ease-reveal:    ease-out;                       /* src: idem — the CSS keyword, verbatim */
-  --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the word rotator of the home hero (BUILDS / HACKS / SHIPS …), infinite */
+  --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word */
   --ease-overshoot: cubic-bezier(0.83, -0.5, 0.6, 1.65); /* src: idem — the rotator's curve, overshooting both ends */
+  --d-word:         2.5s;                           /* src: rendered — one word of the rotator: text-slide-N runs N × 2.5s (2s dwell, 0.5s move), N = 2 … 8 */
   --d-marquee:      20s;                            /* src: rendered — ekm-loop, the short marquee, linear, infinite */
   --d-marquee-long: 91s;                            /* src: rendered — ekm-loop, the long marquee (FORGING DIGITAL EXCELLENCE …) */
   --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */

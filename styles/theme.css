@@ -56,10 +56,13 @@
 
   /* Reduced motion — DERIVED. The source has no prefers-reduced-motion
      rule. Every transition in the system rides --d-quick · --ease-standard
-     (113 of 113 in the source); under reduce they all take --d-reduced. */
+     (113 of 113 in the source); under reduce they all take --d-reduced.
+     The one exemption is the rotator list (components.css § 14): it keeps
+     playing under reduce by the author's decision, flagged as an
+     accessibility warning in DESIGN.md § Flagged. */
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after {
+    *:not(.rotator-list), *::before, *::after {
       transition-duration: var(--d-reduced) !important;
       animation-duration: var(--d-reduced) !important;
       animation-iteration-count: 1 !important;
