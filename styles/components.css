@@ -578,7 +578,7 @@
   field-sizing: content;                                   /* AUTHORED: it grows with the text, so the reader never drags it */
   resize: none;                                            /* AUTHORED: no native grip, a white square on the ground (the site: resize vertical) */
 }
-.textarea-wrap { position: relative; display: block; }    /* AUTHORED (2026-10-21): an optional character count, for a field with a limit */
+.textarea-wrap { position: relative; display: block; width: 100%; }    /* AUTHORED (2026-10-21): an optional character count, for a field with a limit */
 .textarea-wrap .textarea { padding-bottom: var(--s-8); }  /* room for the count under the last line */
 .textarea-count {                                          /* AUTHORED: the count in the corner the grip left; present only when the field has maxlength */
   position: absolute;
@@ -593,7 +593,7 @@
 .select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
-  padding: var(--s-2);
+  padding: var(--s-4) var(--s-12) var(--s-4) var(--s-5);   /* src: rendered (case study form, 2026-10-21): the wrapper's 8px + the select's 8 40 8 12 — one box in the system; the sheet's 8px left the value on the edge */
   background-color: transparent;
   border: var(--bw-1) solid var(--border-accent);
   border-radius: var(--r-md);
