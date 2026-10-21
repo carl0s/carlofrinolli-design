@@ -2164,6 +2164,15 @@ html, body { background: var(--ground); color: var(--ink); }
 @media (min-width:1024px){.variants.is-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .variants.is-pairs .variant.is-wide{grid-column:auto}
 .doc-cmp-twin{align-items:stretch}.doc-cmp-col .doc-cmp-cell{flex:1}
+.doc-grid.is-four{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:700px){.doc-grid.is-four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.doc-grid:has(.tile),.doc-grid:has(.swatch){grid-auto-rows:auto}
+.doc-grid>.tile{display:grid;grid-template-rows:subgrid;grid-row:span 2;gap:var(--s-0);padding:var(--s-0);align-items:stretch;text-align:start}
+.tok-stage{display:flex;align-items:center;justify-content:center;min-height:var(--s-32);padding:var(--s-6) var(--s-4);background-color:var(--ground)}
+.tok-meta{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-2) var(--s-3);border-top:var(--bw-1) solid var(--ink-faint);background-color:var(--surface-wash)}
+.tok-meta>.origin-row,.swatch-meta>.origin-row{margin-top:auto;padding-top:var(--s-1)}
+.doc-grid>.swatch{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:var(--s-0)}
+.swatch-meta{display:flex;flex-direction:column;background-color:var(--surface-wash);border-top:var(--bw-1) solid var(--ink-faint)}
 .doc-sub-desc{margin:var(--s-0) var(--s-0) var(--s-4);max-width:var(--content-max-read);font-family:var(--font-body);font-size:var(--t-small);font-weight:var(--fw-light);line-height:var(--lh-loose);color:var(--ink-muted)}
 .swatch.is-key{border-color:var(--border-accent)}
 .type-fams{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
@@ -2254,7 +2263,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .swatch-fill{height:var(--s-16)}
 .swatch-meta{padding:var(--s-2);font-family:var(--font-mono);font-size:var(--t-micro);line-height:var(--lh-loose);color:var(--ink-muted);overflow-wrap:anywhere}
 .swatch-meta .name{display:block;color:var(--ink);font-family:var(--font-display);font-size:var(--t-small);text-transform:uppercase}
-.swatch-meta .hex{display:block;color:var(--accent)}
+.swatch-meta .hex{display:block;color:var(--ink);font-size:var(--t-small)}
 .doc-table{margin-bottom:var(--s-6)}
 .spec{display:flex;flex-direction:column;gap:var(--s-1);padding:var(--s-3) var(--s-0);border-bottom:var(--bw-1) solid var(--ink-faint);min-width:0}
 .spec-meta{font-family:var(--font-mono);font-size:var(--t-micro);letter-spacing:var(--tr-caps);text-transform:uppercase;color:var(--ink-muted)}
@@ -2448,7 +2457,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="doc-prose" style="margin-top:var(--s-4)"><p>Counts are padding, margin and gap sides on the seven pages at each width. The large steps follow the screen: the image section pads 288px at 375 and 160 to 224px at 1440; section padding is 40px at 375 and 56px from 768.</p><p>Off the scale, on the page: 18, 34, 52, 60 and 264px, and −40, −4 and −1px, each on one or two instances. The system does not carry them (see the register). Fractional values, such as 52.5px, are auto and calc centring, not spacing.</p></div>
 </section><section class="doc-section" id="radius" data-title="Square at rest.">
 <div class="doc-head"><p class="eyebrow-mono">§ 04 · Foundations</p><h2 class="doc-title">Square at rest, <span class="accent">round where it is touched.</span></h2><p class="doc-lede">Eight values, measured on seven rendered pages. Every surface rests square; rounding comes in four places only: circles, fields that soften as the screen grows, a card or an image under the pointer, the loading skeleton.</p></div>
-<div class="doc-grid"><div class="tile"><div class="shape" style="border-radius:var(--r-none)"></div><span class="name">--r-none</span><span>0px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xs)"></div><span class="name">--r-xs</span><span>2px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-sm)"></div><span class="name">--r-sm</span><span>4px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-md)"></div><span class="name">--r-md</span><span>6px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-lg)"></div><span class="name">--r-lg</span><span>8px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xl)"></div><span class="name">--r-xl</span><span>12px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-2xl)"></div><span class="name">--r-2xl</span><span>16px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-full)"></div><span class="name">--r-full</span><span>9999px</span></div></div>
+<div class="doc-grid is-four"><div class="tile"><div class="shape" style="border-radius:var(--r-none)"></div><span class="name">--r-none</span><span>0px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xs)"></div><span class="name">--r-xs</span><span>2px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-sm)"></div><span class="name">--r-sm</span><span>4px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-md)"></div><span class="name">--r-md</span><span>6px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-lg)"></div><span class="name">--r-lg</span><span>8px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-xl)"></div><span class="name">--r-xl</span><span>12px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-2xl)"></div><span class="name">--r-2xl</span><span>16px</span></div><div class="tile"><div class="shape" style="border-radius:var(--r-full)"></div><span class="name">--r-full</span><span>9999px</span></div></div>
 <div class="table-scroll" style="margin-top:var(--s-6)"><table class="table"><thead><tr><th>Token</th><th class="is-num">Px</th><th>Rendered</th><th>In the sheet only</th></tr></thead><tbody>
 <tr><td>--r-none</td><td class="is-num">0</td><td>Every surface at rest: buttons, cards, images, the timeline card</td><td>—</td></tr>
 <tr><td>--r-xs</td><td class="is-num">2</td><td>The image on focus and press</td><td>The language dropdown</td></tr>
@@ -3279,6 +3288,12 @@ window.addEventListener('scroll',function(){hide();if(cmp.matches(':popover-open
 })();
 /* Textarea count: n / max on input, .is-full at the limit (the host's script, AUTHORED 2026-10-21) */
 document.querySelectorAll('.textarea-wrap').forEach(function(w){var t=w.querySelector('textarea[maxlength]'),c=w.querySelector('.textarea-count');if(!t||!c)return;function u(){var m=+t.getAttribute('maxlength');c.textContent=t.value.length+' / '+m;c.classList.toggle('is-full',t.value.length>=m)}t.addEventListener('input',u);u()});
+/* Token tiles and swatches as cards: the token on the ground, its name, value and origin underneath (2026-10-22) */
+(function(){var O={'--danger':['derived','No error hue in the rendered pages: the vermilion 900 step of the ramp'],'--info':['derived','No info hue in the source: the cobalt 300 step, the one blue that reads on the ground'],'--scrim':['derived','The page behind a modal: the bar material reused as a veil']};
+function chips(n){var o=O[n]||['canonical',''],r=document.createElement('div');r.className='origin-row is-mini';var c=document.createElement('span');c.className='origin is-'+o[0];c.textContent=o[0];if(o[1])c.setAttribute('data-note',o[1]);r.appendChild(c);return r}
+document.querySelectorAll('.tile').forEach(function(t){var nm=t.querySelector('.name');if(!nm)return;var vis=t.querySelector('.shape,.shadow');var st=document.createElement('div');st.className='tok-stage';if(vis)st.appendChild(vis);var meta=document.createElement('div');meta.className='tok-meta';[].slice.call(t.childNodes).forEach(function(c){meta.appendChild(c)});meta.appendChild(chips(nm.textContent.trim()));t.appendChild(st);t.appendChild(meta)});
+document.querySelectorAll('.swatch').forEach(function(w){var m=w.querySelector('.swatch-meta'),f=w.querySelector('.swatch-fill');if(!m||!f)return;var v=(f.getAttribute('style')||'').match(/var\((--[a-z0-9-]+)\)/);if(v)m.appendChild(chips(v[1]))});
+})();
 /* Arbitrations and warnings — one register, as the Sweep does it: a count on the button, a count beside each page in the rail, the list in a dialog. Each entry names the pages it touches; a click goes there. */
 (function(){
 var N=[
