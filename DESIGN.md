@@ -99,12 +99,13 @@ rounded:
 
 This is a **specification + a contract**. The CSS of the site is the evidence; `tokens.css` is the token layer read off it; `components.css` is the component layer. Where this file and `components.css` disagree, this file wins and the CSS is corrected. Each scale carries its measurement (how many distinct values the source uses, how many times).
 
-Every part carries an **origin**, as in the DS manager. Three name the **source** (canonical, arbitrated, derived); **authored** is an **overstate**, a decision of the author laid on top of a source, never alone. **Evidenced**, in the rest of this file, means canonical or arbitrated: read off the site. The DS manager's fifth chip, *deprecated*, is left out: nothing here is or will be deprecated.
+Every part carries an **origin**, as in the DS manager. Four name the **source** (canonical, arbitrated, mentioned, derived); **authored** is an **overstate**, a decision of the author laid on top of a source, never alone. **Evidenced**, in the rest of this file, means canonical or arbitrated: read off the site. The DS manager's fifth chip, *deprecated*, is left out: nothing here is or will be deprecated.
 
 | Origin | Meaning | In `components.css` |
 |---|---|---|
 | **canonical** | Measured from the site, one reading: the component sheet and the rendered page agree | `src:` naming the selector and its `n=` weight |
 | **arbitrated** | Measured from the site, two readings that disagree (the component sheet and the rendered page); the system follows the rendered page and records the sheet's value | `src:` + the value that lost, in the same comment |
+| **mentioned** | Named in the component sheet, on no page measured: one reading, the other absent. Kept only when the author ratifies it (`mentioned · authored`); the rest is listed under § Mentioned | `src:` naming the sheet's selector; the registry carries the chip |
 | **authored** | A decision of the author over the evidence: an accessibility fix, a version, a rule. Rides on top of another origin, never alone | `AUTHORED:` or the date of the decision |
 | **derived** | No rule of the site draws it. Built from the tokens and the grammar the evidenced set shows; introduces no value | `/* DERIVED: no source component — built from the tokens */` |
 
@@ -1259,6 +1260,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
 - The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
+- A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (eleven pages, by class and by element). Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, textarea, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke (superseded 2026-10-21: side by side on the default gap). Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**
@@ -1274,6 +1276,14 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 
 **Dropped**
 - `--swiper-theme-color` (a third-party runtime default, not a design decision).
+
+## Mentioned
+
+What the component sheet names and no page uses, and the author did not ratify. Out of the system, listed so nothing the source says goes missing.
+
+| In the sheet | What it is | Where it would sit | Why it is out |
+|---|---|---|---|
+| `.accentfull-main` | A filled button in mint (`--accent-2`), a pill | Button, a tone of the filled | Four rules in the sheet, no instance on the eleven pages measured; not ratified (2026-10-21) |
 
 ## GAPS
 
