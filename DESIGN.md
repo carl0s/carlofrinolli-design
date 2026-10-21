@@ -525,7 +525,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Card · gallery | `.card-gallery` | specified | arbitrated (hover radius as rendered) | `cardsgallery-*` |
 | Card · article | `.card-article` | css-only (n=1) | canonical | `cardsarticles-slider-cards-card` |
 | Accordion | `.card-accordion` `.card-accordion-icon` | css-only (n=1) | canonical (the `<details>` behaviour is derived) | `cardsaccordion-*` |
-| Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
+| Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
 | Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | specified | canonical | `bannerform-*` |
 | Header / Nav | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.is-active` | specified | canonical | `header-*` |
@@ -547,7 +547,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
 | Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (43 classes). 194 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (43 classes). 196 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -755,6 +755,13 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
   <textarea class="textarea" id="msg" rows="4"></textarea>
 </div>
 <div class="field">
+  <label class="label label-sm" for="bio">Bio</label>
+  <span class="textarea-wrap">
+    <textarea class="textarea" id="bio" maxlength="280" aria-describedby="bio-count"></textarea>
+    <span class="textarea-count" id="bio-count" aria-live="polite">0 / 280</span>
+  </span>
+</div>
+<div class="field">
   <label class="label" for="bad">Name</label>
   <input class="input" id="bad" aria-invalid="true" aria-describedby="bad-help">
   <p class="help is-error" id="bad-help">A name is required.</p>
@@ -767,6 +774,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`; from 1024px `--font-lg` 700, no tracking (arbitrated, rendered). `.select-label` grows to 600 from 700px and to `--font-xl` from 1024px; `.select-help` to `--font-lg` from 1024px. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
 - `.select`: same box as `.input` with `--s-2` padding, base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The site draws its own chevron in ink; the system keeps the native control.
 - **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
+- `.textarea` (authored, 2026-10-21): the site's field collapses to one line and shows the native grip, a white square on the ground. The system holds five lines at rest (`--s-32`), grows with the text (`field-sizing: content`) and has no grip (`resize: none`). **Optional count:** wrap it in `.textarea-wrap`, give it `maxlength`, add `.textarea-count` in the corner the grip left; the host script writes `n / max` on input and adds `.is-full` at the limit (accent, 5.09 : 1). Leave the count out when there is no limit.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
 ### Form banner
@@ -1276,7 +1284,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Spacing read off the rendered pages (seven pages, 375 / 768 / 1440px, 2026-10-21): every atom renders; `--s-18` (72px) added from instance rules on section wrappers; eight off-scale values recorded in the register, not tokenised; `--s-neg-6` also renders on the slider. The spacing page shows counts per width.
 - `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
 - The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
-- The textarea stretches in height only (`resize: vertical`), as `/it/contattami` renders it (2026-10-21).
+- The textarea, authored (2026-10-21): five lines at rest, it grows with the text, no native grip; an optional character count in the corner (`.textarea-wrap`, `.textarea-count`) for a field with `maxlength`. The site's field collapses to one line under a white grip.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.

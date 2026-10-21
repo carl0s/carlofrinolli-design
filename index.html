@@ -1080,8 +1080,22 @@ html, body { background: var(--ground); color: var(--ink); }
   font-size: var(--t-lead);
   font-weight: var(--fw-regular);
   letter-spacing: var(--tr-normal);
-  resize: vertical;                                        /* src: rendered on /it/contattami (2026-10-21): the reader stretches it in height only */
+  min-block-size: var(--s-32);                             /* AUTHORED (2026-10-21): five lines at rest; the site's field collapses to one */
+  field-sizing: content;                                   /* AUTHORED: it grows with the text, so the reader never drags it */
+  resize: none;                                            /* AUTHORED: no native grip, a white square on the ground (the site: resize vertical) */
 }
+.textarea-wrap { position: relative; display: block; }    /* AUTHORED (2026-10-21): an optional character count, for a field with a limit */
+.textarea-wrap .textarea { padding-bottom: var(--s-8); }  /* room for the count under the last line */
+.textarea-count {                                          /* AUTHORED: the count in the corner the grip left; present only when the field has maxlength */
+  position: absolute;
+  inset-block-end: var(--s-2);
+  inset-inline-end: var(--s-3);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  pointer-events: none;
+}
+.textarea-count.is-full { color: var(--accent); }          /* AUTHORED: at the limit, the accent (5.09 : 1) */
 .select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
@@ -2618,7 +2632,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 </section><section class="doc-section" id="text-input" data-title="Text input." data-component="canonical">
 <div class="doc-head"><p class="eyebrow-mono">§ 15 · Inputs</p><h2 class="doc-title">Text input.</h2><p class="doc-lede">A transparent field on an accent edge, labelled above, with a help line. One resting state in the site: the ring, the error and the disabled rows are derived, once, for every field.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A text, email or number value: .input, or .input-strong, the 2px base-size twin.</li><li>A long value: .textarea.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A choice from a list: Select.</li><li>On or off: Checkbox.</li></ul></div></div><div class="kit" data-kit="text-input">
-<div class="kit-stage "><div class="kit-row" data-group="Fields"><div class="field"><label class="label" for="d-email">Email</label><p class="help" id="d-email-help">Where the answer goes.</p><input class="input" id="d-email" type="email" aria-describedby="d-email-help"></div><div class="field"><label class="label label-sm" for="d-strong">Code</label><input class="input input-strong" id="d-strong"></div><div class="field"><label class="label label-sm" for="d-msg">Message</label><textarea class="textarea" id="d-msg" rows="3"></textarea></div><div class="field"><label class="label" for="d-bad">Name</label><input class="input" id="d-bad" aria-invalid="true" aria-describedby="d-bad-help"><p class="help is-error" id="d-bad-help">A name is required.</p></div></div><div class="kit-states"><div class="kit-state"><input class="input input-strong" value="Text" aria-label="Sample"><span class="kit-state-label">default</span></div><div class="kit-state"><input class="input input-strong sim-focus" value="Text" aria-label="Sample"><span class="kit-state-label">focus</span></div><div class="kit-state"><input class="input input-strong" value="Text" aria-invalid="true" aria-label="Sample"><span class="kit-state-label">error</span></div><div class="kit-state"><input class="input input-strong" value="Text" disabled aria-label="Sample"><span class="kit-state-label">disabled</span></div></div></div>
+<div class="kit-stage "><div class="kit-row" data-group="Fields"><div class="field"><label class="label" for="d-email">Email</label><p class="help" id="d-email-help">Where the answer goes.</p><input class="input" id="d-email" type="email" aria-describedby="d-email-help"></div><div class="field"><label class="label label-sm" for="d-strong">Code</label><input class="input input-strong" id="d-strong"></div><div class="field"><label class="label label-sm" for="d-msg">Message</label><textarea class="textarea" id="d-msg" rows="3"></textarea></div><div class="field"><label class="label label-sm" for="d-bio">Bio</label><span class="textarea-wrap"><textarea class="textarea" id="d-bio" maxlength="280" aria-describedby="d-bio-count"></textarea><span class="textarea-count" id="d-bio-count" aria-live="polite">0 / 280</span></span></div><div class="field"><label class="label" for="d-bad">Name</label><input class="input" id="d-bad" aria-invalid="true" aria-describedby="d-bad-help"><p class="help is-error" id="d-bad-help">A name is required.</p></div></div><div class="kit-states"><div class="kit-state"><input class="input input-strong" value="Text" aria-label="Sample"><span class="kit-state-label">default</span></div><div class="kit-state"><input class="input input-strong sim-focus" value="Text" aria-label="Sample"><span class="kit-state-label">focus</span></div><div class="kit-state"><input class="input input-strong" value="Text" aria-invalid="true" aria-label="Sample"><span class="kit-state-label">error</span></div><div class="kit-state"><input class="input input-strong" value="Text" disabled aria-label="Sample"><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-text-input-a-tab" aria-selected="true" aria-controls="kit-text-input-a">Anatomy</button><button class="tab" role="tab" id="kit-text-input-c-tab" aria-selected="false" aria-controls="kit-text-input-c" tabindex="-1">Code</button></div>
 <div class="tab-panel" role="tabpanel" id="kit-text-input-a" aria-labelledby="kit-text-input-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-label --fw-semibold --accent --tr-wide --lh-label<span class="state">.label-sm --t-label-sm</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Help</span><span class="kit-main">.help · --font-body --t-lead --fw-light --lh-ghost</span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Field</span><span class="kit-main">transparent · --bw-1 --border-accent · --r-md · padding --s-4 · --font-body --t-lead --fw-light<span class="state">≥1024: --bw-2 · --r-xl · --font-md 400 · placeholder --ink-muted</span><span class="state">divergence: line-height 1.333 in the source</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css: on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Disabled</span><span class="kit-main">--opacity-disabled · cursor not-allowed<span class="state">derived: one treatment for every control</span></span></div></div>
@@ -3111,6 +3125,7 @@ var X={
 '.chip[aria-pressed="true"]':{au:{d:'The pressed chip inverts.',src:'background-color:var(--surface-raised);color:var(--accent)',cmp:[['pressed','--accent on the wash','--ink-on-accent on --accent'],['contrast','3.86 : 1','5.09 : 1']]}},
 '.text-article':{au:{d:'Code in the mono (fix 6).',sel:'code',src:'font-family:ui-monospace,monospace',cmp:[['code','ui-monospace','--font-mono']]}},
 '.article-title':{au:{d:'One leading per width: the source moves it on hover, a layout shift (fix 7).',cmp:[['leading on hover','40 · 56 · 88px','unchanged']]}},
+'.textarea':{a:[['radius','6px','6 · 8 · 16px']],au:{d:'Five lines at rest, it grows with the text, no native grip; a count in the corner when it has a limit.',sel:'.textarea',hide:'.textarea-count',src:'min-block-size:auto;field-sizing:fixed;resize:vertical;block-size:var(--s-10)',cmp:[['height at rest','one line','five lines (--s-32)'],['grip','white square','none'],['limit','—','optional count']]}},
 '.input, .textarea, .select':{a:[['radius','6px','6 · 6 · 12px'],['textarea','6px','6 · 8 · 16px']]},
 '.rotator':{au:{d:'Keeps playing under reduced motion, by decision: the hero\'s voice. Every word is text in the DOM.',cmp:[['reduced motion','stops','plays']]}},
 '.skeleton-line, .skeleton-block, .skeleton-circle':{au:{d:'Shape and pulse from the site; the fill is the ink\'s own wash (L10).',sel:'.skeleton-line, .skeleton-block, .skeleton-circle',src:'background-color:rgb(var(--accent-rgb) / 0.1)',cmp:[['fill','--accent at 0.1','--surface-raised']]}},
@@ -3155,6 +3170,7 @@ var R=[
 ];
 var DEEP=[
 ['.is-error, [aria-invalid="true"], :disabled, [aria-disabled="true"]',['derived'],'The source has no error or disabled state'],
+['.textarea',['arbitrated','authored'],'Radius as rendered per width; the field itself is the author\'s'],
 ['.input, .textarea, .select',['arbitrated'],'Radius as rendered per width; the sheet says 6px'],
 ['.rotator',['canonical','authored'],'The home hero; keeps playing under reduced motion by decision'],
 ['.skeleton-line, .skeleton-block, .skeleton-circle',['canonical','authored'],'Shape and pulse from the site; the ink-wash fill is the author\'s (L10)'],
@@ -3206,9 +3222,12 @@ document.body.appendChild(hint);document.body.appendChild(cmp);
 function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
 function head(o,extra){var h=el('p','popover-title is-'+o,o+(extra||''));return h}
 function grid(cols,rows){var g=el('div','doc-pop-grid');cols.forEach(function(c){g.appendChild(el('span','hd',c))});rows.forEach(function(r){r.forEach(function(v,i){g.appendChild(el('span',i===0?'k':(i===1?'src':''),v))})});return g}
-function place(p,a){var r=a.getBoundingClientRect(),gap=8,w=p.offsetWidth,h=p.offsetHeight,vw=document.documentElement.clientWidth,vh=window.innerHeight;
- var left=Math.min(Math.max(gap,r.right-w),vw-w-gap),top=r.bottom+gap;if(top+h>vh-gap&&r.top-gap-h>gap)top=r.top-gap-h;
- p.style.inset='auto';p.style.margin='0';p.style.positionArea='none';p.style.left=left+'px';p.style.top=top+'px'}
+function place(p,a){/* the popover stays inside the canvas (the main column): bottom start, end-aligned when the start runs out, above when below runs out (2026-10-21) */
+ var r=a.getBoundingClientRect(),gap=8,vw=document.documentElement.clientWidth,vh=window.innerHeight,m=document.getElementById('main'),c=m?m.getBoundingClientRect():{left:0,right:vw};
+ var cl=Math.max(c.left,0)+gap,cr=Math.min(c.right,vw)-gap;p.style.inset='auto';p.style.margin='0';p.style.positionArea='none';p.style.maxWidth='';
+ var w=p.offsetWidth;if(w>cr-cl){p.style.maxWidth=(cr-cl)+'px';w=p.offsetWidth}var h=p.offsetHeight,left=r.left;if(left+w>cr)left=r.right-w;left=Math.min(Math.max(cl,left),cr-w);
+ var top=r.bottom+gap;if(top+h>vh-gap&&r.top-gap-h>gap)top=r.top-gap-h;top=Math.min(Math.max(gap,top),vh-h-gap);
+ p.style.left=left+'px';p.style.top=top+'px'}
 function fillHint(c){var r=c.__r,o=c.__o,x=X[r[0]]||{};hint.textContent='';hint.appendChild(head(o));hint.appendChild(el('p','popover-body',MEAN[o]+'.'));
  if(o==='mentioned'&&x.m){var b=el('p','popover-body');b.appendChild(el('span','k','Where'));b.appendChild(el('code','',x.m));b.appendChild(el('span','',x.pages||PAGES));hint.appendChild(b)}
  else if(o==='arbitrated'&&x.a){hint.appendChild(grid(['','Sheet','Page'],x.a));hint.appendChild(el('p','popover-body',x.k||'The system follows the page; the sheet is on record.'))}
@@ -3224,7 +3243,7 @@ document.addEventListener('focusout',function(e){if(chipOf(e.target))hide()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
 function specimen(c){var v=c.closest('.variant');var st=v&&v.querySelector('.variant-stage');return st&&st.firstElementChild}
 function clone(n,au){var k=n.cloneNode(true);k.removeAttribute('id');k.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});k.querySelectorAll('[popovertarget],[aria-describedby]').forEach(function(e){e.removeAttribute('popovertarget');e.removeAttribute('aria-describedby')});
- if(au){var t=[];if(!au.sel){t=[k.matches('.kit-ground')&&k.firstElementChild?k.firstElementChild:k]}else{if(k.matches(au.sel))t.push(k);[].push.apply(t,k.querySelectorAll(au.sel))}t.forEach(function(e){e.style.cssText+=';'+au.src})}
+ if(au){var t=[];if(!au.sel){t=[k.matches('.kit-ground')&&k.firstElementChild?k.firstElementChild:k]}else{if(k.matches(au.sel))t.push(k);[].push.apply(t,k.querySelectorAll(au.sel))}t.forEach(function(e){e.style.cssText+=';'+au.src});if(au.hide)k.querySelectorAll(au.hide).forEach(function(e){e.style.display='none'})}
  var w=el('div','doc-cmp-cell');w.setAttribute('inert','');w.appendChild(k);return w}
 function openCmp(c){var r=c.__r,x=X[r[0]]||{},au=x.au||{},sp=specimen(c);hide();cmp.textContent='';
  cmp.appendChild(head('authored',' · source vs system'));
@@ -3237,6 +3256,8 @@ cmp.addEventListener('toggle',function(e){if(e.newState==='closed')cmp.__t=Date.
 document.addEventListener('click',function(e){var c=chipOf(e.target);if(c&&c.__o==='authored'&&c.tagName==='BUTTON'){e.preventDefault();if(cmp.__c===c&&(cmp.matches(':popover-open')||Date.now()-(cmp.__t||0)<400)){if(cmp.matches(':popover-open'))cmp.hidePopover();cmp.__c=null;return}cmp.__c=c;openCmp(c)}});
 window.addEventListener('scroll',function(){hide();if(cmp.matches(':popover-open'))cmp.hidePopover()},{passive:true});
 })();
+/* Textarea count: n / max on input, .is-full at the limit (the host's script, AUTHORED 2026-10-21) */
+document.querySelectorAll('.textarea-wrap').forEach(function(w){var t=w.querySelector('textarea[maxlength]'),c=w.querySelector('.textarea-count');if(!t||!c)return;function u(){var m=+t.getAttribute('maxlength');c.textContent=t.value.length+' / '+m;c.classList.toggle('is-full',t.value.length>=m)}t.addEventListener('input',u);u()});
 /* Arbitrations and warnings — one register, as the Sweep does it: a count on the button, a count beside each page in the rail, the list in a dialog. Each entry names the pages it touches; a click goes there. */
 (function(){
 var N=[

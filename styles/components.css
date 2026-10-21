@@ -574,8 +574,22 @@
   font-size: var(--t-lead);
   font-weight: var(--fw-regular);
   letter-spacing: var(--tr-normal);
-  resize: vertical;                                        /* src: rendered on /it/contattami (2026-10-21): the reader stretches it in height only */
+  min-block-size: var(--s-32);                             /* AUTHORED (2026-10-21): five lines at rest; the site's field collapses to one */
+  field-sizing: content;                                   /* AUTHORED: it grows with the text, so the reader never drags it */
+  resize: none;                                            /* AUTHORED: no native grip, a white square on the ground (the site: resize vertical) */
 }
+.textarea-wrap { position: relative; display: block; }    /* AUTHORED (2026-10-21): an optional character count, for a field with a limit */
+.textarea-wrap .textarea { padding-bottom: var(--s-8); }  /* room for the count under the last line */
+.textarea-count {                                          /* AUTHORED: the count in the corner the grip left; present only when the field has maxlength */
+  position: absolute;
+  inset-block-end: var(--s-2);
+  inset-inline-end: var(--s-3);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  pointer-events: none;
+}
+.textarea-count.is-full { color: var(--accent); }          /* AUTHORED: at the limit, the accent (5.09 : 1) */
 .select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
