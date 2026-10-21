@@ -2033,6 +2033,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .variant.is-wide{grid-column:1/-1}
 .variant-stage{flex:1;min-height:var(--s-32);padding:var(--s-6) var(--s-4)}
 .kit-stage.variant-stage,.kit-stage.states-stage{background-color:var(--ground);background-image:none}
+.variant>.states-stage{border:0;margin:0}
 .variant-meta{background-color:var(--surface-wash)}
 .variant-meta{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-2);padding:var(--s-2) var(--s-3);border-top:var(--bw-1) solid var(--ink-faint)}
 .variant-meta>.origin-row{margin-top:auto}
@@ -3184,14 +3185,14 @@ var R=[
 ['.form-banner',['canonical'],'.bannerform-*']
 ];
 var DEEP=[
+['.radio, .radio-option',['mentioned','authored'],'radio-basic-*, on no page; native glyph, accent-color derived'],
+['.check, .check-option',['canonical'],'The consent box of the case-study form (consent-basic); native glyph, accent-color derived']
 ['.is-error, [aria-invalid="true"], :disabled, [aria-disabled="true"]',['derived'],'The source has no error or disabled state'],
 ['.textarea',['arbitrated','authored'],'Radius as rendered per width; the field itself is the author\'s'],
 ['.input, .textarea, .select',['arbitrated'],'Radius as rendered per width; the sheet says 6px'],
 ['.rotator',['canonical','authored'],'The home hero; keeps playing under reduced motion by decision'],
 ['.skeleton-line, .skeleton-block, .skeleton-circle',['canonical','authored'],'Shape and pulse from the site; the ink-wash fill is the author\'s (L10)'],
 ['.kpi-title, .progress-track, .stats-title',['mentioned','authored'],'Wrappers made transparent: accent on accent read 1.00 : 1'],
-['.radio, .radio-option',['mentioned','authored'],'radio-basic-*, on no page; native glyph, accent-color derived'],
-['.check, .check-option',['canonical'],'The consent box of the case-study form (consent-basic); native glyph, accent-color derived']
 ];
 function pick(el,group){var i;for(i=0;i<R.length;i++){try{if(el.matches(R[i][0]))return R[i]}catch(e){}}
  for(i=0;i<DEEP.length;i++){try{if(el.matches(DEEP[i][0])||el.querySelector(DEEP[i][0]))return DEEP[i]}catch(e){}}
@@ -3202,6 +3203,7 @@ function name(el){if(el.classList&&el.classList.contains('kit-ground')&&el.first
 function chips(r){var row=document.createElement('div');row.className='origin-row is-mini';r[1].forEach(function(o){var au=o==='authored';var s=document.createElement(au?'button':'span');if(au){s.type='button';s.setAttribute('aria-haspopup','dialog');s.setAttribute('aria-label','authored: compare the source with the system')}s.className='origin is-'+o;s.textContent=o;s.__r=r;s.__o=o;row.appendChild(s)});return row}
 function cls(el){var s=[];[el].concat([].slice.call(el.querySelectorAll('[class]'))).forEach(function(e){(typeof e.className==='string'?e.className:'').split(/\s+/).forEach(function(c){if(c&&!/^sim-/.test(c)&&s.indexOf(c)<0)s.push(c)})});return s}
 function distinct(els){var n=els.map(function(e){var v=name(e);return e.getAttribute&&e.getAttribute('aria-pressed')==='true'?v+' [aria-pressed]':v}),o=n.slice();o.forEach(function(v,i){var prev=[];o.forEach(function(w,j){if(w===v&&j<i)prev.push(j)});if(!prev.length)return;var others={};o.forEach(function(w,j){if(w===v&&j!==i)cls(els[j]).forEach(function(c){others[c]=1})});var d=cls(els[i]).filter(function(c){return !others[c]&&v.indexOf('.'+c)<0})[0];if(d)n[i]=v+' · .'+d});return n}
+function card(stage,spec,g){var vs=document.createElement('div');vs.className='variants';var t=document.createElement('div');t.className='variant is-wide';stage.classList.add('variant-stage');var meta=document.createElement('div');meta.className='variant-meta';var nm=document.createElement('code');nm.className='variant-name';var el=spec&&spec.matches&&spec.matches('label')&&spec.closest('fieldset')?spec.closest('fieldset'):spec;nm.textContent=el?name(el):'';meta.appendChild(nm);if(el)meta.appendChild(chips(pick(el,g)));t.appendChild(stage);t.appendChild(meta);vs.appendChild(t);return vs}
 function sub(title,num){var d=document.createElement('div');d.className='doc-sub';d.innerHTML='<h3></h3><span class="num"></span>';d.firstChild.textContent=title;d.lastChild.textContent=num;return d}
 var group={};document.querySelectorAll('.doc-nav-group').forEach(function(g){var l=g.querySelector('.doc-nav-label');g.querySelectorAll('a[data-target]').forEach(function(a){group[a.getAttribute('data-target')]=l?l.textContent.trim():''})});
 document.querySelectorAll('.doc-section[data-component]').forEach(function(sec){var g=sec.getAttribute('data-component');
@@ -3227,8 +3229,8 @@ document.querySelectorAll('.doc-section[data-component]').forEach(function(sec){
    t.appendChild(s);t.appendChild(meta);vs.appendChild(t)});
   var h=sub(gname,'§ '+n+'.'+(k++));after.parentNode.insertBefore(h,after.nextSibling);h.parentNode.insertBefore(vs,h.nextSibling);after=vs})}
  /* 3 · States */
- if(states.length){var box=document.createElement('div');box.className='kit-stage states-stage';states.forEach(function(s){box.appendChild(s)});var h3=sub('States','§ '+n+'.'+k);after.parentNode.insertBefore(h3,after.nextSibling);h3.parentNode.insertBefore(box,h3.nextSibling);after=box;k++}
- if(live.length){var lb=document.createElement('div');lb.className='kit-stage states-stage';live.forEach(function(e){lb.appendChild(e)});var hl=sub('Live','§ '+n+'.'+k);after.parentNode.insertBefore(hl,after.nextSibling);hl.parentNode.insertBefore(lb,hl.nextSibling)}
+ if(states.length){var box=document.createElement('div');box.className='kit-stage states-stage';states.forEach(function(s){box.appendChild(s)});var wrap=card(box,box.querySelector('.kit-state > :first-child'),g);var h3=sub('States','§ '+n+'.'+k);after.parentNode.insertBefore(h3,after.nextSibling);h3.parentNode.insertBefore(wrap,h3.nextSibling);after=wrap;k++}
+ if(live.length){var lb=document.createElement('div');lb.className='kit-stage states-stage';live.forEach(function(e){lb.appendChild(e)});var lw=card(lb,lb.querySelector('dialog')||lb.firstElementChild,g);var hl=sub('Live','§ '+n+'.'+k);after.parentNode.insertBefore(hl,after.nextSibling);hl.parentNode.insertBefore(lw,hl.nextSibling)}
 });
 })();
 /* The chips explain themselves in the system's own popover: a hint on hover and focus, the source beside the system on a click on authored */
