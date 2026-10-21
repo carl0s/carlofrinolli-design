@@ -616,7 +616,7 @@ html, body { background: var(--ground); color: var(--ink); }
   border: none;
   border-radius: var(--r-none);
   padding: var(--s-0);
-  gap: var(--s-0);
+  gap: var(--s-2);                                          /* AUTHORED (2026-10-22): the sheet's 0 — the ghost carries no icon there; with one, the arrow sat on the label. 8px at rest, as every type; hover still opens to --s-6 */
   background-color: transparent;
   color: var(--ink);
 }
@@ -2098,7 +2098,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .ease-handle{stroke:var(--ink-muted);stroke-width:0.6}
 .ease-path{fill:none;stroke:var(--accent);stroke-width:2}
 .ease-demo{position:relative;height:var(--s-4);border-bottom:var(--bw-1) solid var(--ink-faint);margin:var(--s-0) var(--s-2)}
-.ease-ball{position:absolute;top:0;left:0;width:var(--s-4);height:var(--s-4);border-radius:var(--r-full);background-color:var(--accent);animation:ease-run var(--d-word) 2 alternate both}
+.ease-ball{position:absolute;top:0;left:0;width:var(--s-4);height:var(--s-4);border-radius:var(--r-full);background-color:var(--accent);animation:ease-run var(--d-word) 20 alternate both}
 @keyframes ease-run{from{left:0}to{left:calc(100% - var(--s-4))}}
 .ease-word{margin:0;text-transform:uppercase;align-self:center}
 .ease-tile.is-key .ease-demo{width:calc(50% - var(--s-4));margin-inline:auto} /* as wide as a single tile's track: the overshoot runs past both ends and still lands inside the card */
@@ -2121,9 +2121,9 @@ html, body { background: var(--ground); color: var(--ink); }
 .blur-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:var(--s-3);margin-bottom:var(--s-6)}
 .blur-tile{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border:var(--bw-1) solid var(--ink-faint);min-width:0}
 .blur-stage{position:relative;height:var(--s-40);overflow:hidden;background-color:var(--ground)}
-.blur-under{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:var(--s-1) var(--s-3);padding:var(--s-4);font-family:var(--font-display);font-size:var(--t-h3-md);font-weight:var(--fw-bold);text-transform:uppercase;color:var(--ink);line-height:var(--lh-snug)}
+.blur-under{position:absolute;inset:var(--s-0) var(--s-0) 10% var(--s-0);display:flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:var(--s-1) var(--s-3);padding:var(--s-0) var(--s-4);font-family:var(--font-display);font-size:var(--t-h3);font-weight:var(--fw-bold);text-transform:uppercase;color:var(--ink);line-height:var(--lh-snug)}
 .blur-under .is-accent{color:var(--accent)}
-.blur-under i{position:absolute;left:30%;top:42%;width:var(--s-20);height:var(--s-20);border-radius:var(--r-full);background-color:var(--accent-2)}
+.blur-under i{position:absolute;left:55%;top:17%;width:var(--s-24);height:var(--s-24);border-radius:var(--r-full);background-color:var(--accent-2)}
 .blur-bar{position:absolute;left:0;right:0;bottom:0;height:55%;display:flex;align-items:center;padding:var(--s-0) var(--s-4);backdrop-filter:blur(var(--demo-blur));-webkit-backdrop-filter:blur(var(--demo-blur));border-top:var(--bw-1) solid var(--ink-faint);border-bottom:var(--bw-1) solid var(--ink-faint)}
 .blur-bar span{align-self:flex-end;padding-bottom:var(--s-2);position:relative;font-family:var(--font-mono);font-size:var(--t-micro);letter-spacing:var(--tr-wide);text-transform:uppercase;color:var(--ink-muted)}
 .origin-legend{display:grid;gap:var(--s-2);margin-top:var(--s-4)}
@@ -2182,7 +2182,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .link-demo{margin:var(--s-0);padding:var(--s-0);width:100%;max-width:var(--content-max-read)}
 .kit-state .link{font-family:var(--font-body);font-size:var(--t-article);font-weight:var(--fw-light)}
 .link-sources p{margin:var(--s-0)}
-.variants.is-pairs{grid-template-columns:minmax(0,1fr)}
+.variants.is-pairs{grid-template-columns:minmax(0,1fr)}@media (min-width:700px){#swatch .variants{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){.variants.is-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .variants.is-pairs .variant.is-wide{grid-column:auto}
 .doc-cmp-twin{align-items:stretch}.doc-cmp-col .doc-cmp-cell{flex:1}
@@ -3174,7 +3174,7 @@ var X={
 '.btn-filled, .btn-pill':{s:['.basicfull-main n=4 · .basic-main n=3','every button rendered, 2026-10-20'],a:[['radius','9999px','0']],k:'Both ship: the pill by default, the square under data-shape="square". The owner chooses.',au:{why:'Decision · the sheet and the page disagree; the owner chooses with data-shape.',d:'Two versions instead of one winner.',l:'Page',src:'border-radius:var(--r-none)',cmp:[['radius','0 · the page','9999px · square on data-shape']]}},
 '.btn-sm':{m:'.basic---small---white-main · .no-borders---negative---small-main',au:{d:'Kept as the sm of the one size scale: measures only. The sheet\'s ink label and pill are not carried.',src:'border-radius:var(--r-full);color:var(--ink);border-color:var(--ink)',cmp:[['label','--ink','the type\'s own'],['shape','pill','the type\'s own']]}},
 '.btn-link':{m:'.basic---orange-icon-main',au:{d:'Kept as the md of the text + icon type.'}},
-'.btn-ghost':{m:'.no-borders---negative-main · .basic---no-borders-main',au:{d:'Kept on the one size scale: the sheet sets it at its own measure (16px 600, 14px below 700).',cmp:[['size','16px · 600','the scale\'s md']]}},
+'.btn-ghost':{m:'.no-borders---negative-main · .basic---no-borders-main',au:{why:'Consistency · with an icon the arrow sat on the label; every other type keeps 8px at rest.',d:'Kept on the one size scale (the sheet sets it at 16px 600, 14px below 700); the icon gap at rest is 8px, as every type (the sheet: 0).',src:'gap:0',cmp:[['size','16px · 600','the scale\'s md'],['icon gap at rest','0','8px · 24px on hover']]}},
 '--s-18':{s:['no rule: the sheet never draws 72px','the case study\'s section wrappers from 1024px · the form banner at 768px, 2026-10-21'],a:[['padding','—','72px']],k:'The page wins: 72px enters the scale as --s-18.'},
 '.h1':{s:['.headings-main n=36','/ · the hero H1, 2026-10-20'],a:[['weight','600','700'],['leading','1.05','--lh-label'],['tracking','-4px','--tr-tight']]},
 '.lead':{s:['.paragraph-main n=13','/ · the hero lede, 2026-10-20'],a:[['colour','--accent','--ink'],['size ≥1024','md','lg']],k:'The page wins; the sheet\'s accent survives as .lead.is-accent.'},
@@ -3359,8 +3359,13 @@ var EO={'--ease-overshoot':'canonical','--ease-reveal':'canonical','--ease-pulse
 document.querySelectorAll('#motion .ease-tile').forEach(function(et){var nm=et.querySelector('.ease-name');if(!nm)return;var n=nm.textContent.trim(),v=raw(n),m=v.match(/cubic-bezier\(([^)]*)\)/),svg=et.querySelector('svg');
  if(m&&svg){var q=m[1].split(',').map(Number),Y=function(y){return (73.91-43.48*y).toFixed(2)};var pth=svg.querySelector('.ease-path');if(pth)pth.setAttribute('d','M0 73.91 C '+(q[0]*100)+' '+Y(q[1])+', '+(q[2]*100)+' '+Y(q[3])+', 100 30.43');var h=svg.querySelectorAll('.ease-handle');if(h.length===2){h[0].setAttribute('x2',q[0]*100);h[0].setAttribute('y2',Y(q[1]));h[1].setAttribute('x2',q[2]*100);h[1].setAttribute('y2',Y(q[3]))}}
  var use=(et.querySelector('.ease-use')||{}).textContent||'';var em=et.querySelector('.ease-meta');var st=document.createElement('div');st.className='tok-stage';[].slice.call(et.children).forEach(function(c){if(c!==em)st.appendChild(c)});if(em)em.remove();et.classList.add('is-card');et.appendChild(st);et.appendChild(meta([n,v,use],EO[n]||'canonical'))});
-var eg=document.querySelector('#motion .ease-grid');if(eg){var rb=document.createElement('button');rb.type='button';rb.className='btn btn-ghost btn-sm ease-replay';rb.textContent='Replay';eg.parentNode.insertBefore(rb,eg.nextSibling);
- function replay(){eg.querySelectorAll('.ease-ball').forEach(function(b){b.getAnimations().forEach(function(x){x.cancel();x.play()})})}rb.addEventListener('click',replay);
+var eg=document.querySelector('#motion .ease-grid');if(eg){var rb=document.createElement('button');rb.type='button';rb.className='btn btn-ghost btn-sm ease-replay';rb.textContent='Pause';eg.parentNode.insertBefore(rb,eg.nextSibling);
+ /* ten round trips (2026-10-22): long enough to catch the overshoot; over 5s, so the button pauses (WCAG 2.2.2) */
+ function anims(){var a=[];eg.querySelectorAll('.ease-ball').forEach(function(b){[].push.apply(a,b.getAnimations())});return a}
+ function label(){var a=anims();rb.textContent=!a.length||a.every(function(x){return x.playState==='finished'})?'Replay':(a[0].playState==='paused'?'Play':'Pause')}
+ function replay(){anims().forEach(function(x){x.cancel();x.play();x.finished.then(label,function(){})});label()}
+ rb.addEventListener('click',function(){var a=anims(),st=a.length?a[0].playState:'finished';if(st==='running')a.forEach(function(x){x.pause()});else if(st==='paused')a.forEach(function(x){x.play()});else replay();label()});
+ anims().forEach(function(x){x.finished.then(label,function(){})});
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)replay()})},{threshold:0.3}).observe(eg)}}
 /* families: the face on top, where it appears underneath, anchored to the bottom */
 document.querySelectorAll('#type .type-fam').forEach(function(f){var d=f.querySelector(':scope > .doc-sub-desc');if(!d)return;var st=document.createElement('div');st.className='type-fam-stage';[].slice.call(f.children).forEach(function(c){if(c!==d)st.appendChild(c)});var m=document.createElement('div');m.className='tok-meta';var x=document.createElement('span');x.textContent=d.textContent;m.appendChild(x);m.appendChild(chip('canonical'));d.remove();f.appendChild(st);f.appendChild(m)});

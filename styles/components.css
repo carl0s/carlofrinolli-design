@@ -105,7 +105,7 @@
   border: none;
   border-radius: var(--r-none);
   padding: var(--s-0);
-  gap: var(--s-0);
+  gap: var(--s-2);                                          /* AUTHORED (2026-10-22): the sheet's 0 — the ghost carries no icon there; with one, the arrow sat on the label. 8px at rest, as every type; hover still opens to --s-6 */
   background-color: transparent;
   color: var(--ink);
 }
