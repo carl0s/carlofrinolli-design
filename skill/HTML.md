@@ -35,7 +35,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table-scroll` `.table` `.is-num` |
-| Avatar | evidenced (round); sizes, ink initials and the masked group derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
+| Avatar | evidenced (round); sizes, ink initials and the group derived (side by side, no overlap) | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
 | Skeleton | canonical (shape, pulse) · authored (fill, L10) | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |

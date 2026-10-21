@@ -1099,20 +1099,7 @@
 .avatar-sm { width: var(--s-8); height: var(--s-8); font-size: var(--t-micro); }
 .avatar-lg { width: var(--s-16); height: var(--s-16); font-size: var(--t-h3); }
 .avatar-img { width: 100%; height: 100%; object-fit: cover; }
-.avatar-group { display: flex; }                        /* DERIVED: the site has no group. No stroke: each avatar is cut where the next one sits (a path subtraction), so nothing overlaps and the ground shows through the gap */
-.avatar-group .avatar + .avatar { margin-inline-start: calc(-1 * var(--s-2)); }
-.avatar-group .avatar:not(:last-child) {
-  -webkit-mask-image: radial-gradient(circle at calc(var(--s-10) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-10) / 2 + var(--bw-2)), var(--ink) calc(var(--s-10) / 2 + var(--bw-2)));
-          mask-image: radial-gradient(circle at calc(var(--s-10) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-10) / 2 + var(--bw-2)), var(--ink) calc(var(--s-10) / 2 + var(--bw-2)));
-}
-.avatar-group .avatar-sm:not(:last-child) {
-  -webkit-mask-image: radial-gradient(circle at calc(var(--s-8) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-8) / 2 + var(--bw-2)), var(--ink) calc(var(--s-8) / 2 + var(--bw-2)));
-          mask-image: radial-gradient(circle at calc(var(--s-8) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-8) / 2 + var(--bw-2)), var(--ink) calc(var(--s-8) / 2 + var(--bw-2)));
-}
-.avatar-group .avatar-lg:not(:last-child) {
-  -webkit-mask-image: radial-gradient(circle at calc(var(--s-16) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-16) / 2 + var(--bw-2)), var(--ink) calc(var(--s-16) / 2 + var(--bw-2)));
-          mask-image: radial-gradient(circle at calc(var(--s-16) * 1.5 - var(--s-2)) 50%, transparent calc(var(--s-16) / 2 + var(--bw-2)), var(--ink) calc(var(--s-16) / 2 + var(--bw-2)));
-}
+.avatar-group { display: flex; flex-wrap: wrap; gap: var(--s-2); }  /* DERIVED: the site has no group. Circles never overlap: the system's default gap between them, no stroke, no mask — the site's avatar has neither (derivation rule, 2026-10-21) */
 
 /* 11.10 · Skeleton — evidenced shape and motion (home, article, case study: 4px, Tailwind animate-pulse), AUTHORED fill: the wash of the ink it stands in for (rule L10) */
 .skeleton-stack { display: flex; flex-direction: column; gap: var(--s-2); }  /* DERIVED: no source component — built from the tokens */
