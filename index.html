@@ -2103,6 +2103,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-nav-item{display:flex;gap:var(--s-2);align-items:baseline;padding:var(--s-2) var(--s-0) var(--s-2) var(--s-3);border-inline-start:var(--bw-2) solid transparent;color:var(--ink);font-family:var(--font-display);font-size:var(--t-small);text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:var(--transition-all)}
 .doc-nav-item .num{color:var(--ink-muted);font-family:var(--font-mono);min-width:var(--s-5)}
 .doc-nav-item:hover{color:var(--accent)}
+.doc-nav-item:not(.is-off):hover .num{color:var(--accent)}
 .doc-nav-item.is-active{color:var(--accent);border-inline-start-color:var(--border-accent)}
 .doc-nav-item.is-active .num{color:var(--accent)}
 .doc-nav-item .tag{margin-inline-start:auto;color:var(--ink-faint);font-family:var(--font-mono);font-size:var(--t-micro);text-transform:none}
