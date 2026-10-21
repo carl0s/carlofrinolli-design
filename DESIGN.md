@@ -182,7 +182,8 @@ Role aliases on the ramps; no new values.
 | `--surface-wash` | `--bone-500` at 0.05 | The image well; stacked card hover; the alert; a hovered table row | evidenced |
 | `--surface-raised` | `--bone-500` at 0.1 | Stacked card pressed; the avatar, skeleton and progress track; a pressed chip | evidenced |
 | `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
-| `--danger` | `--vermilion-900` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; the system takes the reddest step of the same ramp so an error is not the brand colour. **A11y flag: 4.39 : 1 on the ground, below AA for text** | derived · flagged |
+| `--danger` | `--vermilion-700` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; an error must not be the brand colour, so the system takes the ramp's most legible red, the 700 step (no red of the ramp reaches 4.5 : 1). **A11y flag: 4.45 : 1 on the ground, below AA for text** | derived · authored · flagged |
+| `--warning` | `--vermilion-100` | A warning: the amber step of the accent's ramp, 9.23 : 1 on the ground. The source has no warning hue | derived |
 | `--info` | `--cobalt-300` | The info alert. The source has no info hue; the cobalt ramp is declared and never used, its 300 step reads at 8.50 : 1 on the ground | derived |
 | `--placeholder-ink` | `--gray-500` | The placeholder of every field, as the site renders it (Tailwind's gray-500). 3.62 : 1 on the ground: kept and flagged, § Flagged warnings | evidenced, flagged |
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
@@ -550,7 +551,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Section shell | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` | specified | canonical | `*-wrapper` (352 rules) · `contentimage-*-image_container` |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
-| Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-info` | specified | derived | — |
+| Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` `.alert-info` | specified | derived | — |
 | Toast | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
@@ -562,7 +563,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
 | Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (43 classes). 196 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (44 classes). 197 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -788,7 +789,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. **From 1024px (arbitrated, rendered 2026-10-21):** a `--bw-2` edge, `--r-xl`, Open Sans `--font-md` 400 — the sheet keeps the mobile field at every width. The placeholder is the site's gray-500 (`--placeholder-ink`, 3.62 : 1), kept as it is and flagged: it never carries what the field needs. `.input-strong` is the 2px, base-size twin.
 - `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`; from 1024px `--font-lg` 700, no tracking (arbitrated, rendered). `.select-label` grows to 600 from 700px and to `--font-xl` from 1024px; `.select-help` to `--font-lg` from 1024px. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
 - `.select`: same box as `.input` with `--s-4 --s-12 --s-4 --s-5` padding (rendered: the site's 8px wrapper plus the select's 8 40 8 12, one box here; the sheet's 8px set the value on the edge), base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The chevron is the site's own (24px, ink, 8px inside the edge, `--icon-chevron`), not the browser's; the control stays native (`appearance: none`).
-- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.45 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
 - `.textarea` (authored, 2026-10-21): the site's field collapses to one line and shows the native grip, a white square on the ground. The system holds five lines at rest (`--s-32`), grows with the text (`field-sizing: content`) and has no grip (`resize: none`). **Optional count:** wrap it in `.textarea-wrap`, give it `maxlength`, add `.textarea-count` in the corner the grip left; the host script writes `n / max` on input and adds `.is-full` at the limit (accent, 5.09 : 1). Leave the count out when there is no limit.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
@@ -1173,7 +1174,8 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
 | `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
 | `--accent-deep` on `--ground` | 4.45 : 1 | 3 text rules in the source; no component reads it | **fail** (normal) · pass (large) |
-| `--danger` on `--ground` | 4.39 : 1 | Error text and edge | **fail** (normal) · pass (edges, large) · flagged |
+| `--danger` on `--ground` | 4.45 : 1 | Error text and edge | **fail** (normal) · pass (edges, large) · flagged |
+| `--warning` on `--ground` | 9.23 : 1 | Warning title and edge | pass |
 | `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
 | `--ink` on `--accent` | 3.35 : 1 | Not used as a text pair | — |
 | `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
@@ -1196,7 +1198,7 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 
 | Warning | Measure | Where | Why it stays |
 |---|---|---|---|
-| `--danger` on `--ground` | 4.39 : 1 (AA 1.4.3 asks 4.5) | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20): an error must not be the brand colour. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
+| `--danger` on `--ground` | 4.45 : 1 (AA 1.4.3 asks 4.5) | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20, red step 2026-10-22): an error must not be the brand colour, and no red of the ramp reaches 4.5 : 1; the 700 step is the most legible. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
 | `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
 | Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
 | The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
@@ -1326,6 +1328,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The textarea, authored (2026-10-21): five lines at rest, it grows with the text, no native grip; an optional character count in the corner (`.textarea-wrap`, `.textarea-count`) for a field with `maxlength`. The site's field collapses to one line under a white grip.
 - Avatar initials and the pressed chip are derived, not authored (2026-10-21): the accent versions were our own first derivation, not the source's; a derivation that fails AA is fixed in its rule, never with an overstate on top.
 - The chip takes the small button's type (2026-10-21): Space Mono 700 uppercase at `--t-btn-sm`; Open Sans 400 at `--t-small` read thin. The dismiss sits as far from the edge as from the label.
+- `--danger` moves to the 700 step, the ramp's most legible red (4.45 : 1, still flagged by decision); `--warning` added, the amber 100 step (9.23 : 1), with `.alert-warning` (2026-10-22).
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.

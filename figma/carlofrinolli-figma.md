@@ -7,14 +7,14 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Collection | Variables |
 |---|---|
 | Color primitives | 28 |
-| Color roles | 38 |
+| Color roles | 39 |
 | Type | 84 |
 | Spacing | 48 |
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
 | Motion | 16 |
-| **Total** | **233** |
+| **Total** | **234** |
 
 ## Color primitives
 
@@ -66,7 +66,8 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/role/border-accent-2` | `--border-accent-2` | Color (alias) | color/mint/500 | evidenced | src: .button-main:active border-color: rgb(var(--color-3-rgb)/…) |
 | `color/role/success` | `--success` | Color (alias) | color/mint/500 | evidenced | src: .bannerform-success_message background-color |
 | `color/role/success-ink` | `--success-ink` | Color (alias) | color/abyss/500 | evidenced | src: .bannerform-success_message color |
-| `color/role/danger` | `--danger` | Color (alias) | color/vermilion/900 | derived | DERIVED role on a ramp step: the source paints its one error line (.bannerform-error_message, catalog only, never rendered on the measured pages) in the accent; the author's decision (2026-10-20) is the reddest step, so an error is not the brand colour. A11Y below-aa: 4.39 : 1 on --ground — passes for edges (3 : 1), fails for text; flagged, not fixed |
+| `color/role/danger` | `--danger` | Color (alias) | color/vermilion/700 | derived | DERIVED · AUTHORED (2026-10-22): the source paints its one error line (.bannerform-error_message, catalog only, never rendered) in the accent; an error must not be the brand colour, so the ramp's most legible red, the 700 step. A11Y below-aa: 4.45 : 1 on --ground (no red of the ramp reaches 4.5) — passes for edges (3 : 1), fails for text; flagged by decision |
+| `color/role/warning` | `--warning` | Color (alias) | color/vermilion/100 | derived | DERIVED (2026-10-22): the source has no warning hue; the amber step of the accent's ramp, 9.23 : 1 on --ground |
 | `color/role/info` | `--info` | Color (alias) | color/cobalt/300 | derived | DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented |
 | `color/role/placeholder-ink` | `--placeholder-ink` | Color (alias) | color/gray/500 | evidenced | src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) |
 | `color/role/caption-ink` | `--caption-ink` | Color (alias) | color/role/ink-muted | evidenced | src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black |

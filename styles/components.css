@@ -975,6 +975,8 @@
 .alert-success .alert-title { color: var(--success); }
 .alert-danger  { border-color: var(--danger); background-color: rgb(var(--accent-rgb) / var(--tint-faint)); }   /* DERIVED: the accent at the wash alpha */
 .alert-danger .alert-title  { color: var(--danger); }
+.alert-warning { border-color: var(--warning); background-color: rgb(var(--vermilion-100-rgb) / var(--tint-faint)); } /* DERIVED (2026-10-22): the amber at the wash alpha */
+.alert-warning .alert-title { color: var(--warning); }
 .alert-info    { border-color: var(--info); }
 .alert-info .alert-title    { color: var(--info); }
 

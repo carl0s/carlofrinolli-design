@@ -26,7 +26,7 @@ def fig(name):
     if m: return f"color/{m.group(1)}/{m.group(2)}"
     if n in ("black", "transparent"): return f"color/{n}"
     if n.startswith("tint-") or n == "opacity-disabled": return "color/opacity/" + n.replace("tint-", "")
-    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","info","caption-ink","placeholder-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill","float-fill-hover","border-soft"):
+    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","warning","info","caption-ink","placeholder-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill","float-fill-hover","border-soft"):
         return "color/role/" + n
     if n in ("font-display", "font-body", "font-serif", "font-mono"): return "type/family/" + n[5:]
     if n.startswith("font-"): return "type/size/" + n[5:]
@@ -70,7 +70,7 @@ def row(name, value, comment):
         typ, val = "Color", value.upper() if len(value) == 7 else "#" + "".join(c * 2 for c in value[1:]).upper()
     elif value == "transparent":
         typ, val = "Color", "transparent (alpha 0)"
-    elif a and n.startswith(("ground","ink","accent","border","success","danger","info","caption","placeholder","surface","scrim","focus-ring","float")):
+    elif a and n.startswith(("ground","ink","accent","border","success","danger","info","caption","placeholder","warning","surface","scrim","focus-ring","float")):
         typ, val = "Color (alias)", a
     elif value.startswith("rgb("):
         m = re.fullmatch(r"rgb\(var\((--[a-z0-9-]+)-rgb\)\s*/\s*var\((--[a-z0-9-]+)\)\)", value)
