@@ -1998,6 +1998,8 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-cmp-cell{display:flex;align-items:center;justify-content:center;min-height:var(--s-24);padding:var(--s-3);background-color:var(--surface-raised);overflow:auto}
 .anatomy-specimen{display:flex;justify-content:center;width:100%;pointer-events:none}
 .anatomy-specimen>*{max-width:100%}
+.anatomy-specimen{align-items:center}
+.anatomy-specimen>:is(.check,.radio,.check-option,.radio-option),.variant-stage>:is(.check,.radio,.check-option,.radio-option){width:auto}
 .anatomy-specimen>.popover,.variant-stage>.popover{max-width:min(100%,var(--s-72))}
 .anatomy-specimen.is-whole{flex-direction:column;align-items:stretch;gap:var(--s-3);max-width:var(--content-max-form)}
 .variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:var(--s-3);margin-bottom:var(--s-6)}
