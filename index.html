@@ -2076,7 +2076,10 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-head{margin-bottom:var(--s-6)}
 .doc-sub-desc{margin:var(--s-0) var(--s-0) var(--s-4);max-width:var(--content-max-read);font-family:var(--font-body);font-size:var(--t-small);font-weight:var(--fw-light);line-height:var(--lh-loose);color:var(--ink-muted)}
 .swatch.is-key{border-color:var(--border-accent)}
-.type-fams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--content-max-form)),1fr));gap:var(--s-4)}
+.type-fams{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
+@media (min-width:700px){.type-fams{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.type-fams{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.type-fam>*{min-width:0;overflow-wrap:anywhere}
 .type-fam{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-5);border:var(--bw-1) solid var(--ink-faint);min-width:0}
 .type-fam-head{display:flex;flex-direction:column;gap:var(--s-1)}
 .type-fam-name{font-family:var(--font-display);font-size:var(--t-h3);font-weight:var(--fw-bold);color:var(--ink)}
