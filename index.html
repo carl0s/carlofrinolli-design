@@ -2174,6 +2174,12 @@ html, body { background: var(--ground); color: var(--ink); }
 @media (min-width:1024px){.kit-panel{border-top:none;border-inline-start:var(--bw-1) solid var(--ink-faint)}}
 .kit-panel .tabs{padding:var(--s-0) var(--s-2)}
 .kit-panel .tab-panel{padding:var(--s-4)}
+.kit-panel{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.kit-panel>.tabs{grid-row:1}
+.kit-panel>.tab-panel{grid-row:2;grid-column:1;min-height:0}
+/* The card is as tall as its anatomy: the anatomy keeps its place when Code is shown, the code scrolls inside that height */
+.kit-panel>.tab-panel[id$="-a"][hidden]{display:block;visibility:hidden}
+.kit-panel>.tab-panel[id$="-c"]{contain:size;overflow:auto}
 .kit-part{display:grid;grid-template-columns:var(--s-6) minmax(0,1fr);gap:var(--s-1) var(--s-2);padding:var(--s-2) var(--s-0);border-bottom:var(--bw-1) solid var(--ink-faint);font-family:var(--font-mono);font-size:var(--t-small);line-height:var(--lh-loose)}
 .kit-part:last-child{border-bottom:none}
 .kit-num{color:var(--accent);font-family:var(--font-display);font-weight:var(--fw-bold)}
