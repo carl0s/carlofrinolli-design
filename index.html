@@ -1448,15 +1448,17 @@ html, body { background: var(--ground); color: var(--ink); }
   border-radius: var(--r-full);
   background-color: transparent;
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--t-small);
-  font-weight: var(--fw-regular);
+  font-family: var(--font-display);                        /* DERIVED (2026-10-21): the small button's grammar — on the site everything pressable is Space Mono 700 uppercase; Open Sans 400 at --t-small read thin */
+  font-size: var(--t-btn-sm);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tr-snug);
   line-height: var(--lh-loose);
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition: var(--transition-all);
 }
+.chip:has(.chip-dismiss) { gap: var(--s-2); padding-inline-end: var(--s-2); }  /* DERIVED: the x sits as far from the edge as from the label */
 .chip:hover  { border-color: var(--border-accent); color: var(--accent); }
 .chip:active { border-color: var(--border-accent-2); color: var(--accent-2); }
 .chip[aria-pressed="true"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); } /* DERIVED: the inversion of the focused button and the current page, 5.09 : 1 (the accent on the raised wash read 3.86 : 1, applied fix 2026-10-20) */
@@ -2849,12 +2851,12 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;span class=&quot;badge badge-muted&quot;&gt;Archive&lt;/span&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="chip" data-title="Chip." data-component="derived">
-<div class="doc-head"><p class="eyebrow-mono">§ 20 · Feedback</p><h2 class="doc-title">Chip.</h2><p class="doc-lede">A pressable label on a pill: Open Sans small on a 1px ink edge. Hover borrows the accent edge, press turns mint, a selected chip takes the raised wash.</p></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 20 · Feedback</p><h2 class="doc-title">Chip.</h2><p class="doc-lede">A pressable label on a pill: the small button&#39;s type, Space Mono 700 uppercase, on a 1px ink edge. Hover borrows the accent edge, press turns mint, a selected chip takes the raised wash.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A filter the reader toggles (aria-pressed).</li><li>A tag that opens its list (a link).</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A static fact: Badge.</li></ul></div></div><div class="kit" data-kit="chip">
 <div class="kit-stage "><div class="kit-row"><button class="chip" type="button" aria-pressed="true">Design systems</button><a class="chip" href="#chip">Motion</a><span class="chip">Tooling <button class="chip-dismiss" type="button" aria-label="Remove Tooling">×</button></span></div><div class="kit-states"><div class="kit-state"><button class="chip " type="button">Chip</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="chip sim-hover" type="button">Chip</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="chip sim-focus" type="button">Chip</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="chip sim-active" type="button">Chip</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="chip " type="button" disabled>Chip</button><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-chip-a-tab" aria-selected="true" aria-controls="kit-chip-a">Anatomy</button><button class="tab" role="tab" id="kit-chip-c-tab" aria-selected="false" aria-controls="kit-chip-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-chip-a" aria-labelledby="kit-chip-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-body --t-small --fw-regular --tr-snug --lh-loose<span class="state">hover --accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-1 --border · --r-full<span class="state">hover --border-accent · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Selected</span><span class="kit-main">aria-pressed → --accent · --border-accent · --ink-on-accent, the inversion</span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Box</span><span class="kit-main">padding --s-1 --s-3 · gap --s-1</span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Dismiss</span><span class="kit-main">--font-display --t-small, inside the chip</span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-chip-a" aria-labelledby="kit-chip-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-btn-sm --fw-bold uppercase --tr-snug --lh-loose<span class="state">hover --accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-1 --border · --r-full<span class="state">hover --border-accent · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Selected</span><span class="kit-main">aria-pressed → --accent · --border-accent · --ink-on-accent, the inversion</span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Box</span><span class="kit-main">padding --s-1 --s-3 · gap --s-1<span class="state">with the dismiss: gap --s-2, end padding --s-2</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Dismiss</span><span class="kit-main">--font-display --t-small, inside the chip</span></div></div>
 <div class="tab-panel" role="tabpanel" id="kit-chip-c" aria-labelledby="kit-chip-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-chip-code">Copy</button></div><pre class="kit-code" id="kit-chip-code">&lt;button class=&quot;chip&quot; type=&quot;button&quot; aria-pressed=&quot;true&quot;&gt;Design systems&lt;/button&gt;
 &lt;a class=&quot;chip&quot; href=&quot;/tags/motion&quot;&gt;Motion&lt;/a&gt;
 &lt;span class=&quot;chip&quot;&gt;Tooling &lt;button class=&quot;chip-dismiss&quot; type=&quot;button&quot; aria-label=&quot;Remove Tooling&quot;&gt;×&lt;/button&gt;&lt;/span&gt;</pre></div>

@@ -939,15 +939,17 @@
   border-radius: var(--r-full);
   background-color: transparent;
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--t-small);
-  font-weight: var(--fw-regular);
+  font-family: var(--font-display);                        /* DERIVED (2026-10-21): the small button's grammar — on the site everything pressable is Space Mono 700 uppercase; Open Sans 400 at --t-small read thin */
+  font-size: var(--t-btn-sm);
+  font-weight: var(--fw-bold);
   letter-spacing: var(--tr-snug);
   line-height: var(--lh-loose);
+  text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
   transition: var(--transition-all);
 }
+.chip:has(.chip-dismiss) { gap: var(--s-2); padding-inline-end: var(--s-2); }  /* DERIVED: the x sits as far from the edge as from the label */
 .chip:hover  { border-color: var(--border-accent); color: var(--accent); }
 .chip:active { border-color: var(--border-accent-2); color: var(--accent-2); }
 .chip[aria-pressed="true"] { background-color: var(--accent); border-color: var(--border-accent); color: var(--ink-on-accent); } /* DERIVED: the inversion of the focused button and the current page, 5.09 : 1 (the accent on the raised wash read 3.86 : 1, applied fix 2026-10-20) */

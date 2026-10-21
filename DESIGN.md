@@ -484,7 +484,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.section` | width 100 % | `--s-6 --s-4` (`--s-20 --s-16` ≥1024) | — | — | — |
 | `.progress-track` | height `--s-8` | — | — | `--r-full` | — |
 | `.badge` | content | `--s-0-5 --s-2` | `--t-small` 700 | `--r-none` | `--bw-1` accent |
-| `.chip` | content | `--s-1 --s-3` | `--t-small` 400 | `--r-full` | `--bw-1` ink |
+| `.chip` | content | `--s-1 --s-3` (with the dismiss `--s-1 --s-2 --s-1 --s-3`, gap `--s-2`) | `--t-btn-sm` 700 mono uppercase | `--r-full` | `--bw-1` ink |
 | `.alert` | width 100 % | `--s-4 --s-6` | `--t-body` 300 | `--r-none` | `--bw-1` ink, `--bw-4` start |
 | `.toast` | ≤ `--content-max-narrow` / 2 | `--s-4 --s-4 --s-4 --s-6` | `--t-body` | `--r-none` | `--bw-2` ink + `--sh-hard` |
 | `.modal` | ≤ `--content-max-form` | `--s-6` per part | `--t-body` 300 | `--r-none` | `--bw-2` accent + `--sh-hard` |
@@ -820,7 +820,7 @@ A static label: Space Mono `--t-small` 700 uppercase, `--bw-1` accent edge, `--r
 
 ### Chip — derived
 
-A pressable label on a pill: Open Sans `--t-small`, `--bw-1` ink edge, `--r-full`, padding `--s-1 --s-3`. Hover borrows the accent edge; press turns mint; a selected chip (`aria-pressed="true"`) takes the raised wash and the accent edge. `.chip-dismiss` is an inline close inside the chip.
+A pressable label on a pill: Space Mono `--t-btn-sm` 700 uppercase, the small button's grammar (derived 2026-10-21: Open Sans 400 at `--t-small` read thin), `--bw-1` ink edge, `--r-full`, padding `--s-1 --s-3`. Hover borrows the accent edge; press turns mint; a selected chip (`aria-pressed="true"`) takes the raised wash and the accent edge. `.chip-dismiss` is an inline close inside the chip, as far from the edge as from the label (`--s-2`).
 
 ```html
 <button class="chip" type="button" aria-pressed="true">Design systems</button>
@@ -1289,6 +1289,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
 - The textarea, authored (2026-10-21): five lines at rest, it grows with the text, no native grip; an optional character count in the corner (`.textarea-wrap`, `.textarea-count`) for a field with `maxlength`. The site's field collapses to one line under a white grip.
 - Avatar initials and the pressed chip are derived, not authored (2026-10-21): the accent versions were our own first derivation, not the source's; a derivation that fails AA is fixed in its rule, never with an overstate on top.
+- The chip takes the small button's type (2026-10-21): Space Mono 700 uppercase at `--t-btn-sm`; Open Sans 400 at `--t-small` read thin. The dismiss sits as far from the edge as from the label.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
