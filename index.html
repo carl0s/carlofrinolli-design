@@ -2177,6 +2177,9 @@ html, body { background: var(--ground); color: var(--ink); }
 .tok-meta .tok-val{color:var(--ink);font-size:var(--t-small);overflow-wrap:anywhere}
 .tile.is-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);gap:var(--s-0);align-items:stretch;border:var(--bw-1) solid var(--ink-faint);padding:var(--s-0);text-align:start}
 .tile.is-row+.tile.is-row{margin-top:var(--s-2)}
+.type-fams>.type-fam{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:var(--s-0);padding:var(--s-0)}
+.type-fam-stage{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-5)}
+.type-fams>.type-fam>.tok-meta{font-size:var(--t-small);color:var(--ink-muted)}
 .tok-list>.tile.is-row+.tile.is-row{margin-top:var(--s-0)}
 .tile.is-row .tok-stage{min-height:var(--s-0);justify-content:flex-start;padding:var(--s-3) var(--s-4)}
 .tile.is-row .tok-meta{border-top:0;border-inline-start:var(--bw-1) solid var(--ink-faint);flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3)}
@@ -3342,6 +3345,8 @@ document.querySelectorAll('#motion .ease-tile').forEach(function(et){var nm=et.q
 var eg=document.querySelector('#motion .ease-grid');if(eg){var rb=document.createElement('button');rb.type='button';rb.className='btn btn-ghost btn-sm ease-replay';rb.textContent='Replay';eg.parentNode.insertBefore(rb,eg.nextSibling);
  function replay(){eg.querySelectorAll('.ease-ball').forEach(function(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''})}rb.addEventListener('click',replay);
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)replay()})},{threshold:0.3}).observe(eg)}}
+/* families: the face on top, where it appears underneath, anchored to the bottom */
+document.querySelectorAll('#type .type-fam').forEach(function(f){var d=f.querySelector(':scope > .doc-sub-desc');if(!d)return;var st=document.createElement('div');st.className='type-fam-stage';[].slice.call(f.children).forEach(function(c){if(c!==d)st.appendChild(c)});var m=document.createElement('div');m.className='tok-meta';var x=document.createElement('span');x.textContent=d.textContent;m.appendChild(x);m.appendChild(chip('canonical'));d.remove();f.appendChild(st);f.appendChild(m)});
 /* type: one row per role, the sample on one line, its measures read from the class */
 var TO={'.h1':'arbitrated','.lead':'arbitrated','.quote':'mentioned·authored','.serif':'mentioned·authored','.eyebrow-mono':'mentioned·authored','.caption-mono':'mentioned·authored','.caption':'canonical·authored'};
 document.querySelectorAll('#type .role-row').forEach(function(r){var smp=r.querySelector('.role-sample'),code=r.querySelector('.role-name code'),b=r.querySelector('.role-name b');if(!smp||!code)return;var cls=code.textContent.trim().split(/\s+/)[0];var c=getComputedStyle(smp);var lh=c.lineHeight==='normal'?'normal':parseFloat(c.lineHeight).toFixed(1)+'px';var live=parseFloat(c.fontSize).toFixed(1)+'px / '+lh+' / '+(c.letterSpacing==='normal'?'0':c.letterSpacing)+' · '+c.fontWeight;
