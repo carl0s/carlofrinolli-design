@@ -556,6 +556,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
+| Swatch | `.swatch` `.swatch-tile` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
 | Table | `.table-scroll` `.table` `.is-num` | specified | derived | — |
 | Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
@@ -563,7 +564,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
 | Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (44 classes). 197 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 13 derived families (50 classes). 203 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -890,6 +891,20 @@ Derived on 2026-10-21: the album's empty slot is filled because this system's ow
 <div class="popover" id="pop-1" popover>
   <p class="popover-title">Arbitrated</p>
   <p class="popover-body">Two readings of the site disagree; the system follows the rendered page.</p>
+</div>
+```
+
+### Swatch — derived
+
+A colour shown, not pressed. Two forms: `.swatch`, a `--s-3` square marker on the card's hairline (`--bw-1` `--ink-faint`, `--r-none`) beside a label; `.swatch-tile`, the same edge around a `--s-16` fill and a meta on `--surface-wash` (`.swatch-tile-name` in Space Mono `--t-small` uppercase, `.swatch-tile-hex` in Fira Code `--t-small` ink). The fill is always a colour token, set on the instance through `--sw` (`style="--sw:var(--accent)"`); `--sw` defaults to transparent. A swatch repeats a name, it never carries meaning alone.
+
+Derived on 2026-10-22: the album's empty slot 40 is filled because this system's own token pages use it (Color, the tiles).
+
+```html
+<p><span class="swatch" style="--sw:var(--accent)"></span> Accent</p>
+<div class="swatch-tile">
+  <div class="swatch-tile-fill" style="--sw:var(--accent)"></div>
+  <div class="swatch-tile-meta"><span class="swatch-tile-name">Accent</span><span class="swatch-tile-hex">--accent</span></div>
 </div>
 ```
 
@@ -1258,7 +1273,7 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 
 **Token swatches.** The token pages use the same card: the token drawn on the ground, then its name, its value and its origin chip. **Values are read from the tokens as the page loads, never typed** (hex, radius, shadow, blur, the fill a blur sits on), so a token that changes changes its tile. A token's use is written once, here in this file, and the tile quotes it. The forms, as amaca's swatch tiles: colour, radius and shadow as cards; blur as a card over words and a disc; **space** as one row per atom, the bar 1:1 on a 4px grid; **type** as one row per role, the sample on one line and its size, leading, tracking and weight read from the class; **motion** as a card per easing, the curve drawn from the token and a ball on its line. The ball runs one round trip (two × `--d-word`, 5s, WCAG 2.2.2), restarts when the grid comes into view and on Replay; the overshoot, the rotator's curve, takes two cells.
 
-**Origin chips.** Every chip explains itself in the system's popover: on hover, what the origin means and the case (the sheet's class and the pages for `mentioned`, the two readings for `arbitrated`, what changed and why for `authored`); a click on `authored` sets the source beside the system. The popover opens inside the main column.
+**Origin chips.** Every chip explains itself in the system's popover: on hover, what the origin means and the case (the sheet's class and the pages for `mentioned`, the two readings for `arbitrated` with their source (the sheet class, the page and its date), what changed and why for `authored`); a click on `authored` sets the source beside the system. The popover opens inside the main column.
 
 **Placeholders and samples.** Example copy is invented, in the voice of the site, never Carlo's real projects or people.
 
@@ -1330,6 +1345,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The chip takes the small button's type (2026-10-21): Space Mono 700 uppercase at `--t-btn-sm`; Open Sans 400 at `--t-small` read thin. The dismiss sits as far from the edge as from the label.
 - `--danger` moves to the 700 step, the ramp's most legible red (4.45 : 1, still flagged by decision); `--warning` added, the amber 100 step (9.23 : 1), with `.alert-warning` (2026-10-22).
 - Round and icon buttons fold into Button (2026-10-22): one family, the Icon only group of its page; the two separate pages are gone.
+- Swatch derived (2026-10-22): `.swatch` (the inline marker) and `.swatch-tile` with its fill and meta, on the card's hairline; the fill through `--sw` (new token, transparent by default). The album's token pages now use the component; slot 40 opens.
+- Arbitrated chips cite their source (2026-10-22): the hint names the sheet class and the page with its date, beside the two readings.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.

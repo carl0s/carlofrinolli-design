@@ -131,7 +131,7 @@ out.append("| Collection | Variables |\n|---|---|")
 counts = {}
 body = []
 for title, pred in sections.items():
-    rows = [row(n, v, c) for n, v, c in decls if not n.endswith("-rgb") and pred(n)]
+    rows = [row(n, v, c) for n, v, c in decls if not n.endswith("-rgb") and n != "--sw" and pred(n)]  # --sw: the swatch's per-instance fill, not a variable
     counts[title] = len(rows)
     body.append(f"\n## {title}\n\n| Variable | Token | Type | Value | Provenance | Source |\n|---|---|---|---|---|---|\n" + "\n".join(rows))
 for t, c in counts.items():

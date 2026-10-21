@@ -1202,6 +1202,21 @@
 .popover-title { margin: var(--s-0) var(--s-0) var(--s-2); color: var(--ink); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }  /* DERIVED: the mono eyebrow grammar */
 .popover-body { margin: var(--s-0); }
 .popover-body + .popover-body { margin-top: var(--s-2); }
+
+/* 11.15 · Swatch — a token shown, not pressed: the inline marker and the tile */
+.swatch {                                                  /* DERIVED (2026-10-22): no source component — the system's own token pages use it; from the card: a hairline edge, square */
+  display: inline-block; flex: none;
+  width: var(--s-3); height: var(--s-3);
+  border: var(--bw-1) solid var(--ink-faint);
+  border-radius: var(--r-none);
+  background: var(--sw);
+  vertical-align: middle;
+}
+.swatch-tile { display: flex; flex-direction: column; min-width: 0; border: var(--bw-1) solid var(--ink-faint); border-radius: var(--r-none); } /* DERIVED: the card's edge */
+.swatch-tile-fill { height: var(--s-16); background: var(--sw); }
+.swatch-tile-meta { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-2); border-top: var(--bw-1) solid var(--ink-faint); background-color: var(--surface-wash); color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); line-height: var(--lh-loose); overflow-wrap: anywhere; }
+.swatch-tile-name { color: var(--ink); font-family: var(--font-display); font-size: var(--t-small); text-transform: uppercase; }
+.swatch-tile-hex { color: var(--ink); font-size: var(--t-small); }
 @supports (position-area: block-end) {                     /* DERIVED: anchored under its trigger where the browser anchors; elsewhere the [popover] opens centred */
   .popover[popover] { inset: auto; margin: var(--s-2) var(--s-0) var(--s-0); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
 }
