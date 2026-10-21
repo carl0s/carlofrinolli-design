@@ -202,6 +202,22 @@
   .btn-link.btn-lg:hover { gap: var(--s-8); }
 }
 
+/* The icon and its move — the site's arrow is Material's arrow_forward, filled, 1.5rem (rendered on every
+   button, 2026-10-22). On hover the label stays and only the icon leaves: the box grows at its end edge,
+   whatever centres it. AUTHORED (2026-10-22) · stability: the source grows the box with its gap, so a
+   centred button moves its label; a negative end margin equal to the gap's growth keeps the label still
+   and the layout too. */
+.btn > svg { flex: none; width: var(--s-6); height: var(--s-6); }   /* src: svg 1em at font-size 1.5rem, fill currentColor */
+.btn:has(> svg):hover, .btn:has(> svg):focus { margin-inline-end: calc(var(--s-2) - var(--s-6)); }
+.btn-filled:has(> svg):hover { margin-inline-end: var(--s-0); }
+.btn-filled:has(> svg):focus { margin-inline-end: calc(var(--s-2) - var(--s-10)); }
+.btn-link:has(> svg):hover { margin-inline-end: calc(var(--s-2) - var(--s-4)); }
+.btn-link:has(> svg):focus, .btn-link:has(> svg):active { margin-inline-end: var(--s-0); }
+@media (min-width: 1024px) {
+  .btn-link.btn-lg:has(> svg):hover { margin-inline-end: calc(var(--s-3) - var(--s-8)); }
+  .btn-link.btn-lg:has(> svg):focus, .btn-link.btn-lg:has(> svg):active { margin-inline-end: calc(var(--s-3) - var(--s-2)); }
+}
+
 /* --------------------------------------------------------------------------
    2 · HEADINGS · PARAGRAPH · QUOTE
    -------------------------------------------------------------------------- */

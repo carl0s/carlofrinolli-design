@@ -687,7 +687,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 **Rules:**
 - **The base is the primary.** `.btn-primary` restates `.btn` (transparent, accent edge, square) so the variant holds whatever the class order. `.btn-filled` is the fill; it is not the default.
-- **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, `--s-8` on `.btn-link.btn-lg` from 1024px; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
+- **The hover opens the gap; the label stays.** The icon is Material's arrow_forward, filled, at `--s-6`. Only the icon moves: the box grows at its end edge (a negative end margin equal to the gap's growth keeps the label and the layout still, authored 2026-10-22). Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, `--s-8` on `.btn-link.btn-lg` from 1024px; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
 - **Focus inverts; the filled drains.** `:focus` on the primary fills with the accent and sets the text to the ground colour; on `.btn-filled` the fill drains and the text turns accent. `:focus-visible` adds the ring (§ Focus).
 - **Press turns mint.** `:active` sets edge and text to `--accent-2` on every outlined and ghost button.
 - **Two shapes ship, the owner picks (authored, 2026-10-20).** The component sheet draws the filled button as a pill, and `.btn-pill` rounds any other; the rendered site forces every instance square. Both read `--r-full` (the sheet); one rule in `components.css` sets them to `--r-none` under `<html data-shape="square">` (the page). No token changes value. The primary stays square in both.
@@ -1311,7 +1311,7 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 **Release checklist (every release):**
 
-0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read).
+0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read, a button's hover moves its icon and never its label).
 1. Bump `version`, `updated`, `last_synced` in the frontmatter and the `> **Version**` line under the title.
 2. A changelog entry here and in the site's changelog panel.
 3. The site's version stamps: the sidebar meta and the footer.
@@ -1351,6 +1351,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Two album regressions fixed (2026-10-22): Replay wiped each easing ball's own curve (all ran `ease`); the page-motion cards let the marquee run out of the card and across the page. A rendered gate, `tools/verify-album.js`, now catches both.
 - The easing balls run ten round trips, then stop (2026-10-22): long enough to catch the overshoot; past 5s, so the button pauses and plays them (WCAG 2.2.2), and replays them once they stop.
 - The text button keeps 8px between label and icon at rest (2026-10-22, authored · consistency): the sheet's 0 left the arrow on the label once every type carried an icon; hover still opens to `--s-6`.
+- The button icon is the site's own (2026-10-22): Material's arrow_forward, filled, `--s-6` (1.5rem), read off the rendered buttons; the album's thin stroke arrow is gone. On hover the label stays and only the icon leaves (authored · stability): a negative end margin equal to the gap's growth, so a centred button no longer moves its label.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
@@ -1362,7 +1363,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The six-button grammar: `.btn-primary` (outline square, the source's base), `.btn-filled`, `.btn-secondary`, `.btn-ghost`, `.btn-link`, `.btn-accent`; `.btn-sm`; `.btn-pill`.
 - `theme.css`: the base layer with the focus ring, selection, reduced motion.
 - Derived tokens, all aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--info`, `--d-reduced`.
-- `verify-ds.py`: five checks on the CSS. `tools/verify-album.js`: eight checks on the rendered album (Playwright). `skill/`: the `carlofrinolli-frontend` Agent Skill. `figma/`: the Variables spec.
+- `verify-ds.py`: five checks on the CSS. `tools/verify-album.js`: nine checks on the rendered album (Playwright). `skill/`: the `carlofrinolli-frontend` Agent Skill. `figma/`: the Variables spec.
 
 **Changed (applied fixes)**
 - `--caption-ink` → `--ink-muted` (was `--black`, 1.20 : 1).
