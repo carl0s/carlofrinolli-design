@@ -9,12 +9,12 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Color primitives | 27 |
 | Color roles | 37 |
 | Type | 84 |
-| Spacing | 47 |
+| Spacing | 48 |
 | Radius | 9 |
 | Border | 5 |
 | Shadow | 6 |
 | Motion | 16 |
-| **Total** | **231** |
+| **Total** | **232** |
 
 ## Color primitives
 
@@ -202,6 +202,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `spacing/12` | `--s-12` | Number | 48 | evidenced | src: 110 · wrapper padding-top |
 | `spacing/14` | `--s-14` | Number | 56 | evidenced | src: 90 |
 | `spacing/16` | `--s-16` | Number | 64 | evidenced | src: 85 · cards_container row gap (22) · wrapper padding ≥1024px |
+| `spacing/18` | `--s-18` | Number | 72 | evidenced | src: rendered (2026-10-21), not in the component sheet · inline padding-block of 5 section wrappers ≥1024px (case study) · the form banner wrapper at 768px |
 | `spacing/20` | `--s-20` | Number | 80 | evidenced | src: 59 · wrapper padding-block ≥1024px (11) |
 | `spacing/24` | `--s-24` | Number | 96 | evidenced | src: 47 · wrapper margin-bottom ≥1024px · toc margin-inline |
 | `spacing/28` | `--s-28` | Number | 112 | evidenced | src: 37 · wrapper padding-inline ≥1024px |

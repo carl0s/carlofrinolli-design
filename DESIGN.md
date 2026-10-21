@@ -322,6 +322,8 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 
 The sheet writes every margin, padding and gap in rem; 28 positive atoms and one negative occur, all multiples of 2px (`html` has no font-size rule, so 1rem = 16px [INFERRED]). Name = px ÷ 4.
 
+Read off seven rendered pages at 375, 768 and 1440px (2026-10-21): every atom renders. The page adds one step the sheet lacks, 72px, written inline on section wrappers: it enters as `--s-18`. Eight more values render on one or two instances each (18, 34, 52, 60, 264, −40, −4, −1px) and stay off the scale.
+
 | Token | rem (px) | Uses | Common use |
 |---|---|---|---|
 | `--s-0` | 0 | 8 232 | Reset |
@@ -343,12 +345,13 @@ The sheet writes every margin, padding and gap in rem; 28 positive atoms and one
 | `--s-12` | 3 (48) | 110 | Hero padding-top; the toast region's inset |
 | `--s-14` | 3.5 (56) | 90 | |
 | `--s-16` | 4 (64) | 85 | Grid row gap, section padding ≥1024px, language item inline padding, the large avatar |
+| `--s-18` | 4.5 (72) | rendered | Section block padding ≥1024px on the case study (inline on the instance); the form banner at 768px. No component uses it yet |
 | `--s-20` | 5 (80) | 59 | Section block padding ≥1024px |
 | `--s-24` | 6 (96) | 47 | Section bottom margin ≥1024px, TOC inline margin |
 | `--s-28` | 7 (112) | 37 | Section inline padding ≥1024px |
 | `--s-32` | 8 (128) | 22 | The skeleton block |
 | `--s-40` `--s-48` `--s-56` `--s-64` `--s-72` | 10 · 12 · 14 · 16 · 18 (160–288) | 10 · 6 · 6 · 5 · 5 | Hero paddings ≥1024px |
-| `--s-neg-6` | −1.5 (−24) | 8 | Actions row bottom margin (pulls the next block up) |
+| `--s-neg-6` | −1.5 (−24) | 8 | Actions row bottom margin (pulls the next block up); rendered on the slider |
 
 **Rule:** every margin, padding, gap is a token. The scale has no step below 2px and no step between the listed ones.
 
@@ -1259,6 +1262,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Origins under every specimen (canonical, arbitrated, derived as sources; authored as an overstate), as in the DS manager, without deprecated; the registry's state `canonical` is renamed `specified`.
 - The button shape in two versions (`--r-pill`, `data-shape="square"`); the round button (canonical) and the icon button (derived); the skeleton becomes canonical in shape and pulse, authored in fill (rule L10).
 - Radius read off the rendered pages (seven pages, 2026-10-20): fields soften per width (6 / 6 / 12px, textarea 6 / 8 / 16px), the gallery hover takes 12px from 700px, the timeline card is square; the radius table separates rendered from sheet-only.
+- Spacing read off the rendered pages (seven pages, 375 / 768 / 1440px, 2026-10-21): every atom renders; `--s-18` (72px) added from instance rules on section wrappers; eight off-scale values recorded in the register, not tokenised; `--s-neg-6` also renders on the slider. The spacing page shows counts per width.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke. Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**
@@ -1288,6 +1292,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Typography · weights | partial | 100, 200, 800, 900 occur (16 declarations) — not steps |
 | Typography · raw sizes | divergence | 24 raw px sizes in 139 declarations (data-viz, bespoke titles) |
 | Spacing · sub-2px | none | No 1px spacing step |
+| Spacing · instance values | divergence | 8 rendered values off the scale, one or two instances each (18, 34, 52, 60, 264, −40, −4, −1px) |
 | Layout · sidebar, gutter | none | No sidebar; no gutter token (the grid is percentage columns) |
 | Stacking · scrim, menu, popover, toast layers | partial | 8 values (3 in the sheet, 5 rendered); the derived overlays share `--z-overlay` |
 | Shadow · elevation scale | none | 3 unrelated values, 8 uses |

@@ -221,7 +221,8 @@
   --tr-caps-neg: -0.1875rem; /* src: -3px — 23 (card titles) */
 
   /* ------------------------------------------------------------------
-     3 · SPACING · 28 positive atoms measured on padding/margin/gap (rem)
+     3 · SPACING · 29 positive atoms measured on padding/margin/gap (rem)
+     28 from the component sheet; --s-18 from the rendered pages (2026-10-21).
      Name = px ÷ 4, the Tailwind convention the source compiles from.
      Count = atoms across all shorthands in the component sheet.
      ------------------------------------------------------------------ */
@@ -244,6 +245,7 @@
   --s-12:   3rem;      /* src: 110 · wrapper padding-top */
   --s-14:   3.5rem;    /* src: 90 */
   --s-16:   4rem;      /* src: 85  · cards_container row gap (22) · wrapper padding ≥1024px */
+  --s-18:   4.5rem;    /* src: rendered (2026-10-21), not in the component sheet · inline padding-block of 5 section wrappers ≥1024px (case study) · the form banner wrapper at 768px */
   --s-20:   5rem;      /* src: 59  · wrapper padding-block ≥1024px (11) */
   --s-24:   6rem;      /* src: 47  · wrapper margin-bottom ≥1024px · toc margin-inline */
   --s-28:   7rem;      /* src: 37  · wrapper padding-inline ≥1024px */
@@ -408,6 +410,7 @@
    --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
    --font-22xl --font-24xl --t-h2-lg --lh-wide 
    --s-1-5 --s-2-5 --s-9 --s-11 --s-64
+   --s-18  (rendered on the case study's sections; no component in the system uses it yet)
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
    --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
