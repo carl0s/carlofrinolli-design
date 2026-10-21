@@ -1260,7 +1260,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
 - The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
-- A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (eleven pages, by class and by element). Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, textarea, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
+- A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke (superseded 2026-10-21: side by side on the default gap). Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**
@@ -1283,7 +1283,7 @@ What the component sheet names and no page uses, and the author did not ratify. 
 
 | In the sheet | What it is | Where it would sit | Why it is out |
 |---|---|---|---|
-| `.accentfull-main` | A filled button in mint (`--accent-2`), a pill | Button, a tone of the filled | Four rules in the sheet, no instance on the eleven pages measured; not ratified (2026-10-21) |
+| `.accentfull-main` | A filled button in mint (`--accent-2`), a pill | Button, a tone of the filled | Four rules in the sheet, no instance on the twenty-one pages measured; not ratified (2026-10-21) |
 
 ## GAPS
 
