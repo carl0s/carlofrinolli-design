@@ -46,6 +46,7 @@ def fig(name):
     if n.startswith("ease-"): return "motion/easing/" + n[5:]
     if n == "transition-all": return "motion/transition/all"
     if n == "gradient-accent": return "color/gradient/accent"
+    if n == "icon-chevron": return "icon/chevron"
     raise SystemExit("unmapped " + name)
 
 def px(v):
@@ -74,6 +75,8 @@ def row(name, value, comment):
     elif value.startswith("rgb("):
         m = re.fullmatch(r"rgb\(var\((--[a-z0-9-]+)-rgb\)\s*/\s*var\((--[a-z0-9-]+)\)\)", value)
         typ, val = "Color (alias + alpha)", f"{fig(m.group(1))} at {fig(m.group(2))}"
+    elif value.startswith("url("):
+        typ, val = "Component (an icon, not a Variable)", "chevron 24 × 24 in color/bone/500 (Material expand_more)"
     elif value.startswith("linear-gradient"):
         typ, val = "Style (gradient, not a Variable)", "linear, to top right: color/vermilion/300 -> color/vermilion/900"
     elif n in ("font-display", "font-body", "font-serif", "font-mono"):

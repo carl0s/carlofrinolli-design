@@ -595,6 +595,11 @@
   margin: var(--s-0);
   padding: var(--s-4) var(--s-12) var(--s-4) var(--s-5);   /* src: rendered (case study form, 2026-10-21): the wrapper's 8px + the select's 8 40 8 12 — one box in the system; the sheet's 8px left the value on the edge */
   background-color: transparent;
+  background-image: var(--icon-chevron);                   /* src: rendered — the site draws its own chevron, not the browser's */
+  background-repeat: no-repeat;
+  background-position: right var(--s-2) center;
+  background-size: var(--s-6);
+  appearance: none;
   border: var(--bw-1) solid var(--border-accent);
   border-radius: var(--r-md);
   color: var(--ink);

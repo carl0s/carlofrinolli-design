@@ -269,6 +269,7 @@
   --col-11: 91.6667%;          /* src: width: 91.6667% — 106 (text_container, image) */
   --bp-md: 700px;              /* src: @media (min-width: 700px) — 1 752. Media queries cannot read var(): the literal in components.css is this token's value */
   --bp-lg: 1024px;             /* src: @media (min-width: 1024px) — 1 763 */
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fcfcfc'%3E%3Cpath d='M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z'/%3E%3C/svg%3E"); /* src: the select's chevron on the case-study form (2026-10-21) — 24px, in the ink (--bone-500), 8px inside the edge */
   --nav-size: 44px;            /* src: --swiper-navigation-size — the one 44px in the source; DERIVED role: the touch target of the overlay set (modal close, toast dismiss) */
 
   /* Stacking — three values, no others */
