@@ -126,7 +126,7 @@ def contrast(a, b):
 def check_e():
     table = dict(re.findall(r"(--[a-z0-9-]+)\s*:\s*([^;]+);", strip_comments(TOKENS)))
     pairs = [("--ink", "--ground"), ("--accent", "--ground"), ("--ink-on-accent", "--accent")]
-    flagged = [("--danger", "--ground")]  # kept below AA by decision; reported, never failing (DESIGN.md § Flagged pairs)
+    flagged = [("--danger", "--ground"), ("--placeholder-ink", "--ground")]  # kept below AA by decision; reported, never failing (DESIGN.md § Flagged pairs)
     fails, report = [], []
     for fg, bg in pairs:
         h = []

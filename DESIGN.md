@@ -41,6 +41,7 @@ colors:
   cobalt-500: "#145189"
   cobalt-700: "#103F6B"
   cobalt-900: "#071D31"
+  gray-500: "#6B7280"
 typography:
   font-display: "Space Mono, sans-serif"
   font-body: "Open Sans, sans-serif"
@@ -183,6 +184,7 @@ Role aliases on the ramps; no new values.
 | `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
 | `--danger` | `--vermilion-900` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; the system takes the reddest step of the same ramp so an error is not the brand colour. **A11y flag: 4.39 : 1 on the ground, below AA for text** | derived · flagged |
 | `--info` | `--cobalt-300` | The info alert. The source has no info hue; the cobalt ramp is declared and never used, its 300 step reads at 8.50 : 1 on the ground | derived |
+| `--placeholder-ink` | `--gray-500` | The placeholder of every field, as the site renders it (Tailwind's gray-500). 3.62 : 1 on the ground: kept and flagged, § Flagged warnings | evidenced, flagged |
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
 | `--scrim` | `--abyss-500` at `--tint-bar` | The page behind a modal: the bar material reused as a veil | derived |
 | `--opacity-disabled` | `--tint-text-dim` (0.4) | Every disabled control | derived |
@@ -770,7 +772,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 **Rules.**
 - One resting state in the source. **No hover, focus, error, disabled or readonly rule exists on any form control** there (0 matches). The ring (`theme.css`), the error row and the disabled row are derived.
-- `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. **From 1024px (arbitrated, rendered 2026-10-21):** a `--bw-2` edge, `--r-xl`, Open Sans `--font-md` 400 — the sheet keeps the mobile field at every width. The placeholder is `--ink-muted` (authored: the site leaves Tailwind's gray-500, 3.6 : 1, off the palette). `.input-strong` is the 2px, base-size twin.
+- `.input`: transparent, `--bw-1` accent edge, `--r-md`, padding `--s-4`, Open Sans `--t-lead` 300, ink. **From 1024px (arbitrated, rendered 2026-10-21):** a `--bw-2` edge, `--r-xl`, Open Sans `--font-md` 400 — the sheet keeps the mobile field at every width. The placeholder is the site's gray-500 (`--placeholder-ink`, 3.62 : 1), kept as it is and flagged: it never carries what the field needs. `.input-strong` is the 2px, base-size twin.
 - `.label`: Space Mono `--t-label` (xl) 600, accent, `--tr-wide`; from 1024px `--font-lg` 700, no tracking (arbitrated, rendered). `.select-label` grows to 600 from 700px and to `--font-xl` from 1024px; `.select-help` to `--font-lg` from 1024px. Labels are persistent elements, not placeholders (every input family in the source has a `-label` part).
 - `.select`: same box as `.input` with `--s-4 --s-12 --s-4 --s-5` padding (rendered: the site's 8px wrapper plus the select's 8 40 8 12, one box here; the sheet's 8px set the value on the edge), base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The chevron is the site's own (24px, ink, 8px inside the edge, `--icon-chevron`), not the browser's; the control stays native (`appearance: none`).
 - **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.39 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
@@ -1182,6 +1184,7 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 | Warning | Measure | Where | Why it stays |
 |---|---|---|---|
 | `--danger` on `--ground` | 4.39 : 1 (AA 1.4.3 asks 4.5) | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20): an error must not be the brand colour. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
+| `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
 | Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
 | The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
 | Infinite motion without a pause | The rotator and the marquees run forever (2.2.2 asks a pause for motion over 5s); the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; the marquees (tokens only) | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
@@ -1276,7 +1279,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Rendered values the sheet does not carry: five z-index layers, `--tint-idle`, `--tint-veil`, the reveal, rotator and marquee motions.
 - Two more inherited defects: code outside the mono (6), a hover that moves the layout (7).
 - Motion read off the running page (`tools/capture-motion.js`, 8 pages): the rotator becomes a component, `.rotator` with `.is-2` … `.is-8` and the source's keyframes verbatim, on `--d-word` and `--ease-overshoot`.
-- The desktop field follows the rendered contact form (2px edge, Open Sans 400 at `--font-md`, larger labels from 1024px); the placeholder takes `--ink-muted`.
+- The desktop field follows the rendered contact form (2px edge, Open Sans 400 at `--font-md`, larger labels from 1024px); the placeholder keeps the site's gray-500 (`--placeholder-ink`, 3.62 : 1), flagged.
 - The docs site follows the amaca.design album: the same slots and numbers (Actions, Inputs, Feedback, Overlays, Navigation, Containers, Data display), empty slots shown disabled, this system's own pages in their own group; search and the arbitrations register as on amaca.design and the Sweep.
 - Origins under every specimen (canonical, arbitrated, derived as sources; authored as an overstate), as in the DS manager, without deprecated; the registry's state `canonical` is renamed `specified`.
 - The button shape in two versions (`--r-pill`, `data-shape="square"`); the round button (canonical) and the icon button (derived); the skeleton becomes canonical in shape and pulse, authored in fill (rule L10).

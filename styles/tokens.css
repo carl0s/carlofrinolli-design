@@ -66,6 +66,7 @@
   --cobalt-900: #071d31; --cobalt-900-rgb: 7 29 49;           /* src: --color-4-900 */
 
   --black: #000; --black-rgb: 0 0 0;                          /* src: --color-black */
+  --gray-500: #6b7280; --gray-500-rgb: 107 114 128;          /* src: input::placeholder, textarea::placeholder — Tailwind's gray-500, on every form of the rendered pages (2026-10-21); outside the five families */
   --transparent: transparent;                                 /* src: --color-transparent */
 
   /* ------------------------------------------------------------------
@@ -92,6 +93,7 @@
   --success-ink:   var(--abyss-500);          /* src: .bannerform-success_message color */
   --danger:        var(--vermilion-900);      /* DERIVED role on a ramp step: the source paints its one error line (.bannerform-error_message, catalog only, never rendered on the measured pages) in the accent; the author's decision (2026-10-20) is the reddest step, so an error is not the brand colour. A11Y below-aa: 4.39 : 1 on --ground — passes for edges (3 : 1), fails for text; flagged, not fixed */
   --info:          var(--cobalt-300);         /* DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented */
+  --placeholder-ink: var(--gray-500);                         /* src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) */
   --caption-ink:   var(--ink-muted);          /* src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black */
   --gradient-accent: linear-gradient(to top right, rgb(var(--vermilion-300-rgb) / 1), rgb(var(--vermilion-900-rgb) / 1)); /* src: --tw-gradient-from: rgb(var(--color-0-300-rgb)/1) … --tw-gradient-to: rgb(var(--color-0-900-rgb)/1) — 2 rules (one card title) */
 

@@ -6,15 +6,15 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 
 | Collection | Variables |
 |---|---|
-| Color primitives | 27 |
-| Color roles | 37 |
+| Color primitives | 28 |
+| Color roles | 38 |
 | Type | 84 |
 | Spacing | 48 |
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
 | Motion | 16 |
-| **Total** | **231** |
+| **Total** | **233** |
 
 ## Color primitives
 
@@ -46,6 +46,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/cobalt/700` | `--cobalt-700` | Color | #103F6B | evidenced |  |
 | `color/cobalt/900` | `--cobalt-900` | Color | #071D31 | evidenced |  |
 | `color/black` | `--black` | Color | #000000 | evidenced |  |
+| `color/gray/500` | `--gray-500` | Color | #6B7280 | evidenced |  |
 | `color/transparent` | `--transparent` | Color | transparent (alpha 0) | evidenced | src: --color-transparent |
 
 ## Color roles
@@ -67,6 +68,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/role/success-ink` | `--success-ink` | Color (alias) | color/abyss/500 | evidenced | src: .bannerform-success_message color |
 | `color/role/danger` | `--danger` | Color (alias) | color/vermilion/900 | derived | DERIVED role on a ramp step: the source paints its one error line (.bannerform-error_message, catalog only, never rendered on the measured pages) in the accent; the author's decision (2026-10-20) is the reddest step, so an error is not the brand colour. A11Y below-aa: 4.39 : 1 on --ground — passes for edges (3 : 1), fails for text; flagged, not fixed |
 | `color/role/info` | `--info` | Color (alias) | color/cobalt/300 | derived | DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented |
+| `color/role/placeholder-ink` | `--placeholder-ink` | Color (alias) | color/gray/500 | evidenced | src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) |
 | `color/role/caption-ink` | `--caption-ink` | Color (alias) | color/role/ink-muted | evidenced | src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black |
 | `color/gradient/accent` | `--gradient-accent` | Style (gradient, not a Variable) | linear, to top right: color/vermilion/300 -> color/vermilion/900 | evidenced | src: --tw-gradient-from: rgb(var(--color-0-300-rgb)/1) … --tw-gradient-to: rgb(var(--color-0-900-rgb)/1) — 2 rules (one card title) |
 | `color/opacity/faint` | `--tint-faint` | Number | 0.05 | evidenced | src: --tw-bg-opacity: 0.05 — 13 (image_container wash, stacked card hover) |

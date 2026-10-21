@@ -619,7 +619,7 @@
   .select { border-width: var(--bw-2); }                                                               /* src: rendered — the select's box, 2px */
   .label  { font-size: var(--font-lg); font-weight: var(--fw-bold); letter-spacing: var(--tr-normal); } /* src: rendered — 23.04px, 700, no tracking (sheet: xl 600 +1px) */
 }
-.input::placeholder, .textarea::placeholder { color: var(--ink-muted); opacity: 1; } /* AUTHORED (2026-10-21): the site leaves the placeholder at Tailwind's gray-500, rgb(107 114 128), 3.6 : 1 on the ground and off the palette; the system takes --ink-muted (9.21 : 1) */
+.input::placeholder, .textarea::placeholder { color: var(--placeholder-ink); opacity: 1; } /* src: rendered — gray-500 (3.62 : 1), kept as the site has it and FLAGGED (DESIGN.md § Flagged warnings, 2026-10-21) */
 .select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
 .select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
 @media (min-width: 700px)  { .select-label { font-weight: var(--fw-semibold); } }   /* src: rendered — 600 from 700px (18px at tablet: the lede step already) */
