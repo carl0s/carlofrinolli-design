@@ -1072,6 +1072,7 @@
   margin: var(--s-0); padding: var(--s-0);
   border-bottom: var(--bw-1) solid var(--ink-faint);
   overflow-x: auto;
+  overflow-y: hidden;                                       /* the tab's -1px underline overlap must not open a vertical scroll */
 }
 .tab {                                                     /* DERIVED */
   flex: none;

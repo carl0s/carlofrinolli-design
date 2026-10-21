@@ -1577,6 +1577,7 @@ html, body { background: var(--ground); color: var(--ink); }
   margin: var(--s-0); padding: var(--s-0);
   border-bottom: var(--bw-1) solid var(--ink-faint);
   overflow-x: auto;
+  overflow-y: hidden;                                       /* the tab's -1px underline overlap must not open a vertical scroll */
 }
 .tab {                                                     /* DERIVED */
   flex: none;
@@ -2434,16 +2435,68 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="kit-stage "><div class="kit-row"><button class="btn btn-primary" type="button">Primary</button><button class="btn btn-filled" type="button">Filled</button><button class="btn btn-secondary" type="button">Secondary</button><button class="btn btn-ghost" type="button">Ghost</button><button class="btn btn-link" type="button">Link</button><button class="btn btn-accent" type="button">Accent</button></div><div class="kit-row"><button class="btn btn-primary btn-sm" type="button">Small</button><button class="btn btn-primary btn-pill" type="button">Pill · secondary</button><button class="btn btn-ghost btn-sm" type="button">Ghost small</button><span style="display:inline-flex;padding:var(--s-2) var(--s-4);background-color:var(--accent)"><button class="btn btn-ghost on-accent" type="button">On accent</button></span></div><div class="kit-states"><div class="kit-state"><button class="btn btn-primary " type="button">Primary</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="btn btn-primary sim-hover" type="button">Primary</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="btn btn-primary sim-focus" type="button">Primary</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="btn btn-primary sim-active" type="button">Primary</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="btn btn-primary " type="button" disabled>Primary</button><span class="kit-state-label">disabled</span></div></div><div class="kit-states"><div class="kit-state"><button class="btn btn-filled " type="button">Filled</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="btn btn-filled sim-hover" type="button">Filled</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="btn btn-filled sim-focus" type="button">Filled</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="btn btn-filled sim-active" type="button">Filled</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="btn btn-filled " type="button" disabled>Filled</button><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-button-a-tab" aria-selected="true" aria-controls="kit-button-a">Anatomy</button><button class="tab" role="tab" id="kit-button-c-tab" aria-selected="false" aria-controls="kit-button-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-button-a" aria-labelledby="kit-button-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-btn --fw-bold uppercase --tr-snug --lh-btn<span class="state">hover --ink · focus --ink-on-accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-2 --border-accent<span class="state">hover --border · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Box</span><span class="kit-main">padding --s-2 --s-6 · gap --s-2<span class="state">hover gap --s-6 — the icon moves away</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Shape</span><span class="kit-main">--r-none<span class="state">.btn-filled .btn-accent .btn-sm .btn-pill --r-full: pill by default, square under data-shape="square"</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Fill</span><span class="kit-main">transparent<span class="state">focus --accent (the inversion) · .btn-filled --accent, drains on hover</span></span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css, on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">7</span><span class="kit-label">Motion</span><span class="kit-main">--d-quick --ease-standard on all<span class="state">reduced motion --d-reduced</span></span></div><div class="kit-part"><span class="kit-num">8</span><span class="kit-label">Disabled</span><span class="kit-main">opacity --opacity-disabled · cursor not-allowed<span class="state">derived</span></span></div></div>
-<div class="tab-panel" role="tabpanel" id="kit-button-c" aria-labelledby="kit-button-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-button-code">Copy</button></div><pre class="kit-code" id="kit-button-code">&lt;a class=&quot;btn btn-primary&quot; href=&quot;/work&quot;&gt;See the work&lt;/a&gt;
-&lt;button class=&quot;btn btn-filled&quot; type=&quot;submit&quot;&gt;Send&lt;/button&gt;
-&lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Details&lt;/button&gt;
-&lt;button class=&quot;btn btn-ghost&quot; type=&quot;button&quot;&gt;Read more&lt;/button&gt;
-&lt;a class=&quot;btn btn-link&quot; href=&quot;/notes&quot;&gt;All notes&lt;/a&gt;
-&lt;button class=&quot;btn btn-accent&quot; type=&quot;button&quot;&gt;Confirm&lt;/button&gt;
-&lt;button class=&quot;btn btn-primary btn-sm&quot; type=&quot;button&quot;&gt;Tag&lt;/button&gt;
-&lt;a class=&quot;btn btn-primary btn-pill&quot; href=&quot;/work&quot;&gt;Pill&lt;/a&gt;
-&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot; disabled&gt;Unavailable&lt;/button&gt;</pre></div>
+<div class="tab-panel" role="tabpanel" id="kit-button-a" aria-labelledby="kit-button-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-btn --fw-bold uppercase --tr-snug --lh-btn<span class="state">hover --ink · focus --ink-on-accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-2 --border-accent<span class="state">hover --border · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Box</span><span class="kit-main">padding --s-2 --s-6 · gap --s-2<span class="state">hover and focus gap --s-6 — the icon moves away</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Shape</span><span class="kit-main">--r-none</span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Fill</span><span class="kit-main">transparent<span class="state">focus --accent (the inversion)</span></span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css, on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">7</span><span class="kit-label">Motion</span><span class="kit-main">--transition-all (--d-quick --ease-standard)<span class="state">reduced motion --d-reduced</span></span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-button-c" aria-labelledby="kit-button-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML · CSS</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-button-code">Copy</button></div><pre class="kit-code" id="kit-button-code">&lt;button class=&quot;btn btn-primary&quot; type=&quot;button&quot;&gt;Primary&lt;/button&gt;
+
+/* components.css */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-2) var(--s-6);
+  background-color: transparent;
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: var(--t-btn);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--tr-snug);
+  line-height: var(--lh-btn);
+  text-transform: uppercase;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.btn:hover {
+  border-color: var(--border);
+  color: var(--ink);
+  gap: var(--s-6);
+}
+.btn:focus {
+  gap: var(--s-6);
+  border-color: var(--border-accent);
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+.btn:active {
+  border-color: var(--border-accent-2);
+  color: var(--accent-2);
+}
+.btn-primary {
+  background-color: transparent;
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);
+  color: var(--accent);
+}
+.btn-primary:hover  { border-color: var(--border); color: var(--ink); }
+.btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); }
+.btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }
+
+/* theme.css — every focusable element */
+:where(a, button, input, select, textarea, summary, [tabindex], dialog):focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *:not(.rotator-list), *::before, *::after {
+    transition-duration: var(--d-reduced) !important;
+    animation-duration: var(--d-reduced) !important;
+    animation-iteration-count: 1 !important;
+  }
+}</pre></div>
 </div></div>
 </section><section class="doc-section" id="headings" data-title="Headings and eyebrows." data-component="canonical">
 <div class="doc-head"><p class="eyebrow-mono">§ 55 · Only in this system</p><h2 class="doc-title">Headings and eyebrows.</h2><p class="doc-lede">The H1 is the hero as the site renders it: 5xl, 8xl, 12xl across the three widths, weight 700, tracking tightening to −3px from tablet. Eyebrows precede a title in the accent; the kicker follows it, uppercase.</p></div>
