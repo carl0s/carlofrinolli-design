@@ -136,7 +136,7 @@ Radius:   --r-none on every surface at rest. Fields --r-md → --r-xl (textarea 
 Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
 Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
 Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
-Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: --r-full on filled, accent, small and .btn-pill — pill by default, square under <html data-shape="square">. Icons: .btn-round (round, the site) · .btn-icon (square, derived).
+Buttons:  types .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-ghost (text) · .btn-link (text + icon). Sizes, one scale for every type: .btn-sm · md (.btn) · .btn-lg. Shape: --r-full on .btn-filled and .btn-pill — pill by default, square under <html data-shape="square">. Icons: .btn-round (round, the site) · .btn-icon (square, derived).
 A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98 : 1 · ink-on-accent/accent 5.09 : 1.
 ```
 
@@ -468,9 +468,9 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 |---|---|---|---|---|---|
 | `.btn` `.btn-primary` | content | `--s-2 --s-6` | `--t-btn` 700 | `--r-none` | `--bw-2` accent |
 | `.btn-filled` | content | `--s-2 --s-4 --s-2 --s-6` | `--t-btn` 700 | `--r-full` | `--bw-2` accent |
-| `.btn-accent` | content | `--s-2 --s-6` | `--t-btn` 600 | `--r-full` | `--bw-2` mint |
-| `.btn-sm` | content | `--s-0-5 --s-3-5` | `--t-btn-sm` 700 | `--r-full` | `--bw-2` accent |
-| `.btn-ghost` | content | `0` | `--t-btn-ghost` 600 | `--r-none` | none |
+| `.btn-sm` | content | `--s-0-5 --s-3-5` (none on ghost and link) | `--t-btn-sm` 700 · `--lh-btn-sm` | the type's | the type's |
+| `.btn-lg` | content | md below 700px · `--s-2 --s-8 --s-2 --s-10` · `--s-2 --s-10 --s-2 --s-12` ≥1024 (none on ghost and link) | md · `--font-xl` 700 ≥700 · `--font-2xl` 600 ≥1024 | the type's | the type's |
+| `.btn-ghost` `.btn-link` | content | `0` (link `--s-2 0`) | the size's | `--r-none` | none |
 | `.input` | width 100 % | `--s-4` | `--t-lead` 300 (`--font-md` 400 ≥1024) | `--r-md` (`--r-xl` ≥1024) | `--bw-1` accent (`--bw-2` ≥1024) |
 | `.textarea` `.select` | width 100 % | `--s-2` | `--t-lead` 400 · `--t-body` 400 | textarea `--r-md` → `--r-lg` → `--r-2xl` · select as the input | `--bw-1` accent |
 | `.card` | content | `0` (`--s-2` ≥1024) | — | `--r-none` | none |
@@ -506,7 +506,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 
 | Component | Classes | State | Origin | Source family |
 |---|---|---|---|---|
-| Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` | specified | arbitrated · authored (two shapes) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
+| Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` `.btn-link` · `.btn-sm` `.btn-lg` · `.btn-pill` · `.on-accent` | specified | arbitrated · authored (two shapes) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
 | Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | specified | arbitrated | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
 | Paragraph | `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | specified | arbitrated | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
 | Quote | `.quote` `.pull-quote` `.serif` | specified | canonical | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
@@ -566,19 +566,14 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.btn-filled` | default | `--accent` | `--bw-2 --border-accent` | `--ink-on-accent` | — | `--r-full` |
 | `.btn-filled` | hover · focus | transparent | — | `--accent` | — | padding-right `--s-4` · focus gap `--s-10` — the fill drains |
 | `.btn-filled` | active | transparent | `--border` | `--ink` | — | |
-| `.btn-accent` | default | `--accent-2` | `--bw-2 --border-accent-2` | `--ink-on-accent` | — | `--r-full` · 600 |
-| `.btn-accent` | hover | transparent | — | `--accent-2` | — | |
-| `.btn-ghost` | default | transparent | none | `--ink` | — | 600 · `--lh-ghost` |
+| `.btn-ghost` | default | transparent | none | `--ink` | — | the size's type |
 | `.btn-ghost` | hover | — | — | `--accent` | — | |
 | `.btn-ghost` | focus | — | — | `--accent-2` | — | |
 | `.btn-ghost` | active | — | — | `--accent` | — | |
 | `.btn-ghost.on-accent` | default | — | — | `--ink-on-accent` | — | on an accent surface |
 | `.btn-link` | hover | — | — | `--accent` | — | gap `--s-4` |
 | `.btn-link` | active | — | — | `--accent-2` | — | gap `--s-2` |
-| `.btn-sm` | default | transparent | `--bw-2 --border-accent` | `--ink` | — | `--r-full` · `--lh-btn-sm` |
-| `.btn-sm` | hover · active | — | — | `--accent-2` | — | hover gap `--s-4` |
-| `.btn-secondary` | hover | — | — | `--accent` | — | gap `--s-4` (`--s-8` ≥1024) |
-| `.btn-secondary` | active | — | — | `--accent-2` | — | |
+| `.btn-link.btn-lg` | hover | — | — | `--accent` | — | gap `--s-8` ≥1024 |
 | `.h1` | hover | — | — | `--accent` | — | a linked title |
 | `.h1` | focus | — | `--bw-1 --border-accent` | — | — | `--r-sm` (`--r-md` ≥700) |
 | `.card` | default | transparent | none | — | — | `--r-none` · no hover rule |
@@ -646,14 +641,13 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 *Use something else when*
 - Going to another page from running text → a plain `<a>` in the accent (`theme.css`).
-- A secondary action inside a card → `.btn-secondary` (a bold, uppercase ghost that opens its gap).
+- A secondary action inside a card → `.btn-link .btn-lg` (text + icon; it grows from 1024px and opens its gap).
 
 ```html
 <a class="btn btn-primary" href="/work">See the work</a>
 <a class="btn btn-primary btn-pill" href="/work">See the work</a>
 <button class="btn btn-filled" type="submit">Send</button>
-<button class="btn btn-accent" type="button">Confirm</button>
-<button class="btn btn-secondary" type="button">Details</button>
+<button class="btn btn-primary btn-lg" type="button">Get in touch</button>
 <button class="btn btn-ghost" type="button">Read more</button>
 <a class="btn btn-link" href="/notes">All notes</a>
 <button class="btn btn-primary btn-sm" type="button">Tag</button>
@@ -665,26 +659,26 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 |---|---|---|---|---|
 | `.btn-primary` | transparent | `--bw-2` accent | `--accent` | `.button-main` n=28 — the most-shared button key, the base |
 | `.btn-filled` | `--accent` | `--bw-2` accent | `--ink-on-accent` | `.basicfull-main` n=4 — a pill in the sheet, square on the page (`data-shape`) |
-| `.btn-secondary` | transparent | none | `--ink` | cards `*-buttonsecondary` (n-weight 62) |
 | `.btn-ghost` | transparent | none | `--ink` | `.no-borders---negative-main` n=2 |
-| `.btn-link` | transparent | none | `--ink` | `.basic---orange-icon-main` n=3 |
-| `.btn-accent` | `--accent-2` | `--bw-2` mint | `--ink-on-accent` | `.accentfull-main` n=4 — a pill in the sheet, square on the page (`data-shape`) |
+| `.btn-link` | transparent | none | `--ink` | `.basic---orange-icon-main` n=3 · cards `*-buttonsecondary` (n-weight 62): the same text + icon at two sizes |
 
-**Parts.** Label (Space Mono `--t-btn` 700 uppercase `--tr-snug` `--lh-btn`) · edge (`--bw-2 --border-accent`) · box (padding `--s-2 --s-6`, gap `--s-2`) · shape (`--r-none`; `.btn-filled`, `.btn-accent`, `.btn-sm` and `.btn-pill` → `--r-full`) · motion (`--transition-all`) · focus (the `theme.css` ring).
+**Parts.** Label (Space Mono `--t-btn` 700 uppercase `--tr-snug` `--lh-btn`) · edge (`--bw-2 --border-accent`) · box (padding `--s-2 --s-6`, gap `--s-2`) · shape (`--r-none`; `.btn-filled` and `.btn-pill` → `--r-full`) · motion (`--transition-all`) · focus (the `theme.css` ring).
 
 **Rules:**
 - **The base is the primary.** `.btn-primary` restates `.btn` (transparent, accent edge, square) so the variant holds whatever the class order. `.btn-filled` is the fill; it is not the default.
-- **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, secondary and small variants; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
+- **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, `--s-8` on `.btn-link.btn-lg` from 1024px; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
 - **Focus inverts; the filled drains.** `:focus` on the primary fills with the accent and sets the text to the ground colour; on `.btn-filled` the fill drains and the text turns accent. `:focus-visible` adds the ring (§ Focus).
 - **Press turns mint.** `:active` sets edge and text to `--accent-2` on every outlined and ghost button.
-- **Two shapes ship, the owner picks (authored, 2026-10-20).** The component sheet draws the filled, the mint and the small button as pills, and `.btn-pill` rounds any other; the rendered site forces every instance square. All four read `--r-full` (the sheet); one rule in `components.css` sets them to `--r-none` under `<html data-shape="square">` (the page). No token changes value. The primary stays square in both.
+- **Two shapes ship, the owner picks (authored, 2026-10-20).** The component sheet draws the filled button as a pill, and `.btn-pill` rounds any other; the rendered site forces every instance square. Both read `--r-full` (the sheet); one rule in `components.css` sets them to `--r-none` under `<html data-shape="square">` (the page). No token changes value. The primary stays square in both.
+- **One size scale for every type (authored, 2026-10-21).** sm · md · lg, as amaca; checked against nine libraries of the compiler corpus, where size is always its own axis. md is `.btn`. A size changes measures only: the sheet's small button carried an ink label and a pill, neither travels with `.btn-sm`. `.btn-lg` is the outline the site renders (`.basic-main`): md below 700px, `--font-xl` from 700, `--font-2xl` 600 from 1024.
+- **Labels never break** (`white-space: nowrap`, authored).
 - Width is `100%` in the source on every button key; the host container decides the rendered width [INFERRED: the generator's default].
 - `disabled` is the attribute, read as `:disabled`; `aria-disabled="true"` on a link. One treatment, § 12.
 
 **Variants.**
-- `type` — `.btn-primary` (default) · `.btn-filled` · `.btn-secondary` · `.btn-ghost` · `.btn-link` · `.btn-accent`
-- `shape` — square (the primary) · `.btn-pill`; the page-wide switch `data-shape="square"` squares all four
-- `size` — md (default) · `.btn-sm` (`.btn-ghost.btn-sm` is the small ghost: no edge, no padding)
+- `type` — `.btn-primary` (default) · `.btn-filled` · `.btn-ghost` (text) · `.btn-link` (text + icon)
+- `shape` — square (the primary) · `.btn-pill`; the page-wide switch `data-shape="square"` squares both
+- `size` — `.btn-sm` · md (default) · `.btn-lg`, the same scale for every type
 - `surface` — on the ground (default) · `.on-accent` (a ghost on an accent surface)
 
 **Do / Don't.** Do keep the label uppercase Space Mono 700 and let hover open the icon gap. Don't fill a button to make it important: the outline square is the primary; don't add a second fill colour.
@@ -721,7 +715,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
   <img class="card-media" src="…" alt="…">
   <p class="card-caption caption">Caption</p>
   <p class="card-body text-small">Body.</p>
-  <div class="card-actions"><a class="btn btn-primary" href="…">Open</a><a class="btn btn-secondary" href="…">Details</a></div>
+  <div class="card-actions"><a class="btn btn-primary" href="…">Open</a><a class="btn btn-link btn-lg" href="…">Details</a></div>
 </article>
 ```
 
@@ -987,7 +981,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 
 1. **Use only the tokens in `tokens.css`.** Never a hex, never a raw px for spacing, never a `cubic-bezier` literal. If the value is not in a scale, **stop and ask** — § GAPS says which values the source has and this file does not.
 2. **Reference tokens by name** (`var(--accent)`, `var(--s-6)`, `var(--ease-standard)`).
-3. **Use the six-button grammar.** `.btn-primary` (outline square) is the default; `.btn-filled` is the one fill; `.btn-secondary`, `.btn-ghost`, `.btn-link`, `.btn-accent` are the rest. `.btn-sm` is the only other size; `.btn-pill` the only other shape.
+3. **Use four types and one size scale.** `.btn-primary` (outline square) is the default; `.btn-filled` is the one fill; `.btn-ghost` is text, `.btn-link` is text + icon. Sizes `.btn-sm`, md, `.btn-lg` apply to every type; `.btn-pill` is the only other shape.
 4. **Reproduce the source's states, and the derived rows as written.** `hover`, `focus` (inversion), `active` (mint) come from the site; `focus-visible` (the ring), `disabled`, `error` are derived once, in `theme.css` and § 12. Do not restate them per component.
 5. **Write canonical HTML.** Close every element. Double-quote attributes. `<a>` for navigation, `<button>` for actions, `<dialog>` for a modal, `<details>` for an accordion row.
 6. **Don't add filler.** No placeholder copy, no decorative icons.
@@ -1263,6 +1257,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Radius read off the rendered pages (seven pages, 2026-10-20): fields soften per width (6 / 6 / 12px, textarea 6 / 8 / 16px), the gallery hover takes 12px from 700px, the timeline card is square; the radius table separates rendered from sheet-only.
 - Spacing read off the rendered pages (seven pages, 375 / 768 / 1440px, 2026-10-21): every atom renders; `--s-18` (72px) added from instance rules on section wrappers; eight off-scale values recorded in the register, not tokenised; `--s-neg-6` also renders on the slider. The spacing page shows counts per width.
 - `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
+- The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke. Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**

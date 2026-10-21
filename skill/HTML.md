@@ -14,7 +14,7 @@ The class list of `styles/components.css` and one example per component. Read af
 
 | Component | Origin | Classes |
 |---|---|---|
-| Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-secondary` `.btn-ghost` `.btn-link` `.btn-accent` · `.btn-pill` · `.btn-sm` · `.on-accent` |
+| Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` `.btn-link` · `.btn-sm` `.btn-lg` · `.btn-pill` · `.on-accent` |
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
@@ -51,10 +51,9 @@ The class list of `styles/components.css` and one example per component. Read af
 ```html
 <a class="btn btn-primary" href="/work">See the work</a>
 <button class="btn btn-filled" type="submit">Send</button>
-<button class="btn btn-secondary" type="button">Details</button>
+<button class="btn btn-primary btn-lg" type="button">Get in touch</button>
 <button class="btn btn-ghost" type="button">Read more</button>
 <a class="btn btn-link" href="/notes">All notes</a>
-<button class="btn btn-accent" type="button">Confirm</button>
 <button class="btn btn-primary btn-sm" type="button">Tag</button>
 <a class="btn btn-primary btn-pill" href="/work">Pill</a>
 <button class="btn btn-primary" type="button" disabled>Unavailable</button>
@@ -86,7 +85,7 @@ The class list of `styles/components.css` and one example per component. Read af
     <img class="card-media" src="cover.jpg" alt="What the image shows">
     <p class="card-caption caption">Caption</p>
     <p class="card-body text-small">Body.</p>
-    <div class="card-actions"><a class="btn btn-primary" href="/work/one">Open</a><a class="btn btn-secondary" href="/work/one#details">Details</a></div>
+    <div class="card-actions"><a class="btn btn-primary" href="/work/one">Open</a><a class="btn btn-link btn-lg" href="/work/one#details">Details</a></div>
   </article>
 </div>
 <article class="card card-timeline"><span class="card-timeline-num">01</span><h3 class="h3">Step</h3><p class="text-small">What happens.</p></article>

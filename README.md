@@ -31,7 +31,7 @@ Three files, in this order. No build step.
 
 **The spec.** `DESIGN.md` — tokens, components with their states, principles, motion, accessibility, the GAPS. Flat Markdown with YAML frontmatter on the `design.md` standard. Paste it into a system prompt, a rules file or a project's instructions.
 
-**The skill.** `skill/SKILL.md` (`carlofrinolli-frontend`) with `skill/HTML.md` — an Agent Skills bundle: read the spec, write `var(--token)` only, apply the six-button grammar and the reduced-motion rule, run the gate before handing over.
+**The skill.** `skill/SKILL.md` (`carlofrinolli-frontend`) with `skill/HTML.md` — an Agent Skills bundle: read the spec, write `var(--token)` only, apply the four button types with one size scale and the reduced-motion rule, run the gate before handing over.
 
 **Figma.** `figma/carlofrinolli-figma.md` — every token as a Variable in eight collections, generated from `tokens.css`.
 

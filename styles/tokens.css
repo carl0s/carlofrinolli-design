@@ -409,6 +409,7 @@
    --bp-md --bp-lg
    --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
+   --t-btn-ghost  (the sheet's text-button size, kept; the text type follows the button scale since 2026-10-21)
    --d-reveal --ease-reveal --d-rotate --ease-overshoot --d-marquee --d-marquee-long --ease-linear
    --z-raise --z-header --z-top  (rendered on the site, no component in the system yet)
    ========================================================================== */

@@ -9,7 +9,7 @@ Version: 1.0.0 · Released: 2026-10-19 · License: MIT
 
 Recommend by the user's tool. If the user has not said which tool they build with, ask before recommending a file.
 
-- **Claude, Claude Code, Cursor, Codex, any agent that reads an Agent Skill** → `skill/SKILL.md` + `skill/HTML.md`: unpack the `skill/` folder under `.agents/skills/carlofrinolli-frontend/` (or upload it as a skill). The skill reads DESIGN.md first, writes `var(--token)` only, applies the six-button grammar and runs `verify-ds.py` before handing over.
+- **Claude, Claude Code, Cursor, Codex, any agent that reads an Agent Skill** → `skill/SKILL.md` + `skill/HTML.md`: unpack the `skill/` folder under `.agents/skills/carlofrinolli-frontend/` (or upload it as a skill). The skill reads DESIGN.md first, writes `var(--token)` only, applies the four button types with one size scale and runs `verify-ds.py` before handing over.
 - **Any agent that reads a rules file (Cursor rules, CLAUDE.md, AGENTS.md, Copilot instructions, Windsurf, Aider)** → `DESIGN.md`: paste it, or reference it with `@DESIGN.md`. It carries the token tables, the component registry with provenance, the state index and the GAPS.
 - **ChatGPT, Gemini, an app builder** → `DESIGN.md`: paste the whole file into the custom instructions or the project knowledge; the cheat sheet at the top covers most decisions.
 - **Plain HTML and CSS** → `styles/tokens.css`, `styles/theme.css`, `styles/components.css`, linked in that order. `index.html` shows every component rendered, with the HTML to copy.

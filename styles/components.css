@@ -20,9 +20,9 @@
 /* --------------------------------------------------------------------------
    1 · BUTTON
    Base = .button-main (n=28), the most-shared button key in the sheet: a
-   square outline. .btn-primary names that same outline square (the base is
-   the primary); .btn-filled is the accent fill (.basicfull-main); the pill
-   is a secondary shape modifier (the rendered site keeps the basic square).
+   square outline. Types: .btn-primary (outline), .btn-filled (.basicfull-main),
+   .btn-ghost (text), .btn-link (text + icon). Sizes: .btn-sm, md (.btn),
+   .btn-lg — one scale for every type. .btn-pill is a shape modifier.
    -------------------------------------------------------------------------- */
 .btn {                                                     /* src: .button-main n=28 */
   display: inline-flex; align-items: center; justify-content: center;
@@ -42,6 +42,7 @@
   text-align: start;
   text-decoration: none;
   cursor: pointer;
+  white-space: nowrap;                                     /* AUTHORED (2026-10-21): a label never breaks */
   transition: var(--transition-all);                        /* src: .button-main transition-* (0.15s · cubic-bezier(0.4,0,0.2,1)) */
 }
 .btn:hover {                                               /* src: .button-main:hover n=18 · :focus,:hover n=11 */
@@ -72,9 +73,9 @@
 
 .btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
 /* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The sheet draws the
-   filled, accent and small buttons and .btn-pill as pills (--r-full); the rendered site squares
+   filled button and .btn-pill as pills (--r-full); the rendered site squares
    every instance. Default = the sheet; one attribute on <html> = the site. No token changes value. */
-:root[data-shape="square"] :is(.btn-filled, .btn-accent, .btn-sm, .btn-pill) { border-radius: var(--r-none); }
+:root[data-shape="square"] :is(.btn-filled, .btn-pill) { border-radius: var(--r-none); }
 
 .btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: data-shape decides) */
   border-radius: var(--r-full);
@@ -100,22 +101,6 @@
   padding-right: var(--s-4);
 }
 
-.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; data-shape decides) */
-  border-radius: var(--r-full);
-  border: var(--bw-2) solid var(--border-accent-2);
-  background-color: var(--accent-2);
-  color: var(--ink-on-accent);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-normal);
-  gap: var(--s-0);
-}
-.btn-accent:hover {                                        /* src: .accentfull-main:hover n=4 */
-  background-color: transparent;
-  color: var(--accent-2);
-  padding-left: var(--s-6); padding-right: var(--s-6);
-}
-.btn-accent:focus, .btn-accent:active { background-color: var(--accent-2); color: var(--ink-on-accent); } /* src: :active,:focus declare width only; fill unchanged */
-
 .btn-ghost {                                               /* src: .no-borders---negative-main n=2 · .basic---no-borders-main n=3 */
   border: none;
   border-radius: var(--r-none);
@@ -123,9 +108,6 @@
   gap: var(--s-0);
   background-color: transparent;
   color: var(--ink);
-  font-size: var(--t-btn-ghost);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-ghost);
 }
 .btn-ghost:hover  { color: var(--accent); }               /* src: .no-borders---negative-main:hover */
 .btn-ghost:focus  { color: var(--accent-2); background-color: transparent; } /* src: .no-borders---negative-main:focus */
@@ -186,7 +168,8 @@
 .btn-icon:focus  { background-color: var(--accent); color: var(--ink-on-accent); }
 .btn-icon:active { border-color: var(--border-accent-2); color: var(--accent-2); background-color: transparent; }
 
-.btn-link {                                                /* src: .basic---orange-icon-main n=3 — label + icon, no edge */
+/* Text + icon — one type: .basic---orange-icon-main and the cards' *-buttonsecondary are the same object (label, trailing icon, the gap opens on hover) at two sizes; the card's is .btn-link.btn-lg */
+.btn-link {                                                /* src: .basic---orange-icon-main n=3 · cards *-buttonsecondary — label + icon, no edge */
   border: none;
   border-radius: var(--r-none);
   padding: var(--s-2) var(--s-0);
@@ -199,41 +182,25 @@
 .btn-link:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
 .btn-link:active { color: var(--accent-2); gap: var(--s-2); }
 
-/* Secondary action inside a card: a ghost, bold, uppercase */
-.btn-secondary {                                           /* src: cards *-buttonsecondary, modal values (n-weight 62) */
-  border: none; border-radius: var(--r-none);
-  padding: var(--s-2) var(--s-0);
-  gap: var(--s-2);
-  background-color: transparent;
-  color: var(--ink);
-  line-height: var(--lh-normal);
-}
-.btn-secondary:hover  { color: var(--accent); gap: var(--s-4); }   /* src: *-buttonsecondary:hover (20/35) */
-.btn-secondary:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
-.btn-secondary:active { color: var(--accent-2); gap: var(--s-2); }  /* src: *-buttonsecondary:active (21/42) */
-@media (min-width: 1024px) {                               /* src: @media ≥1024px *-buttonsecondary: --font-2xl (13/29), gap 0.75rem (8) */
-  .btn-secondary { font-size: var(--t-h3-lg); gap: var(--s-3); letter-spacing: var(--tr-normal); }
-  .btn-secondary:hover { gap: var(--s-8); }
-}
-
-.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; data-shape decides) */
-  border-radius: var(--r-full);
-  padding: var(--s-0-5) var(--s-3-5);
-  color: var(--ink);
+/* Sizes — one scale for every type, as in amaca (checked against nine
+   libraries of the compiler corpus, 2026-10-21: size is always its own axis).
+   md is .btn itself. A size changes measures only, never colour or shape;
+   the types without an edge (.btn-ghost, .btn-link) keep no padding. */
+.btn-sm {                                                  /* src: .basic---small---white-main n=2 · .no-borders---negative---small-main n=1 — size only: the sheet's ink label and pill are not carried */
   font-size: var(--t-btn-sm);
   line-height: var(--lh-btn-sm);
-  text-align: center;
 }
-.btn-sm:hover { color: var(--accent-2); gap: var(--s-4); border-color: var(--border-accent); } /* src: .basic---small---white-main:hover,:focus */
-.btn-sm:focus { border-color: var(--border-accent); }
-.btn-sm:active { color: var(--accent-2); border-color: var(--border-accent); }
-.btn-ghost.btn-sm {                                        /* src: .no-borders---negative---small-main n=1 — the small ghost, no edge, no padding */
-  border: none; border-radius: var(--r-none);
-  padding: var(--s-0); gap: var(--s-0);
-  color: var(--ink);
-  font-size: var(--t-btn-sm); font-weight: var(--fw-semibold); line-height: var(--lh-btn-sm);
+.btn-sm:not(.btn-ghost):not(.btn-link) { padding: var(--s-0-5) var(--s-3-5); }
+@media (min-width: 700px) {                                /* src: .basic-main rendered (2026-10-21): md below 700px, then 25.92px 700 · 8 32 8 40 */
+  .btn-lg { font-size: var(--font-xl); line-height: var(--lh-normal); }
+  .btn-lg:not(.btn-ghost):not(.btn-link) { padding: var(--s-2) var(--s-8) var(--s-2) var(--s-10); }
 }
-.btn-ghost.btn-sm:hover { color: var(--accent); }
+@media (min-width: 1024px) {                               /* src: .basic-main rendered: 33.18px 600 · 8 40 8 48 · cards *-buttonsecondary --font-2xl, gap 0.75rem */
+  .btn-lg { font-size: var(--font-2xl); font-weight: var(--fw-semibold); }
+  .btn-lg:not(.btn-ghost):not(.btn-link) { padding: var(--s-2) var(--s-10) var(--s-2) var(--s-12); }
+  .btn-link.btn-lg { gap: var(--s-3); letter-spacing: var(--tr-normal); }
+  .btn-link.btn-lg:hover { gap: var(--s-8); }
+}
 
 /* --------------------------------------------------------------------------
    2 · HEADINGS · PARAGRAPH · QUOTE
