@@ -401,11 +401,24 @@ Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
 | `--sh-hard` | `6px 6px 0 rgb(var(--ink-rgb))` | The article slider card — a hard ink offset, the only visible shadow. The derived toast and modal wear it |
 | `--sh-inset` | `inset 0 2px 4px 0 black/0.05` | 2 uses (generator default); no component reads it |
 | `--sh-lift` | `0 10px 15px -3px black/0.1, 0 4px 6px -4px black/0.1` | 1 use (generator default); no component reads it |
-| `--blur-bar` | 12px | The header bar's backdrop blur (15 uses); the modal backdrop |
-| `--blur-bar-mobile` | 16px | The mobile top bar |
-| `--blur-deep` | 24px | 2 uses; no component reads it |
+| `--blur-bar` | 12px | The desktop header (`.navbar`), the byline, the table of contents from 700px (15 uses); the modal backdrop (derived) |
+| `--blur-bar-mobile` | 16px | The mobile top bar (`.navbar-mobile-top`) |
+| `--blur-deep` | 24px | Declared by the sheet (2 uses); no component reads it |
 
-**Material.** One: the **bar** — `--ground` at `--tint-bar` (0.8) under `--blur-bar` (12px) on the header; 0.9 under 16px on the mobile top bar. The derived scrim is the same material behind a modal. There is no glass.
+**Materials.** A translucent ground always blurs what it covers, and fill and blur travel together. One family, the **bar**, in four uses; there is no glass.
+
+| Material | Fill | Blur | For | Origin |
+|---|---|---|---|---|
+| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The desktop header `.navbar`; the table of contents `.toc` from 700px | canonical |
+| Mobile bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-solid`, 0.9) | `--blur-bar-mobile` | The mobile top bar `.navbar-mobile-top` | canonical |
+| Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The author bar `.byline` | canonical |
+| Veil | `--scrim` (the bar's fill) | `--blur-bar` | The page behind a `.modal` | derived |
+
+**Rules.**
+- A fill without its blur, a blur without its fill, or a fill and a blur from two rows is off-system.
+- The bar sits on `--z-bar`; it is the one surface that stays on top while the page scrolls.
+- `--blur-deep` is declared by the sheet and read by no component: do not use it until a component needs it.
+- The docs site prints the values from the tokens, never typed: the tiles of § Shadow read them as the page loads.
 
 ## Shapes
 
@@ -1223,6 +1236,28 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 ### File naming
 
 `styles/tokens.css`, `styles/theme.css`, `styles/components.css`, `DESIGN.md`, `README.md`, `llms.txt`, `index.html`, `verify-ds.py`, `skill/SKILL.md`, `skill/HTML.md`, `figma/carlofrinolli-figma.md`.
+
+### The docs site — how a page is built
+
+`index.html` is site chrome over the system: it shows the components and the tokens, it adds none. Its pages follow one grammar, so the next page does not imitate whatever the last one did (the same reason amaca.design closes its teaching grammar). Ratified 2026-10-21/22.
+
+**Page order.** A component page reads: the head (eyebrow, title, lede) → Usage (*Use it when* / *Use something else when*) → Anatomy and code → the variant groups (Variants, then one group per axis: Fields, With icons, Sizes) → States → Live, where a demo needs the real thing (the modal opens). A section that has nothing for a step skips it; the numbers follow (`§ 09.1`, `§ 09.2` …).
+
+**Anatomy and code card.**
+1. One specimen: the first of its family, one control, in its default state, `inert`. Only the parts of that instance are named.
+2. In the middle, both ways; only what lives on an edge (a bar, a footer) spans the stage.
+3. The 16px grid is here and only here.
+4. One height for both views: Anatomy sets it, Code scrolls inside it.
+
+**Cards.** Every demo is a card: the demo on top, on the site's ground (`--ground`), and underneath, on `--surface-wash`, the class and its origin chips. States and Live are cards too. In one row the stages and the metas take the tallest; the chips sit on the meta's last line.
+
+**Variants.** Two cards never show the same object: a second example of one class is a state (it goes to States), a live demo (Live), or it goes. When two cards share a class, the label adds the class that sets them apart (`.card · .card-numeral-num`). A group made only of fields runs two per row from 1024px, one below.
+
+**Token swatches.** The token pages use the same card: the token drawn on the ground, then its name, its value and its origin chip. **Values are read from the tokens as the page loads, never typed** (hex, radius, shadow, blur, the fill a blur sits on), so a token that changes changes its tile. A token's use is written once, here in this file, and the tile quotes it.
+
+**Origin chips.** Every chip explains itself in the system's popover: on hover, what the origin means and the case (the sheet's class and the pages for `mentioned`, the two readings for `arbitrated`, what changed and why for `authored`); a click on `authored` sets the source beside the system. The popover opens inside the main column.
+
+**Placeholders and samples.** Example copy is invented, in the voice of the site, never Carlo's real projects or people.
 
 ## Multi-deploy compatibility
 
