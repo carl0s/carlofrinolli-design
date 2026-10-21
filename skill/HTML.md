@@ -33,6 +33,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Toast | derived | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` |
 | Modal | derived | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` |
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
+| Popover | derived | `.popover` `.popover-title` `.popover-body` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table-scroll` `.table` `.is-num` |
 | Avatar | evidenced (round); sizes, ink initials and the group derived (side by side, no overlap) | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
@@ -212,6 +213,18 @@ The class list of `styles/components.css` and one example per component. Read af
   <div class="modal-body">The note and its drafts are removed.</div>
   <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
 </dialog>
+```
+
+### Popover
+
+Not modal: the `popover` attribute and a `popovertarget` button; the browser closes it on a click outside and on Escape. For what the reader reads or compares, never for a blocking choice (Modal) or a glyph's name (Tooltip).
+
+```html
+<button class="btn btn-ghost btn-sm" type="button" popovertarget="pop-1">Details</button>
+<div class="popover" id="pop-1" popover>
+  <p class="popover-title">Arbitrated</p>
+  <p class="popover-body">Two readings of the site disagree; the system follows the rendered page.</p>
+</div>
 ```
 
 ### Tooltip · Tabs

@@ -274,7 +274,7 @@
   /* Stacking — three values, no others */
   --z-sticky:  40;   /* src: z-index: 40 — 3 */
   --z-bar:     50;   /* src: z-index: 50 — 4 */
-  --z-overlay: 100;  /* src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast and tooltip share it */
+  --z-overlay: 100;  /* src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast, tooltip and popover share it */
   --z-raise:   20;   /* src: .header-image z-20 (rendered, 2026-10-20) */
   --z-media:   30;   /* src: every content image container and the byline avatar, z-30 (rendered, 2026-10-20) */
   --z-float:   850;  /* src: the back-to-top button, z-[850] (rendered, 2026-10-20) */

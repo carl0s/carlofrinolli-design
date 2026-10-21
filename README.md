@@ -41,7 +41,7 @@ Three files, in this order. No build step.
 
 **Foundations** — colour (five ramps, the roles measured from the site), typography (four faces, a 20-step ramp redeclared at each breakpoint, the responsive type roles), spacing (28 atoms on the 4px grid, in rem), radius, border, shadow, motion (one component duration and easing, plus the page's reveal, rotator and marquee as tokens), layout (two breakpoints, 700 and 1024), stacking.
 
-**Components** — 23 evidenced families: button (six variants), headings, paragraph, quote, card (flat, timeline, numerals, stacked, gallery, article, accordion), input, textarea, select, checkbox, radio, form banner, header, footer, notice banner, data viz, section shell, the article page (title, heading, text, link, byline, table of contents), avatar, breadcrumb, the hero word rotator. 11 derived families: badge, chip, alert, toast, modal, tooltip, tabs, table, skeleton, divider, pagination.
+**Components** — 23 evidenced families: button (six variants), headings, paragraph, quote, card (flat, timeline, numerals, stacked, gallery, article, accordion), input, textarea, select, checkbox, radio, form banner, header, footer, notice banner, data viz, section shell, the article page (title, heading, text, link, byline, table of contents), avatar, breadcrumb, the hero word rotator. 12 derived families: badge, chip, alert, toast, modal, popover, tooltip, tabs, table, skeleton, divider, pagination.
 
 **Applied** — seven defects of the source addressed (captions, data-viz contrast, focus, disabled, small text, code outside the mono, a hover that moves the layout), with the source value kept on record at every rule.
 

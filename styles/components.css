@@ -1160,6 +1160,28 @@
 .breadcrumb [aria-current="page"] { color: var(--ink); }
 .breadcrumb-sep { color: var(--accent); }
 
+/* 11.14 · Popover — the modal's material, light: a non-modal panel anchored to its trigger */
+.popover {                                                 /* DERIVED: no source component — from the modal (ground, accent edge, square) at --bw-1 and without --sh-hard; the album's empty slot filled because the system's own site uses it (2026-10-21) */
+  width: max-content;
+  max-width: min(100% - var(--s-8), var(--s-72));
+  padding: var(--s-4);
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-none);
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-normal);
+  z-index: var(--z-overlay);
+}
+.popover-title { margin: var(--s-0) var(--s-0) var(--s-2); color: var(--ink); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }  /* DERIVED: the mono eyebrow grammar */
+.popover-body { margin: var(--s-0); }
+.popover-body + .popover-body { margin-top: var(--s-2); }
+@supports (position-area: block-end) {                     /* DERIVED: anchored under its trigger where the browser anchors; elsewhere the [popover] opens centred */
+  .popover[popover] { inset: auto; margin: var(--s-2) var(--s-0) var(--s-0); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
+}
+
 /* ==========================================================================
    12 · DISABLED — DERIVED (DESIGN.md § Accessibility, known issue 4)
    The source has no disabled rule (0 occurrences). One treatment for every

@@ -381,7 +381,7 @@ Three values in the component sheet (9 `z-index` declarations); the rendered pag
 |---|---|---|
 | `--z-sticky` | 40 | Sticky content (the long-form TOC) |
 | `--z-bar` | 50 | The header bar |
-| `--z-overlay` | 100 | Overlay: the modal, the toast region, the tooltip; the article TOC at ≥1024px |
+| `--z-overlay` | 100 | Overlay: the modal, the toast region, the tooltip, the popover; the article TOC at ≥1024px |
 | `--z-raise` | 20 | The header logo link (rendered) |
 | `--z-media` | 30 | Every content image container; the byline avatar (rendered) |
 | `--z-float` | 850 | The back-to-top button (rendered) |
@@ -487,6 +487,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.toast` | ≤ `--content-max-narrow` / 2 | `--s-4 --s-4 --s-4 --s-6` | `--t-body` | `--r-none` | `--bw-2` ink + `--sh-hard` |
 | `.modal` | ≤ `--content-max-form` | `--s-6` per part | `--t-body` 300 | `--r-none` | `--bw-2` accent + `--sh-hard` |
 | `.tooltip` | content | `--s-1 --s-2` | `--t-small` mono | `--r-none` | none |
+| `.popover` | content, ≤ `--s-72` | `--s-4` | `--t-small` 400 | `--r-none` | `--bw-1` accent, no shadow |
 | `.tab` | content | `--s-2 --s-4` | `--t-btn-sm` 700 | `--r-none` | `--bw-2` bottom |
 | `.avatar` | `--s-10` (`--s-8` · `--s-16`) | — | `--t-small` 700 | `--r-full` | none; in a group each is cut where the next sits, `--bw-2` gap, no stroke |
 | `.btn-round` | 38px circle (`.is-float` `--s-10`) | `0` | icon `--s-5` | `--r-full` | `--bw-1 --border-soft` (`.is-float` none) |
@@ -538,14 +539,15 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Toast | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
+| Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
 | Table | `.table-scroll` `.table` `.is-num` | specified | derived | — |
 | Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | specified | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
-| Popover · Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
+| Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
-**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 11 derived families (40 classes). 191 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
+**Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 12 derived families (43 classes). 194 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
 **Closure clause.** A component not listed is `off-system`. The source's product, linktree, podcast, airbnb, marquee and location-map families are page-specific content blocks and are not transcribed.
 
@@ -609,6 +611,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.modal` | default | `--ground` | `--bw-2 --border-accent` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
 | `.modal-close` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
 | `.tooltip` | default | `--ink` | none | `--ground` | — | hidden; shown on hover and focus-within of `.tooltip-wrap` |
+| `.popover` | open | `--ground` | `--bw-1 --border-accent` | `--ink` | — | `[popover]`: light dismiss and Escape by the browser · `--z-overlay` |
 | `.tab` | default | transparent | `--bw-2 transparent` bottom | `--ink-muted` | — | on a `--bw-1 --ink-faint` rail |
 | `.tab` | hover | — | — | `--ink` | — | |
 | `.tab` | active | — | — | `--accent-2` | — | |
@@ -850,6 +853,20 @@ A `<dialog class="modal">` on the ground, edged `--bw-2` in the accent, with `--
   <div class="modal-body">The note and its drafts are removed.</div>
   <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
 </dialog>
+```
+
+### Popover — derived
+
+The modal's material, light: a panel on the ground, edged `--bw-1` in the accent, square, without `--sh-hard` and without a backdrop. It is not modal: it opens from its trigger, the page stays live, a click outside or Escape closes it. Parts: `.popover-title` (the mono eyebrow, `--t-micro` uppercase on `--tr-caps`) · `.popover-body` (Open Sans `--t-small` 400; consecutive bodies on `--s-2`). At most `--s-72` wide. Open it with the `popover` attribute and a `popovertarget` button; where the browser anchors (`position-area`), it sits under its trigger and flips when it runs out of room, elsewhere it opens centred. A popover holds what the reader reads or compares; a choice that blocks the page is a Modal, a name for a glyph is a Tooltip.
+
+Derived on 2026-10-21: the album's empty slot is filled because this system's own site uses it (the origin chips: the explanation on hover, the source beside the system on a click on `authored`).
+
+```html
+<button class="btn btn-ghost btn-sm" type="button" popovertarget="pop-1">Details</button>
+<div class="popover" id="pop-1" popover>
+  <p class="popover-title">Arbitrated</p>
+  <p class="popover-body">Two readings of the site disagree; the system follows the rendered page.</p>
+</div>
 ```
 
 ### Tooltip — derived
@@ -1259,6 +1276,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Spacing read off the rendered pages (seven pages, 375 / 768 / 1440px, 2026-10-21): every atom renders; `--s-18` (72px) added from instance rules on section wrappers; eight off-scale values recorded in the register, not tokenised; `--s-neg-6` also renders on the slider. The spacing page shows counts per width.
 - `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
 - The button family regrouped as amaca (2026-10-21): four types (outline, filled, text, text + icon) and one size scale for every type (sm · md · lg). `.btn-lg` added from the outline the site renders; `.btn-sm` changes measures only; `.btn-secondary` folds into `.btn-link` (`.btn-link.btn-lg` in the card); `.btn-accent` retired (sheet only, no page uses it); labels never break.
+- Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke (superseded 2026-10-21: side by side on the default gap). Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
@@ -1310,7 +1328,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
 | Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
-| Components · popover, drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
+| Components · drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
 | Motion · page motions as components | partial | The rotator is a component (§ 14); reveal and marquee are rendered and tokenised, no component plays them |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |

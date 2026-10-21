@@ -225,7 +225,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `layout/nav-size` | `--nav-size` | Number | 44 | evidenced | src: --swiper-navigation-size — the one 44px in the source; DERIVED role: the touch target of the overlay set (modal close, toast dismiss) |
 | `layout/z/sticky` | `--z-sticky` | Number | 40 | evidenced | src: z-index: 40 — 3 |
 | `layout/z/bar` | `--z-bar` | Number | 50 | evidenced | src: z-index: 50 — 4 |
-| `layout/z/overlay` | `--z-overlay` | Number | 100 | evidenced | src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast and tooltip share it |
+| `layout/z/overlay` | `--z-overlay` | Number | 100 | evidenced | src: z-index: 100 — 2 · the article TOC at ≥1024px. DERIVED role: modal, toast, tooltip and popover share it |
 | `layout/z/raise` | `--z-raise` | Number | 20 | evidenced | src: .header-image z-20 (rendered, 2026-10-20) |
 | `layout/z/media` | `--z-media` | Number | 30 | evidenced | src: every content image container and the byline avatar, z-30 (rendered, 2026-10-20) |
 | `layout/z/float` | `--z-float` | Number | 850 | evidenced | src: the back-to-top button, z-[850] (rendered, 2026-10-20) |
