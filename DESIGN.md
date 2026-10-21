@@ -556,7 +556,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
-| Swatch | `.swatch` `.swatch-tile` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
+| Swatch | `.swatch` `.swatch-tile` `.is-row` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
 | Table | `.table-scroll` `.table` `.is-num` | specified | derived | — |
 | Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
@@ -1046,7 +1046,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 8. **Honour `prefers-reduced-motion: reduce`.** `theme.css` sets every transition to `--d-reduced`; a transition added outside the stylesheet needs the same fallback. The rotator is the one exemption, flagged: do not add a second. Motion that runs longer than 5 seconds (the rotator, a marquee) needs a pause control on the page (WCAG 2.2.2); the system ships none, so the page that uses it adds one.
 9. **Show your work.** A one-line comment on a non-obvious token choice.
 10. **Reproduce a composite value verbatim.** `--sh-hard` has one layer; `--sh-lift` two; every font stack ends in `sans-serif`.
-11. **Run the gate.** `python3 verify-ds.py` exits 0 before anything ships.
+11. **Run the gates.** `python3 verify-ds.py` exits 0, and `node tools/verify-album.js index.html` exits 0 when the docs site changed, before anything ships.
 
 ### Principles
 
@@ -1311,7 +1311,7 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 **Release checklist (every release):**
 
-0. `python3 verify-ds.py` exits 0.
+0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read).
 1. Bump `version`, `updated`, `last_synced` in the frontmatter and the `> **Version**` line under the title.
 2. A changelog entry here and in the site's changelog panel.
 3. The site's version stamps: the sidebar meta and the footer.
@@ -1347,6 +1347,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Round and icon buttons fold into Button (2026-10-22): one family, the Icon only group of its page; the two separate pages are gone.
 - Swatch derived (2026-10-22): `.swatch` (the inline marker) and `.swatch-tile` with its fill and meta, on the card's hairline; the fill through `--sw` (new token, transparent by default). The album's token pages now use the component; slot 40 opens.
 - Arbitrated chips cite their source (2026-10-22): the hint names the sheet class and the page with its date, beside the two readings.
+- Swatch gains the horizontal tile, `.swatch-tile.is-row` (2026-10-22): the fill beside the meta, as the type rows.
+- Two album regressions fixed (2026-10-22): Replay wiped each easing ball's own curve (all ran `ease`); the page-motion cards let the marquee run out of the card and across the page. A rendered gate, `tools/verify-album.js`, now catches both.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
@@ -1357,7 +1359,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The six-button grammar: `.btn-primary` (outline square, the source's base), `.btn-filled`, `.btn-secondary`, `.btn-ghost`, `.btn-link`, `.btn-accent`; `.btn-sm`; `.btn-pill`.
 - `theme.css`: the base layer with the focus ring, selection, reduced motion.
 - Derived tokens, all aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--info`, `--d-reduced`.
-- `verify-ds.py`: five checks. `skill/`: the `carlofrinolli-frontend` Agent Skill. `figma/`: the Variables spec.
+- `verify-ds.py`: five checks on the CSS. `tools/verify-album.js`: eight checks on the rendered album (Playwright). `skill/`: the `carlofrinolli-frontend` Agent Skill. `figma/`: the Variables spec.
 
 **Changed (applied fixes)**
 - `--caption-ink` → `--ink-muted` (was `--black`, 1.20 : 1).

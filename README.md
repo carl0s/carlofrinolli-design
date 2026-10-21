@@ -49,6 +49,7 @@ Three files, in this order. No build step.
 
 ```
 python3 verify-ds.py
+node tools/verify-album.js index.html   # the rendered album (Playwright)
 ```
 
 Five checks, stdlib only: no literal in `components.css`; every `var()` resolves; every token is read or allowlisted; the registry and the stylesheet name the same classes; the three load-bearing colour pairs reach AA. Exit 1 on any failure.

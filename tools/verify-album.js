@@ -1,0 +1,42 @@
+/* verify-album — the rendered album's gate: what verify-ds.py cannot see because it only reads the CSS.
+   Run: node tools/verify-album.js index.html  (Playwright + Chromium). Exit 1 on any failure. */
+const {chromium}=require('playwright');const path=require('path');
+const file=path.resolve(process.argv[2]||'index.html');
+(async()=>{const b=await chromium.launch();const rows=[];let bad=0;
+const ok=(id,name,pass,detail)=>{rows.push([id,name,pass?'pass':'FAIL',detail]);if(!pass)bad++};
+for(const w of [1440,375]){
+ const p=await b.newPage({viewport:{width:w,height:900}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('file://'+file);await p.waitForTimeout(1200);
+ ok('1',`no script error @${w}`,errs.length===0,errs.slice(0,2).join(' / ')||'0');
+ /* 2 — every easing ball runs its own curve, also after Replay and after the restart in view */
+ await p.evaluate(()=>{location.hash='#motion'});await p.waitForTimeout(400);
+ const before=await p.evaluate(()=>[...document.querySelectorAll('#motion .ease-ball')].map(e=>((e.getAttribute('style')||'').match(/var\((--[\w-]+)\)/)||[])[1]||null));
+ const rb=await p.$('.ease-replay');if(rb){await rb.click();await p.waitForTimeout(300)}
+ const ease=await p.evaluate(B=>[...document.querySelectorAll('#motion .ease-ball')].map((e,i)=>{const want=B[i];const t=getComputedStyle(e).animationTimingFunction;const v=want?getComputedStyle(document.documentElement).getPropertyValue(want).trim():null;return {want,v,t}}),before);
+ const wrong=ease.filter(x=>x.want&&x.v.replace(/\s/g,'')!==x.t.replace(/\s/g,''));
+ ok('2',`each ball runs its own curve @${w}`,ease.length>0&&before.every(Boolean)&&wrong.length===0,before.every(Boolean)?(wrong.map(x=>x.want+' runs '+x.t).join(' · ')||ease.length+' balls'):'a ball lost its own curve: '+ease.map(x=>x.t).join(' · '));
+ /* 3 — nothing spills out of a card: a card's content fits its box unless the card clips it */
+ const ids=await p.evaluate(()=>[...document.querySelectorAll('section.doc-section[id]')].map(s=>s.id));const spill=[];
+ for(const id of ids){await p.evaluate(i=>{location.hash='#'+i},id);await p.waitForTimeout(120);spill.push(...await p.evaluate(()=>{const out=[];document.querySelectorAll('.variant, .tile, .ease-tile, .swatch-tile, .kit, .anatomy-specimen, .doc-grid > *').forEach(c=>{if(c.closest('[hidden]')||!c.offsetParent)return;const cs=getComputedStyle(c);if(cs.overflowX!=='visible')return;if(c.scrollWidth>c.clientWidth+2){const s=c.closest('section');out.push((s?s.id:'?')+' '+c.className.split(' ')[0]+' +'+(c.scrollWidth-c.clientWidth)+'px')}});return out}))}
+ ok('3',`no content spills out of a card @${w}`,spill.length===0,[...new Set(spill)].slice(0,8).join(' · ')||ids.length+' pages');
+ /* 4 — the page itself never scrolls sideways */
+ let hs=0;for(const id of ids){await p.evaluate(i=>{location.hash='#'+i},id);await p.waitForTimeout(60);const h=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);if(h>hs)hs=h}
+ ok('4',`no horizontal page scroll @${w}`,hs<=1,hs+'px');
+ if(w!==1440){await p.close();continue}
+ /* 5 — every component page: an anatomy specimen, then at least one live card (anatomy is never the only example) */
+ const pages=await p.evaluate(()=>[...document.querySelectorAll('section[data-component]')].filter(s=>s.querySelector('.kit')).map(s=>({id:s.id,a:!!s.querySelector('.anatomy-specimen'),v:s.querySelectorAll('.variant').length})));
+ const thin=pages.filter(x=>!x.a||x.v===0);
+ ok('5','anatomy + demo on every component page',thin.length===0,thin.map(x=>x.id+(x.a?'':' no-anatomy')+(x.v?'':' no-demo')).join(' · ')||pages.length+' pages');
+ /* 6 — no twin variants: names are unique inside a group */
+ const twins=await p.evaluate(()=>{const o=[];document.querySelectorAll('.variants').forEach(g=>{const n=[...g.querySelectorAll('.variant-name')].map(x=>x.textContent.trim());n.forEach((x,i)=>{if(n.indexOf(x)!==i)o.push((g.closest('section')||{}).id+' '+x)})});return o});
+ ok('6','no twin variant names',twins.length===0,twins.join(' · ')||'0');
+ /* 7 — every live rail item lands on a page */
+ const dead=await p.evaluate(()=>[...document.querySelectorAll('a.doc-nav-item')].map(a=>a.getAttribute('href')).filter(h=>h&&h[0]==='#'&&!document.getElementById(h.slice(1))));
+ ok('7','every rail link has its page',dead.length===0,dead.join(' ')||'0');
+ /* 8 — token values are read, not typed: no swatch or tile shows an empty or NaN value */
+ const nan=await p.evaluate(()=>[...document.querySelectorAll('.tok-val, .swatch-tile-hex')].filter(e=>/NaN|undefined|^\s*$/.test(e.textContent)).map(e=>(e.closest('section')||{}).id));
+ ok('8','token values read at load',nan.length===0,nan.join(' ')||'0');
+ await p.close()}
+await b.close();
+const W=[3,42,6];console.log('id  '+'check'.padEnd(W[1])+'result  detail');rows.forEach(r=>console.log(r[0].padEnd(4)+r[1].padEnd(W[1])+r[2].padEnd(8)+r[3]));
+console.log(bad?bad+' check(s) fail':'all checks pass');process.exit(bad?1:0)})();

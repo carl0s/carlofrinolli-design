@@ -1728,6 +1728,9 @@ html, body { background: var(--ground); color: var(--ink); }
 .swatch-tile-meta { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-2); border-top: var(--bw-1) solid var(--ink-faint); background-color: var(--surface-wash); color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); line-height: var(--lh-loose); overflow-wrap: anywhere; }
 .swatch-tile-name { color: var(--ink); font-family: var(--font-display); font-size: var(--t-small); text-transform: uppercase; }
 .swatch-tile-hex { color: var(--ink); font-size: var(--t-small); }
+.swatch-tile.is-row { flex-direction: row; }                /* DERIVED (2026-10-22): the horizontal tile, as the type rows: the fill beside the meta */
+.swatch-tile.is-row > .swatch-tile-fill { flex: none; width: var(--s-16); height: auto; min-height: var(--s-12); }
+.swatch-tile.is-row > .swatch-tile-meta { flex: 1; justify-content: center; border-top: 0; border-left: var(--bw-1) solid var(--ink-faint); }
 @supports (position-area: block-end) {                     /* DERIVED: anchored under its trigger where the browser anchors; elsewhere the [popover] opens centred */
   .popover[popover] { inset: auto; margin: var(--s-2) var(--s-0) var(--s-0); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
 }
@@ -2213,7 +2216,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .ease-tile.is-card>.tok-stage{flex:1;flex-direction:column;gap:var(--s-3);padding:var(--s-4)}
 .ease-tile.is-card>.tok-stage>.ease-demo{align-self:stretch}
 .ease-tile.is-card.is-key>.tok-stage>.ease-demo{align-self:center;width:calc(50% - var(--s-4))}
-.ease-tile.is-card>.tok-meta{flex:none}
+.ease-tile.is-card>.tok-meta{flex:none}.ease-tile.is-card{overflow:hidden}.ease-tile.is-card>.tok-stage>.motion-stage{align-self:stretch;min-width:0;flex:1}
 .ease-replay{margin-bottom:var(--s-6)}
 .kit-panel{position:relative}
 .kit-origin{position:absolute;top:var(--s-3);right:var(--s-3);margin:var(--s-0)}
@@ -2836,7 +2839,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 </section><section class="doc-section" id="swatch" data-title="Swatch." data-component="derived">
 <div class="doc-head"><p class="eyebrow-mono">§ 40 · Data display</p><h2 class="doc-title">Swatch.</h2><p class="doc-lede">A colour shown, not pressed: a square marker beside a label, or a tile with the fill above and the name below on the wash. The card&#39;s hairline edge, square; the fill is always a token.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A legend or a palette: the colour sits beside its name.</li><li>A token page shows its values.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>The colour carries meaning alone: add the word, the swatch only repeats it.</li></ul></div></div><div class="kit" data-kit="swatch">
-<div class="kit-stage "><div class="kit-col"><div class="swatch-tile" style="width:calc(var(--s-16) * 3)"><div class="swatch-tile-fill" style="--sw:var(--accent)"></div><div class="swatch-tile-meta"><span class="swatch-tile-name">Accent</span><span class="swatch-tile-hex">--accent</span></div></div><p style="display:flex;align-items:center;gap:var(--s-2);margin:0;font-family:var(--font-body)"><span class="swatch" style="--sw:var(--accent)"></span>Accent</p></div></div>
+<div class="kit-stage "><div class="kit-col"><div class="swatch-tile" style="width:calc(var(--s-16) * 3)"><div class="swatch-tile-fill" style="--sw:var(--accent)"></div><div class="swatch-tile-meta"><span class="swatch-tile-name">Accent</span><span class="swatch-tile-hex">--accent</span></div></div><div class="swatch-tile is-row" style="width:calc(var(--s-16) * 4)"><div class="swatch-tile-fill" style="--sw:var(--accent-2)"></div><div class="swatch-tile-meta"><span class="swatch-tile-name">Accent 2</span><span class="swatch-tile-hex">--accent-2</span></div></div><p style="display:flex;align-items:center;gap:var(--s-2);margin:0;font-family:var(--font-body)"><span class="swatch" style="--sw:var(--accent)"></span>Accent</p></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-swatch-a-tab" aria-selected="true" aria-controls="kit-swatch-a">Anatomy</button><button class="tab" role="tab" id="kit-swatch-c-tab" aria-selected="false" aria-controls="kit-swatch-c" tabindex="-1">Code</button></div>
 <div class="tab-panel" role="tabpanel" id="kit-swatch-a" aria-labelledby="kit-swatch-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Tile</span><span class="kit-main">--bw-1 --ink-faint · --r-none · column</span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Fill</span><span class="kit-main">--s-16 high · var(--sw), a colour token</span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Name</span><span class="kit-main">--font-display --t-small uppercase · --ink</span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Value</span><span class="kit-main">--font-mono --t-small · --ink · on --surface-wash, top --bw-1 --ink-faint, padding --s-2<span class="state">.swatch, the inline marker: --s-3 square on the same edge, beside its label</span></span></div></div>
@@ -2844,7 +2847,8 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;div class=&quot;swatch-tile&quot;&gt;
   &lt;div class=&quot;swatch-tile-fill&quot; style=&quot;--sw:var(--accent)&quot;&gt;&lt;/div&gt;
   &lt;div class=&quot;swatch-tile-meta&quot;&gt;&lt;span class=&quot;swatch-tile-name&quot;&gt;Accent&lt;/span&gt;&lt;span class=&quot;swatch-tile-hex&quot;&gt;--accent&lt;/span&gt;&lt;/div&gt;
-&lt;/div&gt;</pre></div>
+&lt;/div&gt;
+&lt;div class=&quot;swatch-tile is-row&quot;&gt;…&lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="avatar" data-title="Avatar." data-component="canonical">
 <div class="doc-head"><p class="eyebrow-mono">§ 41 · Data display</p><h2 class="doc-title">Avatar.</h2><p class="doc-lede">A circle: the article byline shows the author round, 48, 56 and 64px across the widths. Initials in ink on the raised wash, the three sizes and the group are derived from the tokens. In the group nothing overlaps: each circle is cut where the next one sits.</p></div>
@@ -3272,7 +3276,7 @@ document.querySelectorAll('.doc-section[data-component]').forEach(function(sec){
  /* every page shows the component live after its anatomy: one specimen is a Demo card, more are Variants (2026-10-22) */
  if(list.length){var single=list.length===1;var order=[],groups={};list.forEach(function(el){var gname=el.__g||(single?'Demo':'Variants');if(!groups[gname]){groups[gname]=[];order.push(gname)}groups[gname].push(el)});
   order.forEach(function(gname){var vs=document.createElement('div');vs.className='variants'+(groups[gname].every(function(e){return e.matches('.field')})?' is-pairs':'');
-  var NM=distinct(groups[gname]);groups[gname].forEach(function(el,ix){var r=pick(el.classList.contains('kit-ground')&&el.firstElementChild?el.firstElementChild:el,g);var t=document.createElement('div');var wide=!el.matches('.kit-ground, .btn, .btn-icon, .btn-round, .btn-round-row, .avatar, .avatar-group, .badge, .chip, .tooltip-wrap, .divider-vertical, .h3, .h2, .eyebrow, .eyebrow-mono, .kicker');
+  var NM=distinct(groups[gname]);groups[gname].forEach(function(el,ix){var r=pick(el.classList.contains('kit-ground')&&el.firstElementChild?el.firstElementChild:el,g);var t=document.createElement('div');var wide=!el.matches('.kit-ground, .btn, .btn-icon, .btn-round, .btn-round-row, .avatar, .avatar-group, .badge, .chip, .tooltip-wrap, .divider-vertical, .h3, .h2, .eyebrow, .eyebrow-mono, .kicker, .swatch-tile, p:has(> .swatch)');
    t.className='variant'+(wide?' is-wide':'');var s=document.createElement('div');s.className='kit-stage variant-stage'+(st.classList.contains('is-left')?' is-left':'');s.appendChild(el);
    var meta=document.createElement('div');meta.className='variant-meta';var nm=document.createElement('code');nm.className='variant-name';nm.textContent=NM[ix];meta.appendChild(nm);meta.appendChild(chips(r));
    t.appendChild(s);t.appendChild(meta);vs.appendChild(t)});
@@ -3356,7 +3360,7 @@ document.querySelectorAll('#motion .ease-tile').forEach(function(et){var nm=et.q
  if(m&&svg){var q=m[1].split(',').map(Number),Y=function(y){return (73.91-43.48*y).toFixed(2)};var pth=svg.querySelector('.ease-path');if(pth)pth.setAttribute('d','M0 73.91 C '+(q[0]*100)+' '+Y(q[1])+', '+(q[2]*100)+' '+Y(q[3])+', 100 30.43');var h=svg.querySelectorAll('.ease-handle');if(h.length===2){h[0].setAttribute('x2',q[0]*100);h[0].setAttribute('y2',Y(q[1]));h[1].setAttribute('x2',q[2]*100);h[1].setAttribute('y2',Y(q[3]))}}
  var use=(et.querySelector('.ease-use')||{}).textContent||'';var em=et.querySelector('.ease-meta');var st=document.createElement('div');st.className='tok-stage';[].slice.call(et.children).forEach(function(c){if(c!==em)st.appendChild(c)});if(em)em.remove();et.classList.add('is-card');et.appendChild(st);et.appendChild(meta([n,v,use],EO[n]||'canonical'))});
 var eg=document.querySelector('#motion .ease-grid');if(eg){var rb=document.createElement('button');rb.type='button';rb.className='btn btn-ghost btn-sm ease-replay';rb.textContent='Replay';eg.parentNode.insertBefore(rb,eg.nextSibling);
- function replay(){eg.querySelectorAll('.ease-ball').forEach(function(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''})}rb.addEventListener('click',replay);
+ function replay(){eg.querySelectorAll('.ease-ball').forEach(function(b){b.getAnimations().forEach(function(x){x.cancel();x.play()})})}rb.addEventListener('click',replay);
  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)replay()})},{threshold:0.3}).observe(eg)}}
 /* families: the face on top, where it appears underneath, anchored to the bottom */
 document.querySelectorAll('#type .type-fam').forEach(function(f){var d=f.querySelector(':scope > .doc-sub-desc');if(!d)return;var st=document.createElement('div');st.className='type-fam-stage';[].slice.call(f.children).forEach(function(c){if(c!==d)st.appendChild(c)});var m=document.createElement('div');m.className='tok-meta';var x=document.createElement('span');x.textContent=d.textContent;m.appendChild(x);m.appendChild(chip('canonical'));d.remove();f.appendChild(st);f.appendChild(m)});
