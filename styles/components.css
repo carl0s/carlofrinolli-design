@@ -1211,7 +1211,7 @@
    ========================================================================== */
 .btn:disabled, .btn[aria-disabled="true"],
 .input:disabled, .textarea:disabled, .select:disabled,
-.check-option input:disabled, .radio-option input:disabled,
+.check-option:has(input:disabled), .radio-option:has(input:disabled),   /* the whole row dims, label included (2026-10-22) */
 .chip:disabled, .chip[aria-disabled="true"],
 .tab:disabled, .pagination-link[aria-disabled="true"],
 .nav-btn:disabled, .toast-dismiss:disabled, .modal-close:disabled {
