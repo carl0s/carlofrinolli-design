@@ -2175,7 +2175,9 @@ html, body { background: var(--ground); color: var(--ink); }
 .swatch-meta{display:flex;flex-direction:column;background-color:var(--surface-wash);border-top:var(--bw-1) solid var(--ink-faint)}
 .tile.is-blur .tok-stage{padding:var(--s-0)}.tile.is-blur .blur-stage{width:100%}
 .tok-meta .tok-val{color:var(--ink);font-size:var(--t-small);overflow-wrap:anywhere}
-.tile.is-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);border:var(--bw-1) solid var(--ink-faint);padding:var(--s-0);text-align:start}
+.tile.is-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);gap:var(--s-0);align-items:stretch;border:var(--bw-1) solid var(--ink-faint);padding:var(--s-0);text-align:start}
+.tile.is-row+.tile.is-row{margin-top:var(--s-2)}
+.tok-list>.tile.is-row+.tile.is-row{margin-top:var(--s-0)}
 .tile.is-row .tok-stage{min-height:var(--s-0);justify-content:flex-start;padding:var(--s-3) var(--s-4)}
 .tile.is-row .tok-meta{border-top:0;border-inline-start:var(--bw-1) solid var(--ink-faint);flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3)}
 .tile.is-row .tok-meta>.origin-row{margin:var(--s-0) var(--s-0) var(--s-0) auto;padding:var(--s-0)}
