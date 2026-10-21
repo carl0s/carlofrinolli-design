@@ -532,8 +532,8 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
 | Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | specified · a11y warning | canonical · authored (reduced motion, L9) | `.animate-text-slide-N` (N = 2 … 8) |
-| Round button | `.btn-round` `.btn-round-row` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
-| Icon button | `.btn-icon` | specified | derived | — (the square sibling of the round button, built from `.btn-primary`) |
+| Button · round (Icon only) | `.btn-round` `.btn-round-row` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
+| Button · icon (Icon only) | `.btn-icon` | specified | derived | — (the square sibling of the round button, built from `.btn-primary`) |
 | Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | specified | canonical | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Card · timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | specified | canonical | `cardsnumerals-*` |
@@ -942,7 +942,7 @@ Canonical in shape and motion, authored in fill. The site draws it on three page
 <div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
 ```
 
-### Round button
+### Button · round (Icon only)
 
 Canonical: the share row of the article's table of contents and the back-to-top button of every page. `.btn-round` is a 38px circle (`--s-9` inside a `--bw-1` edge) with a `--border-soft` edge (ink at `--tint-edge`, 0.3), the icon in ink at `--s-5` (20px); hover lays `--surface-raised`. `.btn-round-row` sets them in a row, gap `--s-2`. `.btn-round.is-float` is the back-to-top: fixed `--s-4` from the bottom and the end, `--z-float`, 40px (`--s-10`), no edge, `--float-fill` (black at 0.2), `--float-fill-hover` (0.4) on hover. Every round button carries `aria-label`; the icon is the page's (the system has no icon set).
 
@@ -951,7 +951,7 @@ Canonical: the share row of the article's table of contents and the back-to-top 
 <button class="btn-round is-float" type="button" aria-label="Scroll to top"><svg aria-hidden="true">…</svg></button>
 ```
 
-### Icon button — derived
+### Button · icon (Icon only) — derived
 
 The square sibling of the round button, for a page that keeps every control square: `.btn-icon` is `--nav-size` (44px), a `--bw-2` accent edge, the icon in the accent at `--s-5`, and the outline button's states — hover repaints edge and icon in ink, focus inverts, press turns mint. Two versions, like the button shape: the round one is the site's, this one is the grammar's.
 
@@ -1329,6 +1329,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Avatar initials and the pressed chip are derived, not authored (2026-10-21): the accent versions were our own first derivation, not the source's; a derivation that fails AA is fixed in its rule, never with an overstate on top.
 - The chip takes the small button's type (2026-10-21): Space Mono 700 uppercase at `--t-btn-sm`; Open Sans 400 at `--t-small` read thin. The dismiss sits as far from the edge as from the label.
 - `--danger` moves to the 700 step, the ramp's most legible red (4.45 : 1, still flagged by decision); `--warning` added, the amber 100 step (9.23 : 1), with `.alert-warning` (2026-10-22).
+- Round and icon buttons fold into Button (2026-10-22): one family, the Icon only group of its page; the two separate pages are gone.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
 - A fourth source, `mentioned` (2026-10-21): named in the component sheet, on no page measured (twenty-one pages, English and Italian, by class and by element). Components only: a token declared on `:root` is canonical even if no page reads it. Ratified and kept as `mentioned · authored`: the text button, the md of text + icon, the small size, radio, the data-viz family, the accordion card, quote, serif, the mono eyebrow and caption, the language switch. Checkbox is canonical (the case studies' consent box); textarea is canonical (the Italian contact, journal and podcast pages). Not kept: the mint button, listed under § Mentioned. Chip: the canonical mint, dashed.
