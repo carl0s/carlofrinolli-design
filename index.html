@@ -2011,6 +2011,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-pop .popover-title.is-canonical,.doc-pop .popover-title.is-mentioned{color:var(--accent-2)}.doc-pop .popover-title.is-arbitrated{color:var(--info)}.doc-pop .popover-title.is-derived{color:var(--vermilion-100)}
 .doc-pop .k{display:block;color:var(--ink-muted);font-family:var(--font-mono);font-size:var(--t-micro)}
 .doc-pop code{display:block;color:var(--accent);font-family:var(--font-mono);overflow-wrap:anywhere}
+.doc-pop-why{padding:var(--s-2) var(--s-3);border-inline-start:var(--bw-2) solid var(--border-accent);background-color:var(--surface-raised)}
 .doc-pop-cue{color:var(--ink-muted);font-family:var(--font-mono);font-size:var(--t-micro)}
 .doc-pop-grid{display:grid;grid-template-columns:auto 1fr 1fr;gap:var(--s-1) var(--s-3);margin:var(--s-2) var(--s-0);font-family:var(--font-mono);font-size:var(--t-micro)}
 .doc-pop-grid .hd{color:var(--ink-muted);text-transform:uppercase;letter-spacing:var(--tr-caps)}
@@ -3117,13 +3118,13 @@ var MEAN={canonical:'Measured from the site: the component sheet and the rendere
 /* What each chip says when asked: where a mentioned part sits in the sheet, the two readings of an arbitration, what the author changed and, where it renders, the source to set beside the system */
 var PAGES='0 of 21 pages, English and Italian';
 var X={
-'.btn-filled, .btn-pill':{a:[['radius','9999px','0']],k:'Both ship: the pill by default, the square under data-shape="square". The owner chooses.',au:{d:'Two versions instead of one winner.',l:'Page',src:'border-radius:var(--r-none)',cmp:[['radius','0 · the page','9999px · square on data-shape']]}},
+'.btn-filled, .btn-pill':{a:[['radius','9999px','0']],k:'Both ship: the pill by default, the square under data-shape="square". The owner chooses.',au:{why:'Decision · the sheet and the page disagree; the owner chooses with data-shape.',d:'Two versions instead of one winner.',l:'Page',src:'border-radius:var(--r-none)',cmp:[['radius','0 · the page','9999px · square on data-shape']]}},
 '.btn-sm':{m:'.basic---small---white-main · .no-borders---negative---small-main',au:{d:'Kept as the sm of the one size scale: measures only. The sheet\'s ink label and pill are not carried.',src:'border-radius:var(--r-full);color:var(--ink);border-color:var(--ink)',cmp:[['label','--ink','the type\'s own'],['shape','pill','the type\'s own']]}},
 '.btn-link':{m:'.basic---orange-icon-main',au:{d:'Kept as the md of the text + icon type.'}},
 '.btn-ghost':{m:'.no-borders---negative-main · .basic---no-borders-main',au:{d:'Kept on the one size scale: the sheet sets it at its own measure (16px 600, 14px below 700).',cmp:[['size','16px · 600','the scale\'s md']]}},
 '.h1':{a:[['weight','600','700'],['leading','1.05','--lh-label'],['tracking','-4px','--tr-tight']]},
 '.lead':{a:[['colour','--accent','--ink'],['size ≥1024','md','lg']],k:'The page wins; the sheet\'s accent survives as .lead.is-accent.'},
-'.caption, .card-caption':{au:{d:'Caption ink fixed for contrast.',sel:'.caption, .card-caption',src:'color:rgb(var(--black-rgb))',cmp:[['colour','--black','--ink-muted'],['contrast','1.20 : 1','9.21 : 1']]}},
+'.caption, .card-caption':{au:{why:'Accessibility · WCAG 1.4.3 contrast: black on the ground reads 1.20 : 1; text needs 4.5 : 1.',d:'Caption ink fixed for contrast.',sel:'.caption, .card-caption',src:'color:rgb(var(--black-rgb))',cmp:[['colour','--black','--ink-muted'],['contrast','1.20 : 1 · fails AA','9.21 : 1 · AA']]}},
 '.card-timeline':{a:[['radius','8px · 16px ≥1024','0']]},
 '.card-gallery':{a:[['hover radius','8px','8px · 12px ≥700']]},
 '.card-accordion':{m:'.cardsaccordion-*-card',au:{d:'Kept; the open behaviour is derived.'}},
@@ -3131,17 +3132,15 @@ var X={
 '.serif':{m:'.small-serif-main',au:{d:'Kept.'}},
 '.eyebrow-mono':{m:'.cs-eyebrow-mono-accent-main',au:{d:'Kept.'}},
 '.caption-mono':{m:'.cs-caption-mono-main',au:{d:'Kept.'}},
-'.kpi, .progress, .stats, .kpi-grid, .stats-grid':{m:'.data-viz_kpi-* · .data-viz_statistics-* · .data-viz_progress-*',au:{d:'Kept, with the wrappers made transparent: the accent title on the accent wrapper read 1.00 : 1.',sel:'.kpi, .stats, .progress-block',src:'background-color:var(--accent)',cmp:[['wrapper','--accent','transparent'],['title contrast','1.00 : 1','5.09 : 1']]}},
+'.kpi, .progress, .stats, .kpi-grid, .stats-grid':{m:'.data-viz_kpi-* · .data-viz_statistics-* · .data-viz_progress-*',au:{why:'Accessibility · WCAG 1.4.3 contrast: the accent title on the accent wrapper reads 1.00 : 1.',d:'Kept, with the wrappers made transparent: the accent title on the accent wrapper read 1.00 : 1.',sel:'.kpi, .stats, .progress-block',src:'background-color:var(--accent)',cmp:[['wrapper','--accent','transparent'],['title contrast','1.00 : 1 · fails AA','5.09 : 1 · AA']]}},
 '.nav-lang':{m:'.header-language_item · .header-language_item_active',pages:'In the DOM, 0 × 0 on every page measured',au:{d:'Kept; its dropdown is a bone fill, not an accent surface.'}},
-'.avatar':{au:{d:'Initials in ink, not the accent.',src:'color:var(--accent)',cmp:[['initials','--accent','--ink'],['contrast','3.86 : 1','12.96 : 1']]}},
-'.chip[aria-pressed="true"]':{au:{d:'The pressed chip inverts.',src:'background-color:var(--surface-raised);color:var(--accent)',cmp:[['pressed','--accent on the wash','--ink-on-accent on --accent'],['contrast','3.86 : 1','5.09 : 1']]}},
-'.text-article':{au:{d:'Code in the mono (fix 6).',sel:'code',src:'font-family:ui-monospace,monospace',cmp:[['code','ui-monospace','--font-mono']]}},
-'.article-title':{au:{d:'One leading per width: the source moves it on hover, a layout shift (fix 7).',cmp:[['leading on hover','40 · 56 · 88px','unchanged']]}},
-'.textarea':{a:[['radius','6px','6 · 8 · 16px']],au:{d:'Five lines at rest, it grows with the text, no native grip; a count in the corner when it has a limit.',sel:'.textarea',hide:'.textarea-count',src:'min-block-size:auto;field-sizing:fixed;resize:vertical;block-size:var(--s-10)',cmp:[['height at rest','one line','five lines (--s-32)'],['grip','white square','none'],['limit','—','optional count']]}},
+'.text-article':{au:{why:'Consistency · code in the system\'s mono, not the platform\'s ui-monospace (known issue 6).',d:'Code in the mono (fix 6).',sel:'code',src:'font-family:ui-monospace,monospace',cmp:[['code','ui-monospace','--font-mono']]}},
+'.article-title':{au:{why:'Stability · the source changes the line-height on hover, and the layout jumps (known issue 7).',d:'One leading per width: the source moves it on hover, a layout shift (fix 7).',cmp:[['leading on hover','40 · 56 · 88px','unchanged']]}},
+'.textarea':{a:[['radius','6px','6 · 8 · 16px']],au:{why:'Usability · the site\'s field collapses to one line under a white grip.',d:'Five lines at rest, it grows with the text, no native grip; a count in the corner when it has a limit.',sel:'.textarea',hide:'.textarea-count',src:'min-block-size:auto;field-sizing:fixed;resize:vertical;block-size:var(--s-10)',cmp:[['height at rest','one line','five lines (--s-32)'],['grip','white square','none'],['limit','—','optional count']]}},
 '.input, .textarea, .select':{a:[['radius','6px','6 · 6 · 12px'],['textarea','6px','6 · 8 · 16px']]},
-'.rotator':{au:{d:'Keeps playing under reduced motion, by decision: the hero\'s voice. Every word is text in the DOM.',cmp:[['reduced motion','stops','plays']]}},
-'.skeleton-line, .skeleton-block, .skeleton-circle':{au:{d:'Shape and pulse from the site; the fill is the ink\'s own wash (L10).',sel:'.skeleton-line, .skeleton-block, .skeleton-circle',src:'background-color:rgb(var(--accent-rgb) / 0.1)',cmp:[['fill','--accent at 0.1','--surface-raised']]}},
-'.kpi-title, .progress-track, .stats-title':{m:'.data-viz_*-title · .data-viz_progress-*',au:{d:'Wrappers made transparent: the accent on the accent read 1.00 : 1.',sel:'.kpi, .stats, .progress-block',src:'background-color:var(--accent)',cmp:[['wrapper','--accent','transparent'],['contrast','1.00 : 1','5.09 : 1']]}},
+'.rotator':{au:{why:'Decision, against WCAG 2.3.3 · kept by the author as the hero\'s voice; flagged in the register.',d:'Keeps playing under reduced motion, by decision: the hero\'s voice. Every word is text in the DOM.',cmp:[['reduced motion','stops','plays']]}},
+'.skeleton-line, .skeleton-block, .skeleton-circle':{au:{why:'Decision · rule L10: a loading fill is the ink\'s own wash, not the accent.',d:'Shape and pulse from the site; the fill is the ink\'s own wash (L10).',sel:'.skeleton-line, .skeleton-block, .skeleton-circle',src:'background-color:rgb(var(--accent-rgb) / 0.1)',cmp:[['fill','--accent at 0.1','--surface-raised']]}},
+'.kpi-title, .progress-track, .stats-title':{m:'.data-viz_*-title · .data-viz_progress-*',au:{why:'Accessibility · WCAG 1.4.3 contrast: the accent on the accent reads 1.00 : 1.',d:'Wrappers made transparent: the accent on the accent read 1.00 : 1.',sel:'.kpi, .stats, .progress-block',src:'background-color:var(--accent)',cmp:[['wrapper','--accent','transparent'],['contrast','1.00 : 1 · fails AA','5.09 : 1 · AA']]}},
 '.radio, .radio-option':{m:'.radio-basic-*',au:{d:'Kept; the native glyph, accent-color derived.'}}
 };
 window.__origin={X:X,MEAN:MEAN,PAGES:PAGES};
@@ -3172,8 +3171,8 @@ var R=[
 ['.nav-lang',['mentioned','authored'],'In the sheet and in the DOM, 0 × 0 on every page; kept'],
 ['.avatar-group',['derived'],'No group on the site; circles side by side on the default gap, no stroke, no overlap'],
 ['.avatar:has(.avatar-img)',['canonical'],'The byline image: round'],
-['.avatar',['derived','authored'],'Initials and sizes derived; initials in ink (the accent read 3.86 : 1)'],
-['.chip[aria-pressed="true"]',['derived','authored'],'The pressed chip inverts (was 3.86 : 1)'],
+['.avatar',['derived'],'Initials and sizes derived, the initials in ink: a derived pair passes AA (12.96 : 1)'],
+['.chip[aria-pressed="true"]',['derived'],'The pressed chip inverts, as the focused button does: a derived pair passes AA (5.09 : 1)'],
 ['.byline',['canonical'],'The author bar of the article'],
 ['.text-article',['canonical','authored'],'Code in the mono (fix 6)'],
 ['.article-title',['canonical','authored'],'One leading per width: the site moves it on hover (fix 7)'],
@@ -3243,7 +3242,7 @@ function place(p,a){/* the popover stays inside the canvas (the main column): bo
 function fillHint(c){var r=c.__r,o=c.__o,x=X[r[0]]||{};hint.textContent='';hint.appendChild(head(o));hint.appendChild(el('p','popover-body',MEAN[o]+'.'));
  if(o==='mentioned'&&x.m){var b=el('p','popover-body');b.appendChild(el('span','k','Where'));b.appendChild(el('code','',x.m));b.appendChild(el('span','',x.pages||PAGES));hint.appendChild(b)}
  else if(o==='arbitrated'&&x.a){hint.appendChild(grid(['','Sheet','Page'],x.a));hint.appendChild(el('p','popover-body',x.k||'The system follows the page; the sheet is on record.'))}
- else if(o==='authored'){hint.appendChild(el('p','popover-body',(x.au&&x.au.d)||r[2]||''));hint.appendChild(el('p','popover-body doc-pop-cue','Click to compare with the source'))}
+ else if(o==='authored'){hint.appendChild(el('p','popover-body',(x.au&&x.au.d)||r[2]||''));if(x.au&&x.au.why){var hw=el('p','popover-body doc-pop-why');hw.appendChild(el('span','k','Why'));hw.appendChild(document.createTextNode(x.au.why));hint.appendChild(hw)}hint.appendChild(el('p','popover-body doc-pop-cue','Click to compare with the source'))}
  else if(r[2]){hint.appendChild(el('p','popover-body',r[2]))}}
 function show(c){if(cmp.matches(':popover-open'))return;fillHint(c);try{hint.showPopover()}catch(e){}place(hint,c)}
 function hide(){try{hint.hidePopover()}catch(e){}}
@@ -3260,6 +3259,7 @@ function clone(n,au){var k=n.cloneNode(true);k.removeAttribute('id');k.querySele
 function openCmp(c){var r=c.__r,x=X[r[0]]||{},au=x.au||{},sp=specimen(c);hide();cmp.textContent='';
  cmp.appendChild(head('authored',' · source vs system'));
  if(au.src&&sp){var tw=el('div','doc-cmp-twin');[[au.l||'Source',au],['System',null]].forEach(function(p){var col=el('div','doc-cmp-col');col.appendChild(el('span','k',p[0]));col.appendChild(clone(sp,p[1]));tw.appendChild(col)});cmp.appendChild(tw)}
+ if(au.why){var wy=el('p','popover-body doc-pop-why');wy.appendChild(el('span','k','Why'));wy.appendChild(document.createTextNode(au.why));cmp.appendChild(wy)}
  if(au.cmp)cmp.appendChild(grid(['',au.l||'Source','System'],au.cmp));
  cmp.appendChild(el('p','popover-body',au.d||r[2]||''));
  if(!au.src)cmp.appendChild(el('p','popover-body doc-pop-cue',(r[1].indexOf('mentioned')>-1)?'The source names it in the sheet and renders it nowhere: there is no rendered original to set beside it.':'Nothing to render side by side: the change is behaviour, not appearance.'));
