@@ -2076,7 +2076,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .ease-handle{stroke:var(--ink-muted);stroke-width:0.6}
 .ease-path{fill:none;stroke:var(--accent);stroke-width:2}
 .ease-demo{position:relative;height:var(--s-4);border-bottom:var(--bw-1) solid var(--ink-faint);margin:var(--s-0) var(--s-2)}
-.ease-ball{position:absolute;top:0;left:0;width:var(--s-4);height:var(--s-4);border-radius:var(--r-full);background-color:var(--accent);animation:ease-run var(--d-word) infinite alternate}
+.ease-ball{position:absolute;top:0;left:0;width:var(--s-4);height:var(--s-4);border-radius:var(--r-full);background-color:var(--accent);animation:ease-run var(--d-word) 2 alternate both}
 @keyframes ease-run{from{left:0}to{left:calc(100% - var(--s-4))}}
 .ease-word{margin:0;text-transform:uppercase;align-self:center}
 .ease-tile.is-key .ease-demo{width:calc(50% - var(--s-4));margin-inline:auto} /* as wide as a single tile's track: the overshoot runs past both ends and still lands inside the card */
@@ -2175,6 +2175,24 @@ html, body { background: var(--ground); color: var(--ink); }
 .swatch-meta{display:flex;flex-direction:column;background-color:var(--surface-wash);border-top:var(--bw-1) solid var(--ink-faint)}
 .tile.is-blur .tok-stage{padding:var(--s-0)}.tile.is-blur .blur-stage{width:100%}
 .tok-meta .tok-val{color:var(--ink);font-size:var(--t-small);overflow-wrap:anywhere}
+.tile.is-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(12rem,20rem);border:var(--bw-1) solid var(--ink-faint);padding:var(--s-0);text-align:start}
+.tile.is-row .tok-stage{min-height:var(--s-0);justify-content:flex-start;padding:var(--s-3) var(--s-4)}
+.tile.is-row .tok-meta{border-top:0;border-inline-start:var(--bw-1) solid var(--ink-faint);flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--s-1) var(--s-3)}
+.tile.is-row .tok-meta>.origin-row{margin:var(--s-0) var(--s-0) var(--s-0) auto;padding:var(--s-0)}
+.tile .tok-meta{text-align:start;align-items:flex-start}
+@media (max-width:699px){.tile.is-row{grid-template-columns:minmax(0,1fr)}.tile.is-row .tok-meta{border-inline-start:0;border-top:var(--bw-1) solid var(--ink-faint)}}
+.tok-list{display:grid;gap:var(--s-2);margin-bottom:var(--s-6)}
+.sp-stage{background-color:var(--ground);background-image:linear-gradient(to right,var(--surface-raised) var(--bw-1),transparent var(--bw-1));background-size:var(--s-1) 100%}
+.sp-bar{height:var(--s-4);background-color:var(--accent);max-width:100%}
+.ty-stage{overflow:hidden}.ty-stage>.role-sample{margin:var(--s-0);white-space:nowrap;max-width:none}
+.ease-tile.is-card{padding:var(--s-0);gap:var(--s-0)}
+.ease-tile.is-card>.tok-stage{flex:1;flex-direction:column;gap:var(--s-3);padding:var(--s-4)}
+.ease-tile.is-card>.tok-stage>.ease-demo{align-self:stretch}
+.ease-tile.is-card.is-key>.tok-stage>.ease-demo{align-self:center;width:calc(50% - var(--s-4))}
+.ease-tile.is-card>.tok-meta{flex:none}
+.ease-replay{margin-bottom:var(--s-6)}
+.kit-panel{position:relative}
+.kit-origin{position:absolute;top:var(--s-3);right:var(--s-3);margin:var(--s-0)}
 .doc-sub-desc{margin:var(--s-0) var(--s-0) var(--s-4);max-width:var(--content-max-read);font-family:var(--font-body);font-size:var(--t-small);font-weight:var(--fw-light);line-height:var(--lh-loose);color:var(--ink-muted)}
 .swatch.is-key{border-color:var(--border-accent)}
 .type-fams{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4)}
@@ -3224,15 +3242,17 @@ document.querySelectorAll('.doc-section[data-component]').forEach(function(sec){
  var states=[].slice.call(st.querySelectorAll('.kit-states'));var live=[].slice.call(st.querySelectorAll(':scope > [data-live]'));
  var ANAT={headings:'.h1',avatar:'.avatar:not(.avatar-sm):not(.avatar-lg)'};
  /* 1 · Anatomy and code: the first specimen, inert */
- kit.parentNode.insertBefore(sub('Anatomy and code','§ '+n+'.1'),kit);
+ kit.parentNode.insertBefore(sub('Anatomy and code','§ '+n+'.1'),kit);var tb=kit.querySelector('.kit-panel > .tabs');
  var whole=sec.id==='article';var first=list[0];if(ANAT[sec.id]){list.forEach(function(el){if(el.matches(ANAT[sec.id]))first=el})}
  var holder=document.createElement('div');holder.className='anatomy-specimen'+(whole?' is-whole':'');holder.setAttribute('inert','');holder.setAttribute('aria-hidden','true');
  if(whole){list.forEach(function(el){holder.appendChild(el.cloneNode(true))})}else if(first){var fc=first.cloneNode(true);[].forEach.call(fc.querySelectorAll('input[type=radio]').length?fc.querySelectorAll('input[type=radio]'):(fc.matches&&fc.matches('input[type=radio]')?[fc]:[]),function(r){r.name=(r.name||'r')+'-anatomy'});holder.appendChild(fc)}
- while(st.firstChild)st.removeChild(st.firstChild);st.appendChild(holder);
+ while(st.firstChild)st.removeChild(st.firstChild);st.appendChild(holder);if(tb&&first){var ko=chips(pick(first,g));ko.classList.add('kit-origin');tb.parentNode.insertBefore(ko,tb.nextSibling)}
  var after=kit;
  /* 2 · Variants: every specimen, live, with its origin. A row with data-group opens its own subsection (Sizes, With icons), as amaca */
  var k=2;
- if(list.length>1&&!whole){var order=[],groups={};list.forEach(function(el){var gname=el.__g||'Variants';if(!groups[gname]){groups[gname]=[];order.push(gname)}groups[gname].push(el)});
+ if(whole&&list.length){var wcol=document.createElement('div');wcol.className='kit-col';list.forEach(function(e){wcol.appendChild(e)});list=[wcol]}
+ /* every page shows the component live after its anatomy: one specimen is a Demo card, more are Variants (2026-10-22) */
+ if(list.length){var single=list.length===1;var order=[],groups={};list.forEach(function(el){var gname=el.__g||(single?'Demo':'Variants');if(!groups[gname]){groups[gname]=[];order.push(gname)}groups[gname].push(el)});
   order.forEach(function(gname){var vs=document.createElement('div');vs.className='variants'+(groups[gname].every(function(e){return e.matches('.field')})?' is-pairs':'');
   var NM=distinct(groups[gname]);groups[gname].forEach(function(el,ix){var r=pick(el.classList.contains('kit-ground')&&el.firstElementChild?el.firstElementChild:el,g);var t=document.createElement('div');var wide=!el.matches('.kit-ground, .btn, .btn-icon, .btn-round, .btn-round-row, .avatar, .avatar-group, .badge, .chip, .tooltip-wrap, .divider-vertical, .h3, .h2, .eyebrow, .eyebrow-mono, .kicker');
    t.className='variant'+(wide?' is-wide':'');var s=document.createElement('div');s.className='kit-stage variant-stage'+(st.classList.contains('is-left')?' is-left':'');s.appendChild(el);
@@ -3305,6 +3325,25 @@ var bg=document.getElementById('blur-tiles');if(bg)BL.forEach(function(b){var t=
 function chips(n){var o=O[n]||['canonical',''],r=document.createElement('div');r.className='origin-row is-mini';var c=document.createElement('span');c.className='origin is-'+o[0];c.textContent=o[0];if(o[1])c.setAttribute('data-note',o[1]);r.appendChild(c);return r}
 document.querySelectorAll('.tile').forEach(function(t){var nm=t.querySelector('.name');if(!nm)return;var vis=t.querySelector('.shape,.shadow,.blur-stage');var st=document.createElement('div');st.className='tok-stage';if(vis)st.appendChild(vis);var meta=document.createElement('div');meta.className='tok-meta';[].slice.call(t.childNodes).forEach(function(c){meta.appendChild(c)});meta.appendChild(chips(nm.textContent.trim()));t.appendChild(st);t.appendChild(meta)});
 document.querySelectorAll('.swatch').forEach(function(w){var m=w.querySelector('.swatch-meta'),f=w.querySelector('.swatch-fill');if(!m||!f)return;var v=(f.getAttribute('style')||'').match(/var\((--[a-z0-9-]+)\)/);if(v)m.appendChild(chips(v[1]))});
+})();
+/* Foundations as swatches, as amaca: values read from the tokens and the classes as the page loads (2026-10-22) */
+(function(){var CS=getComputedStyle(document.documentElement);function raw(t){return CS.getPropertyValue(t).trim()}
+function chip(o,note){var r=document.createElement('div');r.className='origin-row is-mini';o.split('·').forEach(function(x){var s=document.createElement('span');s.className='origin is-'+x.trim();s.textContent=x.trim();if(note)s.setAttribute('data-note',note);r.appendChild(s)});return r}
+function meta(lines,o,note){var m=document.createElement('div');m.className='tok-meta';lines.forEach(function(l,i){if(!l)return;var x=document.createElement('span');x.className=i===0?'name':(i===1?'tok-val':'');x.textContent=l;m.appendChild(x)});m.appendChild(chip(o,note));return m}
+/* spacing: one row per atom, the bar 1:1 on a 4px grid */
+var rs=[].slice.call(document.querySelectorAll('#spacing .ruler'));if(rs.length){var L=document.createElement('div');L.className='tok-list';rs.forEach(function(r){var n=r.querySelector('span').textContent.trim();var t=document.createElement('div');t.className='tile is-row';var st=document.createElement('div');st.className='tok-stage sp-stage';var b=document.createElement('div');b.className='sp-bar';b.style.width='var('+n+')';st.appendChild(b);var d=document.createElement('div');d.style.cssText='position:absolute;visibility:hidden';d.style.width='var('+n+')';document.body.appendChild(d);var px=getComputedStyle(d).width;d.remove();t.appendChild(st);t.appendChild(meta([n,px],n==='--s-18'?'arbitrated':'canonical',n==='--s-18'?'Rendered only: inline on five section wrappers and the form banner':''));L.appendChild(t)});rs[0].parentNode.insertBefore(L,rs[0]);rs.forEach(function(r){r.remove()})}
+/* motion: the curve drawn from the token, the ball on its line, then name, value, use */
+var EO={'--ease-overshoot':'canonical','--ease-reveal':'canonical','--ease-pulse':'canonical','--ease-linear':'canonical'};
+document.querySelectorAll('#motion .ease-tile').forEach(function(et){var nm=et.querySelector('.ease-name');if(!nm)return;var n=nm.textContent.trim(),v=raw(n),m=v.match(/cubic-bezier\(([^)]*)\)/),svg=et.querySelector('svg');
+ if(m&&svg){var q=m[1].split(',').map(Number),Y=function(y){return (73.91-43.48*y).toFixed(2)};var pth=svg.querySelector('.ease-path');if(pth)pth.setAttribute('d','M0 73.91 C '+(q[0]*100)+' '+Y(q[1])+', '+(q[2]*100)+' '+Y(q[3])+', 100 30.43');var h=svg.querySelectorAll('.ease-handle');if(h.length===2){h[0].setAttribute('x2',q[0]*100);h[0].setAttribute('y2',Y(q[1]));h[1].setAttribute('x2',q[2]*100);h[1].setAttribute('y2',Y(q[3]))}}
+ var use=(et.querySelector('.ease-use')||{}).textContent||'';var em=et.querySelector('.ease-meta');var st=document.createElement('div');st.className='tok-stage';[].slice.call(et.children).forEach(function(c){if(c!==em)st.appendChild(c)});if(em)em.remove();et.classList.add('is-card');et.appendChild(st);et.appendChild(meta([n,v,use],EO[n]||'canonical'))});
+var eg=document.querySelector('#motion .ease-grid');if(eg){var rb=document.createElement('button');rb.type='button';rb.className='btn btn-ghost btn-sm ease-replay';rb.textContent='Replay';eg.parentNode.insertBefore(rb,eg.nextSibling);
+ function replay(){eg.querySelectorAll('.ease-ball').forEach(function(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''})}rb.addEventListener('click',replay);
+ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)replay()})},{threshold:0.3}).observe(eg)}}
+/* type: one row per role, the sample on one line, its measures read from the class */
+var TO={'.h1':'arbitrated','.lead':'arbitrated','.quote':'mentioned·authored','.serif':'mentioned·authored','.eyebrow-mono':'mentioned·authored','.caption-mono':'mentioned·authored','.caption':'canonical·authored'};
+document.querySelectorAll('#type .role-row').forEach(function(r){var smp=r.querySelector('.role-sample'),code=r.querySelector('.role-name code'),b=r.querySelector('.role-name b');if(!smp||!code)return;var cls=code.textContent.trim().split(/\s+/)[0];var c=getComputedStyle(smp);var lh=c.lineHeight==='normal'?'normal':parseFloat(c.lineHeight).toFixed(1)+'px';var live=parseFloat(c.fontSize).toFixed(1)+'px / '+lh+' / '+(c.letterSpacing==='normal'?'0':c.letterSpacing)+' · '+c.fontWeight;
+ var toks=[].slice.call(r.querySelectorAll('.role-tokens span')).map(function(x){return x.textContent}).join(' · ');var t=document.createElement('div');t.className='tile is-row';var st=document.createElement('div');st.className='tok-stage ty-stage';st.appendChild(smp);t.appendChild(st);t.appendChild(meta([(b?b.textContent+'  ':'')+code.textContent.trim(),live,toks],TO[cls]||'canonical'));r.replaceWith(t)});
 })();
 /* Arbitrations and warnings — one register, as the Sweep does it: a count on the button, a count beside each page in the rail, the list in a dialog. Each entry names the pages it touches; a click goes there. */
 (function(){

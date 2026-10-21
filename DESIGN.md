@@ -1241,19 +1241,20 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 
 `index.html` is site chrome over the system: it shows the components and the tokens, it adds none. Its pages follow one grammar, so the next page does not imitate whatever the last one did (the same reason amaca.design closes its teaching grammar). Ratified 2026-10-21/22.
 
-**Page order.** A component page reads: the head (eyebrow, title, lede) → Usage (*Use it when* / *Use something else when*) → Anatomy and code → the variant groups (Variants, then one group per axis: Fields, With icons, Sizes) → States → Live, where a demo needs the real thing (the modal opens). A section that has nothing for a step skips it; the numbers follow (`§ 09.1`, `§ 09.2` …).
+**Page order.** A component page reads: the head (eyebrow, title, lede) → Usage (*Use it when* / *Use something else when*) → Anatomy and code → the component live: **Demo** when it has one specimen, the variant groups when it has more (Variants, then one group per axis: Fields, With icons, Sizes) → States → Live, where a demo needs the real thing (the modal opens). Anatomy and code is never the only example: the component always shows again, live, after it. A section that has nothing for a later step skips it; the numbers follow (`§ 09.1`, `§ 09.2` …).
 
 **Anatomy and code card.**
 1. One specimen: the first of its family, one control, in its default state, `inert`. Only the parts of that instance are named.
 2. In the middle, both ways; only what lives on an edge (a bar, a footer) spans the stage.
 3. The 16px grid is here and only here.
 4. One height for both views: Anatomy sets it, Code scrolls inside it.
+5. The specimen's origin chips sit in the card's head, beside Anatomy / Code.
 
 **Cards.** Every demo is a card: the demo on top, on the site's ground (`--ground`), and underneath, on `--surface-wash`, the class and its origin chips. States and Live are cards too. In one row the stages and the metas take the tallest; the chips sit on the meta's last line.
 
 **Variants.** Two cards never show the same object: a second example of one class is a state (it goes to States), a live demo (Live), or it goes. When two cards share a class, the label adds the class that sets them apart (`.card · .card-numeral-num`). A group made only of fields runs two per row from 1024px, one below.
 
-**Token swatches.** The token pages use the same card: the token drawn on the ground, then its name, its value and its origin chip. **Values are read from the tokens as the page loads, never typed** (hex, radius, shadow, blur, the fill a blur sits on), so a token that changes changes its tile. A token's use is written once, here in this file, and the tile quotes it.
+**Token swatches.** The token pages use the same card: the token drawn on the ground, then its name, its value and its origin chip. **Values are read from the tokens as the page loads, never typed** (hex, radius, shadow, blur, the fill a blur sits on), so a token that changes changes its tile. A token's use is written once, here in this file, and the tile quotes it. The forms, as amaca's swatch tiles: colour, radius and shadow as cards; blur as a card over words and a disc; **space** as one row per atom, the bar 1:1 on a 4px grid; **type** as one row per role, the sample on one line and its size, leading, tracking and weight read from the class; **motion** as a card per easing, the curve drawn from the token and a ball on its line. The ball runs one round trip (two × `--d-word`, 5s, WCAG 2.2.2), restarts when the grid comes into view and on Replay; the overshoot, the rotator's curve, takes two cells.
 
 **Origin chips.** Every chip explains itself in the system's popover: on hover, what the origin means and the case (the sheet's class and the pages for `mentioned`, the two readings for `arbitrated`, what changed and why for `authored`); a click on `authored` sets the source beside the system. The popover opens inside the main column.
 
