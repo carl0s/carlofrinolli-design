@@ -132,11 +132,11 @@ Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons)
           Cormorant Garamond = quotes. Fira Code = mono eyebrows and captions.
           Ramp --font-xs … --font-14xl, ratio ≈ 1.2, redeclared per width: base 14px / ≥700 15px / ≥1024 16px.
 Spacing:  rem on the 4px grid: --s-0-5 (2) … --s-72 (288). Defaults: gap --s-2, button pad --s-2 --s-6, section pad --s-6 --s-4.
-Radius:   --r-none on every surface at rest. Fields --r-md → --r-xl (textarea → --r-2xl) as the screen grows. Gallery hover --r-lg → --r-xl. --r-full circles. --r-pill the button shape switch.
+Radius:   --r-none on every surface at rest. Fields --r-md → --r-xl (textarea → --r-2xl) as the screen grows. Gallery hover --r-lg → --r-xl. --r-full circles. data-shape="square" the button shape switch.
 Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
 Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
 Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
-Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: --r-pill on filled, accent, small and .btn-pill — pill by default, square under <html data-shape="square">. Icons: .btn-round (round, the site) · .btn-icon (square, derived).
+Buttons:  .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-secondary · .btn-ghost · .btn-link · .btn-accent (mint). Size: default · .btn-sm. Shape: --r-full on filled, accent, small and .btn-pill — pill by default, square under <html data-shape="square">. Icons: .btn-round (round, the site) · .btn-icon (square, derived).
 A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98 : 1 · ink-on-accent/accent 5.09 : 1.
 ```
 
@@ -419,7 +419,6 @@ Eight values, all in the sheet, all but one seen on the page. **The site is squa
 | `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the textarea from 700px | Timeline card, stacked card in hover |
 | `--r-xl` | 12 | 29 | The gallery card in hover from 700px; input and select from 1024px | — |
 | `--r-2xl` | 16 | 7 | The textarea from 1024px | Timeline card ≥1024px |
-| `--r-pill` | 9999 / 0 | — | The filled, accent and small buttons and `.btn-pill`: pill by default (the sheet), square under `data-shape="square"` (the page). Arbitrated · authored: two opposite readings, both shipped | — |
 | `--r-full` | 9999 | 175 | The avatar, the timeline disc, the share and back-to-top buttons; the chip (derived) | The pill buttons (`.basic-main`, `.basicfull-main`, `.accentfull-main` render square), success message, progress track |
 
 ### Tints and opacity
@@ -665,26 +664,26 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | Variant | Background | Border | Text | Source |
 |---|---|---|---|---|
 | `.btn-primary` | transparent | `--bw-2` accent | `--accent` | `.button-main` n=28 — the most-shared button key, the base |
-| `.btn-filled` | `--accent` | `--bw-2` accent | `--ink-on-accent` | `.basicfull-main` n=4 — a pill in the sheet, square on the page (`--r-pill`) |
+| `.btn-filled` | `--accent` | `--bw-2` accent | `--ink-on-accent` | `.basicfull-main` n=4 — a pill in the sheet, square on the page (`data-shape`) |
 | `.btn-secondary` | transparent | none | `--ink` | cards `*-buttonsecondary` (n-weight 62) |
 | `.btn-ghost` | transparent | none | `--ink` | `.no-borders---negative-main` n=2 |
 | `.btn-link` | transparent | none | `--ink` | `.basic---orange-icon-main` n=3 |
-| `.btn-accent` | `--accent-2` | `--bw-2` mint | `--ink-on-accent` | `.accentfull-main` n=4 — a pill in the sheet, square on the page (`--r-pill`) |
+| `.btn-accent` | `--accent-2` | `--bw-2` mint | `--ink-on-accent` | `.accentfull-main` n=4 — a pill in the sheet, square on the page (`data-shape`) |
 
-**Parts.** Label (Space Mono `--t-btn` 700 uppercase `--tr-snug` `--lh-btn`) · edge (`--bw-2 --border-accent`) · box (padding `--s-2 --s-6`, gap `--s-2`) · shape (`--r-none`; `.btn-filled`, `.btn-accent`, `.btn-sm` and `.btn-pill` → `--r-pill`) · motion (`--transition-all`) · focus (the `theme.css` ring).
+**Parts.** Label (Space Mono `--t-btn` 700 uppercase `--tr-snug` `--lh-btn`) · edge (`--bw-2 --border-accent`) · box (padding `--s-2 --s-6`, gap `--s-2`) · shape (`--r-none`; `.btn-filled`, `.btn-accent`, `.btn-sm` and `.btn-pill` → `--r-full`) · motion (`--transition-all`) · focus (the `theme.css` ring).
 
 **Rules:**
 - **The base is the primary.** `.btn-primary` restates `.btn` (transparent, accent edge, square) so the variant holds whatever the class order. `.btn-filled` is the fill; it is not the default.
 - **The hover opens the gap.** Every bordered button grows its icon gap on hover (`--s-2` → `--s-6` on the primary; `--s-4` on the link, secondary and small variants; `--s-10` on the filled button's focus). This is the system's signature move (20 of 35 hover rows on secondary buttons change `gap`).
 - **Focus inverts; the filled drains.** `:focus` on the primary fills with the accent and sets the text to the ground colour; on `.btn-filled` the fill drains and the text turns accent. `:focus-visible` adds the ring (§ Focus).
 - **Press turns mint.** `:active` sets edge and text to `--accent-2` on every outlined and ghost button.
-- **Two shapes ship, the owner picks (authored, 2026-10-20).** The component sheet draws the filled, the mint and the small button as pills, and `.btn-pill` rounds any other; the rendered site forces every instance square. All four read `--r-pill`: `--r-full` by default (the sheet), `--r-none` under `<html data-shape="square">` (the page). The primary stays square in both.
+- **Two shapes ship, the owner picks (authored, 2026-10-20).** The component sheet draws the filled, the mint and the small button as pills, and `.btn-pill` rounds any other; the rendered site forces every instance square. All four read `--r-full` (the sheet); one rule in `components.css` sets them to `--r-none` under `<html data-shape="square">` (the page). No token changes value. The primary stays square in both.
 - Width is `100%` in the source on every button key; the host container decides the rendered width [INFERRED: the generator's default].
 - `disabled` is the attribute, read as `:disabled`; `aria-disabled="true"` on a link. One treatment, § 12.
 
 **Variants.**
 - `type` — `.btn-primary` (default) · `.btn-filled` · `.btn-secondary` · `.btn-ghost` · `.btn-link` · `.btn-accent`
-- `shape` — square (the primary) · `.btn-pill`; the page-wide switch `data-shape="square"` squares every `--r-pill` button
+- `shape` — square (the primary) · `.btn-pill`; the page-wide switch `data-shape="square"` squares all four
 - `size` — md (default) · `.btn-sm` (`.btn-ghost.btn-sm` is the small ghost: no edge, no padding)
 - `surface` — on the ground (default) · `.on-accent` (a ghost on an accent surface)
 
@@ -1009,7 +1008,7 @@ Stated only where the CSS evidences them. Each is a measurement first; the sente
 - **Out:** An accent panel behind body text
 
 #### Square at rest, round where it is touched
-`--r-none` on every surface at rest. Round where the rendered page rounds: circles (the avatar, the timeline disc, the round button), fields that soften as the screen grows, a card or an image under the pointer, the skeleton. The pill buttons are the owner's call: `--r-pill`, two versions.
+`--r-none` on every surface at rest. Round where the rendered page rounds: circles (the avatar, the timeline disc, the round button), fields that soften as the screen grows, a card or an image under the pointer, the skeleton. The pill buttons are the owner's call: `data-shape`, two versions.
 
 #### Flat cards, spaced by the grid
 23 of 24 card keys are transparent with no edge. Separation is `--s-16 --s-8` of grid gap. An edge means something: a timeline, a stack, an article.
@@ -1263,6 +1262,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The button shape in two versions (`--r-pill`, `data-shape="square"`); the round button (canonical) and the icon button (derived); the skeleton becomes canonical in shape and pulse, authored in fill (rule L10).
 - Radius read off the rendered pages (seven pages, 2026-10-20): fields soften per width (6 / 6 / 12px, textarea 6 / 8 / 16px), the gallery hover takes 12px from 700px, the timeline card is square; the radius table separates rendered from sheet-only.
 - Spacing read off the rendered pages (seven pages, 375 / 768 / 1440px, 2026-10-21): every atom renders; `--s-18` (72px) added from instance rules on section wrappers; eight off-scale values recorded in the register, not tokenised; `--s-neg-6` also renders on the slider. The spacing page shows counts per width.
+- `--r-pill` retired (2026-10-21): it duplicated `--r-full` (9999px) and resolved to 0 under `data-shape="square"`, a token named pill that could be square. The four pill buttons read `--r-full`; the square version is one rule in `components.css`. No rendering changes.
 - Accessibility pass (2026-10-20): avatar initials in ink (were the accent, 3.86 : 1); the pressed chip inverts (was 3.86 : 1); the focus ring takes `--ink-on-accent` on accent surfaces (was 1.00 : 1); the avatar group is masked, no stroke. Flagged, not fixed: `--danger` 4.39 : 1, small targets, the rotator under reduced motion, infinite motion without a pause.
 
 **Added**

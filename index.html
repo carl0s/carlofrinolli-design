@@ -306,7 +306,6 @@
   --r-lg:   8px;     /* src: 38 · .cardsstacked-*-card:hover · .cardsgallery-*-card:hover — rendered: the gallery card in hover below 700px, the textarea from 700px. The sheet's timeline card radius never renders */
   --r-xl:   12px;    /* src: 29 — rendered: the gallery card in hover from 700px, input and select from 1024px */
   --r-2xl:  16px;    /* src: 7 — rendered: the textarea from 1024px. The sheet's timeline card at ≥1024px never renders */
-  --r-pill: var(--r-full); /* ARBITRATED + AUTHORED (2026-10-20): the shape of the filled, accent and small buttons and of .btn-pill. The two readings of the site are opposite — the component sheet draws pills (9999px), the rendered page squares every instance (0) — and the author ships both: pill by default, square under data-shape="square" on <html> */
   --r-full: 9999px;  /* src: 175 — rendered: the avatar, the timeline disc, the share and back-to-top buttons. In the sheet only (instances render square): .basic-main · .accentfull-main · .basicfull-main · bar_track · success_message */
 
   --bw-1: 1px;  /* src: border: 1px solid … — 51 · inputs, article cards, accordion rows */
@@ -351,11 +350,6 @@
   --ease-linear:    linear;                         /* src: idem — the marquee's timing, the CSS keyword */
 }
 
-/* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The component
-   sheet draws the filled, accent and small buttons as pills; the rendered
-   site forces every instance square. The default is the sheet; this switch
-   is the site. One attribute on <html>, nothing else changes. */
-:root[data-shape="square"] { --r-pill: var(--r-none); }
 
 /* Size ramp at ≥700px — base 15px, ratio ≈ 1.2. Verbatim from the source's
    @media (min-width:700px) :root block (inline <style>, captured 2026-10-20). */
@@ -581,10 +575,14 @@ html, body { background: var(--ground); color: var(--ink); }
 .btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
 .btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
 
-.btn-pill { border-radius: var(--r-pill); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
+.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
+/* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The sheet draws the
+   filled, accent and small buttons and .btn-pill as pills (--r-full); the rendered site squares
+   every instance. Default = the sheet; one attribute on <html> = the site. No token changes value. */
+:root[data-shape="square"] :is(.btn-filled, .btn-accent, .btn-sm, .btn-pill) { border-radius: var(--r-none); }
 
-.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: data-shape decides) */
+  border-radius: var(--r-full);
   border: var(--bw-2) solid var(--border-accent);          /* src writes `border: 2px rgb(...)` with no style; solid on :hover/:focus/:active */
   background-color: var(--accent);
   color: var(--ink-on-accent);
@@ -607,8 +605,8 @@ html, body { background: var(--ground); color: var(--ink); }
   padding-right: var(--s-4);
 }
 
-.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; data-shape decides) */
+  border-radius: var(--r-full);
   border: var(--bw-2) solid var(--border-accent-2);
   background-color: var(--accent-2);
   color: var(--ink-on-accent);
@@ -723,8 +721,8 @@ html, body { background: var(--ground); color: var(--ink); }
   .btn-secondary:hover { gap: var(--s-8); }
 }
 
-.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; data-shape decides) */
+  border-radius: var(--r-full);
   padding: var(--s-0-5) var(--s-3-5);
   color: var(--ink);
   font-size: var(--t-btn-sm);
@@ -2407,8 +2405,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <tr><td>--r-lg</td><td class="is-num">8</td><td>Gallery card in hover below 700px; textarea from 700px</td><td>Timeline card, stacked card in hover</td></tr>
 <tr><td>--r-xl</td><td class="is-num">12</td><td>Gallery card in hover from 700px; input and select from 1024px</td><td>—</td></tr>
 <tr><td>--r-2xl</td><td class="is-num">16</td><td>Textarea from 1024px</td><td>Timeline card at desktop</td></tr>
-<tr><td>--r-pill</td><td class="is-num" style="white-space:nowrap">9999 / 0</td><td>The filled, mint and small buttons and .btn-pill: pill by default (the sheet), square under data-shape="square" (the page). Arbitrated · authored: two opposite readings, both shipped</td><td>—</td></tr>
-<tr><td>--r-full</td><td class="is-num">9999</td><td>Avatar, timeline disc, share and back-to-top buttons; the chip (derived)</td><td>The pill buttons (their instances render square), success message, progress track</td></tr>
+<tr><td>--r-full</td><td class="is-num">9999</td><td>Avatar, timeline disc, share and back-to-top buttons; the chip (derived). The filled, mint and small buttons and .btn-pill by default; square under data-shape="square", as the page renders them (arbitrated · authored)</td><td>Success message, progress track</td></tr>
 </tbody></table></div>
 </section><section class="doc-section" id="shadow" data-title="Shadow is not a material.">
 <div class="doc-head"><p class="eyebrow-mono">§ 05 · Foundations</p><h2 class="doc-title">Shadow is not a material.</h2><p class="doc-lede">Three values, 8 uses in 5 197 rules. The one visible shadow is a hard ink offset. The one material is the bar: the ground at 80 % under a 12px blur; the derived scrim reuses it.</p></div>
@@ -2437,7 +2434,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <div class="kit-stage "><div class="kit-row"><button class="btn btn-primary" type="button">Primary</button><button class="btn btn-filled" type="button">Filled</button><button class="btn btn-secondary" type="button">Secondary</button><button class="btn btn-ghost" type="button">Ghost</button><button class="btn btn-link" type="button">Link</button><button class="btn btn-accent" type="button">Accent</button></div><div class="kit-row"><button class="btn btn-primary btn-sm" type="button">Small</button><button class="btn btn-primary btn-pill" type="button">Pill · secondary</button><button class="btn btn-ghost btn-sm" type="button">Ghost small</button><span style="display:inline-flex;padding:var(--s-2) var(--s-4);background-color:var(--accent)"><button class="btn btn-ghost on-accent" type="button">On accent</button></span></div><div class="kit-states"><div class="kit-state"><button class="btn btn-primary " type="button">Primary</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="btn btn-primary sim-hover" type="button">Primary</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="btn btn-primary sim-focus" type="button">Primary</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="btn btn-primary sim-active" type="button">Primary</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="btn btn-primary " type="button" disabled>Primary</button><span class="kit-state-label">disabled</span></div></div><div class="kit-states"><div class="kit-state"><button class="btn btn-filled " type="button">Filled</button><span class="kit-state-label">default</span></div><div class="kit-state"><button class="btn btn-filled sim-hover" type="button">Filled</button><span class="kit-state-label">hover</span></div><div class="kit-state"><button class="btn btn-filled sim-focus" type="button">Filled</button><span class="kit-state-label">focus</span></div><div class="kit-state"><button class="btn btn-filled sim-active" type="button">Filled</button><span class="kit-state-label">active</span></div><div class="kit-state"><button class="btn btn-filled " type="button" disabled>Filled</button><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-button-a-tab" aria-selected="true" aria-controls="kit-button-a">Anatomy</button><button class="tab" role="tab" id="kit-button-c-tab" aria-selected="false" aria-controls="kit-button-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-button-a" aria-labelledby="kit-button-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-btn --fw-bold uppercase --tr-snug --lh-btn<span class="state">hover --ink · focus --ink-on-accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-2 --border-accent<span class="state">hover --border · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Box</span><span class="kit-main">padding --s-2 --s-6 · gap --s-2<span class="state">hover gap --s-6 — the icon moves away</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Shape</span><span class="kit-main">--r-none<span class="state">.btn-filled .btn-accent .btn-sm .btn-pill --r-pill: pill by default, square under data-shape="square"</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Fill</span><span class="kit-main">transparent<span class="state">focus --accent (the inversion) · .btn-filled --accent, drains on hover</span></span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css, on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">7</span><span class="kit-label">Motion</span><span class="kit-main">--d-quick --ease-standard on all<span class="state">reduced motion --d-reduced</span></span></div><div class="kit-part"><span class="kit-num">8</span><span class="kit-label">Disabled</span><span class="kit-main">opacity --opacity-disabled · cursor not-allowed<span class="state">derived</span></span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-button-a" aria-labelledby="kit-button-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-btn --fw-bold uppercase --tr-snug --lh-btn<span class="state">hover --ink · focus --ink-on-accent · active --accent-2</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Edge</span><span class="kit-main">--bw-2 --border-accent<span class="state">hover --border · active --border-accent-2</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Box</span><span class="kit-main">padding --s-2 --s-6 · gap --s-2<span class="state">hover gap --s-6 — the icon moves away</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Shape</span><span class="kit-main">--r-none<span class="state">.btn-filled .btn-accent .btn-sm .btn-pill --r-full: pill by default, square under data-shape="square"</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Fill</span><span class="kit-main">transparent<span class="state">focus --accent (the inversion) · .btn-filled --accent, drains on hover</span></span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css, on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">7</span><span class="kit-label">Motion</span><span class="kit-main">--d-quick --ease-standard on all<span class="state">reduced motion --d-reduced</span></span></div><div class="kit-part"><span class="kit-num">8</span><span class="kit-label">Disabled</span><span class="kit-main">opacity --opacity-disabled · cursor not-allowed<span class="state">derived</span></span></div></div>
 <div class="tab-panel" role="tabpanel" id="kit-button-c" aria-labelledby="kit-button-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-button-code">Copy</button></div><pre class="kit-code" id="kit-button-code">&lt;a class=&quot;btn btn-primary&quot; href=&quot;/work&quot;&gt;See the work&lt;/a&gt;
 &lt;button class=&quot;btn btn-filled&quot; type=&quot;submit&quot;&gt;Send&lt;/button&gt;
 &lt;button class=&quot;btn btn-secondary&quot; type=&quot;button&quot;&gt;Details&lt;/button&gt;
@@ -2844,7 +2841,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 <p>654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers and labels are set in it; the lede only as <code class="doc-code-inline">.is-accent</code>. Put the accent in type before putting it in a surface.</p>
 <ul class="guide-list"><li><strong>In:</strong> An accent eyebrow over an ink title · An accent 2px edge on a transparent button</li><li><strong>Out:</strong> An accent panel behind body text</li></ul>
 <h4 class="guide-h4">Square at rest, round where it is touched</h4>
-<p><code class="doc-code-inline">--r-none</code> on every surface at rest. Round where the rendered page rounds: circles (the avatar, the timeline disc, the round button), fields that soften as the screen grows, a card or an image under the pointer, the skeleton. The pill buttons are the owner's call: <code class="doc-code-inline">--r-pill</code>, two versions.</p>
+<p><code class="doc-code-inline">--r-none</code> on every surface at rest. Round where the rendered page rounds: circles (the avatar, the timeline disc, the round button), fields that soften as the screen grows, a card or an image under the pointer, the skeleton. The pill buttons are the owner's call: <code class="doc-code-inline">data-shape</code>, two versions.</p>
 <h4 class="guide-h4">Flat cards, spaced by the grid</h4>
 <p>23 of 24 card keys are transparent with no edge. Separation is <code class="doc-code-inline">--s-16 --s-8</code> of grid gap. An edge means something: a timeline, a stack, an article.</p>
 <h4 class="guide-h4">One move: the gap opens</h4>
@@ -2950,7 +2947,7 @@ var R=[
 ['.btn-icon',['derived'],'The square sibling of the round button, built from the outline button'],
 ['.btn-round.is-float',['canonical'],'The back-to-top button, every page'],
 ['.btn-round, .btn-round-row',['canonical'],'The share row of the article'],
-['.btn-filled, .btn-accent, .btn-pill, .btn-sm:not(.btn-ghost)',['arbitrated','authored'],'A pill in the sheet, square on the page: two versions ship (--r-pill)'],
+['.btn-filled, .btn-accent, .btn-pill, .btn-sm:not(.btn-ghost)',['arbitrated','authored'],'A pill in the sheet, square on the page: two versions ship (data-shape)'],
 ['.btn',['canonical'],'.button-main and its siblings'],
 ['.h1',['arbitrated'],'Weight, tracking and leading follow the rendered hero; the sheet is on record'],
 ['.lead.is-accent',['canonical'],'The sheet\'s lede colour, kept as a variant'],
@@ -3013,7 +3010,7 @@ document.querySelectorAll('.doc-section[data-component]').forEach(function(sec){
 /* Arbitrations and warnings — one register, as the Sweep does it: a count on the button, a count beside each page in the rail, the list in a dialog. Each entry names the pages it touches; a click goes there. */
 (function(){
 var N=[
-{k:'arbitrated',t:'--r-pill · the button shape',where:['radius','button'],ctx:'.btn-filled · .btn-accent · .btn-sm · .btn-pill',m:'The component sheet draws pills (9999px); the rendered page forces every instance square (0). No value in between is measured. Both ship: pill by default, square under data-shape="square". The owner chooses.'},
+{k:'arbitrated',t:'Button shape · pill or square',where:['radius','button'],ctx:'.btn-filled · .btn-accent · .btn-sm · .btn-pill',m:'The component sheet draws pills (9999px); the rendered page forces every instance square (0). No value in between is measured. Both ship: pill by default, square under data-shape="square". The owner chooses.'},
 {k:'arbitrated',t:'H1 · the rendered hero',where:['headings','type'],ctx:'.h1',m:'Weight, tracking and leading follow the hero as the page renders it; the sheet\'s .headings-main defaults stay on record at the rule.'},
 {k:'arbitrated',t:'Lede · ink, not accent',where:['paragraph'],ctx:'.lead · .lead.is-accent',m:'The page renders the lede in ink, at the lg step from 1024px; the sheet says accent. The sheet\'s colour survives as .is-accent.'},
 {k:'arbitrated',t:'Timeline card · square',where:['card','radius'],ctx:'.card-timeline',m:'Rendered square on the about page; the sheet says 8px, 16px at desktop. The sheet\'s values are recorded at the rule.'},

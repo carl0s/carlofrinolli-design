@@ -70,10 +70,14 @@
 .btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
 .btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
 
-.btn-pill { border-radius: var(--r-pill); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
+.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
+/* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The sheet draws the
+   filled, accent and small buttons and .btn-pill as pills (--r-full); the rendered site squares
+   every instance. Default = the sheet; one attribute on <html> = the site. No token changes value. */
+:root[data-shape="square"] :is(.btn-filled, .btn-accent, .btn-sm, .btn-pill) { border-radius: var(--r-none); }
 
-.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: data-shape decides) */
+  border-radius: var(--r-full);
   border: var(--bw-2) solid var(--border-accent);          /* src writes `border: 2px rgb(...)` with no style; solid on :hover/:focus/:active */
   background-color: var(--accent);
   color: var(--ink-on-accent);
@@ -96,8 +100,8 @@
   padding-right: var(--s-4);
 }
 
-.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-accent {                                              /* src: .accentfull-main n=4 — mint fill (pill in the sheet; data-shape decides) */
+  border-radius: var(--r-full);
   border: var(--bw-2) solid var(--border-accent-2);
   background-color: var(--accent-2);
   color: var(--ink-on-accent);
@@ -212,8 +216,8 @@
   .btn-secondary:hover { gap: var(--s-8); }
 }
 
-.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; --r-pill decides) */
-  border-radius: var(--r-pill);
+.btn-sm {                                                  /* src: .basic---small---white-main n=2 (pill in the sheet; data-shape decides) */
+  border-radius: var(--r-full);
   padding: var(--s-0-5) var(--s-3-5);
   color: var(--ink);
   font-size: var(--t-btn-sm);
