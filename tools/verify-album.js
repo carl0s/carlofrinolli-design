@@ -36,6 +36,13 @@ for(const w of [1440,375]){
  /* 8 — token values are read, not typed: no swatch or tile shows an empty or NaN value */
  const nan=await p.evaluate(()=>[...document.querySelectorAll('.tok-val, .swatch-tile-hex')].filter(e=>/NaN|undefined|^\s*$/.test(e.textContent)).map(e=>(e.closest('section')||{}).id));
  ok('8','token values read at load',nan.length===0,nan.join(' ')||'0');
+ /* 9 — a button's hover moves only its icon: the label stays where it was */
+ await p.evaluate(()=>{location.hash='#button'});await p.waitForTimeout(400);
+ const btns=await p.$$('#button .variant-stage .btn:has(> svg)');const moved=[];
+ for(const h of btns){const lx=()=>h.evaluate(e=>{const t=[...e.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());if(!t)return null;const r=document.createRange();r.selectNodeContents(t);return r.getBoundingClientRect().left});
+  const a0=await lx();await h.hover();await p.waitForTimeout(400);const a1=await lx();await p.mouse.move(0,0);await p.waitForTimeout(250);
+  if(a0!==null&&Math.abs(a1-a0)>1)moved.push((await h.getAttribute('class'))+' '+Math.round(a1-a0)+'px')}
+ ok('9','hover moves the icon, not the label',btns.length>0&&moved.length===0,moved.join(' · ')||btns.length+' buttons');
  await p.close()}
 await b.close();
 const W=[3,42,6];console.log('id  '+'check'.padEnd(W[1])+'result  detail');rows.forEach(r=>console.log(r[0].padEnd(4)+r[1].padEnd(W[1])+r[2].padEnd(8)+r[3]));

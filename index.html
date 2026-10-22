@@ -2105,7 +2105,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-nav-item.is-off .num{color:var(--ink-faint)}
 .doc-nav-item.is-off:hover{color:var(--ink-faint)}
 .variant.is-flash{outline:var(--bw-2) solid var(--accent);outline-offset:var(--s-0-5)}
-.ease-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--s-3);margin-bottom:var(--s-6)}
+.ease-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:var(--s-3);margin-bottom:var(--s-6)}@media (min-width:700px){.ease-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){.ease-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}.ease-grid>.ease-tile.is-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 2;row-gap:var(--s-0)}.ease-grid>.ease-tile.is-card>.tok-meta{display:flex;flex-direction:column}.ease-grid>.ease-tile.is-card>.tok-meta>.origin-row{margin-top:auto}
 .ease-tile{display:flex;flex-direction:column;gap:var(--s-3);padding:var(--s-4);border:var(--bw-1) solid var(--ink-faint);min-width:0}
 .ease-tile.is-key{grid-column:span 2;border-color:var(--border-accent)}
 @media (max-width: 699px){.ease-tile.is-key{grid-column:auto}}
