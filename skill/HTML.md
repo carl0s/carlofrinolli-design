@@ -22,7 +22,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Accordion | evidenced | `.card-accordion` `.card-accordion-icon` |
 | Timeline | evidenced | `.card-timeline` `.card-timeline-num` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
-| Select · listbox | derived | `.select-wrap` `.select-trigger` `.select-value` `.select-menu` `.select-option` `.select-check` `.is-active` |
+| Select · listbox | authored (the select) | `.select-wrap` `.select-trigger` `.select-value` `.select-menu` `.select-option` `.select-check` `.is-active` |
 | Text input · search | derived | `.search-field` `.search-icon` `.search-input` |
 | Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
@@ -143,13 +143,13 @@ The class list of `styles/components.css` and one example per component. Read af
 
 ```html
 <label class="search-field"><svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.75"/><path d="M13.5 13.5l-3.1-3.1"/></svg><input class="search-input" type="search" placeholder="Search" aria-label="Search"></label>
-<!-- native: the default -->
+<!-- native: the same closed box, where a script cannot run -->
 <div class="field">
   <label class="select-label" for="topic">Topic</label>
   <p class="select-help">I can be useful in</p>
   <select class="select" id="topic"><option>Design</option><option>Code</option></select>
 </div>
-<!-- listbox: derived, when native cannot carry it -->
+<!-- the select: the listbox (authored, visual coherence) -->
 <div class="field">
   <span class="select-label" id="t-l">Topic</span>
   <div class="select-wrap">
