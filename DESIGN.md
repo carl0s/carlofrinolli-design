@@ -647,7 +647,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.alert-warning` | default | `--vermilion-100` × `--tint-faint` | `--warning` | title `--warning` | — | |
 | `.toast` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · `--z-overlay` |
 | `.toast-dismiss` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
-| `.modal` | default | `--ground` | `--bw-2 --border-accent` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
+| `.modal` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
 | `.modal-close` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
 | `.tooltip` | default | `--ink` | none | `--ground` | — | hidden; shown on hover and focus-within of `.tooltip-wrap` |
 | `.popover` | open | `--ground` | `--bw-1 --border-accent` | `--ink` | — | `[popover]`: light dismiss and Escape by the browser · `--z-overlay` |
@@ -907,13 +907,13 @@ An alert that arrives at the corner: `.toast-region` is fixed at `--s-6` from th
 
 ### Modal — derived
 
-A `<dialog class="modal">` on the ground, edged `--bw-2` in the accent, with `--sh-hard`, at most `--content-max-form` wide. Its backdrop is `--scrim` under `--blur-bar`: the bar material as a veil. Parts: `.modal-head` (title + `.modal-close`, a `--nav-size` target) · `.modal-body` (Open Sans `--t-body` 300) · `.modal-foot` (actions, end-aligned, gap `--s-4`). Open with `showModal()`; the browser handles focus trapping and Escape.
+A `<dialog class="modal">` on the ground, edged `--bw-2` in the ink (`--border`), with `--sh-hard`: the article card's material, at most `--content-max-form` wide. Its backdrop is `--scrim` under `--blur-bar`: the bar material as a veil. Parts: `.modal-head` (title + `.modal-close`, a `--nav-size` target) · `.modal-body` (Open Sans `--t-body` 300) · `.modal-foot` (actions, end-aligned, gap `--s-4`). Open with `showModal()`; the browser handles focus trapping and Escape.
 
 ```html
 <dialog class="modal" id="dlg" aria-labelledby="dlg-title">
   <div class="modal-head"><h2 class="modal-title" id="dlg-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close" onclick="dlg.close()">×</button></div>
   <div class="modal-body">The note and its drafts are removed.</div>
-  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-primary" type="button">Delete</button></div>
 </dialog>
 ```
 
@@ -973,7 +973,7 @@ A number on a scale, where the rough position matters as much as the value. Not 
 
 ### Popover — derived
 
-The modal's material, light: a panel on the ground, edged `--bw-1` in the accent, square, without `--sh-hard` and without a backdrop. It is not modal: it opens from its trigger, the page stays live, a click outside or Escape closes it. Parts: `.popover-title` (the mono eyebrow, `--t-micro` uppercase on `--tr-caps`) · `.popover-body` (Open Sans `--t-small` 400; consecutive bodies on `--s-2`). At most `--s-72` wide. Open it with the `popover` attribute and a `popovertarget` button; where the browser anchors (`position-area`), it sits under its trigger and flips when it runs out of room, elsewhere it opens centred. A popover holds what the reader reads or compares; a choice that blocks the page is a Modal, a name for a glyph is a Tooltip.
+A light panel: on the ground, edged `--bw-1` in the accent, square, without `--sh-hard` and without a backdrop. It is not modal: it opens from its trigger, the page stays live, a click outside or Escape closes it. Parts: `.popover-title` (the mono eyebrow, `--t-micro` uppercase on `--tr-caps`) · `.popover-body` (Open Sans `--t-small` 400; consecutive bodies on `--s-2`). At most `--s-72` wide. Open it with the `popover` attribute and a `popovertarget` button; where the browser anchors (`position-area`), it sits under its trigger and flips when it runs out of room, elsewhere it opens centred. A popover holds what the reader reads or compares; a choice that blocks the page is a Modal, a name for a glyph is a Tooltip.
 
 Derived on 2026-10-21: the album's empty slot is filled because this system's own site uses it (the origin chips: the explanation on hover, the source beside the system on a click on `authored`).
 
@@ -1461,6 +1461,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One text button (2026-10-22, authored · decision): the sheet draws it twice, without its icon (`.btn-ghost`) and with it (`.btn-link`); they were duplicates and fold into `.btn-ghost`, the icon optional, with the behaviour the page renders (the cards' secondary: 8px block padding, the gap opens on hover, mint on press). `.btn-link` is retired; three types remain. The on-accent ghost is shown on a stage filled with the accent, and it behaves as every ghost: on hover only the icon moves, rightward.
 - Slider derived (2026-10-22, derived · authored, decision: the owner asked for it): a `--bw-2` line, the accent up to `--slider-fill` and `--ink-faint` after, an ink thumb that grows on hover; the field label above with the value in the progress grammar, the two ends in mono below. New token `--slider-fill` (0%), set by the page. No range pair. The switch gains the same hover: the knob grows to `--s-4`.
 - Progress gets its own page (2026-10-22, decision: the owner): the rail's Progress no longer opens the data-viz page; the page shows the bar alone (label, track, fill, value). `.progress-block` with `.progress-title` becomes a composition rule (§ Layout · Containers). KPI and statistics stay as organisms, `mentioned · authored`, on their own page under "Only in this system" (slot 62); Charts (slot 44) goes off, since no chart is in the system. The registry's data-viz origin corrected to `mentioned · authored`, as ratified on 2026-10-21. The track stays `--surface-raised` (decision: the owner): the value is printed beside it.
+- Modal (2026-10-22, decision: the owner): the edge goes to the ink (`--border`) under the ink hard shadow, the article card's material; the accent edge under a white shadow read as a misprint. The confirm is a Primary (square outline), not the Filled pill. Fixed: `max-height` reads the viewport (`100dvh`), not the parent, so a dialog shown in place (the album) is no longer cut at its parent's height.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).

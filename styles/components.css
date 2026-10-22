@@ -1018,10 +1018,10 @@
 /* 11.5 · Modal — a <dialog> on the ground, edged in the accent, over the bar material */
 .modal {                                                   /* DERIVED: no source component — built from the tokens */
   width: min(100% - var(--s-8), var(--content-max-form));
-  max-height: calc(100% - var(--s-8));
+  max-height: calc(100dvh - var(--s-8));                  /* the viewport, not the parent: a dialog shown in place (the album) was cut at its parent's height */
   margin: auto;
   padding: var(--s-0);
-  border: var(--bw-2) solid var(--border-accent);
+  border: var(--bw-2) solid var(--border);                  /* the ink edge under the ink hard shadow: the article card's material (decision: the owner, 2026-10-22) */
   border-radius: var(--r-none);
   background-color: var(--ground);
   color: var(--ink);
