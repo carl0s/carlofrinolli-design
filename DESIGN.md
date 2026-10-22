@@ -813,6 +813,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 **Rules.**
 - A row is a `.card-accordion`: a `--bw-1` ink hairline under it, padding `--s-4`, a `--t-pull-md` icon in the ink (`cardsaccordion-*`, n=1). It keeps the card class because the source files it with the cards; it has its own page because it is its own component.
 - As a `<details>` (derived) the `<summary>` is the trigger: the whole row; hover turns it to the accent. Open, the icon rotates 45° (the plus becomes a cross) and takes the accent.
+- The answer opens and closes in motion (the owner, 2026-10-22): its height moves from 0 to its content and back on `--d-quick` · `--ease-standard`, as every container that changes size (L11), through `::details-content` with `interpolate-size: allow-keywords`. A browser without them opens the row at once; reduced motion drops the duration.
 - Rows open independently. Content every reader needs is shown, not folded.
 
 ### Timeline
@@ -1357,7 +1358,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Button | active | border-color · color → mint (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Button (filled) | hover · focus | background drains · color (effect) · padding-right (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Card (gallery) | hover | background · radius (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
-| Accordion | open | icon rotate 0→45° (spatial) · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Accordion | open · close | the answer's height 0 ↔ auto (spatial, L11) · icon rotate 0→45° (spatial) · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Media well | hover | border-radius 0→`--r-xs` (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | H1 | hover | color → accent (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Chip · Tab · Pagination link | hover · active · selected | color · border-color · background (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
@@ -1542,6 +1543,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
 - The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
 - The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
+- Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
 - The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).

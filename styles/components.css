@@ -549,6 +549,12 @@
   transition: var(--transition-all);                       /* DERIVED */
 }
 .card-accordion[open] .card-accordion-icon { transform: rotate(45deg); color: var(--accent); } /* DERIVED: the plus becomes a cross when the row is open */
+.card-accordion { display: block; interpolate-size: allow-keywords; } /* block, not the card's flex column: in a flex <details> the answer's height does not transition (rendered, Chromium 141); the row's gap is 0 either way. DERIVED (the owner, 2026-10-22): the answer opens and closes in motion, L11 — a container that changes height moves there on --d-quick · --ease-standard */
+.card-accordion::details-content {
+  block-size: 0; overflow: clip;
+  transition: block-size var(--d-quick) var(--ease-standard), content-visibility var(--d-quick) var(--ease-standard) allow-discrete;
+}
+.card-accordion[open]::details-content { block-size: auto; } /* where ::details-content is not supported the row opens at once; theme.css drops the duration under reduced motion */
 
 /* List card with rules on the right and bottom at desktop */
 @media (min-width: 1024px) {
