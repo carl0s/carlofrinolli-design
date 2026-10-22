@@ -567,7 +567,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | specified | canonical | `cardsnumerals-*` |
 | Card · stacked | `.card-stacked` | specified | canonical | `cardsstacked-*` |
-| Card · gallery | `.card-gallery` | specified | arbitrated (hover radius as rendered) | `cardsgallery-*` |
+| Card · gallery | `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` `.card-gallery-grid` | specified | arbitrated (as rendered on the home: title by its utilities, hover radius) | `cardsgallery-*` |
 | Card · article | `.card-article` | css-only (n=1) | canonical | `cardsarticles-slider-cards-card` |
 | Accordion | `.card-accordion` `.card-accordion-icon` | css-only (n=1) | canonical (the `<details>` behaviour is derived) | `cardsaccordion-*` |
 | Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
@@ -631,7 +631,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.card-stacked` | default | transparent | `--bw-4 --border` | — | — | `--r-none` · padding `--s-5` |
 | `.card-stacked` | hover | `--surface-wash` | `--bw-2 --border-accent` | — | — | `--r-lg` · padding `--s-4` |
 | `.card-stacked` | active | `--surface-raised` | `--bw-2 --border-accent` | — | — | `--r-lg` |
-| `.card-gallery` | hover · focus · active | `--ground` | — | — | — | `--r-lg` (`--r-xl` ≥700) |
+| `.card-gallery` | default | `--surface-raised` | none | `--ink` · title `--accent` | — | `--r-none` |
+| `.card-gallery` | focus · active | `--surface-raised` (transparent ≥1024) | — | — | — | `--r-lg` (`--r-xl` ≥700 · `--r-none` ≥1024; the picture narrows to `--col-11`) |
 | `.card-accordion` | open | — | — | icon `--accent` | — | icon rotates 45° (derived) |
 | `.media-well` | hover · focus · active | — | — | — | — | `--r-xs` |
 | `.input` `.textarea` `.select` | default | transparent | `--bw-1 --border-accent` | `--ink` | — | `--r-md`, softer per width (§ Radius) · no hover rule |
@@ -776,7 +777,19 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.card-actions` is a wrapped flex row, gap `--s-6`, margin `--s-8 0 --s-neg-6`: the negative bottom margin pulls the following block up by one actions row.
 - **Numerals** (`.card-numeral-num`): a 3xl Space Mono figure in the accent, `--tr-caps-wide`, with a right rule whose width the source leaves empty (§ GAPS).
 - **Stacked** (`.card-stacked`): `--bw-4` ink edge, padding `--s-5`; on hover the edge thins to `--bw-2` accent, rounds to `--r-lg`, the padding tightens to `--s-4` and a 5 % wash appears; pressed, the wash is 10 %.
-- **Gallery** (`.card-gallery`): a tile that takes the ground colour and `--r-lg` on hover.
+- **Gallery, the work tile** (`.card-gallery`, rendered on the home 2026-10-22): the card the site leads with. An `<a>` that is the whole tile, on the 10 % wash (`--surface-raised`) at every width; the picture (`.card-gallery-media`) on top, then `.card-gallery-text`: a lead in Open Sans with the tags as a `<strong>` line in capitals (`.card-gallery-lead`), and the title in Space Mono 400, accent (`.card-gallery-title`: `--font-lg`, `--font-xl` ≥700, `--font-2xl` ≥1024, from the rendered 20 · 24 · 32px of its utilities). Padding `--s-2` · `--s-3` ≥700 · `--s-4` ≥1024. Hover, focus and press round it `--r-lg` (`--r-xl` ≥700); from 1024px the wash lifts instead, the tile stays square and the picture narrows to `--col-11`. `.card-gallery-grid`: one column, two from 700px, gap `--s-4`.
+
+```html
+<div class="card-gallery-grid">
+  <a class="card-gallery" href="/case-study/one" aria-label="Open the case study: Title">
+    <img class="card-gallery-media" src="cover.jpg" alt="What the image shows" width="400" height="300">
+    <div class="card-gallery-text">
+      <p class="card-gallery-lead">The lead line<br><strong>TAG · TAG · TAG</strong></p>
+      <p class="card-gallery-title">Title</p>
+    </div>
+  </a>
+</div>
+```
 - **Article** (`.card-article`): `--bw-1` ink edge and `--sh-hard`, the only shadow in the source (n=1).
 
 | Trigger | Property (type) | Motion | Reduced motion |
@@ -1530,6 +1543,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 **The Check column (2026-10-22)**
 - Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
+- The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title` `-grid`.
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
 - The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).

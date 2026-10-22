@@ -464,17 +464,62 @@
 .card-stacked:focus  { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); }
 .card-stacked:active { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); background-color: var(--surface-raised); } /* src: :active rgb(var(--color-2-rgb)/0.1) (5) */
 
-/* 3.4 · Gallery card — a tile that gains the ground colour and a radius on hover */
-.card-gallery {                                            /* src: .cardsgallery-*-card modal: gap 1.5rem .5rem (5) · padding .5rem (5) */
+/* 3.4 · Gallery card — the work tile of the home: a 10 % wash, the picture over a lead and an accent title; the whole tile is the link (rendered 2026-10-22) */
+.card-gallery {                                            /* src: .cardsgallery-*-card: bg color-2 / 0.1 at every width · flex column-reverse (the picture on top) · gap 1.5rem .5rem · padding .5rem · radius 0 */
+  display: flex; flex-flow: column; align-items: center;
   gap: var(--s-6) var(--s-2);
-  padding: var(--s-2);
   margin: var(--s-0);
+  padding: var(--s-2);
   border-radius: var(--r-none);
-  transition: var(--transition-all);                       /* DERIVED: the source transitions the media, not the tile; the tile's radius change rides the same pair */
+  background-color: var(--surface-raised);
+  color: var(--ink);
+  text-decoration: none;
+  transition: var(--transition-all);                       /* src: the card's transition 0.15s standard */
 }
-.card-gallery:hover, .card-gallery:focus, .card-gallery:active { background-color: var(--ground); border-radius: var(--r-lg); } /* src: :hover/:focus/:active (3 each) — 8px below 700px, rendered */
-@media (min-width: 700px) { .card-gallery:hover, .card-gallery:focus, .card-gallery:active { border-radius: var(--r-xl); } } /* src: rendered (home, 2026-10-20) — 12px from 700px */
-@media (min-width: 1024px) { .card-gallery { gap: var(--s-6) var(--s-0); padding: var(--s-4); } }
+.card-gallery:hover, .card-gallery:focus-visible, .card-gallery:active { border-radius: var(--r-lg); } /* src: :hover/:focus/:active 8px below 700px; the wash stays */
+.card-gallery-media {                                      /* src: *-cards-image: width 100% · object-fit cover · center; bottom from 1024px */
+  display: block; width: 100%; height: auto;
+  object-fit: cover; object-position: center;
+  transition: var(--transition-all);
+}
+.card-gallery-text {                                       /* src: *-cards-text_container: column · gap .75rem · padding .25rem 0 .25rem .5rem */
+  display: flex; flex-flow: column; align-items: flex-start;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-1) var(--s-0) var(--s-1) var(--s-2);
+}
+.card-gallery-lead {                                       /* src: contentimage *-after_title inside the card: Open Sans, ink; rendered 18px at 375 (nearest --font-md) · lh 1.667 · -0.5px */
+  margin: var(--s-0);
+  font-family: var(--font-body); font-size: var(--font-md); font-weight: var(--fw-regular);
+  line-height: var(--lh-lead); letter-spacing: var(--tr-snug);
+  color: var(--ink);
+}
+.card-gallery-lead strong { font-weight: var(--fw-bold); } /* src: the tag line is a <strong> after a <br>, typed in capitals */
+.card-gallery-title {                                      /* src: *-cards-paragraph + its xs:text-lg md:text-xl lg:text-3xl utilities (rendered 20 · 24 · 32px): Space Mono 400, accent */
+  margin: var(--s-0);
+  font-family: var(--font-display); font-size: var(--font-lg); font-weight: var(--fw-regular);
+  line-height: var(--lh-btn); letter-spacing: var(--tr-tight);
+  color: var(--accent);
+}
+.card-gallery-grid {                                       /* src: *-cards_container: grid · gap 1rem · one column, two from 700px (also at 1440) */
+  display: grid; gap: var(--s-4);
+}
+@media (min-width: 700px) {
+  .card-gallery { gap: var(--s-6) var(--s-0); padding: var(--s-3); }   /* src: rendered 768px: padding 12px */
+  .card-gallery:hover, .card-gallery:focus-visible, .card-gallery:active { border-radius: var(--r-xl); } /* src: :hover 12px from 700px */
+  .card-gallery-lead { font-size: var(--font-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-normal); } /* src: rendered 20px (nearest --font-lg 21.6) · lh 1.5 · 0 */
+  .card-gallery-title { font-size: var(--font-xl); line-height: var(--lh-label); letter-spacing: var(--tr-snug); } /* src: md:text-xl rendered 24px, nearest --font-xl (25.92) · lh 1.25 · -0.5px */
+  .card-gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .card-gallery { padding: var(--s-4); }
+  .card-gallery:hover, .card-gallery:focus-visible, .card-gallery:active { background-color: transparent; border-radius: var(--r-none); } /* src: ≥1024 :hover bg transparent · radius 0: the wash lifts, the tile stays square */
+  .card-gallery-media { object-position: center bottom; }
+  .card-gallery:hover .card-gallery-media, .card-gallery:focus-visible .card-gallery-media { width: var(--col-11); } /* src: :hover width 90%. DIVERGENCE: 90 % has no token; --col-11 (91.67 %) is the nearest */
+  .card-gallery-text { margin: var(--s-0) var(--s-0) var(--s-12); padding: var(--s-2) var(--s-0) var(--s-2) var(--s-4); }
+  .card-gallery-lead { font-size: var(--font-md); letter-spacing: var(--tr-snug); } /* src: rendered 20px at 1440 = --font-md (19.2) */
+  .card-gallery-title { font-size: var(--font-2xl); line-height: var(--lh-title); letter-spacing: var(--tr-tight); } /* src: lg:text-3xl rendered 32px, nearest --font-2xl (33.18) · lh 1.313 · -1px */
+}
 
 /* 3.5 · Article card (slider) — the only shadow in the system: a hard ink offset */
 .card-article {                                            /* src: .cardsarticles-slider-cards-card n=1 */

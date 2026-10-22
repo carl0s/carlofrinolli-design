@@ -18,7 +18,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
-| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` |
+| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` `.card-gallery-grid` · `.card-article` |
 | Accordion | evidenced | `.card-accordion` `.card-accordion-icon` |
 | Timeline | evidenced | `.card-timeline` `.card-timeline-num` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
@@ -84,6 +84,15 @@ The class list of `styles/components.css` and one example per component. Read af
 ### Card
 
 ```html
+<div class="card-gallery-grid">
+  <a class="card-gallery" href="/case-study/one" aria-label="Open the case study: Title">
+    <img class="card-gallery-media" src="cover.jpg" alt="What the image shows" width="400" height="300">
+    <div class="card-gallery-text">
+      <p class="card-gallery-lead">The lead line<br><strong>TAG · TAG · TAG</strong></p>
+      <p class="card-gallery-title">Title</p>
+    </div>
+  </a>
+</div>
 <div class="card-grid">
   <article class="card">
     <p class="card-eyebrow eyebrow">2024 · Research</p>
