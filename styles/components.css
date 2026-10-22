@@ -873,7 +873,7 @@
 .kpi-value, .stats-value { color: var(--accent); font-family: var(--font-display); font-size: var(--t-pull-md); font-weight: var(--fw-bold); line-height: var(--lh-snug); }   /* src: kpi_value 28px · counter_value 32px — DIVERGENCE: raw px; --t-pull-md (34.84px) is the nearest ramp step */
 .kpi-trend  { font-family: var(--font-body); font-size: var(--t-body); color: var(--ink); } /* src: .data-viz_kpi-kpi-kpi_trend — 14px, no colour; 14px is --font-base */
 .kpi-comparison, .stats-label, .stats-icon { color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); } /* src: kpi_comparison 12px · counter_label 14px 400 · counter_icon 24px — DIVERGENCE: raw px */
-.progress        { display: flex; flex-direction: column; gap: var(--s-2); }               /* src: .data-viz_progress-progress-progress_container gap 1rem (DIVERGENCE: --s-4 is the source; --s-2 stacks label and track) */
+.progress        { display: flex; flex-direction: column; gap: var(--s-2); width: 100%; max-width: var(--content-max-form); }               /* src: .data-viz_progress-progress-progress_container gap 1rem (DIVERGENCE: --s-4 is the source; --s-2 stacks label and track) */
 .progress-track  { background-color: var(--surface-raised); border-radius: var(--r-full); height: var(--s-8); overflow: hidden; } /* src: .data-viz_progress-progress-bar_track — background-color accent; APPLIED FIX: --surface-raised */
 .progress-fill   { background-color: var(--accent); border-radius: var(--r-full); height: 100%; transition: var(--transition-all); } /* src: .data-viz_progress-progress-bar_fill */
 .progress-label  { color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-medium); }   /* src: bar_label 14px 500 */

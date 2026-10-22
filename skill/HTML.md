@@ -24,7 +24,8 @@ The class list of `styles/components.css` and one example per component. Read af
 | Header / Nav | evidenced | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.nav-lang.is-active` |
 | Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
 | Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
-| Data viz | evidenced | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` · `.progress-block` `.progress-title` `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` |
+| Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
+| KPI · Statistics (organisms) | mentioned · authored | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
@@ -173,15 +174,28 @@ The class list of `styles/components.css` and one example per component. Read af
 </div>
 ```
 
-### Data viz
+### Progress
 
 ```html
-<section class="kpi"><h3 class="kpi-title">Reach</h3><div class="kpi-grid"><div><p class="kpi-value">12 400</p><p class="kpi-trend">+8 % this month</p></div></div></section>
+<div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Draft">
+  <span class="progress-label">Draft</span><div class="progress-track"><div class="progress-fill" style="width:64%"></div></div><span class="progress-value">64 %</span>
+</div>
+```
+
+Under its own section title, the `.progress-block` rule wraps it:
+
+```html
 <section class="progress-block"><h3 class="progress-title">Progress</h3>
   <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Draft">
     <span class="progress-label">Draft</span><div class="progress-track"><div class="progress-fill" style="width:64%"></div></div><span class="progress-value">64 %</span>
   </div>
 </section>
+```
+
+### KPI and statistics
+
+```html
+<section class="kpi"><h3 class="kpi-title">Reach</h3><div class="kpi-grid"><div><p class="kpi-value">12 400</p><p class="kpi-trend">+8 % this month</p></div></div></section>
 ```
 
 ### Section shell

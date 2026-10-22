@@ -391,6 +391,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 | `.skeleton-stack` | The parts of a skeleton stack on `--s-2`, with `aria-busy` on the stack | derived |
 | `.table-scroll` | A table scrolls inside its own wrapper; the page never scrolls sideways | derived |
 | `.kpi-grid` · `.stats-grid` | KPIs stack in one column; statistics sit two across, on `--s-4` | data-viz containers |
+| `.progress-block` · `.progress-title` | A progress bar under its own section title: the transparent wrapper, padding `--s-8` block, the accent title | Progress |
 
 **A container changes size in motion (L11).** When a container's width or height changes (a tab shows a panel of another size, a frame takes another width), it moves from the old size to the new one on `--d-quick` · `--ease-standard`, the button's hover; under reduced motion it jumps.
 
@@ -567,8 +568,9 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Header / Nav | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.is-active` | specified | canonical | `header-*` |
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
-| Data viz | `.kpi` `.stats` `.progress-block` · `.kpi-title` `.stats-title` `.progress-title` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` · `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | canonical · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` · `data-viz_progress` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` | rule | as the family they place | § Layout · Containers |
+| Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
+| KPI · Statistics (organisms) | `.kpi` `.stats` · `.kpi-title` `.stats-title` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
@@ -829,9 +831,25 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 The `banner-*` family: the title is Space Mono 2xl 600 uppercase `--tr-wide` in `--ink-on-accent` — the only block whose text is ground-coloured at rest, so it sits on an accent surface. `.notice` (derived) is that surface. Its actions row is on `--ground`. No selector in the source says "cookie"; the reading is the author's.
 
-### Data viz — kpi · statistics · progress
+### Progress — mentioned · authored
 
-`css-only`. In the source every size is a raw px (10, 12, 14, 24, 28, 32); the wrapper and its title are both the accent (accent on accent); the progress fill and track share the hue. The family is a generator default, not a design. **Applied fix** (§ Accessibility, known issue 2): the wrapper is transparent, so the accent title and values read on the ground (5.09 : 1); the track takes `--surface-raised` and the fill the accent. Sizes take the nearest ramp step with the source value recorded at the rule.
+How much of a known whole is done. `css-only`, from the data-viz family of the component sheet (no page uses it). A label (`.progress-label`, Open Sans `--t-body` 500 accent), a track (`.progress-track`, `--surface-raised`, `--r-full`, `--s-8` high), an accent fill whose width is the value (`--transition-all`), the value (`.progress-value`, Space Mono `--t-body` 600 accent). The bar carries `role="progressbar"` and its `aria-value*`. **Applied fix** (§ Accessibility, known issue 2): in the source fill and track share the accent. States: empty, in progress, complete.
+
+The track stays `--surface-raised` (1.31 : 1 on the ground; decision: the owner, 2026-10-22). A progress bar is not a control, and its value is always printed, so the share never rests on the track's edge alone; the slider, a control, takes `--ink-faint`.
+
+The source wraps the bar in a titled block (`.progress-block` with `.progress-title`): that is a composition, a rule of § Layout · Containers, not a second component.
+
+```html
+<div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Draft">
+  <span class="progress-label">Draft</span>
+  <div class="progress-track"><div class="progress-fill" style="width:64%"></div></div>
+  <span class="progress-value">64 %</span>
+</div>
+```
+
+### KPI and statistics — organisms, mentioned · authored
+
+`css-only`. Two titled blocks of the same family: `.kpi` (a figure with its trend and comparison) and `.stats` (a grid of counters; `.stats-title.is-ink` the one tokenised variant). Like the header, the footer and the notice, each is a component made of parts, not an atom. In the source every size is a raw px (10, 12, 14, 24, 28, 32) and the wrapper and its title are both the accent (accent on accent): the family is a generator default, not a design. **Applied fix**: the wrapper is transparent, so the accent title and values read on the ground (5.09 : 1). Sizes take the nearest ramp step with the source value recorded at the rule. Their grids are container rules.
 
 ### Section shell — a container rule (§ Layout · Containers)
 
@@ -1442,6 +1460,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - `.btn-round-row` becomes a rule of the round button, no longer a specimen; the Icon only group reads round, floating round, icon (2026-10-22).
 - One text button (2026-10-22, authored · decision): the sheet draws it twice, without its icon (`.btn-ghost`) and with it (`.btn-link`); they were duplicates and fold into `.btn-ghost`, the icon optional, with the behaviour the page renders (the cards' secondary: 8px block padding, the gap opens on hover, mint on press). `.btn-link` is retired; three types remain. The on-accent ghost is shown on a stage filled with the accent, and it behaves as every ghost: on hover only the icon moves, rightward.
 - Slider derived (2026-10-22, derived · authored, decision: the owner asked for it): a `--bw-2` line, the accent up to `--slider-fill` and `--ink-faint` after, an ink thumb that grows on hover; the field label above with the value in the progress grammar, the two ends in mono below. New token `--slider-fill` (0%), set by the page. No range pair. The switch gains the same hover: the knob grows to `--s-4`.
+- Progress gets its own page (2026-10-22, decision: the owner): the rail's Progress no longer opens the data-viz page; the page shows the bar alone (label, track, fill, value). `.progress-block` with `.progress-title` becomes a composition rule (§ Layout · Containers). KPI and statistics stay as organisms, `mentioned · authored`, on their own page under "Only in this system" (slot 62); Charts (slot 44) goes off, since no chart is in the system. The registry's data-viz origin corrected to `mentioned · authored`, as ratified on 2026-10-21. The track stays `--surface-raised` (decision: the owner): the value is printed beside it.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
