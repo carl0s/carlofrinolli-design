@@ -1153,6 +1153,7 @@
 }
 .loader-mark { display: block; width: var(--s-12); height: var(--s-12); }  /* DERIVED: 48px, the floor — below it the mark stops reading */
 .loader-lg .loader-mark { width: var(--s-24); height: var(--s-24); }
+.loader-xl .loader-mark { width: var(--s-48); height: var(--s-48); }  /* DERIVED: a splash, and the album's anatomy: the motion read up close */
 .loader-label {                                            /* DERIVED: the mono caption (.caption-mono), uppercase */
   color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-caption);
   font-weight: var(--fw-regular); letter-spacing: var(--tr-snug); text-transform: uppercase;

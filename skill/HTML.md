@@ -42,7 +42,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Table | derived | `.table` `.is-num` |
 | Avatar | evidenced (round); sizes, ink initials derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` |
 | Skeleton | canonical (shape, pulse) · authored (fill, L10) | `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
-| Loader | derived · authored (the owner asked) | `.loader` `.loader-mark` `.loader-label` `.loader-ink` `.loader-lg` · the motion is the file `assets/loader.svg` (bone: `loader-ink.svg`), in a `<picture>` that swaps `assets/mark.svg` under reduced motion · `--s-12` is the floor |
+| Loader | derived · authored (the owner asked) | `.loader` `.loader-mark` `.loader-label` `.loader-ink` `.loader-lg` `.loader-xl` · the motion is the file `assets/loader.svg` (bone: `loader-ink.svg`), in a `<picture>` that swaps `assets/mark.svg` under reduced motion · `--s-12` is the floor |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
 | Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
