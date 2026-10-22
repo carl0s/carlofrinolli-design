@@ -510,7 +510,6 @@
   .card-gallery { padding: var(--s-4); }
   .card-gallery:hover, .card-gallery:focus-visible, .card-gallery:active { background-color: transparent; border-radius: var(--r-none); } /* src: ≥1024 :hover bg transparent · radius 0: the wash lifts, the tile stays square */
   .card-gallery-media { object-position: center bottom; }
-  .card-gallery:hover .card-gallery-media, .card-gallery:focus-visible .card-gallery-media { width: var(--col-11); } /* src: :hover width 90%. DIVERGENCE: 90 % has no token; --col-11 (91.67 %) is the nearest */
   .card-gallery-text { margin: var(--s-0) var(--s-0) var(--s-12); padding: var(--s-2) var(--s-0) var(--s-2) var(--s-4); }
   .card-gallery-lead { font-size: var(--font-md); letter-spacing: var(--tr-snug); } /* src: rendered 20px at 1440 = --font-md (19.2) */
   .card-gallery-title { font-size: var(--font-2xl); line-height: var(--lh-title); letter-spacing: var(--tr-tight); } /* src: lg:text-3xl rendered 32px, nearest --font-2xl (33.18) · lh 1.313 · -1px */
