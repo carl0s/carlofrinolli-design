@@ -18,32 +18,32 @@ The class list of `styles/components.css` and one example per component. Read af
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
-| Card | evidenced | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` `.card-ruled` · `.card-timeline` `.card-timeline-num` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` · `.card-accordion` `.card-accordion-icon` |
+| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-timeline` `.card-timeline-num` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` · `.card-accordion` `.card-accordion-icon` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
 | Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.nav-lang.is-active` |
 | Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
 | Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
-| Data viz | evidenced | `.kpi` `.kpi-title` `.kpi-grid` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-grid` `.stats-value` `.stats-label` `.stats-icon` · `.progress-block` `.progress-title` `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` |
-| Section shell | evidenced | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` |
-| Article | evidenced | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
+| Data viz | evidenced | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` · `.progress-block` `.progress-title` `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` |
+| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
+| Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
 | Chip | derived | `.chip` `.chip-dismiss` |
 | Alert | derived | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` |
-| Toast | derived | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` |
+| Toast | derived | `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` |
 | Modal | derived | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` |
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Popover | derived | `.popover` `.popover-title` `.popover-body` |
 | Swatch | derived | `.swatch` `.swatch-tile` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` · fill via `--sw` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
-| Table | derived | `.table-scroll` `.table` `.is-num` |
-| Avatar | evidenced (round); sizes, ink initials and the group derived (side by side, no overlap) | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` |
-| Skeleton | canonical (shape, pulse) · authored (fill, L10) | `.skeleton-stack` `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
+| Table | derived | `.table` `.is-num` |
+| Avatar | evidenced (round); sizes, ink initials derived | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` |
+| Skeleton | canonical (shape, pulse) · authored (fill, L10) | `.skeleton-line` `.skeleton-line.is-short` `.skeleton-circle` `.skeleton-block` |
 | Divider | derived | `.divider` `.divider-vertical` `.divider-label` |
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
 | Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
 | Rotator | evidenced; a11y warning (reduced motion, no pause) | `.rotator` `.rotator-list` `.is-2` … `.is-8` |
-| Round button | canonical | `.btn-round` `.btn-round-row` `.btn-round.is-float` |
+| Round button | canonical | `.btn-round` `.btn-round.is-float` |
 | Icon button | derived | `.btn-icon` |
 
 ## One example per component

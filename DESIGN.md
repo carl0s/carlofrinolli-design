@@ -374,6 +374,25 @@ Read off seven rendered pages at 375, 768 and 1440px (2026-10-21): every atom re
 
 **Breakpoints.** Two, and every `@media` in the sheet is one of them (3 515 queries, all `min-width`, mobile-first). Media queries cannot read `var()`: the literal `700px` or `1024px` in `components.css` is the token's value, and the gate (check a) excludes a media prelude from the literal count. The grid is 12-column: 91.6667, 83.3333, 75, 66.6667, 50, 33.3333, 25, 16.6667, 8.33333 % all occur as widths.
 
+### Containers — layout rules
+
+A container places components and draws nothing of its own, so it is a rule of the contract, not a component: no specimen, no states, no anatomy. The class is used as written. The album lists the rules on the Layout page (§ 08.3) and shows no container among the components (ratified 2026-10-22).
+
+| Class | Rule | Source |
+|---|---|---|
+| `.section` · `.section-ground` · `.section-tall` · `.section-hero` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground | `*-wrapper`, 352 rules |
+| `.media-well` | A content image sits on the ink wash at 5 %, padding `--s-16 --s-6`; its corners soften to `--r-xs` under the pointer | `contentimage-*-image_container` |
+| `.card-grid` | Cards sit in a grid: one column, two from 700px, three from 1024px; from 1024px a list card (`.card-ruled`) takes a hairline on its end and bottom | `*-cards_container` |
+| `.card-actions` | A card's actions sit in one wrapping row, the primary first | `*-buttons_container` |
+| `.btn-round-row` | Round buttons side by side wrap on `--s-2` | `.toc-share` |
+| `.avatar-group` | Avatars side by side sit on `--s-2`: no overlap, no stroke, no mask | derived |
+| `.toast-region` | Toasts arrive at the end corner, `--s-6` from the edges, on `--z-overlay`, at most half of `--content-max-narrow` wide; the newest last | derived |
+| `.skeleton-stack` | The parts of a skeleton stack on `--s-2`, with `aria-busy` on the stack | derived |
+| `.table-scroll` | A table scrolls inside its own wrapper; the page never scrolls sideways | derived |
+| `.kpi-grid` · `.stats-grid` | KPIs stack in one column; statistics sit two across, on `--s-4` | data-viz containers |
+
+**Organisms stay components.** Header, footer, the notice bar and the form banner are composed of other components, but each is one recognisable piece with its own parts and states: organisms, kept in the component registry. The article page is not a piece but a page: it is an applied template (§ Article).
+
 ### Stacking
 
 Three values in the component sheet (9 `z-index` declarations); the rendered page (2026-10-20) adds five more, set by the platform on media, the fixed header and floating controls. The derived overlays share `--z-overlay`.
@@ -526,13 +545,13 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | specified | arbitrated | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
 | Paragraph | `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | specified | arbitrated | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
 | Quote | `.quote` `.pull-quote` `.serif` | specified | canonical | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
-| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | specified | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
-| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` `.avatar-group` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
+| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
+| Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
 | Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | specified · a11y warning | canonical · authored (reduced motion, L9) | `.animate-text-slide-N` (N = 2 … 8) |
-| Button · round (Icon only) | `.btn-round` `.btn-round-row` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
+| Button · round (Icon only) | `.btn-round` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
 | Button · icon (Icon only) | `.btn-icon` | specified | derived | — (the square sibling of the round button, built from `.btn-primary`) |
-| Card | `.card` `.card-grid` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-actions` `.card-heading` `.card-text` · `.card-ruled` | specified | canonical | `cards-*` `cardslist-*` (1 348 + 996 rules) |
+| Card | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` · `.card-ruled` | specified | canonical | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Card · timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | specified | canonical | `cardsnumerals-*` |
 | Card · stacked | `.card-stacked` | specified | canonical | `cardsstacked-*` |
@@ -545,19 +564,19 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Header / Nav | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.is-active` | specified | canonical | `header-*` |
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
-| Data viz | `.kpi` `.stats` `.progress-block` · `.kpi-title` `.stats-title` `.progress-title` `.kpi-grid` `.stats-grid` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` · `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | canonical · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` · `data-viz_progress` |
-| Section shell | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` | specified | canonical | `*-wrapper` (352 rules) · `contentimage-*-image_container` |
+| Data viz | `.kpi` `.stats` `.progress-block` · `.kpi-title` `.stats-title` `.progress-title` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` · `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | canonical · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` · `data-viz_progress` |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
-| Toast | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
+| Toast | `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
 | Swatch | `.swatch` `.swatch-tile` `.is-row` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
-| Table | `.table-scroll` `.table` `.is-num` | specified | derived | — |
-| Skeleton | `.skeleton-stack` `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
+| Table | `.table` `.is-num` | specified | derived | — |
+| Skeleton | `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | specified | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
 | Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
@@ -809,7 +828,7 @@ The `banner-*` family: the title is Space Mono 2xl 600 uppercase `--tr-wide` in 
 
 `css-only`. In the source every size is a raw px (10, 12, 14, 24, 28, 32); the wrapper and its title are both the accent (accent on accent); the progress fill and track share the hue. The family is a generator default, not a design. **Applied fix** (§ Accessibility, known issue 2): the wrapper is transparent, so the accent title and values read on the ground (5.09 : 1); the track takes `--surface-raised` and the fill the accent. Sizes take the nearest ramp step with the source value recorded at the rule.
 
-### Section shell
+### Section shell — a container rule (§ Layout · Containers)
 
 `.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
 
@@ -1005,7 +1024,10 @@ Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/`
 </ol></nav>
 ```
 
-### Article
+### Article — applied template
+
+A template, not a component: how a page of long reading composes from the system's parts, in this order — breadcrumb, title, deck, byline, headings and body, table of contents from 700px, sources. The album shows it under Applied.
+
 
 The long-form page, from the second evidence (`/it/article/…`, measured at 375, 768 and 1440px on 2026-10-20). The family pairs Space Mono titles with an Open Sans 300 body, a serif deck, a deep author bar and a sticky table of contents.
 
@@ -1351,6 +1373,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Motion cards on rows of four from 1024px, two from 700px (2026-10-22), as the radius cards: the overshoot keeps two cells.
 - `.alert-info` and `--info` struck (2026-10-22): the info alert repeated the plain one, and cobalt has no role in the source (open question 5). Alert keeps four variants, plain, success, danger and warning, shown on one row of four in the album from 1024px.
 - Arbitrated chips name the URLs (2026-10-22): the page reading lists the pages where the value renders, checked on the live site (the button's square on fifteen pages, `--s-18` on the six case studies); the timeline, textarea and field sources point at their real Italian paths. The blur discs take the accent; the layout tabs run their rule to the card edge and centre each width; the tooltip's anatomy shows the tooltip open.
+- Containers are rules, not components (2026-10-22, ratified): `.section*`, `.media-well`, `.card-grid`, `.card-actions`, `.btn-round-row`, `.avatar-group`, `.toast-region`, `.skeleton-stack`, `.table-scroll`, `.kpi-grid`, `.stats-grid` leave the component pages and form one registry row of rules, listed in § Layout · Containers. The Section shell page is gone; Toast and Skeleton show their parts as specimens; the table shows bare. Article moves to Applied, a template; header, footer, notice and form banner stay components (organisms).
 - `.btn-round-row` becomes a rule of the round button, no longer a specimen; the Icon only group reads round, floating round, icon (2026-10-22).
 - One text button (2026-10-22, authored · decision): the sheet draws it twice, without its icon (`.btn-ghost`) and with it (`.btn-link`); they were duplicates and fold into `.btn-ghost`, the icon optional, with the behaviour the page renders (the cards' secondary: 8px block padding, the gap opens on hover, mint on press). `.btn-link` is retired; three types remain. On an accent ground the ground grows with the icon on hover.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
