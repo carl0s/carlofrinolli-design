@@ -22,6 +22,11 @@ The server also tells the client how to use them: read the component before writ
 
 Start local. Go remote when you want it in Claude on the web or want to give it to someone else.
 
+**Before either: get the repo and Node.**
+
+1. The repo on your computer: on its GitHub page, **Code → Download ZIP** and unzip it, or `git clone https://github.com/angelomacaione/carlofrinolli-design.git`. For the remote setup you need it on **your own** GitHub account: fork it (or create a new repository and push this folder to it), so that Vercel deploys a copy you control.
+2. Node.js 18 or later: `node -v` in a terminal prints the version. If it prints nothing, install the LTS version from [nodejs.org](https://nodejs.org). The server has no dependency: there is nothing to `npm install`.
+
 ## Local setup
 
 In every example, replace `/path/to/carlofrinolli-design` with the folder of the repo on your computer (on a Mac, drag the folder into the Terminal to get its path).
@@ -65,7 +70,7 @@ If the file already has an `mcpServers` block, add the `carlofrinolli` entry ins
 
 ## Remote setup
 
-1. **Deploy.** On [vercel.com](https://vercel.com), create a new project from this GitHub repo. No framework, no build command: `vercel.json` already declares the function and the `/mcp` route. Every push to the main branch redeploys.
+1. **Deploy.** On [vercel.com](https://vercel.com), sign in with GitHub, then **Add New → Project** and import your copy of the repo. Leave every setting as it comes: framework preset **Other**, root directory the repo root, build command and output directory empty, no environment variables. `vercel.json` already declares the function and the `/mcp` route, and the same deploy also serves the docs site (`index.html`) at the root. Every push to the main branch redeploys; the project name you pick becomes `<your-project>` in the URLs below.
 2. **Check it.** Opening `https://<your-project>.vercel.app/mcp` in a browser answers *405 Method not allowed*: that is right, the server only takes POSTs. From a terminal:
 
    ```bash
@@ -79,6 +84,14 @@ If the file already has an `mcpServers` block, add the `carlofrinolli` entry ins
    - **Claude Code**: `claude mcp add --scope user --transport http carlofrinolli https://<your-project>.vercel.app/mcp`
    - **Cursor**: `{ "mcpServers": { "carlofrinolli": { "url": "https://<your-project>.vercel.app/mcp" } } }`
    - **VS Code**: `{ "servers": { "carlofrinolli": { "type": "http", "url": "https://<your-project>.vercel.app/mcp" } } }`
+
+## When something does not work
+
+- **The client does not list the server.** Restart the client after editing its configuration (the Claude desktop app reads the file only at launch). In Claude Code, `claude mcp list` shows whether it connects.
+- **`node: command not found`, or the server fails to start.** Node.js is missing or older than 18 (`node -v`). On a Mac the desktop app may not see a Node installed through a version manager: use the full path that `which node` prints instead of `node` in `command`.
+- **The path is wrong.** The path must be absolute and point to `tools/mcp-stdio.js` inside the repo. Run `node /path/to/carlofrinolli-design/tools/mcp-stdio.js` in a terminal: it should wait silently for input (Ctrl+C to stop). An error there is the error the client sees.
+- **The remote answers 404.** The deploy is not the repo root, or `vercel.json` is missing from it. `/mcp` answering *405* in a browser is correct.
+- **The answers are stale.** The remote serves the commit it deployed: push, wait for Vercel to finish, then ask again. The local server reads the files at every call.
 
 ## Try it
 
