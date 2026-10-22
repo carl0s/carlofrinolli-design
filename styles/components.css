@@ -21,7 +21,7 @@
    1 · BUTTON
    Base = .button-main (n=28), the most-shared button key in the sheet: a
    square outline. Types: .btn-primary (outline), .btn-filled (.basicfull-main),
-   .btn-ghost (text), .btn-link (text + icon). Sizes: .btn-sm, md (.btn),
+   .btn-ghost (text, the icon optional). Sizes: .btn-sm, md (.btn),
    .btn-lg — one scale for every type. .btn-pill is a shape modifier.
    -------------------------------------------------------------------------- */
 .btn {                                                     /* src: .button-main n=28 */
@@ -101,17 +101,21 @@
   padding-right: var(--s-4);
 }
 
-.btn-ghost {                                               /* src: .no-borders---negative-main n=2 · .basic---no-borders-main n=3 */
+/* Text — one type, the icon optional. AUTHORED (2026-10-22) · decision, duplicate: the sheet draws the text
+   button twice, without its icon (.no-borders---negative-main, .basic---no-borders-main) and with it
+   (.basic---orange-icon-main, the cards' *-buttonsecondary). The two fold into .btn-ghost, with the
+   behaviour the page renders (the cards' secondary); .btn-link is retired. The card's is .btn-ghost.btn-lg. */
+.btn-ghost {                                               /* src: .basic---orange-icon-main n=3 · cards *-buttonsecondary · .no-borders---negative-main n=2 · .basic---no-borders-main n=3 */
   border: none;
   border-radius: var(--r-none);
-  padding: var(--s-0);
-  gap: var(--s-2);                                          /* AUTHORED (2026-10-22): the sheet's 0 — the ghost carries no icon there; with one, the arrow sat on the label. 8px at rest, as every type; hover still opens to --s-6 */
+  padding: var(--s-2) var(--s-0);
   background-color: transparent;
   color: var(--ink);
+  line-height: var(--lh-normal);
 }
-.btn-ghost:hover  { color: var(--accent); }               /* src: .no-borders---negative-main:hover */
-.btn-ghost:focus  { color: var(--accent-2); background-color: transparent; } /* src: .no-borders---negative-main:focus */
-.btn-ghost:active { color: var(--accent); }               /* src: .no-borders---negative-main:active */
+.btn-ghost:hover  { color: var(--accent); gap: var(--s-4); } /* src: .basic---orange-icon-main:hover */
+.btn-ghost:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
+.btn-ghost:active { color: var(--accent-2); gap: var(--s-2); }
 .btn-ghost.on-accent { color: var(--ink-on-accent); }      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
 .btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
 
@@ -168,38 +172,24 @@
 .btn-icon:focus  { background-color: var(--accent); color: var(--ink-on-accent); }
 .btn-icon:active { border-color: var(--border-accent-2); color: var(--accent-2); background-color: transparent; }
 
-/* Text + icon — one type: .basic---orange-icon-main and the cards' *-buttonsecondary are the same object (label, trailing icon, the gap opens on hover) at two sizes; the card's is .btn-link.btn-lg */
-.btn-link {                                                /* src: .basic---orange-icon-main n=3 · cards *-buttonsecondary — label + icon, no edge */
-  border: none;
-  border-radius: var(--r-none);
-  padding: var(--s-2) var(--s-0);
-  background-color: transparent;
-  color: var(--ink);
-  line-height: var(--lh-normal);
-  justify-content: flex-start;
-}
-.btn-link:hover  { color: var(--accent); gap: var(--s-4); } /* src: .basic---orange-icon-main:hover */
-.btn-link:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
-.btn-link:active { color: var(--accent-2); gap: var(--s-2); }
-
 /* Sizes — one scale for every type, as in amaca (checked against nine
    libraries of the compiler corpus, 2026-10-21: size is always its own axis).
    md is .btn itself. A size changes measures only, never colour or shape;
-   the types without an edge (.btn-ghost, .btn-link) keep no padding. */
+   the type without an edge (.btn-ghost) keeps its own padding. */
 .btn-sm {                                                  /* src: .basic---small---white-main n=2 · .no-borders---negative---small-main n=1 — size only: the sheet's ink label and pill are not carried */
   font-size: var(--t-btn-sm);
   line-height: var(--lh-btn-sm);
 }
-.btn-sm:not(.btn-ghost):not(.btn-link) { padding: var(--s-0-5) var(--s-3-5); }
+.btn-sm:not(.btn-ghost) { padding: var(--s-0-5) var(--s-3-5); }
 @media (min-width: 700px) {                                /* src: .basic-main rendered (2026-10-21): md below 700px, then 25.92px 700 · 8 32 8 40 */
   .btn-lg { font-size: var(--font-xl); line-height: var(--lh-normal); }
-  .btn-lg:not(.btn-ghost):not(.btn-link) { padding: var(--s-2) var(--s-8) var(--s-2) var(--s-10); }
+  .btn-lg:not(.btn-ghost) { padding: var(--s-2) var(--s-8) var(--s-2) var(--s-10); }
 }
 @media (min-width: 1024px) {                               /* src: .basic-main rendered: 33.18px 600 · 8 40 8 48 · cards *-buttonsecondary --font-2xl, gap 0.75rem */
   .btn-lg { font-size: var(--font-2xl); font-weight: var(--fw-semibold); }
-  .btn-lg:not(.btn-ghost):not(.btn-link) { padding: var(--s-2) var(--s-10) var(--s-2) var(--s-12); }
-  .btn-link.btn-lg { gap: var(--s-3); letter-spacing: var(--tr-normal); }
-  .btn-link.btn-lg:hover { gap: var(--s-8); }
+  .btn-lg:not(.btn-ghost) { padding: var(--s-2) var(--s-10) var(--s-2) var(--s-12); }
+  .btn-ghost.btn-lg { gap: var(--s-3); letter-spacing: var(--tr-normal); }
+  .btn-ghost.btn-lg:hover { gap: var(--s-8); }
 }
 
 /* The icon and its move — the site's arrow is Material's arrow_forward, filled, 1.5rem (rendered on every
@@ -211,11 +201,11 @@
 .btn:has(> svg):hover, .btn:has(> svg):focus { margin-inline-end: calc(var(--s-2) - var(--s-6)); }
 .btn-filled:has(> svg):hover { margin-inline-end: var(--s-0); }
 .btn-filled:has(> svg):focus { margin-inline-end: calc(var(--s-2) - var(--s-10)); }
-.btn-link:has(> svg):hover { margin-inline-end: calc(var(--s-2) - var(--s-4)); }
-.btn-link:has(> svg):focus, .btn-link:has(> svg):active { margin-inline-end: var(--s-0); }
+.btn-ghost:has(> svg):hover { margin-inline-end: calc(var(--s-2) - var(--s-4)); }
+.btn-ghost:has(> svg):focus, .btn-ghost:has(> svg):active { margin-inline-end: var(--s-0); }
 @media (min-width: 1024px) {
-  .btn-link.btn-lg:has(> svg):hover { margin-inline-end: calc(var(--s-3) - var(--s-8)); }
-  .btn-link.btn-lg:has(> svg):focus, .btn-link.btn-lg:has(> svg):active { margin-inline-end: calc(var(--s-3) - var(--s-2)); }
+  .btn-ghost.btn-lg:has(> svg):hover { margin-inline-end: calc(var(--s-3) - var(--s-8)); }
+  .btn-ghost.btn-lg:has(> svg):focus, .btn-ghost.btn-lg:has(> svg):active { margin-inline-end: calc(var(--s-3) - var(--s-2)); }
 }
 
 /* --------------------------------------------------------------------------

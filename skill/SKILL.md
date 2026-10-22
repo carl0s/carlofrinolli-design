@@ -35,9 +35,8 @@ For each thing the user asks for, find its row in the component registry.
 |---|---|---|
 | Any action on the page | `.btn .btn-primary` | The outline square. The default |
 | The one affirmative action of a form | `.btn .btn-filled` | Accent fill; the hover drains it to the outline |
-| A secondary action inside a card | `.btn .btn-link .btn-lg` | Text + icon; grows from 1024px and opens its gap |
-| A tertiary action | `.btn .btn-ghost` | Text: no edge, no padding |
-| A label with an icon, no edge | `.btn .btn-link` | Text + icon |
+| A secondary action inside a card | `.btn .btn-ghost .btn-lg` | Text with its arrow; grows from 1024px and opens its gap |
+| A tertiary action, with or without an icon | `.btn .btn-ghost` | Text: no edge, the icon optional |
 
 Sizes: `.btn-sm`, md (default), `.btn-lg` — one scale for every type; a size changes measures only. Shape: the primary is square; `.btn-filled` and `.btn-pill` read `--r-full` — pills by default, square when the page sets `<html data-shape="square">` (two versions; ask the user which one the page uses). Labels never break. Icon-only: `.btn-round` (the site's) or `.btn-icon` (square, derived). A skeleton takes the tone of the text it replaces (rule L10). A ghost on an accent surface adds `.on-accent`. Disabled is the `disabled` attribute. Never a second fill colour, never a shadow on a button, never a bold label removed: Space Mono 700 uppercase is the label.
 
