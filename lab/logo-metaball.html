@@ -148,15 +148,26 @@
   // Real time t is mapped once through the easing to progress p; every part of the motion reads p,
   // so the whole piece starts from rest and lands at rest, with no velocity kink in between.
   const DUR = 7, HOLD = 2.2;
+  const flowFree = (f, tt) => [
+    Math.sin(tt * f.a + f.p) * f.R * 0.85 + Math.sin(tt * f.b * 1.7 + f.q) * 0.18,
+    Math.cos(tt * f.b + f.q) * f.R + Math.sin(tt * f.c * 1.3 + f.w) * 0.15,
+    Math.sin(tt * f.c + f.w) * 0.35];
+  // closed orbit: integer frequencies, so the flow repeats every turn of phi (loader loop)
+  const flowLoop = (f, i, phi) => {
+    const n = i % 2 ? 1 : -1, m = i % 3 ? 1 : -1;
+    return [Math.sin(n * phi + f.p) * f.R * 0.7 + Math.sin(2 * m * phi + f.q) * 0.16,
+            Math.cos(m * phi + f.q) * f.R * 0.75 + Math.sin(-2 * n * phi + f.w) * 0.14,
+            Math.sin(n * phi + f.w) * 0.35];
+  };
   function state(t) {
     const p = ease(t / DUR);
+    return compose(p, F.map(f => flowFree(f, p * DUR * 0.9)));
+  }
+  function compose(p, free) {
     const u = sstep(0.22, 0.82, p);     // gather into the mark
     const s = sstep(0.55, 1.0, p);      // droplets absorbed, edges sharpen
-    const tt = p * DUR * 0.9;           // flow clock, eased with the rest
     const balls = F.map((f, i) => {
-      const fx = Math.sin(tt * f.a + f.p) * f.R * 0.85 + Math.sin(tt * f.b * 1.7 + f.q) * 0.18;
-      const fy = Math.cos(tt * f.b + f.q) * f.R + Math.sin(tt * f.c * 1.3 + f.w) * 0.15;
-      const fz = Math.sin(tt * f.c + f.w) * 0.35;
+      const [fx, fy, fz] = free[i];
       const g = T[i];
       return [fx + (g.x - fx) * u, fy + (g.y - fy) * u, fz * (1 - u), (f.r + (g.r * 0.9 - f.r) * u) * (1 - s)];
     });
@@ -242,6 +253,9 @@
   btnLoop.onclick = () => { loop = !loop; btnLoop.setAttribute('aria-pressed', loop); play(); };
   scrub.oninput = () => { playing = false; tNow = scrub.value / 1000 * DUR; draw(tNow); };
   addEventListener('resize', () => { resize(); draw(tNow); });
+  window.__state = state;   // used to bake the SVG export
+  window.__compose = compose; window.__flowFree = (i, tt) => flowFree(F[i], tt); window.__flowLoop = (i, phi) => flowLoop(F[i], i, phi); window.__nb = F.length;
+  window.__draw = st => { playing = false; resize(); const B = new Float32Array(48); st.balls.forEach((b, i) => B.set(b, i * 4)); gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u.res, cv.width, cv.height); gl.uniform4fv(u.B, B); gl.uniform1i(u.N, st.balls.length); gl.uniform1f(u.erode, st.erode); gl.uniform1f(u.k, st.k); gl.uniform1f(u.kb, st.kb); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   window.__setTime = t => { playing = false; resize(); draw(t); };   // used by the render checks
 
   resize();
