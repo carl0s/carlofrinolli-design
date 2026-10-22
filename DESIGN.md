@@ -1,7 +1,7 @@
 ---
 name: CarloFrinolli
 version: 1.0.0
-updated: 2026-10-19
+updated: 2026-10-22
 author: Carlo Frinolli
 license: MIT
 canonical: https://carlofrinolli.it/
