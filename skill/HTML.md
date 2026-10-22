@@ -29,7 +29,8 @@ The class list of `styles/components.css` and one example per component. Read af
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | KPI · Statistics (organisms) | mentioned · authored | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
-| Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
+| Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` |
+| Table of contents | evidenced (rendered) | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
 | Chip | derived | `.chip` `.chip-dismiss` |
 | Alert | derived | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` |
@@ -316,7 +317,7 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 <h1 class="article-title">Title of the piece</h1>
 <p class="pull-quote">The deck, in the serif.</p>
 <div class="byline"><span class="avatar"><img class="avatar-img" src="author.jpg" alt="Author name"></span><div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div></div>
-<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><a class="toc-link" href="#one" aria-current="true">One</a><a class="toc-link" href="#two">Two</a></nav>
+<nav class="toc" aria-label="Contents"><div class="toc-panel"><p class="toc-title">Table of contents</p><ul class="toc-list"><li class="toc-item"><a class="toc-link" href="#title">The article's title</a></li><li class="toc-item is-sub"><a class="toc-link" href="#one" aria-current="true">The first section</a></li><li class="toc-item is-sub"><a class="toc-link" href="#two">The second section</a></li></ul><div class="toc-share"><span class="toc-share-label">Share</span><button class="btn-round" type="button" aria-label="Copy the link"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1M8 13h8v-2H8zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5"/></svg></button></div></div></nav>
 <h2 class="article-heading" id="one">Section</h2>
 <p class="text-article">Body with <a href="/source">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
 ```

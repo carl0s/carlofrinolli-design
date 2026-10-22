@@ -440,7 +440,7 @@ Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
 
 | Material | Fill | Blur | For | Origin |
 |---|---|---|---|---|
-| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the table of contents `.toc` from 700px | canonical |
+| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the table of contents `.toc-panel` from 700px | canonical |
 | Top bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-deep`, 0.85) | `--blur-bar-mobile` below 1024px, `--blur-bar` from 1024px | The top bar `.navbar-mobile-top`, at every width | arbitrated (the sheet 0.9, the page 0.85) |
 | Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The author bar `.byline` | canonical |
 | Veil | `--scrim` (the bar's fill) | `--blur-bar` | The page behind a `.modal` | derived |
@@ -558,7 +558,8 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | specified | arbitrated | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
 | Paragraph | `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | specified | arbitrated | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
 | Quote | `.quote` `.pull-quote` `.serif` | specified | canonical | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
-| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
+| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
+| Table of contents | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
 | Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | specified · a11y warning | canonical · authored (reduced motion, L9) | `.animate-text-slide-N` (N = 2 … 8) |
@@ -673,6 +674,9 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.pagination-link` | active | — | `--border-accent-2` | `--accent-2` | — | |
 | `.pagination-link` | current | `--accent` | `--border-accent` | `--ink-on-accent` | — | `aria-current="page"` |
 | `.pagination-link` | arrow | transparent | `--bw-2 transparent` | `--ink` | — | `rel="prev"` · `rel="next"`; absent on the first / last page |
+| `.toc-link` | default | — | — | `--ink` at `--tint-idle` | — | row `--s-10` (`--s-12` ≥1024) |
+| `.toc-link` | hover | — | — | `--accent` · opacity 1 | — | seen by the owner |
+| `.toc-link` | current | — | `--bw-1` start rule, `--accent-2` | `--accent-2` · 700 | — | `aria-current="true"` |
 | `.breadcrumb a` | hover | — | — | `--accent` | — | underline |
 | `.breadcrumb` | current | — | — | `--ink` | — | `aria-current="page"` |
 
@@ -1201,6 +1205,34 @@ Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/`
 </ol></nav>
 ```
 
+### Table of contents
+
+Rendered on the article page at 375, 768 and 1440 with the pointer and the scroll worked (2026-10-23). Absent below 700px. A sticky slot beside the body holds a card (`.toc-panel`): from 700px the bar material (`--ground-bar` under `--blur-bar`), from 1024px with a 1px ink edge at `--tint-bar` and the hard shadow (`--sh-hard`). The card lists two levels of titles (`.toc-item`, the second `.is-sub`, inset `--s-3`), each cut to one line with an ellipsis; the section in view is the link with `aria-current="true"`: mint, 700, a 1px rule on its start in the same mint. Under the list, `.toc-share`: a hairline at `--tint-veil`, "Share" and the round buttons (`.btn-round`).
+
+```html
+<nav class="toc" aria-label="Contents">
+  <div class="toc-panel">
+    <p class="toc-title">Table of contents</p>
+    <ul class="toc-list">
+      <li class="toc-item"><a class="toc-link" href="#title">The article's title</a></li>
+      <li class="toc-item is-sub"><a class="toc-link" href="#one" aria-current="true">The first section</a></li>
+      <li class="toc-item is-sub"><a class="toc-link" href="#two">The second section</a></li>
+    </ul>
+    <div class="toc-share">
+      <span class="toc-share-label">Share</span>
+      <a class="btn-round" href="https://www.linkedin.com/sharing/share-offsite/?url=…" aria-label="Share on LinkedIn"><svg …></svg></a>
+      <button class="btn-round" type="button" aria-label="Copy the link"><svg …></svg></button>
+    </div>
+  </div>
+</nav>
+```
+
+**Rules.**
+- Pointing at the card, or focusing a link in it, widens it to its longest title (`width: max-content`, at most `--content-max-narrow`) over the body, and its ground turns solid; the slot keeps its place. It moves on `--d-panel` (200ms, the source's own) · `--ease-standard`, a Motion index row marked (transition). The source does it with a script and a `::before`; the system draws the card on `.toc-panel` and widens it in CSS.
+- Links rest at `--tint-idle` (0.7), Open Sans 600, `--font-sm` in a 40px row, `--font-base` in a 48px row from 1024px. Hover turns them accent (seen by the owner in Chrome; the variant on the page declares none). No press state: unproven.
+- The current rule takes the mint of its text: the source leaves its colour to Tailwind's default grey (arbitrated, the owner).
+- The floating buttons in the corners (back to top, cookies) are not part of it.
+
 ### Article — applied template
 
 A template, not a component: how a page of long reading composes from the system's parts, in this order — breadcrumb, title, deck, byline, headings and body, table of contents from 700px, sources. The album shows it under Applied.
@@ -1216,7 +1248,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
   <span class="avatar"><img class="avatar-img" src="…" alt="Author name"></span>
   <div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div>
 </div>
-<nav class="toc" aria-label="Contents"><p class="toc-title">Contents</p><a class="toc-link" href="#one" aria-current="true">One</a><a class="toc-link" href="#two">Two</a></nav>
+<nav class="toc" aria-label="Contents"><!-- § Table of contents --></nav>
 <h2 class="article-heading" id="one">Section</h2>
 <p class="text-article">Body with <a href="…">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
 ```
@@ -1226,7 +1258,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 - `.text-article` is the body: md → md → lg, 300. `strong` renders 400 (bolder than 300), not 600. Links are ink with an accent underline that turns ink on hover (`.link` outside the body). `code` takes Fira Code (applied fix, known issue 6).
 - `.article-heading` is the section title inside the body: the `.h3` sizes, 700, `--tr-tight`, `--s-8` above and `--s-4` below.
 - `.byline` is the author bar at `--tint-bar-deep` under `--blur-bar`; the avatar is round, 48 → 56 → 64px; label and date in Fira Code, `--ink-muted`.
-- `.toc` is absent below 700px; from 700px it is sticky in the bar material; from 1024px it gains a 1px ink edge at 0.8 and rises to `--z-overlay`. Entries rest at `--tint-idle`, turn accent on hover, mint on press and when current (`aria-current="true"`).
+- The table of contents is its own component (§ Table of contents); the article places it beside the body.
 
 ## Do's and Don'ts
 
@@ -1301,7 +1333,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | L2 | Tokens only: no hex, rgb, px, rem, `cubic-bezier`, duration, font family, weight, line-height, letter-spacing, shadow or blur literal in component code. The only numbers outside `var()` are those § Code conventions · CSS lists, and `line-height: 1` | `error` | — | `colour-literal` · `raw-length` · `raw-duration` · `raw-easing` · `raw-delay` · `raw-font` · `raw-weight` · `raw-leading` · `raw-shadow` · `gate` (check a) | § Code conventions |
 | L3 | Buttons are uppercase Space Mono 700; `.btn-lg` is 600 from 1024px, as the site renders it. Never override the case, the face or the weight | `error` | Four voices | `voice-override` | § Button — 68 of 69 keys |
 | L4 | Every transition is `--d-quick` · `--ease-standard`, but the rows of the Motion index marked (transition), the menu's fade; `--d-reduced` under reduced motion. An animation runs only on a pair the Motion index lists (§ Motion), the duration and the easing of one row. Motion written outside `theme.css` carries its own `prefers-reduced-motion` override | `error` | One move | `motion-pair` · `reduced-motion` (warns) | § Motion — 113 of 113 |
-| L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap; it jumps under reduced motion | `error` | One move | `review` | § Motion — authored 2026-10-22 |
+| L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap, unless a Motion index row marked (transition) names its own (the table of contents, `--d-panel`); it jumps under reduced motion | `error` | One move | `review` | § Motion — authored 2026-10-22 |
 | L5 | Hover opens the icon gap; press turns mint. Hover never lifts, glows or scales | `warn` | One move | `hover-lift` | § Button |
 | L6 | A composite value is reproduced verbatim | `error` | — | `raw-shadow` (shadows) · `review` | § For the AI agent #10 |
 | L7 | Every focusable element shows the `theme.css` ring on `:focus-visible`. A control may move the ring to a part (the slider's thumb), never remove it | `error` | — | `focus-removed` | § Focus |
@@ -1328,6 +1360,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | `--d-reduced` | 0 | Every transition under `prefers-reduced-motion: reduce` (derived) |
 | `--d-reveal` | 800 | Section reveal on scroll (rendered) |
 | `--d-fade` | 300 | The menu fades in and out (rendered, 2026-10-22) |
+| `--d-panel` | 200 | The table of contents widens on hover (rendered 2026-10-23; arbitrated, the owner) |
 | `--d-rotate` | 12 500 | The hero word rotator, one cycle (rendered) |
 | `--d-pulse` | 2 000 | The skeleton's pulse (rendered, Tailwind `animate-pulse`) |
 | `--d-word` | 2 500 | One word of the rotator: 2 000 dwell + 500 move; a list of N words runs N × `--d-word` (rendered) |
@@ -1365,7 +1398,8 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Tooltip | hover · focus-within | opacity · visibility (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Progress fill | value change | width (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Article link | hover | underline accent → ink (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
-| TOC link | hover · active · current | color · opacity (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| TOC link | hover · current | color · opacity (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| TOC panel | hover · focus within | width (spatial) · background (effect) | `--d-panel` · `--ease-standard` (transition) | `--d-reduced` |
 | Byline | width change | padding (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Skeleton | while loading | opacity 1 → 0.5 → 1 (effect) | `--d-pulse` · `--ease-pulse` · infinite | stops (`--d-reduced`) |
 | Loader | while loading | droplets compose, hold, let go (SVG, baked) | 2 × `--d-pulse` · `--ease-standard`, `--d-reveal`, 2 × `--d-pulse` · `--ease-pulse` · infinite | the mark still (`<picture>`) |
@@ -1543,6 +1577,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
 - The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
 - The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
+- Table of contents becomes its own component (the owner, 2026-10-23), measured on the article with the pointer and the scroll: a sticky slot, a card that widens on hover over the body (`--d-panel`, new, 200ms, arbitrated), two levels cut to one line, the current link mint with a mint rule, the share row inside; Open Sans, not Fira Code, from 700px; the hard shadow from 1024px. Page § 63, "Only in this system".
 - Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
