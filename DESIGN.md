@@ -1282,11 +1282,13 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 **Page order.** A component page reads: the head (eyebrow, title, lede) → Usage (*Use it when* / *Use something else when*) → Anatomy and code → the component live: **Demo** when it has one specimen, the variant groups when it has more (Variants, then one group per axis: Fields, With icons, Sizes) → States → Live, where a demo needs the real thing (the modal opens). Anatomy and code is never the only example: the component always shows again, live, after it. A section that has nothing for a later step skips it; the numbers follow (`§ 09.1`, `§ 09.2` …).
 
 **Anatomy and code card.**
-1. One specimen: the first of its family, one control, in its default state, `inert`. Only the parts of that instance are named.
+1. One specimen: the main component, never its group or a composition — the primary button, one checked option, one selected radio — `inert`, in the state that shows all its parts (a checked box shows its tick). Only the parts of that instance are named. A family of parts that never appears alone (the skeleton's line, circle and block) is the one exception: the card draws its parts composed as they are used, from a `template.kit-anatomy` in the kit.
 2. In the middle, both ways; only what lives on an edge (a bar, a footer) spans the stage.
 3. The 16px grid is here and only here.
 4. One height for both views: Anatomy sets it, Code scrolls inside it.
 5. The specimen's origin chips sit in the card's head, beside Anatomy / Code.
+
+**States.** One row, as the button's: default, hover, focus, active or the value the control holds (checked, selected), disabled, and disabled with the value when the control holds one. The label sits under each state, centred; a label of two words stacks one word per line (disabled / checked). The group a control lives in (a fieldset and its legend, the options together) is the page's Demo, with no state labels under it. Disabled shows the no-entry cursor and is dimmed once: where the browser already greys a native control, the row takes `--ink-faint` instead of the opacity. Ratified 2026-10-22.
 
 **Cards.** Every demo is a card: the demo on top, on the site's ground (`--ground`), and underneath, on `--surface-wash`, the class and its origin chips. States and Live are cards too. In one row the stages and the metas take the tallest; the chips sit on the meta's last line.
 
