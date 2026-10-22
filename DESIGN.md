@@ -575,6 +575,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
+| Switch | `.switch` | specified | derived · authored (the owner asked; the album's slot 13) | — |
 | Swatch | `.swatch` `.swatch-tile` `.is-row` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
 | Table | `.table` `.is-num` | specified | derived | — |
@@ -895,6 +896,29 @@ A `<dialog class="modal">` on the ground, edged `--bw-2` in the accent, with `--
   <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-filled" type="button">Delete</button></div>
 </dialog>
 ```
+
+### Switch — derived · authored
+
+One of two, applied at once: a setting, not a form value. Not in the source; the owner asked for it (2026-10-22). Derived from the option row of the checkbox (the label) and the round button (the circle on an edge).
+
+```html
+<label class="switch"><input type="checkbox" role="switch" checked> Show dates</label>
+```
+
+| Part | Treatment |
+|---|---|
+| Track | `--s-9` × `--s-5`, `--r-full`, `--bw-1 --border`; on: `--accent` fill and edge |
+| Knob | `--s-3`, `--r-full`, `--ink`; on: `--ink-on-accent` (5.09 : 1), at the end |
+| Label | the option row: `--font-body --t-body --fw-light` uppercase, gap `--s-2` |
+| Motion | `--transition-all` on the track and the knob |
+| Disabled | the track at `--opacity-disabled`, the row in `--ink-faint`, `cursor: not-allowed` |
+
+**Rules.**
+- **Off and on are opposites.** Off is neutral, in the ink; on is the accent. Never both in the accent.
+- **The edge is the full ink.** The round button's soft edge reads 2.63 : 1, under the 3 : 1 a control's boundary needs (WCAG 1.4.11).
+- **It commits on change.** If the change waits for a Save, it is a checkbox.
+- **The whole label is the target**, and the input carries `role="switch"`.
+- States: off, on, focus, disabled off, disabled on.
 
 ### Popover — derived
 
@@ -1379,6 +1403,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - `.alert-info` and `--info` struck (2026-10-22): the info alert repeated the plain one, and cobalt has no role in the source (open question 5). Alert keeps four variants, plain, success, danger and warning, shown on one row of four in the album from 1024px.
 - Arbitrated chips name the URLs (2026-10-22): the page reading lists the pages where the value renders, checked on the live site (the button's square on fifteen pages, `--s-18` on the six case studies); the timeline, textarea and field sources point at their real Italian paths. The blur discs take the accent; the layout tabs run their rule to the card edge and centre each width; the tooltip's anatomy shows the tooltip open.
 - Disabled shows the no-entry cursor (2026-10-22): § 12 drops `pointer-events: none`, which hid the cursor; a disabled checkbox or radio takes it on its box too. A disabled checkbox or radio row takes `--ink-faint` instead of the opacity: the browser already greys its box, and the two dimmings together hid a disabled check. The anatomy shows the one checked option; the states end on disabled checked and disabled selected. Checkbox and radio pages: the group is the demo, and the states run in a row as the button's (default, checked or selected, focus, disabled, disabled with a value).
+- Switch derived (2026-10-22, derived · authored, decision: the owner asked for it): `.switch`, a pill edged in the full ink with an ink knob; on, the pill fills with the accent and the knob takes `--ink-on-accent`. From the option row (the label) and the round button (the circle on an edge); the round button's soft edge reads 2.63 : 1, under the 3 : 1 a control's boundary needs, so the derived edge is the full ink.
 - L11 (2026-10-22, authored): a container that changes size moves there on `--d-quick` · `--ease-standard`, the button's hover; the album's tabs morph the panel's height and the layout frame's width.
 - Containers are rules, not components (2026-10-22, ratified): `.section*`, `.media-well`, `.card-grid`, `.card-actions`, `.btn-round-row`, `.avatar-group`, `.toast-region`, `.skeleton-stack`, `.table-scroll`, `.kpi-grid`, `.stats-grid` leave the component pages and form one registry row of rules, listed in § Layout · Containers. The Section shell page is gone; Toast and Skeleton show their parts as specimens; the table shows bare. Article moves to Applied, a template; header, footer, notice and form banner stay components (organisms).
 - `.btn-round-row` becomes a rule of the round button, no longer a specimen; the Icon only group reads round, floating round, icon (2026-10-22).

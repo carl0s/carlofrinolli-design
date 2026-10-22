@@ -34,6 +34,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Modal | derived | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` |
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Popover | derived | `.popover` `.popover-title` `.popover-body` |
+| Switch | derived · authored (the owner asked) | `.switch` — a pill edged in ink, filled with the accent when on; `role="switch"` on the input |
 | Swatch | derived | `.swatch` `.swatch-tile` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` · fill via `--sw` |
 | Tabs | derived | `.tabs` `.tab` `.tab-panel` |
 | Table | derived | `.table` `.is-num` |

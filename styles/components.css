@@ -1228,6 +1228,51 @@
   .popover[popover] { inset: auto; margin: var(--s-2) var(--s-0) var(--s-0); position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline; }
 }
 
+/* 11.16 · Switch — one of two, applied at once. DERIVED · authored (2026-10-22, decision: the owner asked for it;
+   the album's empty slot 13). Nearest relatives: the option row of the checkbox (the label) and the round
+   button (the circle on an edge). Off: a pill edged in ink, the knob in ink; on: the pill filled with the
+   accent, the knob in --ink-on-accent (5.09 : 1). The edge is the full ink: the round button's soft edge
+   reads 2.63 : 1, under the 3 : 1 a control's boundary needs (WCAG 1.4.11). */
+.switch {                                                  /* DERIVED: the option row of .check-option */
+  display: inline-flex; align-items: center; gap: var(--s-2);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-normal);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.switch input {                                            /* DERIVED: the track */
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: var(--s-9);
+  height: var(--s-5);
+  margin: var(--s-0);
+  border: var(--bw-1) solid var(--border);
+  border-radius: var(--r-full);
+  background-color: transparent;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.switch input::after {                                     /* DERIVED: the knob */
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: var(--s-0-5);
+  width: var(--s-3);
+  height: var(--s-3);
+  border-radius: var(--r-full);
+  background-color: var(--ink);
+  transform: translateY(-50%);
+  transition: var(--transition-all);
+}
+.switch input:checked { border-color: var(--border-accent); background-color: var(--accent); }
+.switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); background-color: var(--ink-on-accent); }
+.switch:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; }
+.switch input:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; } /* drawn by the system, not the browser: dimmed once, here */
+
 /* ==========================================================================
    12 · DISABLED — DERIVED (DESIGN.md § Accessibility, known issue 4)
    The source has no disabled rule (0 occurrences). One treatment for every
