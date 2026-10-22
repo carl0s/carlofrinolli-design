@@ -1285,25 +1285,34 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 
 ### Principles
 
-Stated only where the CSS evidences them. Each is a measurement first; the sentence after it is a reading. [INFERRED]
+Stated only where the CSS evidences them, and ratified by the owner (2026-10-23 review). Each is a measurement first; the sentence after it is a reading. [INFERRED]
 
 #### The accent is a type colour first
-654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers and labels are set in it; the lede only as `.is-accent`. Put the accent in type before putting it in a surface.
+654 text rules and 83 borders carry the accent; 164 fills do, and 97 of those are buttons. Eyebrows, kickers, labels, the work tile's title and the contents' heading are set in it; the lede only as `.is-accent`. Put the accent in type before putting it in a surface.
 
 - **In:** An accent eyebrow over an ink title · An accent 2px edge on a transparent button
 - **Out:** An accent panel behind body text
 
-#### Square at rest, round where it is touched
-`--r-none` on every surface at rest. Round where the rendered page rounds: circles (the avatar, the timeline disc, the round button), fields that soften as the screen grows, a card or an image under the pointer, the skeleton. The buttons are square; a page may round all of them at once (`data-shape="pill"`), never one.
+#### Square everywhere, round only in a circle or under the pointer
+`--r-none` on every surface at rest, the fields included (authored, 2026-10-23). Round only where the rendered page rounds a circle (the avatar, the timeline disc, the round button) or answers the pointer (the work tile below 1024px, an image in its well), and the skeleton's lines. The textarea's 6 · 8 · 16px is the one open exception. A page may round all its buttons at once (`data-shape="pill"`), never one.
 
-#### Flat cards, spaced by the grid
-23 of 24 card keys are transparent with no edge. Separation is `--s-16 --s-8` of grid gap. An edge means something: a timeline, a stack, an article.
+#### Square because together
+When the site rounds one thing among square ones, the system squares it and says so: `authored`, with visual coherence as the why and the site's shape kept as the before (the text input and the select, 2026-10-23).
+
+#### The grid separates, the surface rarely does
+23 of 24 card keys are transparent with no edge; separation is the grid's gap. One card carries a surface: the work tile, a 10 % wash, never a shadow or an edge. An edge means something: a list (the stacked card), an article, a step (the timeline).
 
 #### One move: the gap opens
-Hover does not lift, glow or scale. It moves the icon away from the label (`--s-2` → `--s-6`) and repaints edge and text. Press turns mint.
+Hover does not lift, glow or scale (the work tile's picture keeps its size, as rendered). It moves the icon away from the label (`--s-2` → `--s-6`) and repaints edge and text. Press turns mint where it is proven: the buttons.
+
+#### Motion never pushes the page
+What moves stays in its box or floats over the page: the button opens its gap without moving its label, the table of contents widens over the body while its slot stays, the select's menu opens over what follows. The accordion is the one thing that grows the layout, because opening it is what the reader asked for.
+
+#### One edge for what floats
+What sits over the page wears one material: the ground, a 1px accent edge, square (the popover, the select's menu; the language list is the header's own). Only the modal adds the hard shadow.
 
 #### Four voices, one each
-Space Mono speaks; Open Sans reads; Cormorant quotes; Fira Code annotates. A role does not borrow another's face.
+Space Mono speaks; Open Sans reads (the contents, the select, the fields); Cormorant quotes; Fira Code annotates (code, the divider's label, the byline). A role does not borrow another's face.
 
 ### Voice & tone
 
@@ -1349,7 +1358,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | L10 | A skeleton takes the tone of the text it stands in for: light text, a light wash (`--surface-raised` on this dark ground); dark text, a dark one. Never the accent, never a fill the text does not have | `error` | Four voices | `skeleton-accent` | § Skeleton — authored 2026-10-20 |
 | L12 | Motion that runs longer than 5 seconds (the rotator, a marquee) has a pause control on the page that uses it (WCAG 2.2.2); the system ships none. A loading indicator (skeleton, loader) is exempt: it runs while something loads and stops under reduced motion | `warn` | One move | `loop-pause` | § For the AI agent #8 · § Accessibility, Flagged warnings |
 | L13 | The floor in markup: every image has `alt` (`alt=""` when decorative); every control has a persistent `<label>`, never a placeholder in its place | `error` | — | `floor` | § Accessibility · Floor 2–3 |
-| L14 | Buttons have one shape per page: square by default; pill only for every button with a box at once, by `data-shape="pill"` on `<html>`. No per-button shape, no `border-radius` on a button | `error` | Square at rest, round where it is touched | `shape-mix` | § Button — authored 2026-10-22 |
+| L14 | Buttons have one shape per page: square by default; pill only for every button with a box at once, by `data-shape="pill"` on `<html>`. No per-button shape, no `border-radius` on a button | `error` | Square everywhere, round only in a circle or under the pointer | `shape-mix` | § Button — authored 2026-10-22 |
 
 > **Extension sections** — beyond the eight canonical `design.md` sections.
 
@@ -1585,6 +1594,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
 - The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
 - The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
+- Principles reviewed (the owner, 2026-10-23): "Square at rest" becomes "Square everywhere, round only in a circle or under the pointer" (the fields are square); "Flat cards" becomes "The grid separates, the surface rarely does" (the work tile carries a wash); "One move" limits the mint press to the buttons; three new: "Square because together", "Motion never pushes the page", "One edge for what floats". Eight in all.
 - Album rail (the owner, 2026-10-23): Diagrams, Presentations and Case study leave the rail, with the "Layout & templates" group: they are amaca.design's own slots, not this system's. The table demo gains two columns (Client, Role).
 - Search field (the owner, 2026-10-23): the album's search bar becomes a text-input variant (`.search-field`), and the album uses the system's classes for it.
 - Text input and select square (the owner, 2026-10-23): radius authored to `--r-none` for visual coherence, the site's 6 · 6 · 12px shown as the before; the select's chevron balanced (`--s-3-5` in, the glyph `--s-5` from the edge, as the value). The select becomes the listbox, authored over the arbitrated field (its menu: the popover's material), the check under the chevron, the amaca keyboard; the open menu in the anatomy, as amaca.design.
