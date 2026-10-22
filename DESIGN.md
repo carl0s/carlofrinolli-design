@@ -391,6 +391,8 @@ A container places components and draws nothing of its own, so it is a rule of t
 | `.table-scroll` | A table scrolls inside its own wrapper; the page never scrolls sideways | derived |
 | `.kpi-grid` · `.stats-grid` | KPIs stack in one column; statistics sit two across, on `--s-4` | data-viz containers |
 
+**A container changes size in motion (L11).** When a container's width or height changes (a tab shows a panel of another size, a frame takes another width), it moves from the old size to the new one on `--d-quick` · `--ease-standard`, the button's hover; under reduced motion it jumps.
+
 **Organisms stay components.** Header, footer, the notice bar and the form banner are composed of other components, but each is one recognisable piece with its own parts and states: organisms, kept in the component registry. The article page is not a piece but a page: it is an applied template (§ Article).
 
 ### Stacking
@@ -1120,6 +1122,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | L2 | Tokens only: no hex, px, rem, `cubic-bezier` or duration literal in component code (gate, check a) | `error` | — | § Code conventions |
 | L3 | Buttons are uppercase Space Mono 700 | `error` | Four voices | § Button — 68 of 69 keys |
 | L4 | Every transition is `--d-quick` · `--ease-standard`, and `--d-reduced` under reduced motion | `error` | One move | § Motion — 113 of 113 |
+| L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap; it jumps under reduced motion | `error` | One move | § Motion — authored 2026-10-22 |
 | L5 | Hover opens the icon gap; press turns mint | `warn` | One move | § Button |
 | L6 | A composite value is reproduced verbatim | `error` | — | § For the AI agent #10 |
 | L7 | Every focusable element shows the `theme.css` ring on `:focus-visible` | `error` | — | § Focus |
@@ -1373,6 +1376,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Motion cards on rows of four from 1024px, two from 700px (2026-10-22), as the radius cards: the overshoot keeps two cells.
 - `.alert-info` and `--info` struck (2026-10-22): the info alert repeated the plain one, and cobalt has no role in the source (open question 5). Alert keeps four variants, plain, success, danger and warning, shown on one row of four in the album from 1024px.
 - Arbitrated chips name the URLs (2026-10-22): the page reading lists the pages where the value renders, checked on the live site (the button's square on fifteen pages, `--s-18` on the six case studies); the timeline, textarea and field sources point at their real Italian paths. The blur discs take the accent; the layout tabs run their rule to the card edge and centre each width; the tooltip's anatomy shows the tooltip open.
+- L11 (2026-10-22, authored): a container that changes size moves there on `--d-quick` · `--ease-standard`, the button's hover; the album's tabs morph the panel's height and the layout frame's width.
 - Containers are rules, not components (2026-10-22, ratified): `.section*`, `.media-well`, `.card-grid`, `.card-actions`, `.btn-round-row`, `.avatar-group`, `.toast-region`, `.skeleton-stack`, `.table-scroll`, `.kpi-grid`, `.stats-grid` leave the component pages and form one registry row of rules, listed in § Layout · Containers. The Section shell page is gone; Toast and Skeleton show their parts as specimens; the table shows bare. Article moves to Applied, a template; header, footer, notice and form banner stay components (organisms).
 - `.btn-round-row` becomes a rule of the round button, no longer a specimen; the Icon only group reads round, floating round, icon (2026-10-22).
 - One text button (2026-10-22, authored · decision): the sheet draws it twice, without its icon (`.btn-ghost`) and with it (`.btn-link`); they were duplicates and fold into `.btn-ghost`, the icon optional, with the behaviour the page renders (the cards' secondary: 8px block padding, the gap opens on hover, mint on press). `.btn-link` is retired; three types remain. On an accent ground the ground grows with the icon on hover.
