@@ -43,6 +43,16 @@ for(const w of [1440,375]){
   const a0=await lx();await h.hover();await p.waitForTimeout(400);const a1=await lx();await p.mouse.move(0,0);await p.waitForTimeout(250);
   if(a0!==null&&Math.abs(a1-a0)>1)moved.push((await h.getAttribute('class'))+' '+Math.round(a1-a0)+'px')}
  ok('9','hover moves the icon, not the label',btns.length>0&&moved.length===0,moved.join(' · ')||btns.length+' buttons');
+ /* 10 — a specimen link never navigates the album: clicking a demo link (anatomy, demo, states) keeps the page where it is.
+    A demo link points to its own page; on the hash-routed album that click reopened the page at the top (2026-10-22, the chip). */
+ const jumps=[];let nlinks=0;
+ for(const id of ids){await p.evaluate(i=>{location.hash='#'+i},id);await p.waitForTimeout(80);
+  const r=await p.evaluate(async id=>{const sec=document.getElementById(id),sc=document.scrollingElement,out=[];let n=0;const wait=t=>new Promise(r=>setTimeout(r,t));
+   for(const a of sec.querySelectorAll('a[href^="#"]')){if(!a.closest('.kit-stage, .variant-stage, .variants, .anatomy-specimen')||a.closest('.kit-panel'))continue;n++;
+    a.scrollIntoView({block:'center',behavior:'instant'});await wait(30);const y=sc.scrollTop,h=location.hash;a.click();await wait(250);
+    if(Math.abs(sc.scrollTop-y)>2||location.hash!==h){out.push(id+' '+(a.className.split(' ')[0]||'a')+' → '+a.getAttribute('href'));location.hash='#'+id;await wait(80)}}return {n,out}},id);
+  nlinks+=r.n;jumps.push(...r.out)}
+ ok('10','a specimen link never navigates',jumps.length===0,[...new Set(jumps)].slice(0,6).join(' · ')||nlinks+' links');
  await p.close()}
 await b.close();
 const W=[3,42,6];console.log('id  '+'check'.padEnd(W[1])+'result  detail');rows.forEach(r=>console.log(r[0].padEnd(4)+r[1].padEnd(W[1])+r[2].padEnd(8)+r[3]));
