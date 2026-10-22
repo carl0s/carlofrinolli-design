@@ -986,7 +986,7 @@ A light panel: on the ground, edged `--bw-1` in the accent, square, without `--s
 
 It opens as the origin chips' hint does (decision: the owner, 2026-10-22): on hover and on focus of its trigger, as `popover="manual"`; it stays while the pointer crosses into the panel, and closes on leave, blur or Escape. A click opens it too, for touch. This differs from amaca, where a popover opens only on a click.
 
-The album shows it twice: a simple one, and the arbitrated hint of the origin chips, the richest popover the system draws (a grid of sheet and page values, the pages where the value renders; up to 1.5 × `--s-72` wide when it lists URLs).
+The album shows it twice: Simple, and Detailed, the arbitrated hint of the origin chips, the richest popover the system draws (a grid of sheet and page values, the pages where the value renders; up to 1.5 × `--s-72` wide when it lists URLs). It is never taller than the view (`max-height: calc(100dvh - var(--s-4))`): it opens below its trigger, above when below runs out, and when neither side holds it, on the larger side, shrunk to that room, scrolling inside.
 
 Derived on 2026-10-21: the album's empty slot is filled because this system's own site uses it (the origin chips: the explanation on hover, the source beside the system on a click on `authored`).
 
@@ -1454,7 +1454,7 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 **Release checklist (every release):**
 
-0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read, a button's hover moves its icon and never its label).
+0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read, a button's hover moves its icon and never its label, a specimen link never navigates, every overlay opens inside the screen).
 1. Bump `version`, `updated`, `last_synced` in the frontmatter and the `> **Version**` line under the title.
 2. A changelog entry here and in the site's changelog panel.
 3. The site's version stamps: the sidebar meta and the footer.
@@ -1520,6 +1520,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Modal page: one Demo, as amaca (2026-10-22, decision: the owner). The dialog sits in place; Cancel, Proceed or the close hide it and a button in its place opens it again; the card keeps its height. The separate live trigger is gone.
 - Popover page: two demos, as amaca (2026-10-22, decision: the owner). A simple popover (title and body) and the arbitrated hint the origin chips open (the sheet and the page side by side, the URLs where the value renders), built by the same function as the chips, so the demo never drifts from the real one. Each opens on hover and focus of its trigger, as the chips do.
 - Tooltip states removed from the album (2026-10-22, decision: the owner): a show and hide reads in the demo; the states row added nothing.
+- Popover never taller than the view (2026-10-22): a cap on 100dvh, a scroll inside, and the placement takes the larger side when neither holds the panel; the hint of a long arbitration no longer runs off the screen. The album's second demo is named Detailed.
 - Hover leaves every states row of the album (2026-10-22, decision: the owner): a hover is read by pointing at the demo, not from a frozen copy. The hover rules stay in the contract (§ 3.0.1 State grammar, the Motion index).
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.

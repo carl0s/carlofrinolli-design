@@ -58,7 +58,7 @@ Refine the CarloFrinolli design system (source: carlofrinolli.it, its component 
 1. `python3 verify-ds.py` → 5 of 5.
 2. `node --test tests/mcp.test.js` → 18 pass. (`node --test tests/` with a folder fails on Node 22; pass the file.)
 3. Static: no duplicate ids in `index.html`, `node --check` on each inline script.
-4. Rendered gate, on the device shell: `cd ~/pw && ./build.sh && CHROME=$HOME/tmp/chromium node verify-album.js site.html` → all checks pass (10 checks at 1440 and 375). `build.sh` copies the album with @fontsource links and points Playwright to the npm `@sparticuz/chromium`.
+4. Rendered gate → all checks pass (11 checks at 1440 and 375; check 11, every overlay inside the screen, added 2026-10-22). On the device shell: `cd ~/pw && ./build.sh && CHROME=$HOME/tmp/chromium node verify-album.js site.html` (the `~/pw` folder did not survive into the 2026-10-22 evening session). In the container, which worked that evening: stage `index.html` and `tools/verify-album.js`, add `@fontsource/*` links to a copy of the page, `npm i playwright @fontsource/...`, and launch Chromium with `executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome'`. `build.sh` copies the album with @fontsource links and points Playwright to the npm `@sparticuz/chromium`.
 5. Screenshots: Playwright scripts in `~/pw`; print the image as base64 followed by filler so the output lands in a tool-results file, decode it in the container, look at it, send it.
 
 ## What worked

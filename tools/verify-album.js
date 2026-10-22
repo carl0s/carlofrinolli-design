@@ -22,6 +22,23 @@ for(const w of [1440,375]){
  /* 4 — the page itself never scrolls sideways */
  let hs=0;for(const id of ids){await p.evaluate(i=>{location.hash='#'+i},id);await p.waitForTimeout(60);const h=await p.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);if(h>hs)hs=h}
  ok('4',`no horizontal page scroll @${w}`,hs<=1,hs+'px');
+ /* 11 — an overlay never leaves the screen: every popover demo and every origin chip hint opens inside the viewport,
+    on a short screen, with its trigger high or low (2026-10-22: the arbitrated hint of a long URL list ran off the bottom) */
+ await p.setViewportSize({width:w,height:600});const outs=[];let nov=0;
+ await p.evaluate(()=>{location.hash='#popover'});await p.waitForTimeout(300);
+ const trig=await p.evaluate(()=>[...document.querySelectorAll('#popover [popovertarget]')].map(t=>t.getAttribute('popovertarget')));
+ for(const t of trig)for(const f of [0.15,0.85]){
+  await p.evaluate(([t,f])=>{document.querySelectorAll('[popover]').forEach(q=>{try{q.hidePopover()}catch(e){}});const b=document.querySelector('[popovertarget="'+t+'"]');b.scrollIntoView({block:'center',behavior:'instant'});window.scrollBy(0,b.getBoundingClientRect().top-innerHeight*f);b.click()},[t,f]);
+  await p.waitForTimeout(200);
+  const r=await p.evaluate(t=>{const q=document.getElementById(t);if(!q||!q.matches(':popover-open'))return null;const b=q.getBoundingClientRect();return b.top<-0.5||b.left<-0.5||b.bottom>innerHeight+0.5||b.right>innerWidth+0.5},t);
+  if(r!==null){nov++;if(r)outs.push('#'+t+' @'+f)}}
+ await p.evaluate(()=>document.querySelectorAll('[popover]').forEach(q=>{try{q.hidePopover()}catch(e){}}));
+ for(const id of ['button','radius']){await p.evaluate(i=>{location.hash='#'+i},id);await p.waitForTimeout(250);
+  for(const c of (await p.$$('#'+id+' .origin-row.is-mini .origin')).slice(0,8)){if(!(await c.isVisible()))continue;await c.scrollIntoViewIfNeeded();await c.hover();await p.waitForTimeout(250);
+   const r=await p.evaluate(()=>{const q=document.getElementById('origin-hint');if(!q||!q.matches(':popover-open'))return null;const b=q.getBoundingClientRect();return b.top<-0.5||b.left<-0.5||b.bottom>innerHeight+0.5||b.right>innerWidth+0.5});
+   if(r!==null){nov++;if(r)outs.push(id+' chip hint')}await p.mouse.move(0,0);await p.waitForTimeout(150)}}
+ await p.setViewportSize({width:w,height:900});
+ ok('11',`every overlay inside the screen @${w}`,nov>0&&outs.length===0,[...new Set(outs)].slice(0,6).join(' · ')||nov+' openings');
  if(w!==1440){await p.close();continue}
  /* 5 — every component page: an anatomy specimen, then at least one live card (anatomy is never the only example) */
  const pages=await p.evaluate(()=>[...document.querySelectorAll('section[data-component]')].filter(s=>s.querySelector('.kit')).map(s=>({id:s.id,a:!!s.querySelector('.anatomy-specimen'),v:s.querySelectorAll('.variant').length})));

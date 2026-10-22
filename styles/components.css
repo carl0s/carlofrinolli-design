@@ -1218,6 +1218,8 @@
   font-size: var(--t-small);
   font-weight: var(--fw-regular);
   line-height: var(--lh-normal);
+  max-height: calc(100dvh - var(--s-4));                  /* DERIVED (2026-10-22): never taller than the view; a long hint scrolls inside (derived rule 9, shrink when it does not fit) */
+  overflow-y: auto;
   z-index: var(--z-overlay);
 }
 .popover-title { margin: var(--s-0) var(--s-0) var(--s-2); color: var(--ink); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }  /* DERIVED: the mono eyebrow grammar */
