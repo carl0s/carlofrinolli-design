@@ -1260,7 +1260,7 @@
   content: "";
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: var(--s-0-5);
+  inset-inline-start: calc((var(--s-5) - var(--s-3)) / 2 - var(--bw-1)); /* the same gap on every side: (track − knob) / 2, inside the edge */
   width: var(--s-3);
   height: var(--s-3);
   border-radius: var(--r-full);
@@ -1269,13 +1269,13 @@
   transition: var(--transition-all);
 }
 .switch input:checked { border-color: var(--border-accent); background-color: var(--accent); }
-.switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); background-color: var(--ink-on-accent); }
-.switch:hover input::after { width: var(--s-4); height: var(--s-4); } /* hover: the knob grows, as the slider's thumb (one rule for every control with a knob) */
-.switch:hover input:checked::after { inset-inline-start: calc(100% - var(--s-4) - var(--s-0-5)); }
+.switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - (var(--s-5) - var(--s-3)) / 2 + var(--bw-1)); background-color: var(--ink-on-accent); }
+.switch:hover input::after { width: var(--s-4); height: var(--s-4); inset-inline-start: calc((var(--s-5) - var(--s-4)) / 2 - var(--bw-1)); } /* hover: the knob grows, as the slider's thumb (one rule for every control with a knob) */
+.switch:hover input:checked::after { inset-inline-start: calc(100% - var(--s-4) - (var(--s-5) - var(--s-4)) / 2 + var(--bw-1)); }
 .switch:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; }
 .switch input:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; } /* drawn by the system, not the browser: dimmed once, here */
-.switch:hover input:disabled::after { width: var(--s-3); height: var(--s-3); }
-.switch:hover input:disabled:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); }
+.switch:hover input:disabled::after { width: var(--s-3); height: var(--s-3); inset-inline-start: calc((var(--s-5) - var(--s-3)) / 2 - var(--bw-1)); }
+.switch:hover input:disabled:checked::after { inset-inline-start: calc(100% - var(--s-3) - (var(--s-5) - var(--s-3)) / 2 + var(--bw-1)); }
 
 /* 11.17 · Slider — a number on a scale. DERIVED · authored (2026-10-22, decision: the owner asked for it;
    the album's empty slot 14). Nearest relatives: the progress bar (a track and an accent fill, evidenced in

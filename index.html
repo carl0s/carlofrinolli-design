@@ -1771,7 +1771,7 @@ html, body { background: var(--ground); color: var(--ink); }
   content: "";
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: var(--s-0-5);
+  inset-inline-start: calc((var(--s-5) - var(--s-3)) / 2 - var(--bw-1)); /* the same gap on every side: (track − knob) / 2, inside the edge */
   width: var(--s-3);
   height: var(--s-3);
   border-radius: var(--r-full);
@@ -1780,13 +1780,13 @@ html, body { background: var(--ground); color: var(--ink); }
   transition: var(--transition-all);
 }
 .switch input:checked { border-color: var(--border-accent); background-color: var(--accent); }
-.switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); background-color: var(--ink-on-accent); }
-.switch:hover input::after { width: var(--s-4); height: var(--s-4); } /* hover: the knob grows, as the slider's thumb (one rule for every control with a knob) */
-.switch:hover input:checked::after { inset-inline-start: calc(100% - var(--s-4) - var(--s-0-5)); }
+.switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - (var(--s-5) - var(--s-3)) / 2 + var(--bw-1)); background-color: var(--ink-on-accent); }
+.switch:hover input::after { width: var(--s-4); height: var(--s-4); inset-inline-start: calc((var(--s-5) - var(--s-4)) / 2 - var(--bw-1)); } /* hover: the knob grows, as the slider's thumb (one rule for every control with a knob) */
+.switch:hover input:checked::after { inset-inline-start: calc(100% - var(--s-4) - (var(--s-5) - var(--s-4)) / 2 + var(--bw-1)); }
 .switch:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; }
 .switch input:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; } /* drawn by the system, not the browser: dimmed once, here */
-.switch:hover input:disabled::after { width: var(--s-3); height: var(--s-3); }
-.switch:hover input:disabled:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); }
+.switch:hover input:disabled::after { width: var(--s-3); height: var(--s-3); inset-inline-start: calc((var(--s-5) - var(--s-3)) / 2 - var(--bw-1)); }
+.switch:hover input:disabled:checked::after { inset-inline-start: calc(100% - var(--s-3) - (var(--s-5) - var(--s-3)) / 2 + var(--bw-1)); }
 
 /* 11.17 · Slider — a number on a scale. DERIVED · authored (2026-10-22, decision: the owner asked for it;
    the album's empty slot 14). Nearest relatives: the progress bar (a track and an accent fill, evidenced in
@@ -2401,7 +2401,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .kit-stage .card{width:100%;max-width:var(--content-max-narrow)}
 .kit-stage .card-media{width:100%;aspect-ratio:16/9;background-color:var(--surface-raised)}
 .kit-stage .h1{text-align:center}
-.sim-focus{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}.slider-input.sim-focus{outline:none}.switch.sim-hover input::after{width:var(--s-4);height:var(--s-4)}.switch.sim-hover input:checked::after{inset-inline-start:calc(100% - var(--s-4) - var(--s-0-5))}.slider-input.sim-focus::-webkit-slider-thumb{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}.slider-input.sim-hover::-webkit-slider-thumb{width:var(--s-5);height:var(--s-5);margin-top:calc((var(--bw-2) - var(--s-5)) / 2)}
+.sim-focus{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}.slider-input.sim-focus{outline:none}.switch.sim-hover input::after{width:var(--s-4);height:var(--s-4);inset-inline-start:calc((var(--s-5) - var(--s-4)) / 2 - var(--bw-1))}.switch.sim-hover input:checked::after{inset-inline-start:calc(100% - var(--s-4) - (var(--s-5) - var(--s-4)) / 2 + var(--bw-1))}.slider-input.sim-focus::-webkit-slider-thumb{outline:var(--focus-width) solid var(--focus-ring);outline-offset:var(--focus-offset)}.slider-input.sim-hover::-webkit-slider-thumb{width:var(--s-5);height:var(--s-5);margin-top:calc((var(--bw-2) - var(--s-5)) / 2)}
 /* foundations tiles */
 .doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
 @media (min-width:700px){.doc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

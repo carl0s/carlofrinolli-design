@@ -910,7 +910,7 @@ One of two, applied at once: a setting, not a form value. Not in the source; the
 | Part | Treatment |
 |---|---|
 | Track | `--s-9` × `--s-5`, `--r-full`, `--bw-1 --border`; on: `--accent` fill and edge |
-| Knob | `--s-3`, `--r-full`, `--ink`; hover: grows to `--s-4`; on: `--ink-on-accent` (5.09 : 1), at the end |
+| Knob | `--s-3`, `--r-full`, `--ink`; hover: grows to `--s-4`; on: `--ink-on-accent` (5.09 : 1), at the end; the same gap on every side, (`--s-5` − knob) / 2 from the outer edge |
 | Label | the option row: `--font-body --t-body --fw-light` uppercase, gap `--s-2` |
 | Motion | `--transition-all` on the track and the knob |
 | Disabled | the track at `--opacity-disabled`, the row in `--ink-faint`, `cursor: not-allowed` |
