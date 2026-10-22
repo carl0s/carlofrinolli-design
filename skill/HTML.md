@@ -287,7 +287,7 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 ### Pagination · Breadcrumb
 
 ```html
-<nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li><li><a class="pagination-link" href="?p=2">2</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="?p=9">9</a></li></ul></nav>
+<nav class="pagination" aria-label="Pages"><ul class="pagination-list"><li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li><li><a class="pagination-link" href="?p=2">2</a></li><li><a class="pagination-link" href="?p=3">3</a></li><li><span class="pagination-gap">…</span></li><li><a class="pagination-link" href="?p=9">9</a></li><li><a class="pagination-link" href="?p=2" rel="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></li></ul></nav>
 <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="/">Home</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li><a href="/work">Work</a></li><li class="breadcrumb-sep" aria-hidden="true">/</li><li aria-current="page">Potion</li></ol></nav>
 ```
 

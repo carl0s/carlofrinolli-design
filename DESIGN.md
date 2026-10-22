@@ -672,6 +672,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.pagination-link` | hover | — | `--border-accent` | `--accent` | — | |
 | `.pagination-link` | active | — | `--border-accent-2` | `--accent-2` | — | |
 | `.pagination-link` | current | `--accent` | `--border-accent` | `--ink-on-accent` | — | `aria-current="page"` |
+| `.pagination-link` | arrow | transparent | `--bw-2 transparent` | `--ink` | — | `rel="prev"` · `rel="next"`; absent on the first / last page |
 | `.breadcrumb a` | hover | — | — | `--accent` | — | underline |
 | `.breadcrumb` | current | — | — | `--ink` | — | `aria-current="page"` |
 
@@ -1127,12 +1128,16 @@ The top rule the source draws in `--ink-faint` (8 rules), as a component: `<hr c
 
 A `<nav aria-label="Pages">` with a list of `.pagination-link` targets at least `--nav-size` square, Space Mono `--t-btn-sm` 700 uppercase, a `--bw-2` transparent edge that takes the accent on hover; the current page (`aria-current="page"`) is the inverted button. `.pagination-gap` is the ellipsis.
 
+**The window (derivation rule, the owner, 2026-10-22).** Three consecutive pages around the current one: current − 1 to current + 1, slid inside 1 … last so there are always three (on page 1: 1 2 3; on page 3: 2 3 4; on page 4: 3 4 5). While the window does not reach the last page, the last page follows it, after a `.pagination-gap` when a page is skipped. The arrows are `.pagination-link`s holding the Material chevrons at `--s-5`, `rel="prev"` and `rel="next"` with an `aria-label`: the previous arrow is absent on the first page and the next arrow on the last; they are removed, never disabled.
+
 ```html
 <nav class="pagination" aria-label="Pages"><ul class="pagination-list">
   <li><a class="pagination-link" href="?p=1" aria-current="page">1</a></li>
   <li><a class="pagination-link" href="?p=2">2</a></li>
+  <li><a class="pagination-link" href="?p=3">3</a></li>
   <li><span class="pagination-gap">…</span></li>
   <li><a class="pagination-link" href="?p=9">9</a></li>
+  <li><a class="pagination-link" href="?p=2" rel="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></a></li>
 </ul></nav>
 ```
 
@@ -1489,6 +1494,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 **The Check column (2026-10-22)**
 - Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
+- Pagination arrows and window (the owner, 2026-10-22): three pages around the current one, the last page after a gap, the previous arrow absent on page 1 and the next arrow absent on the last; the album demo pages for real.
 - The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).
 
 **From the second evidence (2026-10-20)**
