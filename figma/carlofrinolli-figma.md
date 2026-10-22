@@ -7,14 +7,14 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Collection | Variables |
 |---|---|
 | Color primitives | 28 |
-| Color roles | 39 |
+| Color roles | 38 |
 | Type | 84 |
 | Spacing | 48 |
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
 | Motion | 16 |
-| **Total** | **234** |
+| **Total** | **233** |
 
 ## Color primitives
 
@@ -68,7 +68,6 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/role/success-ink` | `--success-ink` | Color (alias) | color/abyss/500 | evidenced | src: .bannerform-success_message color |
 | `color/role/danger` | `--danger` | Color (alias) | color/vermilion/700 | derived | DERIVED · AUTHORED (2026-10-22): the source paints its one error line (.bannerform-error_message, catalog only, never rendered) in the accent; an error must not be the brand colour, so the ramp's most legible red, the 700 step. A11Y below-aa: 4.45 : 1 on --ground (no red of the ramp reaches 4.5) — passes for edges (3 : 1), fails for text; flagged by decision |
 | `color/role/warning` | `--warning` | Color (alias) | color/vermilion/100 | derived | DERIVED (2026-10-22): the source has no warning hue; the amber step of the accent's ramp, 9.23 : 1 on --ground |
-| `color/role/info` | `--info` | Color (alias) | color/cobalt/300 | derived | DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented |
 | `color/role/placeholder-ink` | `--placeholder-ink` | Color (alias) | color/gray/500 | evidenced | src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) |
 | `color/role/caption-ink` | `--caption-ink` | Color (alias) | color/role/ink-muted | evidenced | src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black |
 | `color/gradient/accent` | `--gradient-accent` | Style (gradient, not a Variable) | linear, to top right: color/vermilion/300 -> color/vermilion/900 | evidenced | src: --tw-gradient-from: rgb(var(--color-0-300-rgb)/1) … --tw-gradient-to: rgb(var(--color-0-900-rgb)/1) — 2 rules (one card title) |

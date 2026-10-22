@@ -93,7 +93,6 @@
   --success-ink:   var(--abyss-500);          /* src: .bannerform-success_message color */
   --danger:        var(--vermilion-700);      /* DERIVED · AUTHORED (2026-10-22): the source paints its one error line (.bannerform-error_message, catalog only, never rendered) in the accent; an error must not be the brand colour, so the ramp's most legible red, the 700 step. A11Y below-aa: 4.45 : 1 on --ground (no red of the ramp reaches 4.5) — passes for edges (3 : 1), fails for text; flagged by decision */
   --warning:       var(--vermilion-100);      /* DERIVED (2026-10-22): the source has no warning hue; the amber step of the accent's ramp, 9.23 : 1 on --ground */
-  --info:          var(--cobalt-300);         /* DERIVED: the source has no info hue; the cobalt ramp is declared and never used (0 rules), its 300 step is the one blue that reads on the ground (8.50 : 1). Role assigned, value not invented */
   --placeholder-ink: var(--gray-500);                         /* src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) */
   --caption-ink:   var(--ink-muted);          /* src: *-image_caption color: rgb(0 0 0/…) — 144 rules, 1.20 : 1 on --ground. APPLIED FIX (DESIGN.md § Accessibility, known issue 1): re-aliased to --ink-muted (9.21 : 1); the source value is --black */
   --gradient-accent: linear-gradient(to top right, rgb(var(--vermilion-300-rgb) / 1), rgb(var(--vermilion-900-rgb) / 1)); /* src: --tw-gradient-from: rgb(var(--color-0-300-rgb)/1) … --tw-gradient-to: rgb(var(--color-0-900-rgb)/1) — 2 rules (one card title) */
@@ -404,7 +403,7 @@
    reads this list; a token neither used nor listed fails the run.
    --vermilion-100 --abyss-100 --abyss-300 --abyss-700 --abyss-900
    --bone-100 --bone-300 --mint-100 --mint-300 --mint-700 --mint-900
-   --cobalt-100 --cobalt-500 --cobalt-700 --cobalt-900
+   --cobalt-100 --cobalt-300 --cobalt-500 --cobalt-700 --cobalt-900
    --transparent --accent-deep --gradient-accent --z-sticky
    --font-6xl --font-14xl --font-16xl --font-18xl --font-20xl
    --font-22xl --font-24xl --t-h2-lg --lh-wide 

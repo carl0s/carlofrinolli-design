@@ -12,7 +12,7 @@ What is in the package, where each value comes from, what was renamed from the t
 | Rules or declarations carrying `DERIVED` | — | 46 | Includes the derived rows added inside evidenced components (the accordion's `<details>` behaviour, the error edge, `accent-color`, hover on the footer glyph and the nav link, the card grid's column counts, the timeline disc's box) |
 | `DIVERGENCE` notes | 17 | — | A source value off every scale, recorded at the rule; declared at the nearest step where the part needs a value, otherwise omitted |
 | `APPLIED FIX` notes | 5 | — | Caption colour (token), data-viz wrappers (3 rules), progress track |
-| Tokens in `tokens.css` | 224 | 7 | Derived tokens are aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--info`, `--d-reduced`. None carries a literal of its own except `--d-reduced: 0s`, which is the absence of a duration |
+| Tokens in `tokens.css` | 224 | 6 | Derived tokens are aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--d-reduced`. None carries a literal of its own except `--d-reduced: 0s`, which is the absence of a duration |
 | Figma Variables | 194 | 7 | 201 in eight collections, generated from `tokens.css`; the `-rgb` twins are not projected |
 
 Every value in the package traces to the hand transcription and through it to the site's stylesheet captured on 2026-10-19. No hex, length, duration or easing was invented. The derived set composes existing tokens only; the two compositions that are new as compositions (the accent and the mint at `--tint-faint`, behind an alert) use an alpha the site already applies to the ink.
@@ -64,7 +64,7 @@ Other checks run while building, not part of the gate: `index.html` parses with 
 2. **The filled button is a pill in the source; the outline is square.** The package keeps both as the site has them (`.btn-filled` rounds, `.btn-primary` does not, `.btn-pill` rounds the primary). Is the mixed shape the intent, or should the fill be square too?
 3. **The primary's `:focus` inverts the fill on a pointer click** (the source writes `:focus`, never `:focus-visible`). The package keeps the inversion and adds the ring on `:focus-visible`. Should the inversion move to `:focus-visible` only?
 4. **`--danger` is the accent.** An error cannot be told from the default by colour; the package carries it by edge width and text. Is a separate error hue wanted (the source declares `--vermilion-900`, a redder step, unused except as a gradient end)?
-5. **`--info` is the cobalt ramp's 300 step**, a family the site declares and never uses. Confirm the role, or strike it and the info alert.
+5. **`--info` struck (2026-10-22).** The cobalt step had no role in the source and the info alert repeated the plain one; both left the system. The cobalt ramp stays declared.
 6. **Small text.** `--t-small` (11.67px) is the most used size on the site. The package keeps the ramp and restricts the step to captions and metadata. Raising it to 12px is a MAJOR change to the ramp; is it wanted?
 7. **The data-viz family** is a generator default (raw px, accent on accent). The package makes it legible with four token changes. Is the family in use anywhere, or should it leave the system?
 8. **The notice bar** is read as a cookie or notice bar from its colours alone. Confirm.

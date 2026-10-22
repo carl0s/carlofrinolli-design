@@ -13,9 +13,8 @@ colors:
   secondary: "#02D2A6"
   tertiary: "#145189"
   success: "#02D2A6"
-  warning: unspecified
+  warning: "#FFAB00"
   danger: "#FF0021"
-  info: "#82BAED"
   vermilion-100: "#FFAB00"
   vermilion-300: "#FF7800"
   vermilion-500: "#FF4500"
@@ -184,7 +183,6 @@ Role aliases on the ramps; no new values.
 | `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
 | `--danger` | `--vermilion-700` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; an error must not be the brand colour, so the system takes the ramp's most legible red, the 700 step (no red of the ramp reaches 4.5 : 1). **A11y flag: 4.45 : 1 on the ground, below AA for text** | derived · authored · flagged |
 | `--warning` | `--vermilion-100` | A warning: the amber step of the accent's ramp, 9.23 : 1 on the ground. The source has no warning hue | derived |
-| `--info` | `--cobalt-300` | The info alert. The source has no info hue; the cobalt ramp is declared and never used, its 300 step reads at 8.50 : 1 on the ground | derived |
 | `--placeholder-ink` | `--gray-500` | The placeholder of every field, as the site renders it (Tailwind's gray-500). 3.62 : 1 on the ground: kept and flagged, § Flagged warnings | evidenced, flagged |
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
 | `--scrim` | `--abyss-500` at `--tint-bar` | The page behind a modal: the bar material reused as a veil | derived |
@@ -206,7 +204,7 @@ Role aliases on the ramps; no new values.
 |---|---|---|
 | `--mint-500` (`--accent-2`) | `#02D2A6` | The press colour: text and edge on `:active` of every button (90 text + 22 border rules); the mint filled button; the success message fill |
 | `--mint-700` | `#015442` | Declared, 0 uses |
-| `--cobalt-300` (`--info`) | `#82BAED` | Declared, 0 uses in the source; the derived info hue |
+| `--cobalt-300` | `#82BAED` | Declared, 0 uses in the source |
 | `--cobalt-500` | `#145189` | Declared, 0 uses — the family has no role in the source |
 
 **The surface budget.** Measured on the sheet's fills: `background-color: transparent` 3 581 declarations, `--ground` 121, `--accent` 164, `--ink` 50, `--mint` 12. The accent fills are buttons (97 rules), the data-viz wrappers (24) and the timeline discs; everything else is transparent on the ground. The ratio the site runs: ground and transparent surfaces ≈ 95 %, accent fills ≈ 4 %, mint < 1 %. Text inverts that on headings: eyebrows, labels and the lede are the accent, so the accent is a **type** colour first and a **fill** colour second. The derived set keeps the ratio: its fills are the wash, the raised wash and the ground; the accent is an edge or a label, and a fill only on `.badge-filled` and the current page of a pagination.
@@ -551,7 +549,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Section shell | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` | specified | canonical | `*-wrapper` (352 rules) · `contentimage-*-image_container` |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
-| Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` `.alert-info` | specified | derived | — |
+| Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
 | Toast | `.toast-region` `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
@@ -622,7 +620,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.alert` | default | `--surface-wash` | `--bw-1 --border` · `--bw-4` start | `--ink` | — | static |
 | `.alert-success` | default | `--accent-2` × `--tint-faint` | `--success` | title `--success` | — | |
 | `.alert-danger` | default | `--accent` × `--tint-faint` | `--danger` | title `--danger` | — | |
-| `.alert-info` | default | — | `--info` | title `--info` | — | |
+| `.alert-warning` | default | `--vermilion-100` × `--tint-faint` | `--warning` | title `--warning` | — | |
 | `.toast` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · `--z-overlay` |
 | `.toast-dismiss` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
 | `.modal` | default | `--ground` | `--bw-2 --border-accent` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
@@ -850,10 +848,10 @@ An inline message. The hue is on the start edge (`--bw-4`) and the title, never 
 ```html
 <div class="alert alert-success" role="status"><p class="alert-title">Sent</p><p class="alert-body">The message is on its way.</p></div>
 <div class="alert alert-danger" role="alert"><p class="alert-title">Not sent</p><p class="alert-body">The address did not resolve.</p></div>
-<div class="alert alert-info"><p class="alert-title">Note</p><p class="alert-body">Replies take a day.</p></div>
+<div class="alert alert-warning"><p class="alert-title">Heads up</p><p class="alert-body">The form closes on Friday.</p></div>
 ```
 
-**Variants.** `.alert` (ink) · `.alert-success` (mint) · `.alert-danger` (accent) · `.alert-info` (`--info`). There is no warning variant: the source has no warning hue (§ GAPS).
+**Variants.** Four, one per message: `.alert` (ink, a note) · `.alert-success` (mint, done) · `.alert-danger` (red, failed) · `.alert-warning` (amber, heads up). There is no info variant: it repeated the plain alert.
 
 ### Toast — derived
 
@@ -1183,7 +1181,6 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink` on `--ground` | 17.06 : 1 | Body text, titles | pass |
 | `--ink-muted` on `--ground` | 9.21 : 1 | Secondary text, captions (after the fix), tabs at rest | pass |
 | `--accent-2` on `--ground` | 8.98 : 1 | Pressed button text, the mint badge | pass |
-| `--info` on `--ground` | 8.50 : 1 | The info alert's title | pass |
 | `--accent` on `--ground` | 5.09 : 1 | Eyebrows, labels, the accent lede, outlined button label, the badge | pass (normal text) |
 | `--ink-on-accent` on `--accent` | 5.09 : 1 | Filled button, focused button, timeline disc, filled badge, current page | pass |
 | `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
@@ -1353,6 +1350,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - The text button keeps 8px between label and icon at rest (2026-10-22, authored · consistency): the sheet's 0 left the arrow on the label once every type carried an icon; hover still opens to `--s-6`.
 - The button icon is the site's own (2026-10-22): Material's arrow_forward, filled, `--s-6` (1.5rem), read off the rendered buttons; the album's thin stroke arrow is gone. On hover the label stays and only the icon leaves (authored · stability): a negative end margin equal to the gap's growth, so a centred button no longer moves its label.
 - Motion cards on rows of four from 1024px, two from 700px (2026-10-22), as the radius cards: the overshoot keeps two cells.
+- `.alert-info` and `--info` struck (2026-10-22): the info alert repeated the plain one, and cobalt has no role in the source (open question 5). Alert keeps four variants, plain, success, danger and warning, shown on one row of four in the album from 1024px.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
@@ -1388,7 +1386,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Section | Status | What the source lacks |
 |---|---|---|
 | Overview · identity | partial | Only what the CSS and the copy show; no stated purpose, audience or history |
-| Colors · semantic | partial | No `warning`; `danger` and `success` reuse the accents; `info` is a derived role on the unused cobalt ramp |
+| Colors · semantic | partial | The source has no error, warning or info hue: `danger` and `warning` are steps of the accent's ramp, `success` reuses the mint; there is no info role |
 | Typography · fluid headings | none | No `clamp()`; the ramp is redeclared per breakpoint (14 / 15 / 16px base), not interpolated |
 | Typography · line heights | partial | 59 distinct values; 46 under 16 uses are divergences |
 | Typography · weights | partial | 100, 200, 800, 900 occur (16 declarations) — not steps |
