@@ -18,7 +18,9 @@ The class list of `styles/components.css` and one example per component. Read af
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
-| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-timeline` `.card-timeline-num` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` · `.card-accordion` `.card-accordion-icon` |
+| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` · `.card-article` |
+| Accordion | evidenced | `.card-accordion` `.card-accordion-icon` |
+| Timeline | evidenced | `.card-timeline` `.card-timeline-num` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
 | Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
@@ -93,10 +95,36 @@ The class list of `styles/components.css` and one example per component. Read af
     <div class="card-actions"><a class="btn btn-primary" href="/work/one">Open</a><a class="btn btn-ghost btn-lg" href="/work/one#details">Details</a></div>
   </article>
 </div>
-<article class="card card-timeline"><span class="card-timeline-num">01</span><h3 class="h3">Step</h3><p class="text-small">What happens.</p></article>
 <article class="card card-stacked"><h3 class="h3">Stacked</h3><p class="text-small">Hover thins the edge to the accent.</p></article>
 <article class="card card-article"><h3 class="h3">Article</h3><p class="text-small">The hard ink offset.</p></article>
-<details class="card card-accordion"><summary>Question <span class="card-accordion-icon">+</span></summary><p class="text">Answer.</p></details>
+```
+
+### Accordion
+
+```html
+<details class="card card-accordion">
+  <summary>Question <span class="card-accordion-icon">+</span></summary>
+  <p class="text">Answer.</p>
+</details>
+<details class="card card-accordion">
+  <summary>Another question <span class="card-accordion-icon">+</span></summary>
+  <p class="text">Another answer.</p>
+</details>
+```
+
+### Timeline
+
+```html
+<article class="card card-timeline">
+  <span class="card-timeline-num">01</span>
+  <h3 class="h3">Step</h3>
+  <p class="text-small">What happens.</p>
+</article>
+<article class="card card-timeline">
+  <span class="card-timeline-num">02</span>
+  <h3 class="h3">Next step</h3>
+  <p class="text-small">What happens next.</p>
+</article>
 ```
 
 ### Form controls

@@ -564,7 +564,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Button · round (Icon only) | `.btn-round` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
 | Button · icon (Icon only) | `.btn-icon` | specified | derived | — (the square sibling of the round button, built from `.btn-primary`) |
 | Card | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` · `.card-ruled` | specified | canonical | `cards-*` `cardslist-*` (1 348 + 996 rules) |
-| Card · timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
+| Timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | specified | canonical | `cardsnumerals-*` |
 | Card · stacked | `.card-stacked` | specified | canonical | `cardsstacked-*` |
 | Card · gallery | `.card-gallery` | specified | arbitrated (hover radius as rendered) | `cardsgallery-*` |
@@ -774,12 +774,10 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - Parts, top to bottom: eyebrow · title · kicker · media · caption · body · actions. The media rests at 60 % opacity (`--tint-text-soft`, 16 rules) and transitions.
 - `.card-grid` lays cards on `--s-16 --s-8` of gap; two columns from 700px and three from 1024px are derived from the modal card widths of the 12-column grid (33.3333 %, 25 %).
 - `.card-actions` is a wrapped flex row, gap `--s-6`, margin `--s-8 0 --s-neg-6`: the negative bottom margin pulls the following block up by one actions row.
-- **Timeline** (`.card-timeline`): the one card with an accent edge at rest — `--bw-1`, square (`--r-none`, as rendered on the about page; the sheet's 8 / 16px never show), padding `--s-3 --s-3 --s-2`; at desktop `--bw-2`, `--s-6 --s-8`. Its disc (`.card-timeline-num`) is an accent circle of `--s-10` with ground text; the size is derived, the source sets it by a line-height off the scale.
 - **Numerals** (`.card-numeral-num`): a 3xl Space Mono figure in the accent, `--tr-caps-wide`, with a right rule whose width the source leaves empty (§ GAPS).
 - **Stacked** (`.card-stacked`): `--bw-4` ink edge, padding `--s-5`; on hover the edge thins to `--bw-2` accent, rounds to `--r-lg`, the padding tightens to `--s-4` and a 5 % wash appears; pressed, the wash is 10 %.
 - **Gallery** (`.card-gallery`): a tile that takes the ground colour and `--r-lg` on hover.
 - **Article** (`.card-article`): `--bw-1` ink edge and `--sh-hard`, the only shadow in the source (n=1).
-- **Accordion** (`.card-accordion`): a `--bw-1` ink hairline under each row, padding `--s-4`, a 3xl icon in the ink. As a `<details>` (derived) the summary is the trigger and the icon rotates when open.
 
 | Trigger | Property (type) | Motion | Reduced motion |
 |---|---|---|---|
@@ -787,6 +785,44 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | hover (media) | opacity (effect) — no target value is declared; the transition exists, the hover rule does not | `--d-quick` · `--ease-standard` | `--d-reduced` |
 
 **Do / Don't.** Do keep the default card flat and let the grid do the separation. Don't give a card a fill or a shadow: only the article slider has one, by a single rule.
+
+### Accordion
+
+```html
+<details class="card card-accordion">
+  <summary>Question <span class="card-accordion-icon">+</span></summary>
+  <p class="text">Answer.</p>
+</details>
+<details class="card card-accordion">
+  <summary>Another question <span class="card-accordion-icon">+</span></summary>
+  <p class="text">Another answer.</p>
+</details>
+```
+
+**Rules.**
+- A row is a `.card-accordion`: a `--bw-1` ink hairline under it, padding `--s-4`, a `--t-pull-md` icon in the ink (`cardsaccordion-*`, n=1). It keeps the card class because the source files it with the cards; it has its own page because it is its own component.
+- As a `<details>` (derived) the `<summary>` is the trigger: the whole row; hover turns it to the accent. Open, the icon rotates 45° (the plus becomes a cross) and takes the accent.
+- Rows open independently. Content every reader needs is shown, not folded.
+
+### Timeline
+
+```html
+<article class="card card-timeline">
+  <span class="card-timeline-num">01</span>
+  <h3 class="h3">Step</h3>
+  <p class="text-small">What happens.</p>
+</article>
+<article class="card card-timeline">
+  <span class="card-timeline-num">02</span>
+  <h3 class="h3">Next step</h3>
+  <p class="text-small">What happens next.</p>
+</article>
+```
+
+**Rules.**
+- A step is a `.card-timeline` (`cardstimeline-*`): the one card with an accent edge at rest, `--bw-1`, square (`--r-none`, as rendered on the about page; the sheet's 8 / 16px never show), padding `--s-3 --s-3 --s-2`; at desktop `--bw-2`, `--s-6 --s-8`, gap `--s-6`.
+- Its disc (`.card-timeline-num`) is an accent circle of `--s-10` with ground text; the size is derived, the source sets it by a line-height off the scale. The numbers are two digits and run in order.
+- Use it only for steps in an order; items without one are cards.
 
 ### Input · textarea · select · checkbox · radio
 
@@ -1494,6 +1530,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 **The Check column (2026-10-22)**
 - Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
+- Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
 - The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).
 
