@@ -1142,6 +1142,23 @@
 .skeleton-circle { width: var(--s-10); height: var(--s-10); border-radius: var(--r-full); }
 .skeleton-block  { height: var(--s-32); width: 100%; }
 
+/* Loader — DERIVED · AUTHORED (decision: the owner, 2026-10-22). Not on the site: the bundle declares @keyframes spin
+   and two logo animations (animate-logo-left / -top, 12s on the pulse curve) that no element plays. The mark, liquid:
+   the motion is baked in assets/loader.svg (bone: loader-ink.svg) by lab/bake-assets.js — compose 2 x --d-pulse on
+   --ease-standard, hold --d-reveal, decompose 2 x --d-pulse on --ease-pulse; the orbit turns once per cycle, one way.
+   Under reduced motion the <picture> swaps in assets/mark.svg, the mark still. */
+.loader {
+  display: inline-flex; flex-direction: column; align-items: center; gap: var(--s-2);
+  margin: var(--s-0); padding: var(--s-0);
+}
+.loader-mark { display: block; width: var(--s-12); height: var(--s-12); }  /* DERIVED: 48px, the floor — below it the mark stops reading */
+.loader-lg .loader-mark { width: var(--s-24); height: var(--s-24); }
+.loader-label {                                            /* DERIVED: the mono caption (.caption-mono), uppercase */
+  color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-caption);
+  font-weight: var(--fw-regular); letter-spacing: var(--tr-snug); text-transform: uppercase;
+}
+.loader-ink .loader-label { color: var(--ink); }           /* DERIVED: the bone mark takes its label in the full ink */
+
 /* 11.11 · Divider — the top rule the source draws in --ink-faint (8 rules), as a component */
 .divider { border: none; border-top: var(--bw-1) solid var(--ink-faint); margin: var(--s-6) var(--s-0); }  /* DERIVED: no source component — built from the tokens (the colour is the source's border-top-color) */
 .divider-vertical { display: inline-block; align-self: stretch; width: var(--bw-1); min-height: var(--s-6); border: none; background-color: var(--ink-faint); margin: var(--s-0) var(--s-4); }
