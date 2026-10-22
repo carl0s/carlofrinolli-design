@@ -40,7 +40,7 @@ const fs = require('fs');
   const fadeKT = `0;0.9;1`;
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-130 -130 260 260" width="512" height="512" role="img" aria-labelledby="t">
 <title id="t">CarloFrinolli</title>
-<!-- Liquid droplets merge into the mark. 7s, one curve (--ease-standard) baked into the keyframes. Colour: --vermilion-500. -->
+<!-- Liquid droplets merge into the mark. 7s, one curve (ease-standard token) baked into the keyframes. Colour: vermilion-500 token. -->
 <defs>
 <filter id="goo" filterUnits="userSpaceOnUse" x="-130" y="-130" width="260" height="260" color-interpolation-filters="sRGB">
 <feGaussianBlur in="SourceGraphic" stdDeviation="${f(blur[0])}">${anim('stdDeviation', blur)}</feGaussianBlur>
