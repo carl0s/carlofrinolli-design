@@ -839,7 +839,7 @@ Two pieces, as the site renders them at 375 and 1440px (2026-10-22).
 
 The bar sticks to the top of the page on `--z-header` (the site fixes it; sticky needs no offset under it).
 
-**The menu** (`.navbar`) is fixed over the whole page, under the bar on `--z-bar`; it is shown and hidden with the `hidden` attribute, from the toggle. It opens over the whole page: the bar material at 80 % (`--ground-bar`) under `--blur-bar`, a column of `.nav-link` in Space Mono 700 uppercase; from 1024px `--font-6xl`, `--s-8` apart, padding `--s-12` with the links at `--s-24` plus `--s-2` from the edge, as rendered.
+**The menu** (`.navbar`) is fixed over the whole page, under the bar on `--z-bar`; it is shown and hidden with the `hidden` attribute, from the toggle. It opens over the whole page: the bar material at 80 % (`--ground-bar`) under `--blur-bar`, a column of `.nav-link` in Space Mono 700 uppercase, `--s-8` apart at every width: `--font-5xl` on `--lh-display` on a phone, `--font-6xl` from 700px, on `--lh-heading` from 1024px; `--s-4` from the edge, `--s-24` plus `--s-2` from 1024px, as rendered at 375, 768 and 1440px. The site's 48px and 64px sit between steps (divergence on record).
 
 Divergences, kept on record: the site sets the language at 18px and the menu links at 64px, both off the ramp; the system reads `--font-md` and `--font-6xl`. The sheet tints the top bar at 0.9; the page renders 0.85, and the system follows the page (arbitrated).
 

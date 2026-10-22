@@ -746,7 +746,19 @@
 .nav-link:hover, .nav-link:focus { color: var(--accent); } /* src: .header-button:focus,:hover — the link family's hover is the button's [INFERRED] */
 .nav-link:active { color: var(--accent-2); }
 @media (min-width: 1024px) { .nav-link { font-weight: var(--fw-bold); } }
-@media (min-width: 1024px) { .navbar { gap: var(--s-8); padding: var(--s-12) var(--s-2) var(--s-12) calc(var(--s-24) + var(--s-2)); } .navbar .nav-link { font-size: var(--font-6xl); line-height: var(--lh-heading); } } /* src: the open menu, rendered 1440px: padding 48px, the links at 104px from the edge and 32px apart, Space Mono 700 64px / 72px. DIVERGENCE: 64px is off the ramp; --font-6xl (60.2px) is the nearest step */
+/* The open menu as rendered (375, 768, 1440px, 2026-10-22): the links 32px apart at every width; 48px / 42px on a phone,
+   64px / 60px on a tablet, 64px / 72px on a laptop; 16px from the edge, 104px on a laptop. The site wraps the links in an
+   inner column; here they are the menu's own children, so the menu starts them at the top (not spaced between). */
+.navbar { gap: var(--s-8); justify-content: flex-start; padding: var(--s-24) var(--s-2) var(--s-16) var(--s-4); } /* the first link clears the bar, --s-7 + its line + --s-7 */
+.navbar .nav-link { font-size: var(--font-5xl); font-weight: var(--fw-bold); line-height: var(--lh-display); } /* src: 48px / 42px at 375. DIVERGENCE: --font-5xl (50.16px), --lh-display (0.909) */
+@media (min-width: 700px) {
+  .navbar { padding: var(--s-20) var(--s-2) var(--s-20) var(--s-4); }
+  .navbar .nav-link { font-size: var(--font-6xl); }        /* src: 64px / 60px at 768: --font-6xl is 64.5px here */
+}
+@media (min-width: 1024px) {
+  .navbar { justify-content: center; padding: var(--s-12) var(--s-2) var(--s-12) calc(var(--s-24) + var(--s-2)); }
+  .navbar .nav-link { line-height: var(--lh-heading); }    /* src: 64px / 72px at 1440. DIVERGENCE: --font-6xl is 68.8px at this width, the nearest step */
+}
 .nav-brand {                                               /* src: .header-image — on the site an image, the logotype (the mark and the name). DERIVED: drawn as the mark (assets/mark-ink.svg) and the name set in Space Mono bold, so it stays text and scales with the type */
   display: inline-flex; align-items: center;
   gap: var(--s-2);
