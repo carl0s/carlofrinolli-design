@@ -1235,13 +1235,13 @@
    ========================================================================== */
 .btn:disabled, .btn[aria-disabled="true"],
 .input:disabled, .textarea:disabled, .select:disabled,
-.check-option:has(input:disabled), .radio-option:has(input:disabled),   /* the whole row dims, label included (2026-10-22) */
 .chip:disabled, .chip[aria-disabled="true"],
 .tab:disabled, .pagination-link[aria-disabled="true"],
 .nav-btn:disabled, .toast-dismiss:disabled, .modal-close:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;                                     /* the no-entry cursor, as the album's empty slots (2026-10-22) */
 }
+.check-option:has(input:disabled), .radio-option:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; } /* the browser already greys a disabled box; the row takes the faint ink instead of the opacity, so the box is not dimmed twice and a disabled check stays readable (2026-10-22) */
 .check-option:has(input:disabled) input, .radio-option:has(input:disabled) input { cursor: not-allowed; }
 /* A link cannot be disabled natively: it keeps the cursor and the page stops its click (aria-disabled="true" + preventDefault). */
 
