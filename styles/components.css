@@ -1240,9 +1240,10 @@
 .tab:disabled, .pagination-link[aria-disabled="true"],
 .nav-btn:disabled, .toast-dismiss:disabled, .modal-close:disabled {
   opacity: var(--opacity-disabled);
-  cursor: not-allowed;
-  pointer-events: none;
+  cursor: not-allowed;                                     /* the no-entry cursor, as the album's empty slots (2026-10-22) */
 }
+.check-option:has(input:disabled) input, .radio-option:has(input:disabled) input { cursor: not-allowed; }
+/* A link cannot be disabled natively: it keeps the cursor and the page stops its click (aria-disabled="true" + preventDefault). */
 
 /* Focus on an accent surface — DERIVED (DESIGN.md § Accessibility, known issue 3)
    The global ring is the accent; on the notice bar, the language switch and
