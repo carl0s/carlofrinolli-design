@@ -717,7 +717,9 @@
   z-index: var(--z-bar);                                   /* src: z-index: 50 — 4 (the header bar) */
   position: fixed; inset: var(--s-0); overflow-y: auto;   /* src: rendered 2026-10-22: the menu is fixed over the whole viewport, under the top bar; hide it with the hidden attribute */
 }
-.navbar[hidden] { display: none; }                         /* the hidden attribute must win over display: flex */
+.navbar { transition: opacity var(--d-fade) var(--ease-standard), display var(--d-fade) allow-discrete; } /* src: rendered: the menu fades, 0.3s ease (DIVERGENCE: the system's curve, --ease-standard); out, it fades before it leaves */
+.navbar[hidden] { display: none; opacity: 0; }             /* the hidden attribute must win over display: flex */
+@starting-style { .navbar:not([hidden]) { opacity: 0; } }  /* the first frame of the fade in */
 @media (min-width: 700px) { .navbar { padding: var(--s-10) var(--s-2); justify-content: space-between; } } /* src: ≥700px .header-container,.header-wrapper padding 2.5rem .5rem */
 .navbar-mobile-top {                                       /* src: .header-top_container_mobile n=2 — the top bar at every width, despite its name (rendered 375 and 1440px, 2026-10-22) */
   display: flex; flex-flow: row-reverse; align-items: center; justify-content: space-between;

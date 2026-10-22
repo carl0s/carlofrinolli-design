@@ -329,6 +329,7 @@
   --transition-all: all var(--d-quick) var(--ease-standard); /* src: transition-property: all + the pair above */
   --d-reduced:      0s;                             /* DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale */
   --d-reveal:       0.8s;                           /* src: rendered — opacity + transform on scroll (the platform's wireframe container), every section */
+  --d-fade:         0.3s;                           /* src: rendered 2026-10-22 — the menu fades in and out: opacity 0.3s ease on its wrapper, display none after */
   --ease-reveal:    ease-out;                       /* src: idem — the CSS keyword, verbatim */
   --d-rotate:       12.5s;                          /* src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word */
   --ease-overshoot: cubic-bezier(0.83, -0.5, 0.6, 1.65); /* src: idem — the rotator's curve, overshooting both ends */

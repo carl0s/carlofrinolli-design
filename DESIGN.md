@@ -839,7 +839,7 @@ Two pieces, as the site renders them at 375 and 1440px (2026-10-22).
 
 The bar sticks to the top of the page on `--z-header` (the site fixes it; sticky needs no offset under it).
 
-**The menu** (`.navbar`) is fixed over the whole page, under the bar on `--z-bar`; it is shown and hidden with the `hidden` attribute, from the toggle. It opens over the whole page: the bar material at 80 % (`--ground-bar`) under `--blur-bar`, a column of `.nav-link` in Space Mono 700 uppercase, `--s-8` apart at every width: `--font-5xl` on `--lh-display` on a phone, `--font-6xl` from 700px, on `--lh-heading` from 1024px; `--s-4` from the edge, `--s-24` plus `--s-2` from 1024px, as rendered at 375, 768 and 1440px. The site's 48px and 64px sit between steps (divergence on record).
+**The menu** (`.navbar`) is fixed over the whole page, under the bar on `--z-bar`; it is shown and hidden with the `hidden` attribute, from the toggle, and fades in and out on `--d-fade` (0.3s on the site, with `ease`; the system's curve here). Where the browser cannot animate `display`, it appears at once. It opens over the whole page: the bar material at 80 % (`--ground-bar`) under `--blur-bar`, a column of `.nav-link` in Space Mono 700 uppercase, `--s-8` apart at every width: `--font-5xl` on `--lh-display` on a phone, `--font-6xl` from 700px, on `--lh-heading` from 1024px; `--s-4` from the edge, `--s-24` plus `--s-2` from 1024px, as rendered at 375, 768 and 1440px. The site's 48px and 64px sit between steps (divergence on record).
 
 Divergences, kept on record: the site sets the language at 18px and the menu links at 64px, both off the ramp; the system reads `--font-md` and `--font-6xl`. The sheet tints the top bar at 0.9; the page renders 0.85, and the system follows the page (arbitrated).
 
@@ -1247,7 +1247,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | L1 | Surface budget as measured: ≥ 95 % of fills are the ground or transparent; accent fills are buttons, discs, the filled badge and the current page; mint fills are the success message and one button | `warn` | The accent is a type colour first | `review` | § Colors |
 | L2 | Tokens only: no hex, rgb, px, rem, `cubic-bezier`, duration, font family, weight, line-height, letter-spacing, shadow or blur literal in component code. The only numbers outside `var()` are those § Code conventions · CSS lists, and `line-height: 1` | `error` | — | `colour-literal` · `raw-length` · `raw-duration` · `raw-easing` · `raw-delay` · `raw-font` · `raw-weight` · `raw-leading` · `raw-shadow` · `gate` (check a) | § Code conventions |
 | L3 | Buttons are uppercase Space Mono 700; `.btn-lg` is 600 from 1024px, as the site renders it. Never override the case, the face or the weight | `error` | Four voices | `voice-override` | § Button — 68 of 69 keys |
-| L4 | Every transition is `--d-quick` · `--ease-standard`, and `--d-reduced` under reduced motion. An animation runs only on a pair the Motion index lists (§ Motion), the duration and the easing of one row. Motion written outside `theme.css` carries its own `prefers-reduced-motion` override | `error` | One move | `motion-pair` · `reduced-motion` (warns) | § Motion — 113 of 113 |
+| L4 | Every transition is `--d-quick` · `--ease-standard`, but the rows of the Motion index marked (transition), the menu's fade; `--d-reduced` under reduced motion. An animation runs only on a pair the Motion index lists (§ Motion), the duration and the easing of one row. Motion written outside `theme.css` carries its own `prefers-reduced-motion` override | `error` | One move | `motion-pair` · `reduced-motion` (warns) | § Motion — 113 of 113 |
 | L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap; it jumps under reduced motion | `error` | One move | `review` | § Motion — authored 2026-10-22 |
 | L5 | Hover opens the icon gap; press turns mint. Hover never lifts, glows or scales | `warn` | One move | `hover-lift` | § Button |
 | L6 | A composite value is reproduced verbatim | `error` | — | `raw-shadow` (shadows) · `review` | § For the AI agent #10 |
@@ -1274,6 +1274,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | `--d-quick` | 150 | Every transition |
 | `--d-reduced` | 0 | Every transition under `prefers-reduced-motion: reduce` (derived) |
 | `--d-reveal` | 800 | Section reveal on scroll (rendered) |
+| `--d-fade` | 300 | The menu fades in and out (rendered, 2026-10-22) |
 | `--d-rotate` | 12 500 | The hero word rotator, one cycle (rendered) |
 | `--d-pulse` | 2 000 | The skeleton's pulse (rendered, Tailwind `animate-pulse`) |
 | `--d-word` | 2 500 | One word of the rotator: 2 000 dwell + 500 move; a list of N words runs N × `--d-word` (rendered) |
@@ -1295,7 +1296,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 **Spatial vs effect.** The one easing is a no-overshoot curve. The properties that move: `gap`, `padding`, `transform` (spatial); `color`, `border-color`, `background-color`, `border-radius`, `opacity`, `visibility` (effect).
 
-**Motion index.** The list of legal pairs: a transition is the first row's pair; an animation takes the duration and the easing of one row (rule L4, `check_compliance` reads this table).
+**Motion index.** The list of legal pairs: a transition is the first row's pair, or a row marked (transition); an animation takes the duration and the easing of one row (rule L4, `check_compliance` reads this table).
 
 | Component | Trigger | Property (type) | Motion | Reduced motion |
 |---|---|---|---|---|
@@ -1318,6 +1319,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Loader | while loading | droplets compose, hold, let go (SVG, baked) | 2 × `--d-pulse` · `--ease-standard`, `--d-reveal`, 2 × `--d-pulse` · `--ease-pulse` · infinite | the mark still (`<picture>`) |
 | Brand mark | on load, once | droplets compose the mark (SVG, baked) | 2 × `--d-pulse` · `--ease-standard` | the mark still (`<picture>`) |
 | Rotator | always | transform translateY (spatial), one line per word | N × `--d-word` · `--ease-overshoot` · infinite | **none — keeps playing (flagged)** |
+| Menu | open · close | opacity (effect), then display | `--d-fade` · `--ease-standard` (transition) | instant (`--d-reduced`) |
 | Section reveal | in view, once | opacity (effect) · transform (spatial) | `--d-reveal` · `--ease-reveal` | stops (`--d-reduced`) |
 | Marquee | always | transform translateX (spatial) | `--d-marquee` or `--d-marquee-long` · `--ease-linear` · infinite | stops (`--d-reduced`) |
 

@@ -87,7 +87,7 @@ function motionIndex(design) {
   if (start < 0) return rows;
   for (let i = start + 2; i < lines.length && lines[i].startsWith('|'); i++) {
     const cell = lines[i].split('|')[4] || '';
-    rows.push({ d: [...cell.matchAll(/--d-[a-z-]+/g)].map((m) => m[0]), e: [...cell.matchAll(/--ease-[a-z-]+/g)].map((m) => m[0]) });
+    rows.push({ d: [...cell.matchAll(/--d-[a-z-]+/g)].map((m) => m[0]), e: [...cell.matchAll(/--ease-[a-z-]+/g)].map((m) => m[0]), t: /\(transition\)/.test(cell) });
   }
   return rows;
 }
@@ -236,8 +236,9 @@ function check(repo, source) {
     const ds = [...d.value.matchAll(/var\((--d-[a-z-]+)\)/g)].map((m) => m[1]).filter((x) => x !== '--d-reduced');
     const es = [...d.value.matchAll(/var\((--ease-[a-z-]+)\)/g)].map((m) => m[1]);
     if (/^transition/.test(d.prop)) {
-      for (const x of ds) if (x !== '--d-quick') add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
-      for (const x of es) if (x !== '--ease-standard') add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
+      const TD = new Set(['--d-quick'].concat(MI.filter((r) => r.t).flatMap((r) => r.d))), TE = new Set(['--ease-standard'].concat(MI.filter((r) => r.t).flatMap((r) => r.e)));
+      for (const x of ds) if (!TD.has(x)) add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
+      for (const x of es) if (!TE.has(x)) add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
     } else {
       const pairs = MI.map((r) => (r.d.length ? r.d.join(' or ') : '…') + ' · ' + (r.e.length ? r.e.join(' or ') : '…')).filter((x, i, a) => a.indexOf(x) === i).join('; ');
       const ok = d.prop === 'animation'
