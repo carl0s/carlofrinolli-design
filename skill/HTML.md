@@ -14,7 +14,7 @@ The class list of `styles/components.css` and one example per component. Read af
 
 | Component | Origin | Classes |
 |---|---|---|
-| Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.btn-pill` · `.on-accent` |
+| Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` |
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
@@ -61,7 +61,6 @@ The class list of `styles/components.css` and one example per component. Read af
 <button class="btn btn-ghost" type="button">Read more</button>
 <a class="btn btn-ghost" href="/notes">All notes</a>
 <button class="btn btn-primary btn-sm" type="button">Tag</button>
-<a class="btn btn-primary btn-pill" href="/work">Pill</a>
 <button class="btn btn-primary" type="button" disabled>Unavailable</button>
 ```
 

@@ -77,7 +77,7 @@ Refine the CarloFrinolli design system (source: carlofrinolli.it, its component 
 
 ## Open items
 
-- **Contract enforcement (2026-10-22 evening).** Law and Conventions carry a Check column; `check_compliance` holds L2–L13 and C2–C8 where a rule is mechanical, the rest is `review`. Two decisions open with Angelo: (1) buttons never mix shapes on a page; today the pill mode rounds the filled button and keeps the primary square, so the rule needs his choice first; (2) the motion pair as an error on `animation` too, with the Motion index as the list of legal pairs. Versioning: no bump, the system is beta until 1.0.0 closes.
+- **Contract enforcement (2026-10-22 evening).** Law and Conventions carry a Check column; `check_compliance` holds L2–L13 and C2–C8 where a rule is mechanical, the rest is `review`. Both decisions closed the same evening: buttons are square by default and `data-shape="pill"` rounds them all at once (L14, `.btn-pill` retired); a transition is `--d-quick` · `--ease-standard` and an animation one row of the Motion index (L4, `motion-pair`). Versioning: no bump, the system is beta until 1.0.0 closes.
 
 - **Hosting the MCP is Carlo's** (Angelo, 2026-10-22): he deploys and configures it himself. Our side is the code and the instructions: `MCP.md` covers getting the repo and Node, local setup for four clients, the Vercel deploy step by step, troubleshooting and the prompts to try. The URLs stay `<your-project>` placeholders on purpose. Verified 2026-10-22: the stdio server and the HTTP handler on a real Node server answer initialize, tools/call and the 405.
 - `.input-strong`: ratify, or move to the Mentioned table. Unanswered.

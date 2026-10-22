@@ -22,7 +22,7 @@
    Base = .button-main (n=28), the most-shared button key in the sheet: a
    square outline. Types: .btn-primary (outline), .btn-filled (.basicfull-main),
    .btn-ghost (text, the icon optional). Sizes: .btn-sm, md (.btn),
-   .btn-lg — one scale for every type. .btn-pill is a shape modifier.
+   .btn-lg — one scale for every type. Shape: one per page, square by default.
    -------------------------------------------------------------------------- */
 .btn {                                                     /* src: .button-main n=28 */
   display: inline-flex; align-items: center; justify-content: center;
@@ -71,14 +71,14 @@
 .btn-primary:focus  { border-color: var(--border-accent); background-color: var(--accent); color: var(--ink-on-accent); } /* src: .button-main:focus */
 .btn-primary:active { border-color: var(--border-accent-2); color: var(--accent-2); }                              /* src: .button-main:active */
 
-.btn-pill { border-radius: var(--r-full); }                /* src: .basic-main n=3 in the component sheet. A secondary shape: on the rendered site .basic-main is square (2 instances, 2026-10-20). Squares too under data-shape="square" */
-/* The button shape, two versions — ARBITRATED + AUTHORED (2026-10-20). The sheet draws the
-   filled button and .btn-pill as pills (--r-full); the rendered site squares
-   every instance. Default = the sheet; one attribute on <html> = the site. No token changes value. */
-:root[data-shape="square"] :is(.btn-filled, .btn-pill) { border-radius: var(--r-none); }
+/* The button shape, one per page — ARBITRATED + AUTHORED (2026-10-22, the owner: square by default,
+   pill and square never mix; rule L14). The rendered site squares every instance (the default); the
+   component sheet draws .basicfull-main and .basic-main (n=3) as pills (--r-full). One attribute,
+   data-shape="pill" on <html> (or on the container of a whole page), rounds every button with a box;
+   there is no per-button shape. The round button stays a circle in both. No token changes value. */
+[data-shape="pill"] :is(.btn-primary, .btn-filled, .btn-icon) { border-radius: var(--r-full); }
 
-.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: data-shape decides) */
-  border-radius: var(--r-full);
+.btn-filled {                                              /* src: .basicfull-main n=4 — the filled accent button (a pill in the sheet, square on the rendered site: square here, data-shape="pill" rounds it with the others) */
   border: var(--bw-2) solid var(--border-accent);          /* src writes `border: 2px rgb(...)` with no style; solid on :hover/:focus/:active */
   background-color: var(--accent);
   color: var(--ink-on-accent);

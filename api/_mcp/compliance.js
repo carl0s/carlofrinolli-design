@@ -75,9 +75,22 @@ const LAW = {
   'colour-literal': 'L2', 'raw-length': 'L2', 'raw-duration': 'L2', 'raw-easing': 'L2', 'raw-delay': 'L2',
   'raw-font': 'L2', 'raw-weight': 'L2', 'raw-leading': 'L2', 'raw-shadow': 'L2',
   'voice-override': 'L3', 'reduced-motion': 'L4', 'hover-lift': 'L5', 'focus-removed': 'L7', 'emoji': 'L8',
-  'skeleton-accent': 'L10', 'loop-pause': 'L12', 'floor': 'L13',
+  'skeleton-accent': 'L10', 'loop-pause': 'L12', 'floor': 'L13', 'shape-mix': 'L14', 'motion-pair': 'L4',
   'class-off-registry': 'C2', 'breakpoint': 'C3', 'important': 'C7', 'html-semantics': 'C8',
 };
+
+// the Motion index of DESIGN.md (§ Motion): one row per motion, its duration and easing tokens — the legal pairs (rule L4)
+function motionIndex(design) {
+  const lines = String(design || '').split('\n');
+  const start = lines.findIndex((l) => /^\|\s*Component\s*\|\s*Trigger\s*\|/.test(l));
+  const rows = [];
+  if (start < 0) return rows;
+  for (let i = start + 2; i < lines.length && lines[i].startsWith('|'); i++) {
+    const cell = lines[i].split('|')[4] || '';
+    rows.push({ d: [...cell.matchAll(/--d-[a-z-]+/g)].map((m) => m[0]), e: [...cell.matchAll(/--ease-[a-z-]+/g)].map((m) => m[0]) });
+  }
+  return rows;
+}
 
 function snapFix(scale, v, unit) {
   const n = nearest(scale, v);
@@ -205,12 +218,32 @@ function check(repo, source) {
         else if (/cubic-bezier/.test(val)) add(base, 'error', 'raw-easing', raw, '[var(--ease-standard)]', 'Motion');
         continue;
       }
+      if (cls === 'btn-pill') { add(base, 'error', 'shape-mix', raw, 'retired: buttons are square; data-shape="pill" on <html> rounds every button at once, never one', 'Button'); continue; }
       if (/^(is|has)-/.test(cls) || classes.has(cls)) continue;
       const root = cls.split('-')[0];
       if (ROOTS.has(root) && cls.includes('-')) {
         const owner = (repo.registry.find((r) => r.classes.some((c) => c === root || c.startsWith(root + '-'))) || {}).name || root;
         add(base, 'warning', 'class-off-registry', cls, `not a CarloFrinolli class: compose the registered ones (list_components, get_component ${owner}); if it is your project's own class, ignore this`, '§ 3.0 Component registry');
       }
+    }
+  }
+
+  // 3b — the motion pair (L4): a transition is --d-quick · --ease-standard; an animation is one row of the Motion index
+  const MI = repo._mi || (repo._mi = motionIndex(repo.design));
+  const allD = new Set(MI.flatMap((r) => r.d)), allE = new Set(MI.flatMap((r) => r.e));
+  for (const d of decls) {
+    if (!MOTION.test(d.prop)) continue;
+    const ds = [...d.value.matchAll(/var\((--d-[a-z-]+)\)/g)].map((m) => m[1]).filter((x) => x !== '--d-reduced');
+    const es = [...d.value.matchAll(/var\((--ease-[a-z-]+)\)/g)].map((m) => m[1]);
+    if (/^transition/.test(d.prop)) {
+      for (const x of ds) if (x !== '--d-quick') add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
+      for (const x of es) if (x !== '--ease-standard') add(d.idx, 'error', 'motion-pair', `${d.prop}: … var(${x})`, 'every transition is var(--d-quick) · var(--ease-standard): var(--transition-all)', 'Motion');
+    } else {
+      const pairs = MI.map((r) => (r.d.length ? r.d.join(' or ') : '…') + ' · ' + (r.e.length ? r.e.join(' or ') : '…')).filter((x, i, a) => a.indexOf(x) === i).join('; ');
+      const ok = d.prop === 'animation'
+        ? MI.some((r) => ds.every((x) => r.d.includes(x)) && es.every((x) => r.e.includes(x)))
+        : ds.every((x) => allD.has(x)) && es.every((x) => allE.has(x));
+      if ((ds.length || es.length) && !ok) add(d.idx, 'error', 'motion-pair', `${d.prop}: ${d.value}`, 'an animation runs on one row of the Motion index: ' + pairs, 'Motion');
     }
   }
 
@@ -261,6 +294,10 @@ function check(repo, source) {
       if (voice === 'the button' && ff && ff !== 'var(--font-display)') add(idx, 'error', 'voice-override', `${sel} { font-family: ${ff} }`, 'the button speaks in var(--font-display); remove the override', 'Button');
       // the large button is 600 from 1024px, as the site renders it (DESIGN.md § Button, sizes)
       if (voice === 'the button' && fw && !/^(700|bold|var\(--fw-bold\))$/.test(fw) && !(/\.btn-lg\b/.test(sel) && /^(600|var\(--fw-semibold\))$/.test(fw))) add(idx, 'error', 'voice-override', `${sel} { font-weight: ${fw} }`, 'the button is var(--fw-bold); remove the override', 'Button');
+    }
+    if (/\.btn(-(primary|filled|ghost|icon|sm|lg))?\b/.test(sel) && !/\.btn-round\b/.test(sel) && !/data-shape/.test(sel)) {
+      const br = val('border-radius');
+      if (br && !/^(0|var\(--r-none\))$/.test(br)) add(idx, 'error', 'shape-mix', `${sel} { border-radius: ${br} }`, 'buttons are square; data-shape="pill" on <html> rounds every button at once, never one', 'Button');
     }
     if (/:hover/.test(sel)) {
       const tr = val('transform'), bs = val('box-shadow');

@@ -125,6 +125,10 @@ const DIRTY = [
   ['important', 'C7', '.a{color:var(--ink) !important}', 'specificity'],
   ['html-semantics', 'C8', '<div onclick="go()">Go</div>', '<button'],
   ['html-semantics', 'C8', '<a class="btn">Go</a>', 'href'],
+  ['shape-mix', 'L14', '<button class="btn btn-primary btn-pill" type="button">Go</button>', 'data-shape="pill"'],
+  ['shape-mix', 'L14', '.btn-filled{border-radius:var(--r-full)}', 'never one'],
+  ['motion-pair', 'L4', '.a{transition:color var(--d-reveal) var(--ease-standard)}', 'var(--transition-all)'],
+  ['motion-pair', 'L4', '.m{animation:slide var(--d-marquee) var(--ease-overshoot) infinite}', 'Motion index'],
 ];
 
 test('check_compliance holds every rule of the Check column, each finding naming its law and its fix', () => {
@@ -151,7 +155,7 @@ test('get_design_section reads a path, the most specific part first', () => {
 test('the rules the scan does not flag: the large button at 600, a ring moved to a part, a loading pulse, line-height 1', () => {
   const quiet = '@media (prefers-reduced-motion: reduce){*{transition-duration:var(--d-reduced)}}\n' +
     '@media (min-width: 1024px){.btn-lg{font-weight:var(--fw-semibold)}}\n.s:focus-visible{outline:none}\n.s:focus-visible::-webkit-slider-thumb{outline:var(--focus-width) solid var(--focus-ring)}\n' +
-    '.k{animation:skeleton-pulse var(--d-pulse) var(--ease-pulse) infinite;line-height:1}\n<label class="label" for="n">Name</label><input id="n" type="text">\n<img src="a.png" alt="">';
+    '.k{animation:skeleton-pulse var(--d-pulse) var(--ease-pulse) infinite;line-height:1}\n' + '.r{animation:reveal var(--d-reveal) var(--ease-reveal)}\n[data-shape="pill"] .btn-primary{border-radius:var(--r-full)}\n.x{transition:var(--transition-all)}\n<label class="label" for="n">Name</label><input id="n" type="text">\n<img src="a.png" alt="">';
   assert.deepEqual(JSON.parse(text(call('check_compliance', { code: quiet }))).findings, []);
 });
 
