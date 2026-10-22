@@ -119,6 +119,7 @@
   --tint-edge:   0.3;    /* src: the share buttons' edge, rgb(var(--color-2-rgb) / 0.3) (article TOC, rendered 2026-10-20) */
   --border-soft: rgb(var(--ink-rgb) / var(--tint-edge));         /* src: idem — the 1px edge of the round share button */
   --opacity-disabled: var(--tint-text-dim);                         /* DERIVED: every disabled control — the one dim text alpha the sheet has (0.4); the source has no disabled rule */
+  --slider-fill: 0%;                                               /* DERIVED: the slider's filled share; the page sets it on the input from the value (0% to 100%) */
 
   /* ------------------------------------------------------------------
      2 · TYPOGRAPHY

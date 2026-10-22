@@ -1270,8 +1270,60 @@
 }
 .switch input:checked { border-color: var(--border-accent); background-color: var(--accent); }
 .switch input:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); background-color: var(--ink-on-accent); }
+.switch:hover input::after { width: var(--s-4); height: var(--s-4); } /* hover: the knob grows, as the slider's thumb (one rule for every control with a knob) */
+.switch:hover input:checked::after { inset-inline-start: calc(100% - var(--s-4) - var(--s-0-5)); }
 .switch:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; }
 .switch input:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; } /* drawn by the system, not the browser: dimmed once, here */
+.switch:hover input:disabled::after { width: var(--s-3); height: var(--s-3); }
+.switch:hover input:disabled:checked::after { inset-inline-start: calc(100% - var(--s-3) - var(--s-0-5)); }
+
+/* 11.17 · Slider — a number on a scale. DERIVED · authored (2026-10-22, decision: the owner asked for it;
+   the album's empty slot 14). Nearest relatives: the progress bar (a track and an accent fill, evidenced in
+   the data-viz family), the field's label, the switch's knob. The fill is the page's: --slider-fill on the input. */
+.slider { display: flex; flex-direction: column; gap: var(--s-2); width: 100%; max-width: var(--content-max-form); }
+.slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); }
+.slider-value { color: var(--accent); font-family: var(--font-display); font-size: var(--t-body); font-weight: var(--fw-semibold); font-variant-numeric: tabular-nums; } /* DERIVED: the progress value */
+.slider-scale { display: flex; justify-content: space-between; color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); font-variant-numeric: tabular-nums; }
+.slider-input {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; height: var(--s-8);
+  margin: var(--s-0); padding: var(--s-0);
+  background: transparent;
+  cursor: pointer;
+}
+.slider-input::-webkit-slider-runnable-track {
+  height: var(--bw-2);
+  border-radius: var(--r-full);
+  background: linear-gradient(to right, var(--accent) var(--slider-fill), var(--ink-faint) var(--slider-fill));
+}
+.slider-input::-moz-range-track {
+  height: var(--bw-2);
+  border-radius: var(--r-full);
+  background: linear-gradient(to right, var(--accent) var(--slider-fill), var(--ink-faint) var(--slider-fill));
+}
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: var(--s-4); height: var(--s-4);
+  margin-top: calc((var(--bw-2) - var(--s-4)) / 2);
+  border: none; border-radius: var(--r-full);
+  background-color: var(--ink);
+  transition: var(--transition-all);
+}
+.slider-input::-moz-range-thumb {
+  width: var(--s-4); height: var(--s-4);
+  border: none; border-radius: var(--r-full);
+  background-color: var(--ink);
+  transition: var(--transition-all);
+}
+.slider-input:not(:disabled):hover::-webkit-slider-thumb { width: var(--s-5); height: var(--s-5); margin-top: calc((var(--bw-2) - var(--s-5)) / 2); } /* hover: the thumb grows, the ghost's gesture */
+.slider-input:not(:disabled):hover::-moz-range-thumb { width: var(--s-5); height: var(--s-5); }
+.slider-input:active::-webkit-slider-thumb { background-color: var(--accent-2); }
+.slider-input:active::-moz-range-thumb { background-color: var(--accent-2); }
+.slider-input:focus-visible { outline: none; }
+.slider-input:focus-visible::-webkit-slider-thumb { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.slider-input:focus-visible::-moz-range-thumb { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); }
+.slider-input:disabled { opacity: var(--opacity-disabled); cursor: not-allowed; }
+.slider:has(.slider-input:disabled) .slider-value { color: var(--ink-faint); }
 
 /* ==========================================================================
    12 · DISABLED — DERIVED (DESIGN.md § Accessibility, known issue 4)

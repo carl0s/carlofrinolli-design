@@ -187,6 +187,7 @@ Role aliases on the ramps; no new values.
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
 | `--scrim` | `--abyss-500` at `--tint-bar` | The page behind a modal: the bar material reused as a veil | derived |
 | `--opacity-disabled` | `--tint-text-dim` (0.4) | Every disabled control | derived |
+| `--slider-fill` | 0% | The slider's filled share; the page sets it on the input from the value | derived · component |
 
 ### Color · brand (Vermilion accent)
 
@@ -576,13 +577,14 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
 | Switch | `.switch` | specified | derived · authored (the owner asked; the album's slot 13) | — |
+| Slider | `.slider` `.slider-head` `.slider-value` `.slider-input` `.slider-scale` | specified | derived · authored (the owner asked; the album's slot 14) | — |
 | Swatch | `.swatch` `.swatch-tile` `.is-row` `.swatch-tile-fill` `.swatch-tile-meta` `.swatch-tile-name` `.swatch-tile-hex` | specified | derived | — |
 | Tabs | `.tabs` `.tab` `.tab-panel` | specified | derived | — |
 | Table | `.table` `.is-num` | specified | derived | — |
 | Skeleton | `.skeleton-line` `.is-short` `.skeleton-circle` `.skeleton-block` | specified | canonical (shape, pulse) · authored (fill, L10) | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | specified | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
-| Drawer · Switch · Slider · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
+| Drawer · Stepper · Date picker · Loader · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
 
 **Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 13 derived families (50 classes). 203 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
@@ -908,7 +910,7 @@ One of two, applied at once: a setting, not a form value. Not in the source; the
 | Part | Treatment |
 |---|---|
 | Track | `--s-9` × `--s-5`, `--r-full`, `--bw-1 --border`; on: `--accent` fill and edge |
-| Knob | `--s-3`, `--r-full`, `--ink`; on: `--ink-on-accent` (5.09 : 1), at the end |
+| Knob | `--s-3`, `--r-full`, `--ink`; hover: grows to `--s-4`; on: `--ink-on-accent` (5.09 : 1), at the end |
 | Label | the option row: `--font-body --t-body --fw-light` uppercase, gap `--s-2` |
 | Motion | `--transition-all` on the track and the knob |
 | Disabled | the track at `--opacity-disabled`, the row in `--ink-faint`, `cursor: not-allowed` |
@@ -918,7 +920,38 @@ One of two, applied at once: a setting, not a form value. Not in the source; the
 - **The edge is the full ink.** The round button's soft edge reads 2.63 : 1, under the 3 : 1 a control's boundary needs (WCAG 1.4.11).
 - **It commits on change.** If the change waits for a Save, it is a checkbox.
 - **The whole label is the target**, and the input carries `role="switch"`.
-- States: off, on, focus, disabled off, disabled on.
+- **Hover grows the knob**, as the slider's thumb: one hover for every control with a knob, never a colour change.
+- States: off, hover, on, focus, disabled off, disabled on.
+
+### Slider — derived · authored
+
+A number on a scale, where the rough position matters as much as the value. Not in the source; the owner asked for it (2026-10-22, the album's slot 14). Derived from the progress bar (a track and an accent fill), the field label and the switch's knob; the line is the divider's.
+
+```html
+<div class="slider">
+  <div class="slider-head"><label class="label label-sm" for="vol">Volume</label><output class="slider-value" for="vol">40</output></div>
+  <input class="slider-input" id="vol" type="range" min="0" max="100" step="5" value="40" style="--slider-fill:40%">
+  <div class="slider-scale" aria-hidden="true"><span>0</span><span>100</span></div>
+</div>
+```
+
+| Part | Treatment |
+|---|---|
+| Label | `.label .label-sm`, the field label |
+| Value | `.slider-value`: `--font-display --t-body --fw-semibold --accent`, tabular figures (the progress value) |
+| Track | `--bw-2`, `--r-full`; `--accent` up to `--slider-fill`, `--ink-faint` after (4.2 : 1) |
+| Thumb | `--s-4`, `--r-full`, `--ink`; hover grows to `--s-5`; press `--accent-2`; `--transition-all` |
+| Scale | `.slider-scale`: `--font-mono --t-micro --ink-muted`, the two ends |
+| Disabled | the input at `--opacity-disabled`, the value in `--ink-faint`, `cursor: not-allowed` |
+
+**Rules.**
+- **The value is always printed.** The thumb's place is never the only reading.
+- **The fill is the page's.** A script sets `--slider-fill` (0% to 100%) on the input from the value, and the value in the `output`; the token defaults to 0%.
+- **The unfilled line is `--ink-faint`.** `--surface-raised` (1.31 : 1) and `--border-soft` (2.63 : 1) fall under the 3 : 1 a control's boundary needs (WCAG 1.4.11).
+- **Hover grows the thumb**, the ghost's gesture; a colour change would vanish into the accent fill.
+- **One value only.** The range pair (two thumbs) is not derived: nothing on the site asks for it.
+- Native keyboard; no error state. Fewer than about ten steps: Radio or Select.
+- States: default, hover, focus, disabled.
 
 ### Popover — derived
 
@@ -1408,6 +1441,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Containers are rules, not components (2026-10-22, ratified): `.section*`, `.media-well`, `.card-grid`, `.card-actions`, `.btn-round-row`, `.avatar-group`, `.toast-region`, `.skeleton-stack`, `.table-scroll`, `.kpi-grid`, `.stats-grid` leave the component pages and form one registry row of rules, listed in § Layout · Containers. The Section shell page is gone; Toast and Skeleton show their parts as specimens; the table shows bare. Article moves to Applied, a template; header, footer, notice and form banner stay components (organisms).
 - `.btn-round-row` becomes a rule of the round button, no longer a specimen; the Icon only group reads round, floating round, icon (2026-10-22).
 - One text button (2026-10-22, authored · decision): the sheet draws it twice, without its icon (`.btn-ghost`) and with it (`.btn-link`); they were duplicates and fold into `.btn-ghost`, the icon optional, with the behaviour the page renders (the cards' secondary: 8px block padding, the gap opens on hover, mint on press). `.btn-link` is retired; three types remain. The on-accent ghost is shown on a stage filled with the accent, and it behaves as every ghost: on hover only the icon moves, rightward.
+- Slider derived (2026-10-22, derived · authored, decision: the owner asked for it): a `--bw-2` line, the accent up to `--slider-fill` and `--ink-faint` after, an ink thumb that grows on hover; the field label above with the value in the progress grammar, the two ends in mono below. New token `--slider-fill` (0%), set by the page. No range pair. The switch gains the same hover: the knob grows to `--s-4`.
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
 - Avatar group re-derived (2026-10-21): circles side by side on `--s-2`, no overlap, no mask, no stroke — a derived part takes no treatment the source does not use. The group is derived only (the authored mask is gone).
@@ -1461,7 +1495,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
 | Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
-| Components · drawer, switch, slider, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
+| Components · drawer, stepper, date picker, loader | off-system | Not in the source, not derived in v1.0.0 |
 | Motion · page motions as components | partial | The rotator is a component (§ 14); reveal and marquee are rendered and tokenised, no component plays them |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |

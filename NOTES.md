@@ -12,7 +12,7 @@ What is in the package, where each value comes from, what was renamed from the t
 | Rules or declarations carrying `DERIVED` | — | 46 | Includes the derived rows added inside evidenced components (the accordion's `<details>` behaviour, the error edge, `accent-color`, hover on the footer glyph and the nav link, the card grid's column counts, the timeline disc's box) |
 | `DIVERGENCE` notes | 17 | — | A source value off every scale, recorded at the rule; declared at the nearest step where the part needs a value, otherwise omitted |
 | `APPLIED FIX` notes | 5 | — | Caption colour (token), data-viz wrappers (3 rules), progress track |
-| Tokens in `tokens.css` | 224 | 6 | Derived tokens are aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--d-reduced`. None carries a literal of its own except `--d-reduced: 0s`, which is the absence of a duration |
+| Tokens in `tokens.css` | 225 | 7 | Derived tokens are aliases: `--focus-width`, `--focus-offset`, `--focus-ring`, `--opacity-disabled`, `--scrim`, `--d-reduced`. None carries a literal of its own except `--d-reduced: 0s`, which is the absence of a duration, and `--slider-fill: 0%`, the slider's empty share, which the page overwrites (2026-10-22) |
 | Figma Variables | 194 | 7 | 201 in eight collections, generated from `tokens.css`; the `-rgb` twins are not projected |
 
 Every value in the package traces to the hand transcription and through it to the site's stylesheet captured on 2026-10-19. No hex, length, duration or easing was invented. The derived set composes existing tokens only; the two compositions that are new as compositions (the accent and the mint at `--tint-faint`, behind an alert) use an alpha the site already applies to the ink.
