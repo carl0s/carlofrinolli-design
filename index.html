@@ -1113,7 +1113,7 @@ html, body { background: var(--ground); color: var(--ink); }
   padding: var(--s-4);
   background-color: transparent;
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-md);
+  border-radius: var(--r-none);                            /* AUTHORED (the owner, 2026-10-23) · visual coherence: buttons, cards, popover, modal and the select menu are square; the source rounds 6 · 6 · 12px */
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-lead);
@@ -1156,6 +1156,29 @@ html, body { background: var(--ground); color: var(--ink); }
   pointer-events: none;
 }
 .textarea-count.is-full { color: var(--accent); }          /* AUTHORED: at the limit, the accent (5.09 : 1) */
+
+/* 11.4b · Search field — DERIVED (the owner, 2026-10-23): the text input as a search bar, the one the album's own search uses. The field's edge at --bw-2, square; an icon at the start in --ink-muted; the ring goes round the whole bar */
+.search-field {
+  display: flex; align-items: center; gap: var(--s-2);
+  box-sizing: border-box; width: 100%; min-height: var(--s-12);
+  padding: var(--s-0) var(--s-3);
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);                            /* the fields' radius, authored to 0 for visual coherence */
+  background-color: transparent;
+  cursor: text;
+}
+.search-field:has(.search-input:focus-visible) { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } /* the ring of theme.css, moved from the input to the bar */
+.search-icon { flex: none; width: var(--s-4); height: var(--s-4); fill: none; stroke: currentColor; stroke-width: var(--bw-2); stroke-linecap: round; color: var(--ink-muted); }
+.search-input {
+  flex: 1; min-width: 0;
+  margin: var(--s-0); padding: var(--s-2) var(--s-0);
+  background-color: transparent; border: 0;
+  color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular); line-height: var(--lh-normal);
+  outline: none;                                           /* the bar carries the ring (above) */
+}
+.search-input::placeholder { color: var(--ink-muted); opacity: 1; } /* --ink-muted (9.21 : 1), not the form's flagged grey: a search bar's hint is its only label inside */
+.search-input::-webkit-search-cancel-button { display: none; }
 .select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
@@ -1163,11 +1186,11 @@ html, body { background: var(--ground); color: var(--ink); }
   background-color: transparent;
   background-image: var(--icon-chevron);                   /* src: rendered — the site draws its own chevron, not the browser's */
   background-repeat: no-repeat;
-  background-position: right var(--s-2) center;
+  background-position: right var(--s-3-5) center;         /* balanced (the owner, 2026-10-23): the glyph sits --s-5 from the edge, as the value does; its 24px box has 6px of air each side, so the box sits --s-3-5 in. The site's 8px left it unbalanced */
   background-size: var(--s-6);
   appearance: none;
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-md);
+  border-radius: var(--r-none);                            /* AUTHORED (the owner, 2026-10-23) · visual coherence, as .input */
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-body);
@@ -1177,7 +1200,7 @@ html, body { background: var(--ground); color: var(--ink); }
   text-transform: uppercase;
 }
 @media (min-width: 700px)  { .textarea { border-radius: var(--r-lg); } }                                   /* src: rendered — 8px */
-@media (min-width: 1024px) { .input, .select { border-radius: var(--r-xl); } .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
+@media (min-width: 1024px) { .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
 /* The desktop field — rendered (contact form, case-study pages, 2026-10-21). The sheet keeps one weight at every width; the page
    thickens the edge to 2px, sets the value in Open Sans 400 at --font-md, and grows the labels from 1024px. Base and ≥700 match the sheet. */
 @media (min-width: 1024px) {
@@ -1188,6 +1211,45 @@ html, body { background: var(--ground); color: var(--ink); }
 .input::placeholder, .textarea::placeholder { color: var(--placeholder-ink); opacity: 1; } /* src: rendered — gray-500 (3.62 : 1), kept as the site has it and FLAGGED (DESIGN.md § Flagged warnings, 2026-10-21) */
 .select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
 .select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
+
+/* 11.5b · Select · listbox — DERIVED (the owner, 2026-10-23): the menu of a select, for visual coherence with the system; the popover's material (ground, --bw-1 accent edge, square). The native <select> stays the default; the listbox is for when native cannot carry the look or the content */
+.select-wrap { position: relative; width: 100%; }
+.select-trigger { position: relative; display: block; text-align: start; background-image: none; cursor: pointer; } /* a <button class="select select-trigger">: the select's box; its chevron is drawn by ::after so it can turn */
+.select-trigger::after {
+  content: ""; position: absolute; inset-inline-end: var(--s-3-5); inset-block-start: 50%;
+  width: var(--s-6); height: var(--s-6);
+  background: var(--icon-chevron) center / contain no-repeat;
+  transform: translateY(-50%);
+  transition: var(--transition-all);
+}
+.select-trigger[aria-expanded="true"]::after { transform: translateY(-50%) rotate(180deg); } /* as the header's language chevron */
+.select-value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line; a long value ends in an ellipsis before the chevron */
+.select-menu {
+  position: absolute; inset-inline: var(--s-0); inset-block-start: calc(100% + var(--s-1));
+  z-index: var(--z-overlay);
+  margin: var(--s-0); padding: var(--s-1) var(--s-0);
+  list-style: none;
+  max-height: min(var(--s-64), calc(100dvh - var(--s-8)));
+  overflow-y: auto;
+  background-color: var(--ground);
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-none);
+}
+.select-menu[hidden] { display: none; }
+@media (min-width: 1024px) { .select-menu { border-width: var(--bw-2); } } /* the trigger's edge from 1024px, so menu and field read as one and the check stays under the chevron */
+.select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-3) var(--s-3-5) var(--s-3) var(--s-5);  /* start: the value's --s-5, so the labels sit under it; end: the chevron's --s-3-5, so the check sits under it */
+  color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-wide); line-height: var(--lh-normal); text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.select-option:hover, .select-option.is-active { color: var(--accent); }
+.select-option[aria-selected="true"] { color: var(--accent-2); font-weight: var(--fw-bold); }
+.select-check { flex: none; width: var(--s-6); height: var(--s-6); fill: none; stroke: currentColor; stroke-width: var(--bw-2); visibility: hidden; } /* the chevron's box, so the two centre on one line */
+.select-option[aria-selected="true"] .select-check { visibility: visible; }
 @media (min-width: 700px)  { .select-label { font-weight: var(--fw-semibold); } }   /* src: rendered — 600 from 700px (18px at tablet: the lede step already) */
 @media (min-width: 1024px) {                               /* src: rendered — the select's label 27.65px 600, its help 23.04px lh 1.2 (sheet: the lede step 400, base) */
   .select-label { font-size: var(--font-xl); }
@@ -2609,12 +2671,12 @@ html, body { background: var(--ground); color: var(--ink); }
 .doc-palette{position:fixed;inset:0;z-index:var(--z-overlay);display:none;align-items:center;justify-content:center;padding:var(--s-4) max(var(--s-4),env(safe-area-inset-right,var(--s-0))) var(--s-4) max(var(--s-4),env(safe-area-inset-left,var(--s-0)));background-color:var(--scrim);backdrop-filter:blur(var(--blur-bar))}
 .doc-palette.is-open{display:flex}
 .doc-palette-box{width:100%;max-width:calc(var(--s-64) * 2.25);background-color:var(--ground);border:var(--bw-1) solid var(--ink-faint);border-radius:var(--r-none);padding:var(--s-3);display:grid;grid-template-rows:auto auto auto}
-.doc-palette-field{display:flex;align-items:center;gap:var(--s-2);min-height:var(--s-12);padding:var(--s-0) var(--s-3);border:var(--bw-2) solid var(--border-accent);border-radius:var(--r-none)}
-.doc-palette-icon,.doc-search-icon{flex:none;width:var(--s-4);height:var(--s-4);fill:none;stroke:currentColor;stroke-width:var(--bw-2);stroke-linecap:round}
-.doc-palette-field .doc-palette-icon{color:var(--ink-muted)}
-.doc-palette-input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font-family:var(--font-body);font-size:var(--t-body);padding:var(--s-2) var(--s-0);outline:none}
-.doc-palette-input::-webkit-search-cancel-button{display:none}
-.doc-palette-input::placeholder{color:var(--ink-muted)}
+
+.doc-search-icon{flex:none;width:var(--s-4);height:var(--s-4);fill:none;stroke:currentColor;stroke-width:var(--bw-2);stroke-linecap:round}
+
+
+
+
 .doc-palette-list{list-style:none;margin:var(--s-2) 0 0;padding:0;height:min(60vh,calc(var(--s-32) * 3));overflow-y:auto}
 .doc-palette-item{display:grid;grid-template-columns:var(--s-10) minmax(0,1fr) auto;gap:var(--s-3);align-items:baseline;padding:var(--s-2) var(--s-3);cursor:pointer;color:var(--ink);font-family:var(--font-body);font-size:var(--t-body)}
 .doc-palette-item .hit{color:var(--accent)}
@@ -3021,7 +3083,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 </section><section class="doc-section" id="text-input" data-title="Text input." data-component="canonical">
 <div class="doc-head"><p class="eyebrow-mono">§ 15 · Inputs</p><h2 class="doc-title">Text input.</h2><p class="doc-lede">A transparent field on an accent edge, labelled above, with a help line. One resting state in the site: the ring, the error and the disabled rows are derived, once, for every field.</p></div>
 <div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A text, email or number value: .input, or .input-strong, the 2px base-size twin.</li><li>A long value: .textarea.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A choice from a list: Select.</li><li>On or off: Checkbox.</li></ul></div></div><div class="kit" data-kit="text-input">
-<div class="kit-stage "><div class="kit-row" data-group="Fields"><div class="field"><label class="label" for="d-email">Email</label><p class="help" id="d-email-help">Where the answer goes.</p><input class="input" id="d-email" type="email" placeholder="Your best e-mail address" aria-describedby="d-email-help"></div><div class="field"><label class="label label-sm" for="d-strong">Code</label><input class="input input-strong" id="d-strong" placeholder="Your family name"></div><div class="field"><label class="label label-sm" for="d-msg">Message</label><textarea class="textarea" id="d-msg" rows="3" placeholder="That thing you thought of writing to me"></textarea></div><div class="field"><label class="label label-sm" for="d-bio">Bio</label><span class="textarea-wrap"><textarea class="textarea" id="d-bio" maxlength="280" placeholder="A few lines about you" aria-describedby="d-bio-count"></textarea><span class="textarea-count" id="d-bio-count" aria-live="polite">0 / 280</span></span></div><div class="field"><label class="label" for="d-bad">Name</label><input class="input" id="d-bad" placeholder="How can I call you?" aria-invalid="true" aria-describedby="d-bad-help"><p class="help is-error" id="d-bad-help">A name is required.</p></div></div><div class="kit-states"><div class="kit-state"><input class="input input-strong" value="Text" aria-label="Sample"><span class="kit-state-label">default</span></div><div class="kit-state"><input class="input input-strong sim-focus" value="Text" aria-label="Sample"><span class="kit-state-label">focus</span></div><div class="kit-state"><input class="input input-strong" value="Text" aria-invalid="true" aria-label="Sample"><span class="kit-state-label">error</span></div><div class="kit-state"><input class="input input-strong" value="Text" disabled aria-label="Sample"><span class="kit-state-label">disabled</span></div></div></div>
+<div class="kit-stage "><div class="kit-row" data-group="Fields"><label class="search-field" data-pair data-name=".search-field · the search bar"><svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="M13.5 13.5l-3.1-3.1"/></svg><input class="search-input" type="search" placeholder="Search components and foundations…" aria-label="Search"></label><div class="field"><label class="label" for="d-email">Email</label><p class="help" id="d-email-help">Where the answer goes.</p><input class="input" id="d-email" type="email" placeholder="Your best e-mail address" aria-describedby="d-email-help"></div><div class="field"><label class="label label-sm" for="d-strong">Code</label><input class="input input-strong" id="d-strong" placeholder="Your family name"></div><div class="field"><label class="label label-sm" for="d-msg">Message</label><textarea class="textarea" id="d-msg" rows="3" placeholder="That thing you thought of writing to me"></textarea></div><div class="field"><label class="label label-sm" for="d-bio">Bio</label><span class="textarea-wrap"><textarea class="textarea" id="d-bio" maxlength="280" placeholder="A few lines about you" aria-describedby="d-bio-count"></textarea><span class="textarea-count" id="d-bio-count" aria-live="polite">0 / 280</span></span></div><div class="field"><label class="label" for="d-bad">Name</label><input class="input" id="d-bad" placeholder="How can I call you?" aria-invalid="true" aria-describedby="d-bad-help"><p class="help is-error" id="d-bad-help">A name is required.</p></div></div><div class="kit-states"><div class="kit-state"><input class="input input-strong" value="Text" aria-label="Sample"><span class="kit-state-label">default</span></div><div class="kit-state"><input class="input input-strong sim-focus" value="Text" aria-label="Sample"><span class="kit-state-label">focus</span></div><div class="kit-state"><input class="input input-strong" value="Text" aria-invalid="true" aria-label="Sample"><span class="kit-state-label">error</span></div><div class="kit-state"><input class="input input-strong" value="Text" disabled aria-label="Sample"><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-text-input-a-tab" aria-selected="true" aria-controls="kit-text-input-a">Anatomy</button><button class="tab" role="tab" id="kit-text-input-c-tab" aria-selected="false" aria-controls="kit-text-input-c" tabindex="-1">Code</button></div>
 <div class="tab-panel" role="tabpanel" id="kit-text-input-a" aria-labelledby="kit-text-input-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">--font-display --t-label --fw-semibold --accent --tr-wide --lh-label<span class="state">.label-sm --t-label-sm</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Help</span><span class="kit-main">.help · --font-body --t-lead --fw-light --lh-ghost</span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Field</span><span class="kit-main">transparent · --bw-1 --border-accent · --r-md · padding --s-4 · --font-body --t-lead --fw-light<span class="state">≥1024: --bw-2 · --r-xl · --font-md 400 · placeholder --placeholder-ink (3.62 : 1, flagged)</span><span class="state">divergence: line-height 1.333 in the source</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css: on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Disabled</span><span class="kit-main">--opacity-disabled · cursor not-allowed<span class="state">derived: one treatment for every control</span></span></div></div>
@@ -3042,15 +3104,27 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 </div></div>
 </section><section class="doc-section" id="select" data-title="Select." data-component="canonical">
 <div class="doc-head"><p class="eyebrow-mono">§ 16 · Inputs</p><h2 class="doc-title">Select.</h2><p class="doc-lede">The native list on the field's edge, its value in Open Sans uppercase. The label is the larger accent line the contact form draws, with a help line in ink.</p></div>
-<div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A choice from a list of more than five.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A few choices, all visible: Radio.</li><li>A free value: Text input.</li></ul></div></div><div class="kit" data-kit="select">
-<div class="kit-stage "><div class="field"><label class="select-label" for="d-topic">Topic</label><p class="select-help">I can be useful in</p><select class="select" id="d-topic"><option>Design</option><option>Code</option></select></div><div data-name=".nav-lang-group · the language" data-pair style="display:flex;justify-content:center;padding-bottom:var(--s-32)"><div class="nav-lang-group"><button class="nav-lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sel-lang-list" aria-label="Language: Italian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56m2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"/></svg>IT<svg class="nav-lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><ul class="nav-lang-menu" id="sel-lang-list" aria-label="Language"><li><a class="nav-lang-item" href="#header" lang="en" hreflang="en">EN</a></li><li><a class="nav-lang-item" href="#header" lang="it" hreflang="it" aria-current="true">IT</a></li></ul></div></div><div class="kit-states"><div class="kit-state"><select class="select" aria-label="Sample"><option>Design</option></select><span class="kit-state-label">default</span></div><div class="kit-state"><select class="select sim-focus" aria-label="Sample"><option>Design</option></select><span class="kit-state-label">focus</span></div><div class="kit-state"><select class="select" disabled aria-label="Sample"><option>Design</option></select><span class="kit-state-label">disabled</span></div></div></div>
+<div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A choice from a list of more than five.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A few choices, all visible: Radio.</li><li>A free value: Text input.</li></ul></div></div><div class="kit" data-kit="select"><template class="kit-anatomy"><div class="field" style="width:100%;padding-bottom:var(--s-56)"><span class="select-label" id="a-lb-l">Topic</span><p class="select-help">I can be useful in</p><div class="select-wrap"><button class="select select-trigger" type="button" aria-haspopup="listbox" aria-expanded="true" aria-labelledby="a-lb-l a-lb-v" aria-controls="a-lb-m"><span class="select-value" id="a-lb-v">Design</span></button><ul class="select-menu" role="listbox" id="a-lb-m" aria-labelledby="a-lb-l"><li class="select-option" role="option" id="a-lb-o0" aria-selected="true"><span>Design</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="a-lb-o1" aria-selected="false"><span>Code</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="a-lb-o2" aria-selected="false"><span>Research</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="a-lb-o3" aria-selected="false"><span>Strategy</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li></ul></div></div></template>
+<div class="kit-stage "><div class="field" data-name=".select · native" data-span="1"><label class="select-label" for="d-topic">Topic</label><p class="select-help">I can be useful in</p><select class="select" id="d-topic"><option>Design</option><option>Code</option><option>Research</option><option>Strategy</option></select></div><div class="field" data-name=".select-trigger · .select-menu · the listbox" data-span="1" style="padding-bottom:var(--s-56)"><span class="select-label" id="d-lb-l">Topic</span><p class="select-help">I can be useful in</p><div class="select-wrap"><button class="select select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="d-lb-l d-lb-v" aria-controls="d-lb-m"><span class="select-value" id="d-lb-v">Design</span></button><ul class="select-menu" role="listbox" id="d-lb-m" aria-labelledby="d-lb-l" hidden><li class="select-option" role="option" id="d-lb-o0" aria-selected="true"><span>Design</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="d-lb-o1" aria-selected="false"><span>Code</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="d-lb-o2" aria-selected="false"><span>Research</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li><li class="select-option" role="option" id="d-lb-o3" aria-selected="false"><span>Strategy</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li></ul></div></div><div data-name=".nav-lang-group · the language" data-span="1" style="display:flex;justify-content:center;padding-bottom:var(--s-32)"><div class="nav-lang-group"><button class="nav-lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="sel-lang-list" aria-label="Language: Italian"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2m6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56m2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8M12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96M14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"/></svg>IT<svg class="nav-lang-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.41 8.59 12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg></button><ul class="nav-lang-menu" id="sel-lang-list" aria-label="Language"><li><a class="nav-lang-item" href="#header" lang="en" hreflang="en">EN</a></li><li><a class="nav-lang-item" href="#header" lang="it" hreflang="it" aria-current="true">IT</a></li></ul></div></div><div class="kit-states"><div class="kit-state"><select class="select" aria-label="Sample"><option>Design</option></select><span class="kit-state-label">default</span></div><div class="kit-state"><select class="select sim-focus" aria-label="Sample"><option>Design</option></select><span class="kit-state-label">focus</span></div><div class="kit-state"><select class="select" disabled aria-label="Sample"><option>Design</option></select><span class="kit-state-label">disabled</span></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-select-a-tab" aria-selected="true" aria-controls="kit-select-a">Anatomy</button><button class="tab" role="tab" id="kit-select-c-tab" aria-selected="false" aria-controls="kit-select-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-select-a" aria-labelledby="kit-select-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">.select-label · --font-display --t-lead --accent<span class="state">600 from 700px · --font-xl from 1024px</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Help</span><span class="kit-main">.select-help · --font-body --t-body --ink<span class="state">--font-lg from 1024px</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Field</span><span class="kit-main">.select · the input's edge and radius · --t-body --tr-wide uppercase · padding --s-4 --s-12 --s-4 --s-5<span class="state">chevron: --icon-chevron, --s-6, --s-2 from the edge (the site's own)</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Focus ring</span><span class="kit-main">--focus-width --focus-ring --focus-offset<span class="state">theme.css: every control, on :focus-visible</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Disabled</span><span class="kit-main">--opacity-disabled · cursor not-allowed<span class="state">derived: one treatment for every control</span></span></div></div>
-<div class="tab-panel" role="tabpanel" id="kit-select-c" aria-labelledby="kit-select-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-select-code">Copy</button></div><pre class="kit-code" id="kit-select-code">&lt;div class=&quot;field&quot;&gt;
+<div class="tab-panel" role="tabpanel" id="kit-select-a" aria-labelledby="kit-select-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Label</span><span class="kit-main">.select-label · --font-display --t-lead --accent<span class="state">600 from 700px · --font-xl from 1024px</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Help</span><span class="kit-main">.select-help · --font-body --t-body --ink<span class="state">--font-lg from 1024px</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Trigger</span><span class="kit-main">.select · .select-trigger · --bw-1 accent edge · --r-none (authored: visual coherence) · padding --s-4 --s-12 --s-4 --s-5<span class="state">--bw-2 from 1024px</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Chevron</span><span class="kit-main">--icon-chevron · --s-6 · --s-3-5 in: the glyph --s-5 from the edge, as the value<span class="state">open: turns 180°, --transition-all</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Value</span><span class="kit-main">.select-value · --t-body --tr-wide uppercase · ink</span></div><div class="kit-part"><span class="kit-num">6</span><span class="kit-label">Menu</span><span class="kit-main">.select-menu · --ground · --bw-1 --border-accent · --r-none · --s-1 below the trigger<span class="state">derived: the popover's material · ≤ --s-64, scrolls inside</span></span></div><div class="kit-part"><span class="kit-num">7</span><span class="kit-label">Option</span><span class="kit-main">.select-option · the value's type · padding --s-3 --s-3-5 --s-3 --s-5<span class="state">hover --accent · selected --accent-2 700</span></span></div><div class="kit-part"><span class="kit-num">8</span><span class="kit-label">Check</span><span class="kit-main">.select-check · --s-6 box, centred under the chevron<span class="state">shown on the selected option only</span></span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-select-c" aria-labelledby="kit-select-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-select-code">Copy</button></div><pre class="kit-code" id="kit-select-code">&lt;!-- native: the default --&gt;
+&lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;select-label&quot; for=&quot;topic&quot;&gt;Topic&lt;/label&gt;
   &lt;p class=&quot;select-help&quot;&gt;I can be useful in&lt;/p&gt;
   &lt;select class=&quot;select&quot; id=&quot;topic&quot;&gt;&lt;option&gt;Design&lt;/option&gt;&lt;option&gt;Code&lt;/option&gt;&lt;/select&gt;
+&lt;/div&gt;
+&lt;!-- listbox: derived, when native cannot carry it --&gt;
+&lt;div class=&quot;field&quot;&gt;
+  &lt;span class=&quot;select-label&quot; id=&quot;t-l&quot;&gt;Topic&lt;/span&gt;
+  &lt;div class=&quot;select-wrap&quot;&gt;
+    &lt;button class=&quot;select select-trigger&quot; type=&quot;button&quot; aria-haspopup=&quot;listbox&quot; aria-expanded=&quot;false&quot; aria-labelledby=&quot;t-l t-v&quot; aria-controls=&quot;t-m&quot;&gt;&lt;span class=&quot;select-value&quot; id=&quot;t-v&quot;&gt;Design&lt;/span&gt;&lt;/button&gt;
+    &lt;ul class=&quot;select-menu&quot; role=&quot;listbox&quot; id=&quot;t-m&quot; aria-labelledby=&quot;t-l&quot; hidden&gt;
+      &lt;li class=&quot;select-option&quot; role=&quot;option&quot; aria-selected=&quot;true&quot;&gt;&lt;span&gt;Design&lt;/span&gt;&lt;svg class=&quot;select-check&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 12.5l3 3 7-7.5&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+      &lt;li class=&quot;select-option&quot; role=&quot;option&quot; aria-selected=&quot;false&quot;&gt;&lt;span&gt;Code&lt;/span&gt;&lt;svg class=&quot;select-check&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 12.5l3 3 7-7.5&quot;/&gt;&lt;/svg&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
 &lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="form-banner" data-title="The form banner." data-component="canonical">
@@ -3513,7 +3587,7 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 </div>
 <dialog class="modal doc-notes" id="notes" aria-labelledby="notes-title"><div class="modal-head"><h2 class="modal-title" id="notes-title">Arbitrations and warnings</h2><button class="modal-close" type="button" aria-label="Close">&#215;</button></div><div class="modal-body" id="notes-body"><p class="notes-intro">Where the site reads two ways and the system chose, and where it keeps a value below a criterion by decision. Each entry links to the pages it touches; the rail shows the same count beside each page.</p></div></dialog>
 <div class="doc-palette" id="palette" role="dialog" aria-modal="true" aria-label="Search the system" hidden>
-<div class="doc-palette-box"><div class="doc-palette-field"><svg class="doc-palette-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="M13.5 13.5l-3.1-3.1"/></svg><input class="doc-palette-input" id="palette-input" type="search" placeholder="Search components and foundations…" autocomplete="off" spellcheck="false" aria-controls="palette-list" aria-expanded="true"></div><ul class="doc-palette-list" id="palette-list" role="listbox"></ul><div class="doc-palette-foot" aria-hidden="true"><span><kbd>&#8593;</kbd><kbd>&#8595;</kbd>Move</span><span><kbd>&#9166;</kbd>Open</span><span><kbd>esc</kbd>Close</span></div></div></div>
+<div class="doc-palette-box"><div class="search-field"><svg class="search-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4.75"/><path d="M13.5 13.5l-3.1-3.1"/></svg><input class="search-input" id="palette-input" type="search" placeholder="Search components and foundations…" autocomplete="off" spellcheck="false" aria-controls="palette-list" aria-expanded="true"></div><ul class="doc-palette-list" id="palette-list" role="listbox"></ul><div class="doc-palette-foot" aria-hidden="true"><span><kbd>&#8593;</kbd><kbd>&#8595;</kbd>Move</span><span><kbd>&#9166;</kbd>Open</span><span><kbd>esc</kbd>Close</span></div></div></div>
 <script>
 (function(){
   var sb=document.getElementById('sidebar'),sc=document.getElementById('scrim'),mt=document.getElementById('menu');
@@ -3599,7 +3673,7 @@ var X={
 '.text-article':{au:{why:'Consistency · code in the system\'s mono, not the platform\'s ui-monospace (known issue 6).',d:'Code in the mono (fix 6).',sel:'code',src:'font-family:ui-monospace,monospace',cmp:[['code','ui-monospace','--font-mono']]}},
 '.article-title':{au:{why:'Stability · the source changes the line-height on hover, and the layout jumps (known issue 7).',d:'One leading per width: the source moves it on hover, a layout shift (fix 7).',cmp:[['leading on hover','40 · 56 · 88px','unchanged']]}},
 '.textarea':{s:['.textarea-basic-input n=1','the contact form, 2026-10-20'],p:['/it/contattami'],a:[['radius','6px','6 · 8 · 16px']],au:{why:'Usability · the site\'s field collapses to one line under a white grip.',d:'Five lines at rest, it grows with the text, no native grip; a count in the corner when it has a limit.',sel:'.textarea',hide:'.textarea-count',src:'min-block-size:auto;field-sizing:fixed;resize:vertical;block-size:var(--s-10)',cmp:[['height at rest','one line','five lines (--s-32)'],['grip','white square','none'],['limit','—','optional count']]}},
-'.input, .textarea, .select':{s:['.input-text-basic-input · .basic-select-input','the contact form and the case-study forms, 2026-10-20/21'],p:['/it/contattami','/case-study/airbnb-improving-localization-with-ai','/it/case-study/airbnb-ai-localized-it'],a:[['radius','6px','6 · 6 · 12px'],['textarea','6px','6 · 8 · 16px']]},
+'.input, .select':{s:['.input-text-basic-input · .basic-select-input','the contact form and the case-study forms, 2026-10-20/21'],p:['/it/contattami','/it/case-study/airbnb-ai-localized-it'],a:[['radius','6px','6 · 6 · 12px']],au:{why:'Visual coherence · buttons, cards, popover, modal and the select menu are square; the fields join them.',d:'Square at every width; the site softens the field as the screen grows.',sel:'.input, .select',src:'border-radius:var(--r-xl)',cmp:[['radius','6 · 6 · 12px','0 (--r-none)']]}},'.input, .textarea, .select':{s:['.input-text-basic-input · .basic-select-input','the contact form and the case-study forms, 2026-10-20/21'],p:['/it/contattami','/case-study/airbnb-improving-localization-with-ai','/it/case-study/airbnb-ai-localized-it'],a:[['radius','6px','6 · 6 · 12px'],['textarea','6px','6 · 8 · 16px']]},
 '.rotator':{au:{why:'Decision, against WCAG 2.3.3 · kept by the author as the hero\'s voice; flagged in the register.',d:'Keeps playing under reduced motion, by decision: the hero\'s voice. Every word is text in the DOM.',cmp:[['reduced motion','stops','plays']]}},
 '.skeleton-line, .skeleton-block, .skeleton-circle':{au:{why:'Decision · rule L10: a loading fill is the ink\'s own wash, not the accent.',d:'Shape and pulse from the site; the fill is the ink\'s own wash (L10).',sel:'.skeleton-line, .skeleton-block, .skeleton-circle',src:'background-color:rgb(var(--accent-rgb) / 0.1)',cmp:[['fill','--accent at 0.1','--surface-raised']]}},
 '.kpi-title, .progress-track, .stats-title':{m:'.data-viz_*-title · .data-viz_progress-*',au:{why:'Accessibility · WCAG 1.4.3 contrast: the accent on the accent reads 1.00 : 1.',d:'Wrappers made transparent: the accent on the accent read 1.00 : 1.',sel:'.kpi, .stats, .progress-block',src:'background-color:var(--accent)',cmp:[['wrapper','--accent','transparent'],['contrast','1.00 : 1 · fails AA','5.09 : 1 · AA']]}},
@@ -3608,6 +3682,8 @@ var X={
 };
 window.__origin={X:X,MEAN:MEAN,PAGES:PAGES};
 var R=[
+['.search-field, .search-input',['derived'],'The text input as a search bar, the one the album\'s own search uses (the owner, 2026-10-23)'],
+['.field:has(.select-menu), .select-trigger, .select-menu, .select-option',['derived'],'The select\'s menu, derived for visual coherence: the popover\'s material (the owner, 2026-10-23)'],
 ['.link-demo',['canonical'],'The long-form body (.basic-white---full-main): ink, accent underline, hover ink'],
 ['.btn-icon',['derived'],'The square sibling of the round button, built from the outline button'],
 ['.btn-round.is-float',['canonical'],'The back-to-top button, every page'],
@@ -3649,7 +3725,7 @@ var DEEP=[
 ['.check, .check-option',['canonical'],'The consent box of the case-study form (consent-basic); native glyph, accent-color derived']
 ['.is-error, [aria-invalid="true"], :disabled, [aria-disabled="true"]',['derived'],'The source has no error or disabled state'],
 ['.textarea',['arbitrated','authored'],'Radius as rendered per width; the field itself is the author\'s'],
-['.input, .textarea, .select',['arbitrated'],'Radius as rendered per width; the sheet says 6px'],
+['.input, .select',['arbitrated','authored'],'Radius authored to 0 for visual coherence (the owner, 2026-10-23); the site rounds 6 · 6 · 12px'],['.input, .textarea, .select',['arbitrated'],'Radius as rendered per width; the sheet says 6px'],
 ['.rotator',['canonical','authored'],'The home hero; keeps playing under reduced motion by decision'],
 ['.skeleton-line, .skeleton-block, .skeleton-circle',['canonical','authored'],'Shape and pulse from the site; the ink-wash fill is the author\'s (L10)'],
 ['.kpi-title, .progress-track, .stats-title',['mentioned','authored'],'Wrappers made transparent: accent on accent read 1.00 : 1'],
@@ -3891,6 +3967,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>
 /* Table of contents demo (2026-10-23): a click on an entry makes it the section in view. Delegated, in capture, as the pagination */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.doc-main .toc .toc-link');if(!a||a.closest('[inert]'))return;e.preventDefault();var l=a.closest('.toc-list');l.querySelectorAll('.toc-link[aria-current]').forEach(function(x){x.removeAttribute('aria-current')});a.setAttribute('aria-current','true')},true);
+</script>
+<script>
+/* Select · listbox demo (2026-10-23), the amaca keyboard contract: Enter, Space, Down open; Up, Down, Home, End move; Enter, Space commit; Esc closes; a click outside closes; one menu open at a time. Delegated in capture, since the generator moves the specimens */
+(function(){
+function parts(t){var w=t.closest('.select-wrap');return {w:w,m:w.querySelector('.select-menu'),o:[].slice.call(w.querySelectorAll('.select-option'))}}
+function active(p,i){p.o.forEach(function(x,k){x.classList.toggle('is-active',k===i)});p.m.setAttribute('aria-activedescendant',p.o[i].id);p.w.__i=i;p.o[i].scrollIntoView({block:'nearest'})}
+function open(t){document.querySelectorAll('.doc-main .select-trigger[aria-expanded="true"]').forEach(function(x){if(x!==t)close(x)});var p=parts(t);t.setAttribute('aria-expanded','true');p.m.hidden=false;var i=p.o.findIndex(function(x){return x.getAttribute('aria-selected')==='true'});active(p,i<0?0:i)}
+function close(t){var p=parts(t);t.setAttribute('aria-expanded','false');p.m.hidden=true;p.o.forEach(function(x){x.classList.remove('is-active')})}
+function commit(t,i){var p=parts(t);p.o.forEach(function(x,k){x.setAttribute('aria-selected',String(k===i))});t.querySelector('.select-value').textContent=p.o[i].textContent;close(t);t.focus()}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.doc-main .select-trigger');var o=e.target.closest&&e.target.closest('.doc-main .select-option');
+ if(t&&!t.closest('[inert]')){t.getAttribute('aria-expanded')==='true'?close(t):open(t);return}
+ if(o&&!o.closest('[inert]')){var w=o.closest('.select-wrap'),tr=w.querySelector('.select-trigger');commit(tr,parts(tr).o.indexOf(o));return}
+ document.querySelectorAll('.doc-main .select-trigger[aria-expanded="true"]').forEach(function(x){if(!x.closest('.select-wrap').contains(e.target))close(x)})},true);
+document.addEventListener('keydown',function(e){var t=e.target.closest&&e.target.closest('.doc-main .select-trigger');if(!t)return;var p=parts(t),isOpen=t.getAttribute('aria-expanded')==='true',i=p.w.__i||0;
+ if(!isOpen){if(['Enter',' ','ArrowDown'].indexOf(e.key)>-1){e.preventDefault();open(t)}return}
+ if(e.key==='ArrowDown'){e.preventDefault();active(p,Math.min(i+1,p.o.length-1))}
+ else if(e.key==='ArrowUp'){e.preventDefault();active(p,Math.max(i-1,0))}
+ else if(e.key==='Home'){e.preventDefault();active(p,0)}else if(e.key==='End'){e.preventDefault();active(p,p.o.length-1)}
+ else if(e.key==='Enter'||e.key===' '){e.preventDefault();commit(t,i)}
+ else if(e.key==='Escape'){e.preventDefault();close(t);t.focus()}else if(e.key==='Tab'){close(t)}});
+})();
 </script>
 </body>
 </html>

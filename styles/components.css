@@ -599,7 +599,7 @@
   padding: var(--s-4);
   background-color: transparent;
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-md);
+  border-radius: var(--r-none);                            /* AUTHORED (the owner, 2026-10-23) · visual coherence: buttons, cards, popover, modal and the select menu are square; the source rounds 6 · 6 · 12px */
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-lead);
@@ -642,6 +642,29 @@
   pointer-events: none;
 }
 .textarea-count.is-full { color: var(--accent); }          /* AUTHORED: at the limit, the accent (5.09 : 1) */
+
+/* 11.4b · Search field — DERIVED (the owner, 2026-10-23): the text input as a search bar, the one the album's own search uses. The field's edge at --bw-2, square; an icon at the start in --ink-muted; the ring goes round the whole bar */
+.search-field {
+  display: flex; align-items: center; gap: var(--s-2);
+  box-sizing: border-box; width: 100%; min-height: var(--s-12);
+  padding: var(--s-0) var(--s-3);
+  border: var(--bw-2) solid var(--border-accent);
+  border-radius: var(--r-none);                            /* the fields' radius, authored to 0 for visual coherence */
+  background-color: transparent;
+  cursor: text;
+}
+.search-field:has(.search-input:focus-visible) { outline: var(--focus-width) solid var(--focus-ring); outline-offset: var(--focus-offset); } /* the ring of theme.css, moved from the input to the bar */
+.search-icon { flex: none; width: var(--s-4); height: var(--s-4); fill: none; stroke: currentColor; stroke-width: var(--bw-2); stroke-linecap: round; color: var(--ink-muted); }
+.search-input {
+  flex: 1; min-width: 0;
+  margin: var(--s-0); padding: var(--s-2) var(--s-0);
+  background-color: transparent; border: 0;
+  color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular); line-height: var(--lh-normal);
+  outline: none;                                           /* the bar carries the ring (above) */
+}
+.search-input::placeholder { color: var(--ink-muted); opacity: 1; } /* --ink-muted (9.21 : 1), not the form's flagged grey: a search bar's hint is its only label inside */
+.search-input::-webkit-search-cancel-button { display: none; }
 .select {                                                  /* src: .basic-select-input n=2 — radius 6 / 6 / 12px, as the input (rendered) */
   width: 100%;
   margin: var(--s-0);
@@ -649,11 +672,11 @@
   background-color: transparent;
   background-image: var(--icon-chevron);                   /* src: rendered — the site draws its own chevron, not the browser's */
   background-repeat: no-repeat;
-  background-position: right var(--s-2) center;
+  background-position: right var(--s-3-5) center;         /* balanced (the owner, 2026-10-23): the glyph sits --s-5 from the edge, as the value does; its 24px box has 6px of air each side, so the box sits --s-3-5 in. The site's 8px left it unbalanced */
   background-size: var(--s-6);
   appearance: none;
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-md);
+  border-radius: var(--r-none);                            /* AUTHORED (the owner, 2026-10-23) · visual coherence, as .input */
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-body);
@@ -663,7 +686,7 @@
   text-transform: uppercase;
 }
 @media (min-width: 700px)  { .textarea { border-radius: var(--r-lg); } }                                   /* src: rendered — 8px */
-@media (min-width: 1024px) { .input, .select { border-radius: var(--r-xl); } .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
+@media (min-width: 1024px) { .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
 /* The desktop field — rendered (contact form, case-study pages, 2026-10-21). The sheet keeps one weight at every width; the page
    thickens the edge to 2px, sets the value in Open Sans 400 at --font-md, and grows the labels from 1024px. Base and ≥700 match the sheet. */
 @media (min-width: 1024px) {
@@ -674,6 +697,45 @@
 .input::placeholder, .textarea::placeholder { color: var(--placeholder-ink); opacity: 1; } /* src: rendered — gray-500 (3.62 : 1), kept as the site has it and FLAGGED (DESIGN.md § Flagged warnings, 2026-10-21) */
 .select-label { color: var(--accent); font-family: var(--font-display); font-size: var(--t-lead); font-weight: var(--fw-regular); margin: var(--s-0); } /* src: .basic-select-label n=2 — DIVERGENCE: line-height 1.333 */
 .select-help  { color: var(--ink); font-family: var(--font-body); font-size: var(--t-body); line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-4); } /* src: .basic-select-description n=2 */
+
+/* 11.5b · Select · listbox — DERIVED (the owner, 2026-10-23): the menu of a select, for visual coherence with the system; the popover's material (ground, --bw-1 accent edge, square). The native <select> stays the default; the listbox is for when native cannot carry the look or the content */
+.select-wrap { position: relative; width: 100%; }
+.select-trigger { position: relative; display: block; text-align: start; background-image: none; cursor: pointer; } /* a <button class="select select-trigger">: the select's box; its chevron is drawn by ::after so it can turn */
+.select-trigger::after {
+  content: ""; position: absolute; inset-inline-end: var(--s-3-5); inset-block-start: 50%;
+  width: var(--s-6); height: var(--s-6);
+  background: var(--icon-chevron) center / contain no-repeat;
+  transform: translateY(-50%);
+  transition: var(--transition-all);
+}
+.select-trigger[aria-expanded="true"]::after { transform: translateY(-50%) rotate(180deg); } /* as the header's language chevron */
+.select-value { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; } /* one line; a long value ends in an ellipsis before the chevron */
+.select-menu {
+  position: absolute; inset-inline: var(--s-0); inset-block-start: calc(100% + var(--s-1));
+  z-index: var(--z-overlay);
+  margin: var(--s-0); padding: var(--s-1) var(--s-0);
+  list-style: none;
+  max-height: min(var(--s-64), calc(100dvh - var(--s-8)));
+  overflow-y: auto;
+  background-color: var(--ground);
+  border: var(--bw-1) solid var(--border-accent);
+  border-radius: var(--r-none);
+}
+.select-menu[hidden] { display: none; }
+@media (min-width: 1024px) { .select-menu { border-width: var(--bw-2); } } /* the trigger's edge from 1024px, so menu and field read as one and the check stays under the chevron */
+.select-option {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s-4);
+  padding: var(--s-3) var(--s-3-5) var(--s-3) var(--s-5);  /* start: the value's --s-5, so the labels sit under it; end: the chevron's --s-3-5, so the check sits under it */
+  color: var(--ink);
+  font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular);
+  letter-spacing: var(--tr-wide); line-height: var(--lh-normal); text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.select-option:hover, .select-option.is-active { color: var(--accent); }
+.select-option[aria-selected="true"] { color: var(--accent-2); font-weight: var(--fw-bold); }
+.select-check { flex: none; width: var(--s-6); height: var(--s-6); fill: none; stroke: currentColor; stroke-width: var(--bw-2); visibility: hidden; } /* the chevron's box, so the two centre on one line */
+.select-option[aria-selected="true"] .select-check { visibility: visible; }
 @media (min-width: 700px)  { .select-label { font-weight: var(--fw-semibold); } }   /* src: rendered — 600 from 700px (18px at tablet: the lede step already) */
 @media (min-width: 1024px) {                               /* src: rendered — the select's label 27.65px 600, its help 23.04px lh 1.2 (sheet: the lede step 400, base) */
   .select-label { font-size: var(--font-xl); }
