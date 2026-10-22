@@ -1214,30 +1214,36 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 ### Conventions
 
-| Id | Convention | Severity | Source |
-|---|---|---|---|
-| C1 | Token names: `--{hue}-{step}` for primitives, `--{role}` for semantics; no value inside a role name | `error` | § Colors |
-| C2 | Classes BEM-ish: `.card`, `.card-media`; state on an ARIA attribute or a pseudo-class, otherwise `.is-*` | `warn` | § Code conventions |
-| C3 | Media queries mobile-first, `min-width`, at 700 and 1024 only | `error` | § Layout — 3 515 of 3 515 queries |
-| C4 | Four typefaces, each in its role; `sans-serif` fallback verbatim | `error` | § Typography |
-| C5 | Files: `tokens.css` → `theme.css` → `components.css` | `warn` | § Code conventions |
-| C6 | Provenance on every rule: `src:` or `DERIVED:`; a divergence recorded, never rounded silently | `error` | § Code conventions |
+**The Check column.** It names what holds a rule. A rule id in code type (`raw-font`, `focus-removed`) is a finding of `check_compliance`, the MCP server's scan of code an agent writes; each finding carries the Id of its row (`law: "L7"`) and a section of this file that `get_design_section` opens. `gate` is `verify-ds.py` on this repository. `review` is a person: the scan cannot see it. A clean scan is not a review.
+
+| Id | Convention | Severity | Check | Source |
+|---|---|---|---|---|
+| C1 | Token names: `--{hue}-{step}` for primitives, `--{role}` for semantics; no value inside a role name | `error` | `review` | § Colors |
+| C2 | Classes BEM-ish: `.card`, `.card-media`; state on an ARIA attribute or a pseudo-class, otherwise `.is-*`. A class that looks like the system's is in the registry | `warn` | `class-off-registry` · `gate` (registry and CSS) | § Code conventions |
+| C3 | Media queries mobile-first, `min-width`, at 700 and 1024 only | `error` | `breakpoint` | § Layout — 3 515 of 3 515 queries |
+| C4 | Four typefaces, each in its role; `sans-serif` fallback verbatim | `error` | `raw-font` | § Typography |
+| C5 | Files: `tokens.css` → `theme.css` → `components.css` | `warn` | `review` | § Code conventions |
+| C6 | Provenance on every rule: `src:` or `DERIVED:`; a divergence recorded, never rounded silently | `error` | `review` | § Code conventions |
+| C7 | No `!important`, but inside the reduced-motion override of `theme.css` | `warn` | `important` | § Code conventions · CSS |
+| C8 | Canonical HTML: `<button>` for an action, `<a href>` for navigation; never a `<div>` or `<span>` with `onclick`, never an `<a>` without `href` | `error` | `html-semantics` | § Code conventions · HTML |
 
 ### Law
 
-| Id | Rule | Severity | Principle | Source |
-|---|---|---|---|---|
-| L1 | Surface budget as measured: ≥ 95 % of fills are the ground or transparent; accent fills are buttons, discs, the filled badge and the current page; mint fills are the success message and one button | `warn` | The accent is a type colour first | § Colors |
-| L2 | Tokens only: no hex, px, rem, `cubic-bezier` or duration literal in component code (gate, check a) | `error` | — | § Code conventions |
-| L3 | Buttons are uppercase Space Mono 700 | `error` | Four voices | § Button — 68 of 69 keys |
-| L4 | Every transition is `--d-quick` · `--ease-standard`, and `--d-reduced` under reduced motion | `error` | One move | § Motion — 113 of 113 |
-| L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap; it jumps under reduced motion | `error` | One move | § Motion — authored 2026-10-22 |
-| L5 | Hover opens the icon gap; press turns mint | `warn` | One move | § Button |
-| L6 | A composite value is reproduced verbatim | `error` | — | § For the AI agent #10 |
-| L7 | Every focusable element shows the `theme.css` ring on `:focus-visible` | `error` | — | § Focus |
-| L8 | No emoji in the interface or the documentation | `error` | Four voices | § Iconography |
-| L9 | Rotator words are uppercase: the window is one em high and cuts a descender (g, j, p, q, y). `.rotator` sets `text-transform: uppercase`; never override it | `error` | Four voices | § Motion — the home hero, rendered |
-| L10 | A skeleton takes the tone of the text it stands in for: light text, a light wash (`--surface-raised` on this dark ground); dark text, a dark one. Never the accent, never a fill the text does not have | `error` | Four voices | § Skeleton — authored 2026-10-20 |
+| Id | Rule | Severity | Principle | Check | Source |
+|---|---|---|---|---|---|
+| L1 | Surface budget as measured: ≥ 95 % of fills are the ground or transparent; accent fills are buttons, discs, the filled badge and the current page; mint fills are the success message and one button | `warn` | The accent is a type colour first | `review` | § Colors |
+| L2 | Tokens only: no hex, rgb, px, rem, `cubic-bezier`, duration, font family, weight, line-height, letter-spacing, shadow or blur literal in component code. The only numbers outside `var()` are those § Code conventions · CSS lists, and `line-height: 1` | `error` | — | `colour-literal` · `raw-length` · `raw-duration` · `raw-easing` · `raw-delay` · `raw-font` · `raw-weight` · `raw-leading` · `raw-shadow` · `gate` (check a) | § Code conventions |
+| L3 | Buttons are uppercase Space Mono 700; `.btn-lg` is 600 from 1024px, as the site renders it. Never override the case, the face or the weight | `error` | Four voices | `voice-override` | § Button — 68 of 69 keys |
+| L4 | Every transition is `--d-quick` · `--ease-standard`, and `--d-reduced` under reduced motion: motion written outside `theme.css` carries its own `prefers-reduced-motion` override | `error` | One move | `reduced-motion` (warns) · `review` (the pair) | § Motion — 113 of 113 |
+| L11 | A container that changes width or height moves there on the same pair, `--d-quick` · `--ease-standard`, as a button opening its icon gap; it jumps under reduced motion | `error` | One move | `review` | § Motion — authored 2026-10-22 |
+| L5 | Hover opens the icon gap; press turns mint. Hover never lifts, glows or scales | `warn` | One move | `hover-lift` | § Button |
+| L6 | A composite value is reproduced verbatim | `error` | — | `raw-shadow` (shadows) · `review` | § For the AI agent #10 |
+| L7 | Every focusable element shows the `theme.css` ring on `:focus-visible`. A control may move the ring to a part (the slider's thumb), never remove it | `error` | — | `focus-removed` | § Focus |
+| L8 | No emoji in the interface or the documentation | `error` | Four voices | `emoji` | § Iconography |
+| L9 | Rotator words are uppercase: the window is one em high and cuts a descender (g, j, p, q, y). `.rotator` sets `text-transform: uppercase`; never override it | `error` | Four voices | `voice-override` | § Motion — the home hero, rendered |
+| L10 | A skeleton takes the tone of the text it stands in for: light text, a light wash (`--surface-raised` on this dark ground); dark text, a dark one. Never the accent, never a fill the text does not have | `error` | Four voices | `skeleton-accent` | § Skeleton — authored 2026-10-20 |
+| L12 | Motion that runs longer than 5 seconds (the rotator, a marquee) has a pause control on the page that uses it (WCAG 2.2.2); the system ships none. A loading indicator (skeleton, loader) is exempt: it runs while something loads and stops under reduced motion | `warn` | One move | `loop-pause` | § For the AI agent #8 · § Accessibility, Flagged warnings |
+| L13 | The floor in markup: every image has `alt` (`alt=""` when decorative); every control has a persistent `<label>`, never a placeholder in its place | `error` | — | `floor` | § Accessibility · Floor 2–3 |
 
 > **Extension sections** — beyond the eight canonical `design.md` sections.
 
@@ -1458,6 +1464,10 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 ### v1.0.0 — 2026.10.19
 
 Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked against a second page, the article `/it/article/harness-designer-ai-designer`, measured at 375, 768 and 1440px on 2026-10-20. 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; a responsive size ramp (base 14 / 15 / 16px); 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 component duration and easing plus three page motions; 8 z-index values; 2 breakpoints.
+
+**The Check column (2026-10-22)**
+- Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
+- The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).
 
 **From the second evidence (2026-10-20)**
 - The size ramp is redeclared at ≥700px and ≥1024px; both blocks added to `tokens.css`.

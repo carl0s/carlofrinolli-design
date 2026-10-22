@@ -35,6 +35,8 @@ Three files, in this order. No build step.
 
 **Figma.** `figma/carlofrinolli-figma.md` — every token as a Variable in eight collections, generated from `tokens.css`.
 
+**The MCP server.** `tools/mcp-stdio.js` (local) and `api/mcp.js` (deployed, at `/mcp`): six read-only tools that serve the registry, each component with its CSS and example, the tokens, any section of DESIGN.md, and a compliance check of generated code. Modelled on amaca.design/mcp. Setup for Claude, Claude Code, Cursor and VS Code: `MCP.md`.
+
 **The entry point for models.** `llms.txt` says which file for which tool.
 
 ## What's inside
@@ -61,8 +63,13 @@ Five checks, stdlib only: no literal in `components.css`; every `var()` resolves
 ├── DESIGN.md                # The contract — source of truth for AI runtimes
 ├── README.md
 ├── llms.txt                 # Which file for which tool
-├── PACKAGE-NOTES.md         # What is evidenced, what is derived, what was renamed, open questions
+├── NOTES.md                 # What is evidenced, what is derived, what was renamed, open questions
 ├── verify-ds.py             # The gate
+├── MCP.md                   # The MCP server: tools and setup
+├── api/mcp.js               # The MCP server over HTTP (Vercel, /mcp)
+├── api/_mcp/                # Its core and the compliance scan
+├── tools/mcp-stdio.js       # The MCP server, local (stdio)
+├── tests/mcp.test.js        # Its tests: node --test tests/mcp.test.js
 ├── styles/
 │   ├── tokens.css           # Variables, every value traced
 │   ├── theme.css            # Base layer

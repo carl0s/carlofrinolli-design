@@ -1,5 +1,14 @@
 {
   "cleanUrls": true,
+  "functions": {
+    "api/mcp.js": {
+      "includeFiles": "{DESIGN.md,llms.txt,styles/tokens.css,styles/components.css,skill/HTML.md}",
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    { "source": "/mcp", "destination": "/api/mcp" }
+  ],
   "headers": [
     { "source": "/DESIGN.md", "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }] },
     { "source": "/llms.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] }
