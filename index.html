@@ -2047,7 +2047,7 @@ html, body { background: var(--ground); color: var(--ink); }
 .anatomy-specimen{display:flex;justify-content:center;width:100%;pointer-events:none}
 .anatomy-specimen>*{max-width:100%}
 .anatomy-specimen{align-items:center}
-.kit-ground>.btn-ghost:has(> svg):hover{margin-inline-end:var(--s-0)}.kit-ground:has(> .btn-ghost:hover > svg){margin-inline-end:calc(var(--s-2) - var(--s-4))}
+/* A specimen on its own ground fills the whole stage with that ground; the button inside behaves as everywhere (2026-10-22) */.kit-stage.variant-stage:has(> .kit-ground){background-color:var(--accent)}.variant-stage>.kit-ground{padding:var(--s-0)!important;background-color:transparent!important}
 .anatomy-specimen .tooltip{position:static;transform:none;opacity:1;visibility:visible;transition:none}.anatomy-specimen .tooltip-wrap>:not(.tooltip){display:none}.kit-stage.is-top:has(> .anatomy-specimen){justify-content:center;padding-top:var(--s-8)}
 .anatomy-specimen>:is(.check,.radio,.check-option,.radio-option),.variant-stage>:is(.check,.radio,.check-option,.radio-option){width:auto}
 .anatomy-specimen>.popover,.variant-stage>.popover{max-width:min(100%,var(--s-72))}
