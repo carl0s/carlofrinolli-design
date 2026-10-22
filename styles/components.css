@@ -446,23 +446,18 @@
 }
 @media (min-width: 1024px) { .card-numeral-num { padding: var(--s-0) var(--s-4) var(--s-0) var(--s-0); } }
 
-/* 3.3 · Stacked card — a heavy ink edge that turns accent and rounds on hover */
-.card-stacked {                                            /* src: .cardsstacked-*-card modal: border 4px ink (5) · padding 1.25rem (7) · gap 1rem (7) · margin 0 0 .75rem (5) */
-  border: var(--bw-4) solid var(--border);
-  border-radius: var(--r-none);
-  padding: var(--s-5);
+/* 3.3 · Stacked card — the journal's list card: a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px; no hover (rendered 2026-10-22) */
+.card-stacked {                                            /* src: .cardsstacked-list-cards-card on /il-mio-journal (rendered 375 · 768 · 1440): 2px bone · radius 8px · padding 1rem · gap 1rem · margin .5rem 0 · no :hover rule. The sheet's 4px ink edge and its hover (another variant) render on no page */
+  display: flex; flex-flow: column;
   gap: var(--s-4);
-  margin: var(--s-0) var(--s-0) var(--s-3);
-  transition: var(--transition-all);
-}
-.card-stacked:hover {                                      /* src: .cardsstacked-*-card:hover: border 2px accent (7) · radius 8px (9) · padding 1rem · gap 1rem */
-  border: var(--bw-2) solid var(--border-accent);
-  border-radius: var(--r-lg);
+  margin: var(--s-2) var(--s-0);
   padding: var(--s-4);
-  background-color: var(--surface-wash);                   /* src: ≥700px :hover rgb(var(--color-2-rgb)/0.05) */
-}
-.card-stacked:focus  { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); }
-.card-stacked:active { border: var(--bw-2) solid var(--border-accent); border-radius: var(--r-lg); padding: var(--s-4); background-color: var(--surface-raised); } /* src: :active rgb(var(--color-2-rgb)/0.1) (5) */
+  border: var(--bw-2) solid var(--border);
+  border-radius: var(--r-lg);
+  background-color: transparent;
+}                                                          /* DIVERGENCE: the source lays the text beside a picture (a row; picture first from 1024px); the system's card carries text only, so it stacks */
+@media (min-width: 700px)  { .card-stacked { gap: var(--s-8); margin: var(--s-4) var(--s-0); padding: var(--s-2); border-color: var(--border-accent); } } /* src: 2px accent · radius 8px · padding .5rem · gap 2rem · margin 1rem 0 */
+@media (min-width: 1024px) { .card-stacked { gap: var(--s-6); margin: var(--s-2) var(--s-0); padding: var(--s-4); border-radius: var(--r-none); } } /* src: 2px accent · radius 0 · padding 1rem · gap 1.5rem · margin .5rem 0 */
 
 /* 3.4 · Gallery card — the work tile of the home: a 10 % wash, the picture over a lead and an accent title; the whole tile is the link (rendered 2026-10-22) */
 .card-gallery {                                            /* src: .cardsgallery-*-card: bg color-2 / 0.1 at every width · flex column-reverse (the picture on top) · gap 1.5rem .5rem · padding .5rem · radius 0 */
@@ -501,7 +496,7 @@
   line-height: var(--lh-btn); letter-spacing: var(--tr-tight);
   color: var(--accent);
 }
-.card-gallery-grid {                                       /* src: *-cards_container: grid · gap 1rem · one column, two from 700px (also at 1440) */
+.card-gallery-grid {                                       /* CONTAINER RULE (§ Layout · Containers), not a part of the card. src: *-cards_container: grid · gap 1rem · one column, two from 700px (also at 1440) */
   display: grid; gap: var(--s-4);
 }
 @media (min-width: 700px) {

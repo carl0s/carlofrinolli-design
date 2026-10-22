@@ -18,7 +18,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
 | Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
 | Quote | evidenced | `.quote` `.pull-quote` `.serif` |
-| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` `.card-gallery-grid` · `.card-article` |
+| Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` · `.card-article` |
 | Accordion | evidenced | `.card-accordion` `.card-accordion-icon` |
 | Timeline | evidenced | `.card-timeline` `.card-timeline-num` |
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
@@ -28,7 +28,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | KPI · Statistics (organisms) | mentioned · authored | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` |
-| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
+| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` · `.toc` `.toc-title` `.toc-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
 | Chip | derived | `.chip` `.chip-dismiss` |
@@ -104,7 +104,7 @@ The class list of `styles/components.css` and one example per component. Read af
     <div class="card-actions"><a class="btn btn-primary" href="/work/one">Open</a><a class="btn btn-ghost btn-lg" href="/work/one#details">Details</a></div>
   </article>
 </div>
-<article class="card card-stacked"><h3 class="h3">Stacked</h3><p class="text-small">Hover thins the edge to the accent.</p></article>
+<article class="card card-stacked"><h3 class="h3">Stacked</h3><p class="text-small">A 2px edge, accent from 700px.</p></article>
 <article class="card card-article"><h3 class="h3">Article</h3><p class="text-small">The hard ink offset.</p></article>
 ```
 

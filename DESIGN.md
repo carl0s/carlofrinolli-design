@@ -142,7 +142,7 @@ Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons)
           Ramp --font-xs … --font-14xl, ratio ≈ 1.2, redeclared per width: base 14px / ≥700 15px / ≥1024 16px.
 Spacing:  rem on the 4px grid: --s-0-5 (2) … --s-72 (288). Defaults: gap --s-2, button pad --s-2 --s-6, section pad --s-6 --s-4.
 Radius:   --r-none on every surface at rest. Fields --r-md → --r-xl (textarea → --r-2xl) as the screen grows. Gallery hover --r-lg → --r-xl. --r-full circles. Buttons square; data-shape="pill" on <html> rounds them all.
-Border:   --bw-2 accent on every bordered button. --bw-1 on inputs and hairlines. --bw-4 ink on the stacked card.
+Border:   --bw-2 accent on every bordered button and the stacked card. --bw-1 on inputs and hairlines.
 Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
 Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
 Buttons:  types .btn-primary (outline square) · .btn-filled (accent fill, drains on hover) · .btn-ghost (text, the icon optional). Sizes, one scale for every type: .btn-sm · md (.btn) · .btn-lg. Shape: square, one per page; <html data-shape="pill"> rounds every button with a box, never one alone. Icons: .btn-round (round, the site) · .btn-icon (square, derived).
@@ -181,13 +181,13 @@ Role aliases on the ramps; no new values.
 | `--ink-muted` | `--bone-700` | Secondary text, captions | evidenced |
 | `--ink-faint` | `--bone-900` | A top rule; the divider, the tab rail, table rows | evidenced (role widened by the derived set) |
 | `--ink-on-accent` | `--abyss-500` | Text on an accent or mint fill (button focus, filled button, timeline disc, notice bar) | evidenced |
-| `--border` | `--bone-500` | 1px edges: article card, accordion row, chip; 4px on the stacked card | evidenced |
+| `--border` | `--bone-500` | 1px edges: article card, accordion row, chip; 2px on the stacked card on a phone | evidenced |
 | `--border-accent` | `--vermilion-500` | The 2px edge of every bordered button (105 rules); 1px on inputs and the timeline card | evidenced |
 | `--border-accent-2` | `--mint-500` | The pressed edge | evidenced |
 | `--border-soft` | `--bone-500` at `--tint-edge` (0.3) | The round button's 1px edge | evidenced (rendered) |
 | `--float-fill-hover` | black at 0.4 | The back-to-top button on hover | evidenced (rendered) |
-| `--surface-wash` | `--bone-500` at 0.05 | The image well; stacked card hover; the alert; a hovered table row | evidenced |
-| `--surface-raised` | `--bone-500` at 0.1 | Stacked card pressed; the avatar, skeleton and progress track; a pressed chip | evidenced |
+| `--surface-wash` | `--bone-500` at 0.05 | The image well; the alert; a hovered table row | evidenced |
+| `--surface-raised` | `--bone-500` at 0.1 | The avatar, skeleton and progress track; a pressed chip | evidenced |
 | `--success` | `--mint-500` | `.form-success` fill; the success alert's edge | evidenced |
 | `--danger` | `--vermilion-700` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; an error must not be the brand colour, so the system takes the ramp's most legible red, the 700 step (no red of the ramp reaches 4.5 : 1). **A11y flag: 4.45 : 1 on the ground, below AA for text** | derived · authored · flagged |
 | `--warning` | `--vermilion-100` | A warning: the amber step of the accent's ramp, 9.23 : 1 on the ground. The source has no warning hue | derived |
@@ -391,6 +391,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 |---|---|---|
 | `.section` · `.section-ground` · `.section-tall` · `.section-hero` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground | `*-wrapper`, 352 rules |
 | `.media-well` | A content image sits on the ink wash at 5 %, padding `--s-16 --s-6`; its corners soften to `--r-xs` under the pointer | `contentimage-*-image_container` |
+| `.card-gallery-grid` | Work tiles sit one column, two from 700px, still two at desktop, on `--s-4` (rendered on the home) | `cardsgallery-*-cards_container` |
 | `.card-grid` | Cards sit in a grid: one column, two from 700px, three from 1024px; from 1024px a list card (`.card-ruled`) takes a hairline on its end and bottom | `*-cards_container` |
 | `.card-actions` | A card's actions sit in one wrapping row, the primary first | `*-buttons_container` |
 | `.btn-round-row` | Round buttons side by side wrap on `--s-2` | `.toc-share` |
@@ -462,7 +463,7 @@ Eight values, all in the sheet, all but one seen on the page. **The site is squa
 | `--r-xs` | 2 | 48 | The image on focus and press | The language dropdown on focus (the switch never renders) |
 | `--r-sm` | 4 | 6 | The loading skeleton | H1 focus edge |
 | `--r-md` | 6 | 28 | **Every field** below 1024px | — |
-| `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the textarea from 700px | Timeline card, stacked card in hover |
+| `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the textarea from 700px | Timeline card |
 | `--r-xl` | 12 | 29 | The gallery card in hover from 700px; input and select from 1024px | — |
 | `--r-2xl` | 16 | 7 | The textarea from 1024px | Timeline card ≥1024px |
 | `--r-full` | 9999 | 175 | The avatar, the timeline disc, the share and back-to-top buttons; the chip (derived) | The buttons under `data-shape="pill"` (the sheet draws `.basic-main`, `.basicfull-main`, `.accentfull-main` as pills; the page renders them square), success message, progress track |
@@ -489,7 +490,7 @@ Every alpha the sheet applies.
 | Token | Px | Uses | Use |
 |---|---|---|---|
 | `--bw-1` | 1 | 51 | Inputs, article card, accordion row, timeline card (base); every hairline of the derived set |
-| `--bw-2` | 2 | 111 | **Every bordered button**, stacked card hover, timeline card ≥1024px; the focus ring; the error edge |
+| `--bw-2` | 2 | 111 | **Every bordered button**, the stacked card, timeline card ≥1024px; the focus ring; the error edge |
 | `--bw-4` | 4 | 3 | The stacked card at rest; the alert's start edge |
 
 ### Focus
@@ -521,7 +522,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.textarea` `.select` | width 100 % | `--s-2` · select `--s-4 --s-12 --s-4 --s-5` | `--t-lead` 400 · `--t-body` 400 | textarea `--r-md` → `--r-lg` → `--r-2xl` · select as the input | `--bw-1` accent |
 | `.card` | content | `0` (`--s-2` ≥1024) | — | `--r-none` | none |
 | `.card-timeline` | content | `--s-3 --s-3 --s-2` (`--s-6 --s-8` ≥1024) | — | `--r-none` (rendered; the sheet's 8 / 16px never show) | `--bw-1` (`--bw-2` ≥1024) accent |
-| `.card-stacked` | content | `--s-5` (`--s-4` hover) | — | `--r-none` (`--r-lg` hover) | `--bw-4` ink (`--bw-2` accent hover) |
+| `.card-stacked` | content | `--s-4` (`--s-2` ≥700 · `--s-4` ≥1024) | — | `--r-lg` (`--r-none` ≥1024) | `--bw-2` bone (accent ≥700) |
 | `.card-article` | content | `--s-4` | — | `--r-none` | `--bw-1` ink + `--sh-hard` |
 | `.navbar` | width 100 % | `0 --s-2` (`--s-10 --s-2` ≥700) | — | `--r-none` | none |
 | `.section` | width 100 % | `--s-6 --s-4` (`--s-20 --s-16` ≥1024) | — | — | — |
@@ -567,7 +568,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
 | Card · numerals | `.card-numeral-num` | specified | canonical | `cardsnumerals-*` |
 | Card · stacked | `.card-stacked` | specified | canonical | `cardsstacked-*` |
-| Card · gallery | `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` `.card-gallery-grid` | specified | arbitrated (as rendered on the home: title by its utilities, hover radius) | `cardsgallery-*` |
+| Card · gallery | `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` | specified | arbitrated (as rendered on the home: title by its utilities, hover radius) | `cardsgallery-*` |
 | Card · article | `.card-article` | css-only (n=1) | canonical | `cardsarticles-slider-cards-card` |
 | Accordion | `.card-accordion` `.card-accordion-icon` | css-only (n=1) | canonical (the `<details>` behaviour is derived) | `cardsaccordion-*` |
 | Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
@@ -578,7 +579,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
 | KPI · Statistics (organisms) | `.kpi` `.stats` · `.kpi-title` `.stats-title` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
@@ -628,9 +629,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.h1` | hover | — | — | `--accent` | — | a linked title |
 | `.h1` | focus | — | `--bw-1 --border-accent` | — | — | `--r-sm` (`--r-md` ≥700) |
 | `.card` | default | transparent | none | — | — | `--r-none` · no hover rule |
-| `.card-stacked` | default | transparent | `--bw-4 --border` | — | — | `--r-none` · padding `--s-5` |
-| `.card-stacked` | hover | `--surface-wash` | `--bw-2 --border-accent` | — | — | `--r-lg` · padding `--s-4` |
-| `.card-stacked` | active | `--surface-raised` | `--bw-2 --border-accent` | — | — | `--r-lg` |
+| `.card-stacked` | default | transparent | `--bw-2 --border` (`--border-accent` ≥700) | — | — | `--r-lg` (`--r-none` ≥1024) · no hover, no press: the journal draws none |
 | `.card-gallery` | default | `--surface-raised` | none | `--ink` · title `--accent` | — | `--r-none` |
 | `.card-gallery` | focus · active | `--surface-raised` (transparent ≥1024) | — | — | — | `--r-lg` (`--r-xl` ≥700 · `--r-none` ≥1024; the picture narrows to `--col-11`) |
 | `.card-accordion` | open | — | — | icon `--accent` | — | icon rotates 45° (derived) |
@@ -776,8 +775,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.card-grid` lays cards on `--s-16 --s-8` of gap; two columns from 700px and three from 1024px are derived from the modal card widths of the 12-column grid (33.3333 %, 25 %).
 - `.card-actions` is a wrapped flex row, gap `--s-6`, margin `--s-8 0 --s-neg-6`: the negative bottom margin pulls the following block up by one actions row.
 - **Numerals** (`.card-numeral-num`): a 3xl Space Mono figure in the accent, `--tr-caps-wide`, with a right rule whose width the source leaves empty (§ GAPS).
-- **Stacked** (`.card-stacked`): `--bw-4` ink edge, padding `--s-5`; on hover the edge thins to `--bw-2` accent, rounds to `--r-lg`, the padding tightens to `--s-4` and a 5 % wash appears; pressed, the wash is 10 %.
-- **Gallery, the work tile** (`.card-gallery`, rendered on the home 2026-10-22): the card the site leads with. An `<a>` that is the whole tile, on the 10 % wash (`--surface-raised`) at every width; the picture (`.card-gallery-media`) on top, then `.card-gallery-text`: a lead in Open Sans with the tags as a `<strong>` line in capitals (`.card-gallery-lead`), and the title in Space Mono 400, accent (`.card-gallery-title`: `--font-lg`, `--font-xl` ≥700, `--font-2xl` ≥1024, from the rendered 20 · 24 · 32px of its utilities). Padding `--s-2` · `--s-3` ≥700 · `--s-4` ≥1024. Hover, focus and press round it `--r-lg` (`--r-xl` ≥700); from 1024px the wash lifts instead, the tile stays square and the picture narrows to `--col-11`. `.card-gallery-grid`: one column, two from 700px, gap `--s-4`.
+- **Stacked** (`.card-stacked`, the journal's list card, rendered 2026-10-22): a `--bw-2` edge, bone with `--r-lg` on a phone, accent from 700px, square from 1024px; padding `--s-4` · `--s-2` ≥700 · `--s-4` ≥1024. No hover and no press: the variant on the page has none. The sheet's 4px ink edge with a hover that thins and rounds it belongs to a variant no page renders, and is dropped.
+- **Gallery, the work tile** (`.card-gallery`, rendered on the home 2026-10-22): the card the site leads with. An `<a>` that is the whole tile, on the 10 % wash (`--surface-raised`) at every width; the picture (`.card-gallery-media`) on top, then `.card-gallery-text`: a lead in Open Sans with the tags as a `<strong>` line in capitals (`.card-gallery-lead`), and the title in Space Mono 400, accent (`.card-gallery-title`: `--font-lg`, `--font-xl` ≥700, `--font-2xl` ≥1024, from the rendered 20 · 24 · 32px of its utilities). Padding `--s-2` · `--s-3` ≥700 · `--s-4` ≥1024. Hover, focus and press round it `--r-lg` (`--r-xl` ≥700); from 1024px the wash lifts instead, the tile stays square and the picture narrows to `--col-11`. The grid that holds the tiles is a container rule, `.card-gallery-grid` (§ Layout · Containers).
 
 ```html
 <div class="card-gallery-grid">
@@ -794,7 +793,6 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 | Trigger | Property (type) | Motion | Reduced motion |
 |---|---|---|---|
-| hover (stacked) | border · radius · padding · background (effect + spatial) | `--d-quick` · `--ease-standard` on `all` | `--d-reduced` |
 | hover (media) | opacity (effect) — no target value is declared; the transition exists, the hover rule does not | `--d-quick` · `--ease-standard` | `--d-reduced` |
 
 **Do / Don't.** Do keep the default card flat and let the grid do the separation. Don't give a card a fill or a shadow: only the article slider has one, by a single rule.
@@ -1358,7 +1356,6 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Button | focus | background · color · border-color (effect) · gap (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Button | active | border-color · color → mint (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Button (filled) | hover · focus | background drains · color (effect) · padding-right (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
-| Card (stacked) | hover | border · radius · padding · background (mixed) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Card (gallery) | hover | background · radius (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Accordion | open | icon rotate 0→45° (spatial) · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Media well | hover | border-radius 0→`--r-xs` (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
@@ -1543,7 +1540,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 **The Check column (2026-10-22)**
 - Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
-- The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title` `-grid`.
+- The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
+- The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
 - The MCP scan holds the new rules and names the law of each finding; every cite it returns opens with `get_design_section`, which also reads a path (`Shapes › Radius`).
