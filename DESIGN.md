@@ -573,7 +573,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
 | Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | specified | canonical | `bannerform-*` |
-| Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
+| Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
@@ -834,7 +834,7 @@ Two pieces, as the site renders them at 375 and 1440px (2026-10-22).
 
 - `.nav-brand` — the mark (`assets/mark-ink.svg`, `--s-5`) and the name in Space Mono bold, `--font-md`, on one line. The site draws it as one image, the logotype; the system sets the name as text (derived).
 - `.nav-end` — the language and the menu icon, `--s-4` apart, `--s-8` from 700px.
-- `.nav-lang` — the language button. Below 700px the code alone, in the ink, `--font-xl` 700. From 700px in the accent, `--font-md` 600, between the globe (Material `language`, 20px) and the chevron (Material `expand_more`, 16px). It opens the language list, a bone panel the system does not draw yet.
+- `.nav-lang` — the language button. Below 700px the code alone, in the ink, `--font-xl` 700. From 700px in the accent, `--font-md` 600, between the globe (Material `language`, 20px) and the chevron (Material `expand_more`, 16px). It opens `.nav-lang-menu` (both inside `.nav-lang-group`): a list under the button, end-aligned, `--s-1` below, on `--ink` with a `--bw-2` `--ink` edge, padding `--s-4`, at least `--s-24` wide. It rises `--s-1` and fades in on `--d-quick` · `--ease-decel` (the site: 0.2s ease-out); the chevron turns over. `.nav-lang-item` is Open Sans 700 `--font-md` in `--ground`; the current one carries `aria-current="true"` and the accent (3.35 : 1 on the bone, flagged). A click outside or Escape closes it.
 - `.nav-toggle` — the menu icon: two bars of the ink, 3px (`--bw-1` plus `--bw-2`), 24 × 16px. `aria-expanded="true"` turns them ±45° into an X, on the component motion pair.
 
 The bar sticks to the top of the page on `--z-header` (the site fixes it; sticky needs no offset under it).
@@ -1284,7 +1284,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 |---|---|---|
 | `--ease-standard` | `cubic-bezier(0.4, 0, 0.2, 1)` | Every transition (Tailwind's default ease-in-out) |
 | `--ease-accel` | `cubic-bezier(0.8, 0, 1, 1)` | `@keyframes bounce` only — never on a component |
-| `--ease-decel` | `cubic-bezier(0, 0, 0.2, 1)` | `@keyframes bounce` only — never on a component |
+| `--ease-decel` | `cubic-bezier(0, 0, 0.2, 1)` | The language list's rise (rendered, the site's ease-out); otherwise `@keyframes bounce` only |
 | `--ease-reveal` | `ease-out` | Section reveal (rendered) |
 | `--ease-overshoot` | `cubic-bezier(0.83, -0.5, 0.6, 1.65)` | The word rotator — the one curve that overshoots (rendered) |
 | `--ease-linear` | `linear` | The marquees (rendered) |
@@ -1319,6 +1319,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Loader | while loading | droplets compose, hold, let go (SVG, baked) | 2 × `--d-pulse` · `--ease-standard`, `--d-reveal`, 2 × `--d-pulse` · `--ease-pulse` · infinite | the mark still (`<picture>`) |
 | Brand mark | on load, once | droplets compose the mark (SVG, baked) | 2 × `--d-pulse` · `--ease-standard` | the mark still (`<picture>`) |
 | Rotator | always | transform translateY (spatial), one line per word | N × `--d-word` · `--ease-overshoot` · infinite | **none — keeps playing (flagged)** |
+| Language list | open · close | opacity (effect) · transform `--s-1` (spatial) | `--d-quick` · `--ease-decel` (transition) | instant (`--d-reduced`) |
 | Menu | open · close | opacity (effect), then display | `--d-fade` · `--ease-standard` (transition) | instant (`--d-reduced`) |
 | Section reveal | in view, once | opacity (effect) · transform (spatial) | `--d-reveal` · `--ease-reveal` | stops (`--d-reduced`) |
 | Marquee | always | transform translateX (spatial) | `--d-marquee` or `--d-marquee-long` · `--ease-linear` · infinite | stops (`--d-reduced`) |
@@ -1349,6 +1350,7 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--warning` on `--ground` | 9.23 : 1 | Warning title and edge | pass |
 | `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
 | `--ink` on `--accent` | 3.35 : 1 | Not used as a text pair | — |
+| `--accent` on `--ink` | 3.35 : 1 | The current item of the language list | **fail** (normal) · flagged |
 | `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
 
 ### Known issues inherited from the site, and the fix the system applies
@@ -1369,6 +1371,7 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 
 | Warning | Measure | Where | Why it stays |
 |---|---|---|---|
+| `--accent` on `--ink` | 3.35 : 1 (AA 1.4.3 asks 4.5) | The current item of the language list (`.nav-lang-item[aria-current]`) | As the site renders it (2026-10-22). The current language is also marked by `aria-current` and is the code on the button; the colour is not the only signal |
 | `--danger` on `--ground` | 4.45 : 1 (AA 1.4.3 asks 4.5) | Error text (`.form-error`, `.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20, red step 2026-10-22): an error must not be the brand colour, and no red of the ramp reaches 4.5 : 1; the 700 step is the most legible. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
 | `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
 | Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |

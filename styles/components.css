@@ -794,6 +794,41 @@
 .nav-lang svg { display: none; width: var(--s-5); height: var(--s-5); flex: none; fill: currentColor; } /* src: the Material language icon, 20px */
 .nav-lang .nav-lang-chevron { width: var(--s-4); height: var(--s-4); }   /* src: the Material expand_more icon, 16px */
 @media (min-width: 700px) { .nav-lang svg { display: block; } }     /* after the base rule, so it wins: the globe and the chevron from the tablet width */
+.nav-lang .nav-lang-chevron { transition: var(--transition-all); }
+.nav-lang[aria-expanded="true"] .nav-lang-chevron { transform: rotate(180deg); } /* src: rendered: the chevron turns over while the list is open */
+.nav-lang-group { position: relative; }                    /* src: .header-language_container — holds the button and its list */
+.nav-lang-menu {                                           /* src: the language list (rendered 2026-10-22): under the button, end-aligned, 4px below; it rises 4px and fades in, 0.2s ease-out */
+  position: absolute; top: 100%; right: var(--s-0);
+  z-index: var(--z-bar);
+  display: flex; flex-direction: column;
+  min-width: var(--s-24);                                  /* DIVERGENCE: 100px on the site; --s-24 (96px) is the nearest step */
+  margin: var(--s-1) var(--s-0) var(--s-0);
+  padding: var(--s-4);
+  border: var(--bw-2) solid var(--ink);                    /* src: .header-language_dropdown: a bone fill under a 2px bone edge */
+  background-color: var(--ink);
+  list-style: none;
+  opacity: 0; visibility: hidden; transform: translateY(var(--s-1));
+  transition: opacity var(--d-quick) var(--ease-decel), transform var(--d-quick) var(--ease-decel), visibility var(--d-quick) var(--ease-decel); /* src: 0.2s ease-out. DIVERGENCE: --d-quick (0.15s), the system's one component duration */
+}
+.nav-lang[aria-expanded="true"] + .nav-lang-menu { opacity: 1; visibility: visible; transform: none; }
+.nav-lang-item {                                           /* src: .header-language_item · _item_active */
+  display: block; width: 100%;
+  margin: var(--s-0);
+  padding: var(--s-1-5) var(--s-0);
+  border: none;
+  background-color: transparent;
+  color: var(--ground);
+  font-family: var(--font-body);
+  font-size: var(--font-md);                               /* DIVERGENCE: 18px on the site; --font-md (16.8px) is the nearest step */
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-normal);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-all);
+}
+.nav-lang-item:hover { color: var(--accent); }
+.nav-lang-item[aria-current="true"] { padding: var(--s-2) var(--s-0); color: var(--accent); } /* src: the active item, 8px above and below; --accent on --ink is 3.35 : 1, flagged */
 .nav-toggle {                                              /* src: the menu icon (rendered 2026-10-22): two 3px bars in the ink, 24 × 16px; open, they turn ±45° into an X */
   display: inline-flex; flex-direction: column; justify-content: space-between;
   width: var(--s-6); height: var(--s-4);
