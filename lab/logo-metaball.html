@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo metaball lab</title>
+<!-- Colours and easings are read live from the package tokens. Open this file from the repo (lab/ next to styles/). -->
+<link rel="stylesheet" href="../styles/tokens.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground, #011d22);
+    color: var(--ink, #fcfcfc);
+    font-family: ui-monospace, "Space Mono", monospace;
+    font-size: 13px;
+  }
+  header { padding: 24px 24px 8px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+  header h1 { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0; color: var(--accent, #ff4500); }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  button {
+    font: inherit; text-transform: uppercase; letter-spacing: .06em;
+    background: transparent; color: var(--ink, #fcfcfc);
+    border: 1px solid var(--ink-faint, #7c7c7c); padding: 8px 14px; cursor: pointer;
+  }
+  button:hover, button[aria-pressed="true"] { border-color: var(--accent, #ff4500); color: var(--accent, #ff4500); }
+  input[type=range] { width: 220px; accent-color: var(--accent, #ff4500); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; padding: 16px 24px 32px; }
+  figure { margin: 0; border: 1px solid rgb(var(--ink-rgb, 252 252 252) / .12); }
+  canvas { display: block; width: 100%; aspect-ratio: 1 / 1; }
+  figcaption { padding: 10px 12px; border-top: 1px solid rgb(var(--ink-rgb, 252 252 252) / .12); color: var(--ink-muted, #bcbcbc); }
+  figcaption b { color: var(--ink, #fcfcfc); margin-right: 8px; }
+  .time { color: var(--ink-muted, #bcbcbc); min-width: 5ch; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo · fluid to mark</h1>
+  <div class="controls">
+    <button id="play" type="button">Replay</button>
+    <button id="loop" type="button" aria-pressed="false">Loop</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+    <span class="time" id="time">0.00s</span>
+  </div>
+</header>
+<div class="grid" id="grid"></div>
+
+<script>
+(() => {
+  // ---------- tokens ----------
+  const css = getComputedStyle(document.documentElement);
+  const tok = (name, fb) => (css.getPropertyValue(name).trim() || fb);
+  const hex = h => { h = h.replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
+  const C = {
+    ground: hex(tok('--abyss-500', '#011d22')),
+    groundDeep: hex(tok('--abyss-700', '#010a0f')),
+    accent: hex(tok('--vermilion-500', '#ff4500')),
+    accentDeep: hex(tok('--vermilion-700', '#ff1200')),
+    warm: hex(tok('--vermilion-100', '#ffab00')),
+    cool: hex(tok('--abyss-300', '#0ca5c0')),
+    ink: hex(tok('--bone-500', '#fcfcfc')),
+  };
+  const bezier = (str, fb) => {
+    const m = (str || fb).match(/cubic-bezier\(([^)]+)\)/);
+    const [x1, y1, x2, y2] = (m ? m[1] : fb.match(/\(([^)]+)\)/)[1]).split(',').map(Number);
+    const bx = t => 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t;
+    const by = t => 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+    return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 30; i++) { t = (lo + hi) / 2; if (bx(t) < x) lo = t; else hi = t; } return by(t); };
+  };
+  const easeStd = bezier(tok('--ease-standard', ''), 'cubic-bezier(0.4, 0, 0.2, 1)');
+  const easeDecel = bezier(tok('--ease-decel', ''), 'cubic-bezier(0, 0, 0.2, 1)');
+
+  // ---------- logo -> signed distance field ----------
+  // Paths from assets/favicon.svg (the mark), viewBox of the mark 0..38.3 x 0..51.85
+  const BLOB = 'M30.57 23.88C28.87 23.88 27.25 24.46 25.89 25.47C24.64 26.39 23.57 27.59 22.12 28.2C17.05 30.35 10.96 25.63 10.96 20.39C10.96 15.81 15.33 11.72 19.91 12.06C22.74 12.27 24.22 14.16 26.41 15.63C31.4 18.99 38.29 15.04 38.29 9.14006C38.29 3.24006 32.01 -0.369975 26.95 2.36003C25.64 3.07003 24.77 4.24004 23.55 5.03004C22.29 5.85004 20.83 6.29005 19.32 6.29005C17.81 6.29005 16.26 5.83003 14.99 4.96003C13.9 4.22003 13.14 3.14005 11.98 2.48005C5.43002 -1.29995 -2.49999 6.29004 1.44001 12.94C2.18001 14.19 3.32001 15.11 4.09001 16.3C4.86001 17.5 5.26002 18.96 5.26002 20.39C5.26002 22.27 4.56001 24.16 3.28001 25.55C2.05001 26.89 0.990018 28.08 0.570018 29.93C0.0900178 32.07 0.480019 34.53 2.29002 35.92C3.05002 36.51 3.89001 37 4.62001 37.63C5.35001 38.27 5.78 39.04 6.08 39.97C6.5 41.27 6.57002 42.68 6.26002 44.01C6.04002 44.97 5.44001 45.75 5.09001 46.63C5.08001 46.65 5.07001 46.68 5.06001 46.7C5.04001 46.76 5.02001 46.81 5.00001 46.87C4.86001 47.26 4.79002 47.67 4.79002 48.1C4.79002 50.17 6.47002 51.85 8.54002 51.85C10.61 51.85 12.29 50.17 12.29 48.1C12.29 47.53 12.16 46.99 11.93 46.51C11.63 45.75 11.11 45.1 10.91 44.3C10.67 43.37 10.69 42.39 10.81 41.44C11.07 39.36 12.01 37.46 13.69 36.16C15.25 34.96 17.33 34.33 19.28 34.33C20.52 34.33 21.75 34.63 22.85 35.2C23.94 35.77 24.66 36.6 25.54 37.43C26.62 38.46 28.14 39.07 29.6 39.24C34.16 39.79 38.3 36.21 38.3 31.6C38.3 27.34 34.84 23.88 30.58 23.88H30.57Z';
+  const RING = 'M30.69 46.54C31.88 46.54 32.84 47.5 32.84 48.69C32.84 49.88 31.88 50.84 30.69 50.84C29.5 50.84 28.54 49.88 28.54 48.69C28.54 47.5 29.5 46.54 30.69 46.54ZM30.69 45.56C28.96 45.56 27.56 46.96 27.56 48.69C27.56 50.42 28.96 51.82 30.69 51.82C32.42 51.82 33.82 50.42 33.82 48.69C33.82 46.96 32.42 45.56 30.69 45.56Z';
+  const RES = 512, VB_W = 38.3, VB_H = 51.85;
+  const FIT = 0.80;                                  // logo height as a share of the field
+  const scale = RES * FIT / VB_H;
+  const ox = (RES - VB_W * scale) / 2, oy = (RES - VB_H * scale) / 2;
+
+  const mc = document.createElement('canvas'); mc.width = mc.height = RES;
+  const mx = mc.getContext('2d');
+  mx.setTransform(scale, 0, 0, scale, ox, oy);
+  mx.fillStyle = '#fff';
+  mx.fill(new Path2D(BLOB));
+  mx.fill(new Path2D(RING), 'evenodd');
+  const px = mx.getImageData(0, 0, RES, RES).data;
+  const inside = new Uint8Array(RES * RES);
+  for (let i = 0; i < RES * RES; i++) inside[i] = px[i * 4 + 3] > 127 ? 1 : 0;
+
+  // Felzenszwalb exact Euclidean distance transform
+  const INF = 1e20;
+  function edt1(f, n) {
+    const d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1);
+    let k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+    for (let q = 1; q < n; q++) {
+      let s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+      while (s <= z[k]) { k--; s = ((f[q] + q * q) - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+      k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+    }
+    k = 0;
+    for (let q = 0; q < n; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + f[v[k]]; }
+    return d;
+  }
+  function edt(target) {
+    const g = new Float64Array(RES * RES), col = new Float64Array(RES);
+    for (let i = 0; i < RES * RES; i++) g[i] = inside[i] === target ? 0 : INF;
+    for (let x = 0; x < RES; x++) { for (let y = 0; y < RES; y++) col[y] = g[y * RES + x]; const d = edt1(col, RES); for (let y = 0; y < RES; y++) g[y * RES + x] = d[y]; }
+    for (let y = 0; y < RES; y++) { const d = edt1(g.subarray(y * RES, y * RES + RES), RES); for (let x = 0; x < RES; x++) g[y * RES + x] = d[x]; }
+    return g;
+  }
+  const dOut = edt(1), dIn = edt(0);
+  const W = 2 / RES;                                  // texture spans world [-1, 1]
+  const sdf = new Float32Array(RES * RES);
+  for (let y = 0; y < RES; y++) for (let x = 0; x < RES; x++) {
+    const i = y * RES + x;
+    const s = inside[i] ? -(Math.sqrt(dIn[i]) - 0.5) : (Math.sqrt(dOut[i]) - 0.5);
+    sdf[(RES - 1 - y) * RES + x] = s * W;             // flip so +y is up in world
+  }
+  // Height profile: the SDF blurred, so the inflated mark has no crease along its spine
+  const blur = (() => {
+    const sig = 14, R = 42, k = []; let ks = 0;
+    for (let i = -R; i <= R; i++) { const v = Math.exp(-i * i / (2 * sig * sig)); k.push(v); ks += v; }
+    const a = new Float32Array(sdf), b = new Float32Array(RES * RES);
+    for (let y = 0; y < RES; y++) for (let x = 0; x < RES; x++) { let acc = 0; for (let i = -R; i <= R; i++) { const xx = Math.min(RES - 1, Math.max(0, x + i)); acc += a[y * RES + xx] * k[i + R]; } b[y * RES + x] = acc / ks; }
+    for (let y = 0; y < RES; y++) for (let x = 0; x < RES; x++) { let acc = 0; for (let i = -R; i <= R; i++) { const yy = Math.min(RES - 1, Math.max(0, y + i)); acc += b[yy * RES + x] * k[i + R]; } a[y * RES + x] = acc / ks; }
+    return a;
+  })();
+  const rg = new Float32Array(RES * RES * 2);
+  for (let i = 0; i < RES * RES; i++) { rg[i * 2] = sdf[i]; rg[i * 2 + 1] = blur[i]; }
+  const toWorld = (x, y) => [(x + 0.5) / RES * 2 - 1, 1 - (y + 0.5) / RES * 2];
+
+  // Droplet targets: farthest-point sampling over the deep interior of the blob, plus the ring
+  const N = 9;
+  const cand = [];
+  for (let y = 0; y < RES; y += 4) for (let x = 0; x < RES; x += 4) {
+    const i = y * RES + x; if (!inside[i]) continue;
+    const r = (Math.sqrt(dIn[i]) - 0.5) * W; if (r > 0.045) cand.push([x, y, r]);
+  }
+  const targets = [];
+  let best = cand.reduce((a, c) => c[2] > a[2] ? c : a, cand[0]);
+  targets.push(best);
+  while (targets.length < N - 1) {
+    let pick = null, pd = -1;
+    for (const c of cand) {
+      let dm = Infinity; for (const t of targets) dm = Math.min(dm, Math.hypot(c[0] - t[0], c[1] - t[1]));
+      const score = dm * (0.6 + c[2] * 6);
+      if (score > pd) { pd = score; pick = c; }
+    }
+    targets.push(pick);
+  }
+  const T = targets.map(([x, y, r]) => { const [wx, wy] = toWorld(x, y); return { x: wx, y: wy, r: Math.min(r * 1.05, 0.2) }; });
+  // ring centre: (30.69, 48.69) in mark units
+  { const rx = ox + 30.69 * scale, ry = oy + 48.69 * scale; const [wx, wy] = toWorld(rx, ry); T.push({ x: wx, y: wy, r: 0.05 }); }
+
+  // Free flow of each droplet (deterministic, seeded)
+  const rnd = (s => () => (s = (s * 16807) % 2147483647) / 2147483647)(7);
+  const F = T.map((_, i) => ({
+    a: 0.35 + rnd() * 0.45, b: 0.3 + rnd() * 0.5, c: 0.25 + rnd() * 0.4,
+    p: rnd() * 6.283, q: rnd() * 6.283, w: rnd() * 6.283,
+    R: 0.45 + rnd() * 0.45, r: 0.15 + rnd() * 0.15,
+  }));
+  F[F.length - 1].r = 0.11;                            // the droplet that becomes the ring dot
+
+  // ---------- timeline ----------
+  const DUR = 5.2, HOLD = 2.2;
+  function state(t) {
+    const u = easeStd(Math.min(Math.max((t - 1.5) / 2.6, 0), 1));   // gather
+    const s = easeDecel(Math.min(Math.max((t - 3.7) / 1.3, 0), 1)); // settle
+    const balls = F.map((f, i) => {
+      const tt = t * 0.9;
+      const fx = Math.sin(tt * f.a + f.p) * f.R * 0.85 + Math.sin(tt * f.b * 1.7 + f.q) * 0.18;
+      const fy = Math.cos(tt * f.b + f.q) * f.R + Math.sin(tt * f.c * 1.3 + f.w) * 0.15;
+      const fz = Math.sin(tt * f.c + f.w) * 0.35;
+      const g = T[i];
+      const x = fx + (g.x - fx) * u, y = fy + (g.y - fy) * u, z = fz * (1 - u);
+      const r = (f.r + (g.r * 0.9 - f.r) * u) * (1 - s);
+      return [x, y, z, r];
+    });
+    const m = Math.min(Math.max((u - 0.3) / 0.7, 0), 1);
+    const erode = 0.75 * (1 - m * m * (3 - 2 * m));
+    const k = (0.42 + (0.12 - 0.42) * u) * (1 - s) + 0.012 * s;
+    return { balls, erode, k, kb: 0.32 * (1 - u) + 0.18 * u, tilt: 1 - s * 0.999 - u * 0.0, s, u };
+  }
+
+  // ---------- WebGL ----------
+  const VS = `#version 300 es
+  in vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+  const FS = `#version 300 es
+  precision highp float;
+  out vec4 o;
+  uniform vec2 uRes; uniform float uTime; uniform int uStyle;
+  uniform sampler2D uSdf;
+  uniform vec4 uB[12]; uniform int uN;
+  uniform float uErode, uK, uKb, uTilt, uFlat;
+  uniform vec3 cGround, cGroundDeep, cAccent, cAccentDeep, cWarm, cCool, cInk;
+
+  float smin(float a, float b, float k){ float h = max(k-abs(a-b),0.)/k; return min(a,b) - h*h*k*.25; }
+  float logo2(vec2 p){ vec2 uv = p*.5+.5; vec2 c = clamp(uv, 0., 1.); return texture(uSdf, c).r + length((uv-c)*2.); }
+  float ballsD(vec3 p){ float d = 1e5; for(int i=0;i<12;i++){ if(i>=uN) break; vec4 b=uB[i]; if(b.w<=.0005) continue; d = smin(d, length(p-b.xyz)-b.w, uKb);} return d; }
+  float logo3(vec3 p){
+    float d2 = logo2(p.xy) + uErode;
+    float hb = texture(uSdf, clamp(p.xy*.5+.5, 0., 1.)).g;
+    float h = mix(.035 + .9*smoothstep(.0, .14, -hb)*.12 + .25*clamp(-d2,0.,.05), .012, uFlat);
+    vec2 w = vec2(d2, abs(p.z)-h);
+    return min(max(w.x,w.y),0.) + length(max(w,0.)) - mix(.022,.004,uFlat);
+  }
+  float map(vec3 p){ return smin(ballsD(p), logo3(p), uK); }
+  vec3 nrm(vec3 p){ vec2 e = vec2(.0015,-.0015); return normalize(e.xyy*map(p+e.xyy)+e.yyx*map(p+e.yyx)+e.yxy*map(p+e.yxy)+e.xxx*map(p+e.xxx)); }
+  float ao(vec3 p, vec3 n){ float a=0., s=1.; for(int i=1;i<=5;i++){ float h=.02*float(i); a += (h-map(p+n*h))*s; s*=.7; } return clamp(1.-2.5*a,0.,1.); }
+
+  void main(){
+    vec2 q = (gl_FragCoord.xy*2. - uRes)/uRes.y;
+    vec3 bg = mix(cGroundDeep, cGround, smoothstep(-1.4, .9, q.y));
+    if(uStyle == 2){
+      // flat: the field sliced at z = 0, drawn in the accent
+      float pxw = 2.6/uRes.y;
+      vec2 p = q*1.3;
+      float db = 1e5; for(int i=0;i<12;i++){ if(i>=uN) break; vec4 b=uB[i]; if(b.w<=.0005) continue; float rr = sqrt(max(b.w*b.w - b.z*b.z*.3, 0.)); if(rr<=.0) continue; db = smin(db, length(p-b.xy)-rr, uKb); }
+      float d = smin(db, logo2(p)+uErode, uK);
+      float a = clamp(.5 - d/pxw, 0., 1.);
+      o = vec4(mix(bg, cAccent, a), 1.); return;
+    }
+    float yaw = uTilt*.55*sin(uTime*.45), pitch = uTilt*.35;
+    vec3 ro = vec3(0., 0., 3.4);
+    vec3 rd = normalize(vec3(q, -2.6));
+    mat2 ry = mat2(cos(yaw), -sin(yaw), sin(yaw), cos(yaw));
+    mat2 rx = mat2(cos(pitch), -sin(pitch), sin(pitch), cos(pitch));
+    ro.yz = rx*ro.yz; rd.yz = rx*rd.yz; ro.xz = ry*ro.xz; rd.xz = ry*rd.xz;
+    float t = 1.6, d; bool hit = false;
+    for(int i=0;i<110;i++){ vec3 p = ro+rd*t; d = map(p); if(d<.0008){ hit=true; break; } t += d*.75; if(t>6.) break; }
+    vec3 col = bg;
+    if(hit){
+      vec3 p = ro+rd*t, n = nrm(p);
+      vec3 l = normalize(vec3(-.55,.75,.9));
+      float dif = max(dot(n,l),0.);
+      float fres = pow(1.-max(dot(n,-rd),0.), 3.);
+      float spec = pow(max(dot(n, normalize(l-rd)),0.), 90.);
+      float spec2 = pow(max(dot(n, normalize(normalize(vec3(.8,-.3,.6))-rd)),0.), 40.);
+      vec3 r = reflect(rd, n);
+      float occ = ao(p, n);
+      vec3 lit = mix(cAccentDeep*.55, cAccent, .35+.65*dif);
+      lit += cWarm*fres*.55;
+      lit += mix(cGround, cCool, smoothstep(-.3,.9,r.y))*fres*.25;
+      lit += cInk*(spec*.95 + spec2*.25);
+      lit *= .55 + .45*occ;
+      col = mix(lit, cAccent, uFlat);
+    }
+    o = vec4(col, 1.);
+  }`;
+
+  const OPTIONS = [
+    { style: 0, flat: false, label: 'A', text: 'Liquid 3D. Droplets merge into a glossy, inflated mark.' },
+    { style: 1, flat: true, label: 'B', text: 'Liquid 3D that lands flat. Same flow, the mark settles into the brand logo.' },
+    { style: 2, flat: true, label: 'C', text: 'Flat goo. 2D slice of the same field, always in the accent.' },
+  ];
+  const only = new URLSearchParams(location.search).get('option');
+  const grid = document.getElementById('grid');
+  const views = [];
+  for (const opt of OPTIONS) {
+    if (only && only.toUpperCase() !== opt.label) continue;
+    const fig = document.createElement('figure');
+    const cv = document.createElement('canvas');
+    const cap = document.createElement('figcaption');
+    cap.innerHTML = `<b>${opt.label}</b>${opt.text}`;
+    fig.append(cv, cap); grid.append(fig);
+    const gl = cv.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+    if (!gl) { cap.textContent = 'WebGL2 not available.'; continue; }
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, RES, RES, 0, gl.RG, gl.FLOAT, rg);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    const U = n => gl.getUniformLocation(pr, n);
+    const u = { res: U('uRes'), time: U('uTime'), style: U('uStyle'), B: U('uB'), N: U('uN'), erode: U('uErode'), k: U('uK'), kb: U('uKb'), tilt: U('uTilt'), flat: U('uFlat') };
+    gl.uniform1i(U('uSdf'), 0); gl.uniform1i(u.style, opt.style);
+    for (const [n, v] of Object.entries({ cGround: C.ground, cGroundDeep: C.groundDeep, cAccent: C.accent, cAccentDeep: C.accentDeep, cWarm: C.warm, cCool: C.cool, cInk: C.ink })) gl.uniform3fv(U(n), v);
+    views.push({ cv, gl, u, opt });
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const v of views) { const w = Math.round(v.cv.clientWidth * dpr); if (v.cv.width !== w) { v.cv.width = v.cv.height = w; } }
+  }
+  function draw(t) {
+    const st = state(t);
+    const B = new Float32Array(48); st.balls.forEach((b, i) => B.set(b, i * 4));
+    for (const v of views) {
+      const { gl, u } = v;
+      gl.viewport(0, 0, v.cv.width, v.cv.height);
+      gl.uniform2f(u.res, v.cv.width, v.cv.height);
+      gl.uniform1f(u.time, t); gl.uniform4fv(u.B, B); gl.uniform1i(u.N, st.balls.length);
+      gl.uniform1f(u.erode, st.erode); gl.uniform1f(u.k, st.k); gl.uniform1f(u.kb, st.kb);
+      gl.uniform1f(u.tilt, st.tilt); gl.uniform1f(u.flat, v.opt.flat && v.opt.style !== 2 ? st.s : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    document.getElementById('time').textContent = t.toFixed(2) + 's';
+    scrub.value = Math.round(Math.min(t / DUR, 1) * 1000);
+  }
+
+  // ---------- playback ----------
+  const scrub = document.getElementById('scrub');
+  const btnPlay = document.getElementById('play'), btnLoop = document.getElementById('loop');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let t0 = null, playing = false, loop = false, tNow = 0, dir = 1;
+  function frame(now) {
+    if (!playing) return;
+    if (t0 === null) t0 = now - tNow / dir * 1000;
+    const el = (now - t0) / 1000;
+    if (!loop) { tNow = Math.min(el, DUR); draw(tNow); if (el >= DUR) { playing = false; return; } }
+    else {
+      // ping-pong: form, hold, melt back, hold
+      const cyc = (DUR + HOLD) * 2, c = el % cyc;
+      tNow = c < DUR ? c : c < DUR + HOLD ? DUR : c < DUR * 2 + HOLD ? DUR - (c - DUR - HOLD) : 0;
+      draw(tNow);
+    }
+    requestAnimationFrame(frame);
+  }
+  function play() { tNow = 0; t0 = null; playing = true; requestAnimationFrame(frame); }
+  btnPlay.onclick = play;
+  btnLoop.onclick = () => { loop = !loop; btnLoop.setAttribute('aria-pressed', loop); play(); };
+  scrub.oninput = () => { playing = false; tNow = scrub.value / 1000 * DUR; draw(tNow); };
+  addEventListener('resize', () => { resize(); draw(tNow); });
+  window.__setTime = t => { playing = false; resize(); draw(t); };   // used by the render checks
+
+  resize();
+  if (reduce) draw(DUR); else play();
+})();
+</script>
+</body>
+</html>

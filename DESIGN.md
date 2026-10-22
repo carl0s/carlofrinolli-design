@@ -913,7 +913,7 @@ A `<dialog class="modal">` on the ground, edged `--bw-2` in the ink (`--border`)
 <dialog class="modal" id="dlg" aria-labelledby="dlg-title">
   <div class="modal-head"><h2 class="modal-title" id="dlg-title">Delete this note?</h2><button class="modal-close" type="button" aria-label="Close" onclick="dlg.close()">×</button></div>
   <div class="modal-body">The note and its drafts are removed.</div>
-  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Keep</button><button class="btn btn-primary" type="button">Delete</button></div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Cancel</button><button class="btn btn-primary" type="button">Proceed</button></div>
 </dialog>
 ```
 
