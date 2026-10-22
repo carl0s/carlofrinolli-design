@@ -717,7 +717,7 @@
   z-index: var(--z-bar);                                   /* src: z-index: 50 — 4 (the header bar) */
 }
 @media (min-width: 700px) { .navbar { padding: var(--s-10) var(--s-2); justify-content: space-between; } } /* src: ≥700px .header-container,.header-wrapper padding 2.5rem .5rem */
-.navbar-mobile-top {                                       /* src: .header-top_container_mobile n=2 */
+.navbar-mobile-top {                                       /* src: .header-top_container_mobile n=2 — the top bar at every width, despite its name (rendered 375 and 1440px, 2026-10-22) */
   display: flex; flex-flow: row-reverse; align-items: center; justify-content: space-between;
   width: 100%;
   gap: var(--s-0) var(--s-2);
@@ -728,6 +728,7 @@
   border: var(--s-0) transparent;
   border-radius: var(--r-none);
 }
+@media (min-width: 1024px) { .navbar-mobile-top { padding: var(--s-3) var(--s-8) var(--s-3) var(--s-28); backdrop-filter: blur(var(--blur-bar)); } } /* src: rendered 1440px: padding 12px 32px 12px 112px (the brand on the content column), blur 12px */
 .navbar-mobile-menu { display: flex; flex-flow: wrap; gap: var(--s-16) var(--s-0); margin: var(--s-6) var(--s-0) var(--s-0); padding: var(--s-0) var(--s-2); background-color: transparent; } /* src: .header-mobile_container */
 .nav-link {                                                /* src: .header-link n=2 — no size on the part itself */
   margin: var(--s-0);
@@ -742,53 +743,51 @@
 .nav-link:hover, .nav-link:focus { color: var(--accent); } /* src: .header-button:focus,:hover — the link family's hover is the button's [INFERRED] */
 .nav-link:active { color: var(--accent-2); }
 @media (min-width: 1024px) { .nav-link { font-weight: var(--fw-bold); } }
-.nav-sublink {                                             /* src: .header-sublink n=1 */
-  margin: var(--s-0);
-  padding: var(--s-2) var(--s-0) var(--s-2) var(--s-4);
-  color: var(--accent);
-  font-family: var(--font-display);
-  font-size: var(--t-lead);
-  font-weight: var(--fw-regular);
-  letter-spacing: var(--tr-wide);
-  text-transform: uppercase;
-  text-decoration: none;
-  /* DIVERGENCE: line-height 1.333 — not declared */
-}
-@media (min-width: 1024px) {                               /* src: ≥1024px .header-sublink: Fira Code --font-xl, padding 0 0 0 2rem, margin 0 0 .75rem */
-  .nav-sublink { font-family: var(--font-mono); font-size: var(--t-h3-md); letter-spacing: var(--tr-normal); line-height: var(--lh-normal); padding: var(--s-0) var(--s-0) var(--s-0) var(--s-8); margin: var(--s-0) var(--s-0) var(--s-3); }
-}
-.nav-btn {                                                 /* src: .header-button n=2 */
-  margin: var(--s-0);
-  padding: var(--s-2) var(--s-0);
-  border: none;
-  background-color: transparent;
+@media (min-width: 1024px) { .navbar { gap: var(--s-8); padding: var(--s-12) var(--s-2) var(--s-12) calc(var(--s-24) + var(--s-2)); } .navbar .nav-link { font-size: var(--font-6xl); line-height: var(--lh-heading); } } /* src: the open menu, rendered 1440px: padding 48px, the links at 104px from the edge and 32px apart, Space Mono 700 64px / 72px. DIVERGENCE: 64px is off the ramp; --font-6xl (60.2px) is the nearest step */
+.nav-brand {                                               /* src: .header-image — on the site an image, the logotype (the mark and the name). DERIVED: drawn as the mark (assets/mark-ink.svg) and the name set in Space Mono bold, so it stays text and scales with the type */
+  display: inline-flex; align-items: center;
+  gap: var(--s-2);
   color: var(--ink);
   font-family: var(--font-display);
+  font-size: var(--font-md);
   font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-brand img { width: var(--s-5); height: var(--s-5); flex: none; }
+.nav-end { display: flex; align-items: center; gap: var(--s-4); }  /* src: .header-group_1 — the language and the menu icon, at the end of the bar */
+@media (min-width: 700px) { .nav-end { gap: var(--s-8); } }
+.nav-lang {                                                /* src: .header-language_container · _text · _icon · _chevron (rendered 2026-10-22): the globe, the code, the chevron, in the accent */
+  display: inline-flex; align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-0);
+  padding: var(--s-0);
+  border: none;
+  background-color: transparent;
+  color: var(--ink);                                       /* src: rendered 375px: the code alone, in the ink, 24px 700; the globe and the chevron appear with the accent from the tablet width */
+  font-family: var(--font-display);
+  font-size: var(--font-xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-normal);
   text-transform: uppercase;
   cursor: pointer;
-  transition: var(--transition-all);
 }
-.nav-btn:hover, .nav-btn:focus { color: var(--accent); border-color: var(--border-accent); } /* src: .header-button:focus,:hover */
-.nav-btn:active { gap: var(--s-2); color: var(--accent-2); }
-@media (min-width: 700px) { .nav-btn { color: var(--accent); } .nav-btn:active { gap: var(--s-4); } }
-.nav-lang {                                                /* src: .header-language_item n=2 — sits on an accent surface (ink-on-accent) */
-  display: flex; flex-direction: row; align-items: center;
+@media (min-width: 700px) { .nav-lang { color: var(--accent); font-size: var(--font-md); font-weight: var(--fw-semibold); } .nav-lang svg { display: block; } } /* src: rendered 1440px: 18px 600. DIVERGENCE: 18px is off the ramp; --font-md (16.8px) is the nearest step */
+.nav-lang svg { display: none; width: var(--s-5); height: var(--s-5); flex: none; fill: currentColor; } /* src: the Material language icon, 20px */
+.nav-lang .nav-lang-chevron { width: var(--s-4); height: var(--s-4); }   /* src: the Material expand_more icon, 16px */
+.nav-toggle {                                              /* src: the menu icon (rendered 2026-10-22): two 3px bars in the ink, 24 × 16px; open, they turn ±45° into an X */
+  display: inline-flex; flex-direction: column; justify-content: space-between;
+  width: var(--s-6); height: var(--s-4);
+  margin: var(--s-0);
+  padding: var(--s-0);
+  border: none;
   background-color: transparent;
-  color: var(--ink-on-accent);
-  font-family: var(--font-display);
-  font-size: var(--t-btn);
-  font-weight: var(--fw-bold);
-  padding: var(--s-1) var(--s-16);
-  text-decoration: none;
+  cursor: pointer;
 }
-.nav-lang.is-active {                                      /* src: .header-language_item_active n=1 — 14px literal = --font-base's value */
-  color: var(--accent);
-  font-size: var(--t-body);
-  font-weight: var(--fw-semibold);
-  padding: var(--s-2) var(--s-4);
-}
-
+.nav-toggle span { display: block; width: 100%; height: calc(var(--bw-1) + var(--bw-2)); background-color: var(--ink); transition: var(--transition-all); } /* 3px: no width token says 3, two do together */
+.nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(calc((var(--s-4) - var(--bw-1) - var(--bw-2)) / 2)) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(calc((var(--s-4) - var(--bw-1) - var(--bw-2)) / -2)) rotate(-45deg); }
 /* --------------------------------------------------------------------------
    7 · FOOTER
    -------------------------------------------------------------------------- */
@@ -1353,7 +1352,7 @@
 .input:disabled, .textarea:disabled, .select:disabled,
 .chip:disabled, .chip[aria-disabled="true"],
 .tab:disabled, .pagination-link[aria-disabled="true"],
-.nav-btn:disabled, .toast-dismiss:disabled, .modal-close:disabled {
+.toast-dismiss:disabled, .modal-close:disabled {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;                                     /* the no-entry cursor, as the album's empty slots (2026-10-22) */
 }
@@ -1365,7 +1364,7 @@
    The global ring is the accent; on the notice bar, the language switch and
    the on-accent ghost it would read 1.00 : 1. There it takes the token those
    surfaces already use for text, --ink-on-accent (5.09 : 1). */
-.notice :focus-visible, .nav-lang:focus-visible, .btn-ghost.on-accent:focus-visible { outline-color: var(--ink-on-accent); }
+.notice :focus-visible, .btn-ghost.on-accent:focus-visible { outline-color: var(--ink-on-accent); }
 
 /* ==========================================================================
    14 · ROTATOR — the hero word rotator (home, rendered 2026-10-20)

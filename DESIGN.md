@@ -431,16 +431,16 @@ Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
 | `--sh-hard` | `6px 6px 0 rgb(var(--ink-rgb))` | The article slider card — a hard ink offset, the only visible shadow. The derived toast and modal wear it |
 | `--sh-inset` | `inset 0 2px 4px 0 black/0.05` | 2 uses (generator default); no component reads it |
 | `--sh-lift` | `0 10px 15px -3px black/0.1, 0 4px 6px -4px black/0.1` | 1 use (generator default); no component reads it |
-| `--blur-bar` | 12px | The desktop header (`.navbar`), the byline, the table of contents from 700px (15 uses); the modal backdrop (derived) |
-| `--blur-bar-mobile` | 16px | The mobile top bar (`.navbar-mobile-top`) |
+| `--blur-bar` | 12px | The open menu (`.navbar`) and the top bar from 1024px (`.navbar-mobile-top`), the byline, the table of contents from 700px (15 uses); the modal backdrop (derived) |
+| `--blur-bar-mobile` | 16px | The top bar below 1024px (`.navbar-mobile-top`) |
 | `--blur-deep` | 24px | Declared by the sheet (2 uses); no component reads it |
 
 **Materials.** A translucent ground always blurs what it covers, and fill and blur travel together. One family, the **bar**, in four uses; there is no glass.
 
 | Material | Fill | Blur | For | Origin |
 |---|---|---|---|---|
-| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The desktop header `.navbar`; the table of contents `.toc` from 700px | canonical |
-| Mobile bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-solid`, 0.9) | `--blur-bar-mobile` | The mobile top bar `.navbar-mobile-top` | canonical |
+| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the table of contents `.toc` from 700px | canonical |
+| Top bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-deep`, 0.85) | `--blur-bar-mobile` below 1024px, `--blur-bar` from 1024px | The top bar `.navbar-mobile-top`, at every width | arbitrated (the sheet 0.9, the page 0.85) |
 | Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The author bar `.byline` | canonical |
 | Veil | `--scrim` (the bar's fill) | `--blur-bar` | The page behind a `.modal` | derived |
 
@@ -573,7 +573,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | arbitrated (radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
 | Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | specified | canonical | `bannerform-*` |
-| Header / Nav | `.navbar` `.navbar-mobile-top` `.navbar-mobile-menu` `.nav-link` `.nav-sublink` `.nav-btn` `.nav-lang` `.is-active` | specified | canonical | `header-*` |
+| Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
@@ -639,9 +639,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.input` `.textarea` `.select` | disabled | — | — | — | — | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
 | `.check-option` `.radio-option` | default | — | — | `--ink` | — | glyph `native`, `accent-color --accent` · uppercase |
 | `.nav-link` | hover · focus | — | — | `--accent` | — | |
-| `.nav-btn` | hover · focus | — | `--border-accent` | `--accent` | — | |
-| `.nav-lang` | default | transparent | — | `--ink-on-accent` | — | |
-| `.nav-lang.is-active` | current | — | — | `--accent` | — | `--t-body` 600 |
+| `.nav-toggle` | open (`aria-expanded="true"`) | — | — | `--ink` | — | the two bars turn ±45° into an X |
 | `.badge` | default | transparent | `--bw-1 --border-accent` | `--accent` | — | static: no hover or focus |
 | `.badge-filled` | default | `--accent` | `--border-accent` | `--ink-on-accent` | — | |
 | `.badge-accent` | default | transparent | `--border-accent-2` | `--accent-2` | — | |
@@ -830,7 +828,20 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 
 ### Header / Nav
 
-`.navbar` wears the bar material (`--ground-bar` under `--blur-bar`) on `--z-bar`, padding `0 --s-2` (`--s-10 --s-2` from 700px), a column with gap `--s-2`. The mobile top bar is denser ground (0.9) under a 16px blur, padding `--s-7 --s-6`, row-reversed. Links are Space Mono uppercase and repaint to the accent on hover (the button family's hover, inferred for the link); the sublink is the accent, `--t-lead` 400 `--tr-wide`, and switches to Fira Code xl at desktop. `.nav-lang` is ground-coloured text; the active language is the accent at `--t-body` 600. The switch is sheet-only: it renders 0 × 0 on every page measured (2026-10-20), and its dropdown is a bone fill with a 2px bone edge, not an accent surface as first inferred. The `--ink-on-accent` focus ring still reads on it (17.06 : 1).
+Two pieces, as the site renders them at 375 and 1440px (2026-10-22).
+
+**The top bar** (`.navbar-mobile-top`, the sheet's mobile name, used at every width) is the bar material, `--ground-bar-mobile` under a blur: 52px high at 1440px, padding `--s-3 --s-8 --s-3 --s-28` so the brand sits on the content column; `--s-7 --s-6` below 1024px. Row-reversed, it carries:
+
+- `.nav-brand` — the mark (`assets/mark-ink.svg`, `--s-5`) and the name in Space Mono bold, `--font-md`, on one line. The site draws it as one image, the logotype; the system sets the name as text (derived).
+- `.nav-end` — the language and the menu icon, `--s-4` apart, `--s-8` from 700px.
+- `.nav-lang` — the language button. Below 700px the code alone, in the ink, `--font-xl` 700. From 700px in the accent, `--font-md` 600, between the globe (Material `language`, 20px) and the chevron (Material `expand_more`, 16px). It opens the language list, a bone panel the system does not draw yet.
+- `.nav-toggle` — the menu icon: two bars of the ink, 3px (`--bw-1` plus `--bw-2`), 24 × 16px. `aria-expanded="true"` turns them ±45° into an X, on the component motion pair.
+
+**The menu** (`.navbar`) opens over the whole page: the bar material at 80 % (`--ground-bar`) under `--blur-bar`, a column of `.nav-link` in Space Mono 700 uppercase; from 1024px `--font-6xl`, `--s-8` apart, padding `--s-12` with the links at `--s-24` plus `--s-2` from the edge, as rendered.
+
+Divergences, kept on record: the site sets the language at 18px and the menu links at 64px, both off the ramp; the system reads `--font-md` and `--font-6xl`. The sheet tints the top bar at 0.9; the page renders 0.85, and the system follows the page (arbitrated).
+
+The sheet's sublink (`.header-sublink`) and its text button (`.header-button`, a "Menu" label) render on no page: both are in § Mentioned.
 
 ### Footer
 
@@ -1381,7 +1392,7 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 - **Every rule names its provenance.** A `src:` comment with the source selector and its `n=` weight, or `DERIVED:` with the reason.
 - **Divergences are recorded, not rounded silently.** A value off every scale (line-height 1.333 on inputs, 2.667 on the timeline disc, weight 800 on the success message, 24px titles in data-viz) is either omitted, or declared at the nearest step with the source value in a `DIVERGENCE:` comment at the rule.
 - **Applied fixes are marked.** `APPLIED FIX:` at the rule, with the source value and the § Accessibility issue number.
-- Selectors: BEM-ish and pragmatic (`.card`, `.card-media`, `.nav-lang.is-active`); state on ARIA (`aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`) or a pseudo-class, otherwise `.is-*`.
+- Selectors: BEM-ish and pragmatic (`.card`, `.card-media`, `.lead.is-accent`); state on ARIA (`aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`) or a pseudo-class, otherwise `.is-*`.
 - File split: `tokens.css` (variables) → `theme.css` (base layer, `@layer base`) → `components.css` (unlayered). A host's unlayered reset outranks the base layer; components still win.
 - Media queries: mobile-first, `min-width: 700px` and `min-width: 1024px`, scoped inside the component block.
 - `!important`: the source sets it on 51 581 of its declarations (the generator's cascade strategy); `components.css` carries none. `theme.css` uses it only inside the reduced-motion override.
@@ -1521,6 +1532,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Popover page: two demos, as amaca (2026-10-22, decision: the owner). A simple popover (title and body) and the arbitrated hint the origin chips open (the sheet and the page side by side, the URLs where the value renders), built by the same function as the chips, so the demo never drifts from the real one. Each opens on hover and focus of its trigger, as the chips do.
 - Tooltip states removed from the album (2026-10-22, decision: the owner): a show and hide reads in the demo; the states row added nothing.
 - Popover never taller than the view (2026-10-22): a cap on 100dvh, a scroll inside, and the placement takes the larger side when neither holds the panel; the hint of a long arbitration no longer runs off the screen. The album's second demo is named Detailed.
+- The header follows the rendered site (2026-10-22, the owner asked for the site's own bar): the top bar at every width with the brand, the language button (globe, code, chevron) and the menu icon whose bars turn into an X; the menu with its large links opens over the page. New `.nav-brand`, `.nav-end`, `.nav-lang-chevron`, `.nav-toggle`; `.nav-lang` is the accent button; `.nav-btn`, `.nav-sublink` and `.is-active` struck to § Mentioned. `--ground-bar-mobile` reads 0.85, the page's tint (arbitrated). The album's anatomy shows the closed bar over the grid, the open menu is a Live demo.
 - Hover leaves every states row of the album (2026-10-22, decision: the owner): a hover is read by pointing at the demo, not from a frozen copy. The hover rules stay in the contract (§ 3.0.1 State grammar, the Motion index).
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.
@@ -1549,6 +1561,8 @@ What the component sheet names and no page uses, and the author did not ratify. 
 | In the sheet | What it is | Where it would sit | Why it is out |
 |---|---|---|---|
 | `.accentfull-main` | A filled button in mint (`--accent-2`), a pill | Button, a tone of the filled | Four rules in the sheet, no instance on the twenty-one pages measured; not ratified (2026-10-21) |
+| `.header-sublink` | A second-level link under a menu link, in the accent, Fira Code at desktop | Header, inside the menu | No page renders it (2026-10-22); was `.nav-sublink`, struck |
+| `.header-button` | A text button labelled Menu, Space Mono bold, accent from 700px | Header, the menu trigger | The site opens its menu from the icon, `.nav-toggle`; no page renders the text button (2026-10-22); was `.nav-btn`, struck |
 
 ## GAPS
 

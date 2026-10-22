@@ -77,6 +77,8 @@ Refine the CarloFrinolli design system (source: carlofrinolli.it, its component 
 
 ## Open items
 
+- **Header, still open (2026-10-22).** The menu at 375px is not measured (the site's cookie banner blocked the menu in the built-in browser): the links have no size below 1024px. Not drawn yet: the language list (a bone panel, bone 2px edge, Open Sans 700 items, the current one in the accent) and the row of social icons in the accent under the menu links. `.navbar-mobile-top` keeps the sheet's name though it is the bar at every width: a rename is a registry change, ask first.
+
 - **Contract enforcement (2026-10-22 evening).** Law and Conventions carry a Check column; `check_compliance` holds L2–L13 and C2–C8 where a rule is mechanical, the rest is `review`. Both decisions closed the same evening: buttons are square by default and `data-shape="pill"` rounds them all at once (L14, `.btn-pill` retired); a transition is `--d-quick` · `--ease-standard` and an animation one row of the Motion index (L4, `motion-pair`). Versioning: no bump, the system is beta until 1.0.0 closes.
 
 - **Hosting the MCP is Carlo's** (Angelo, 2026-10-22): he deploys and configures it himself. Our side is the code and the instructions: `MCP.md` covers getting the repo and Node, local setup for four clients, the Vercel deploy step by step, troubleshooting and the prompts to try. The URLs stay `<your-project>` placeholders on purpose. Verified 2026-10-22: the stdio server and the HTTP handler on a real Node server answer initialize, tools/call and the 405.

@@ -108,7 +108,7 @@
   --tint-bar-deep: 0.85;  /* src: --tw-bg-opacity: 0.85 — 4 */
   --tint-bar-solid: 0.9;  /* src: --tw-bg-opacity: 0.9 — 1 (.header-top_container_mobile) */
   --ground-bar:   rgb(var(--ground-rgb) / var(--tint-bar));         /* src: .header-container background-color + --tw-bg-opacity: 0.8 */
-  --ground-bar-mobile: rgb(var(--ground-rgb) / var(--tint-bar-solid)); /* src: .header-top_container_mobile */
+  --ground-bar-mobile: rgb(var(--ground-rgb) / var(--tint-bar-deep)); /* src: .header-top_container_mobile. ARBITRATED: the sheet sets 0.9 (--tint-bar-solid); the page renders 0.85 at 375 and 1440px (2026-10-22) */
   --surface-wash: rgb(var(--ink-rgb) / var(--tint-faint));          /* src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) */
   --surface-raised: rgb(var(--ink-rgb) / var(--tint-fill));         /* src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) */
   --scrim:        rgb(var(--ground-rgb) / var(--tint-bar));         /* DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value */
@@ -414,6 +414,7 @@
    --bp-md --bp-lg
    --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
+   --tint-bar-solid  (the sheet's top-bar tint, kept; the page renders --tint-bar-deep)
    --t-btn-ghost  (the sheet's text-button size, kept; the text type follows the button scale since 2026-10-21)
    --d-reveal --ease-reveal --d-rotate --ease-overshoot --d-marquee --d-marquee-long --ease-linear
    --z-raise --z-header --z-top  (rendered on the site, no component in the system yet)
