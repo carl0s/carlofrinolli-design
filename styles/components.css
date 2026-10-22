@@ -1258,9 +1258,9 @@
 }
 
 /* 11.11 · Divider — the top rule the source draws in --ink-faint (8 rules), as a component */
-.divider { border: none; border-top: var(--bw-1) solid var(--ink-faint); margin: var(--s-6) var(--s-0); }  /* DERIVED: no source component — built from the tokens (the colour is the source's border-top-color) */
-.divider-vertical { display: inline-block; align-self: stretch; width: var(--bw-1); min-height: var(--s-6); border: none; background-color: var(--ink-faint); margin: var(--s-0) var(--s-4); }
-.divider-label { display: flex; align-items: center; gap: var(--s-4); margin: var(--s-6) var(--s-0); color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }
+.divider { box-sizing: border-box; width: 100%; height: var(--s-0); border: none; border-top: var(--bw-1) solid var(--ink-faint); margin: var(--s-6) var(--s-0); }  /* DERIVED: no source component — built from the tokens (the colour is the source's border-top-color). One rule for both axes (2026-10-23): 1px of --ink-faint, --s-6 from what it separates, the full length of its container on its axis — width 100%, since an <hr> in a flex parent collapses to nothing */
+.divider-vertical { display: inline-block; align-self: stretch; flex: none; width: var(--s-0); min-height: var(--s-6); border: none; border-left: var(--bw-1) solid var(--ink-faint); margin: var(--s-0) var(--s-6); } /* the same rule turned: 1px of --ink-faint, --s-6 each side, the full height of its row */
+.divider-label { box-sizing: border-box; display: flex; align-items: center; width: 100%; gap: var(--s-4); margin: var(--s-6) var(--s-0); color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); letter-spacing: var(--tr-caps); text-transform: uppercase; }
 .divider-label::before, .divider-label::after { content: ""; flex: 1; border-top: var(--bw-1) solid var(--ink-faint); }
 
 /* 11.12 · Pagination — square targets at the touch size; the current page is the inverted button */

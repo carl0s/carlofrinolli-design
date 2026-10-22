@@ -1165,7 +1165,7 @@ The square sibling of the round button, for a page that keeps every control squa
 
 ### Divider — derived
 
-The top rule the source draws in `--ink-faint` (8 rules), as a component: `<hr class="divider">` with `--s-6` of margin; `.divider-vertical` between inline items; `.divider-label` a Fira Code `--t-micro` uppercase label between two rules.
+The top rule the source draws in `--ink-faint` (8 rules), as a component. One rule on both axes (the owner, 2026-10-23: both readable and coherent): 1px of `--ink-faint`, `--s-6` from what it separates, the full length of its container on its axis. `<hr class="divider">` spans the width (it sets `width: 100%`, since an `<hr>` in a flex parent collapses to nothing); `.divider-vertical` between inline items spans the row's height, at least `--s-6`; `.divider-label` a Fira Code `--t-micro` uppercase label between two rules, the full width.
 
 ```html
 <hr class="divider">
@@ -1543,6 +1543,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
 - The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
 - The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
+- Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
