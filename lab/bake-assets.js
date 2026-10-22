@@ -102,7 +102,7 @@ ${circles.join('\n')}
   fs.mkdirSync(OUT, { recursive: true });
   for (const [suf, color] of Object.entries(COLORS)) {
     fs.writeFileSync(path.join(OUT, `brand-mark${suf}.svg`), bake(brand, { loop: false, color, title: 'CarloFrinolli', desc: `Brand mark: droplets compose the mark in ${brand.dur}s, once (--ease-standard, 2 x --d-pulse).` }));
-    fs.writeFileSync(path.join(OUT, `loader${suf}.svg`), bake(loop, { loop: true, color, title: 'Loading', desc: `Loader: compose ${4}s (--ease-standard), hold 0.8s (--d-reveal), decompose ${4}s (--ease-pulse); the orbit turns once per ${loop.dur}s cycle, always the same way.` }));
+    if (!suf) fs.writeFileSync(path.join(OUT, `loader${suf}.svg`), bake(loop, { loop: true, color, title: 'Loading', desc: `Loader: compose ${4}s (--ease-standard), hold 0.8s (--d-reveal), decompose ${4}s (--ease-pulse); the orbit turns once per ${loop.dur}s cycle, always the same way.` }));
     fs.writeFileSync(path.join(OUT, `mark${suf}.svg`), staticMark(color));
   }
   for (const fn of fs.readdirSync(OUT).filter(x => /^(brand-mark|loader|mark)(-ink)?\.svg$/.test(x))) console.log(fn, fs.statSync(path.join(OUT, fn)).size);

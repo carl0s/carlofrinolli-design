@@ -1144,7 +1144,7 @@
 
 /* Loader — DERIVED · AUTHORED (decision: the owner, 2026-10-22). Not on the site: the bundle declares @keyframes spin
    and two logo animations (animate-logo-left / -top, 12s on the pulse curve) that no element plays. The mark, liquid:
-   the motion is baked in assets/loader.svg (bone: loader-ink.svg) by lab/bake-assets.js — compose 2 x --d-pulse on
+   the motion is baked in assets/loader.svg by lab/bake-assets.js — compose 2 x --d-pulse on
    --ease-standard, hold --d-reveal, decompose 2 x --d-pulse on --ease-pulse; the orbit turns once per cycle, one way.
    Under reduced motion the <picture> swaps in assets/mark.svg, the mark still. */
 .loader {
@@ -1158,7 +1158,6 @@
   color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-caption);
   font-weight: var(--fw-regular); letter-spacing: var(--tr-snug); text-transform: uppercase;
 }
-.loader-ink .loader-label { color: var(--ink); }           /* DERIVED: the bone mark takes its label in the full ink */
 
 /* 11.11 · Divider — the top rule the source draws in --ink-faint (8 rules), as a component */
 .divider { border: none; border-top: var(--bw-1) solid var(--ink-faint); margin: var(--s-6) var(--s-0); }  /* DERIVED: no source component — built from the tokens (the colour is the source's border-top-color) */
