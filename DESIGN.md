@@ -672,7 +672,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.pagination-link` | hover | — | `--border-accent` | `--accent` | — | |
 | `.pagination-link` | active | — | `--border-accent-2` | `--accent-2` | — | |
 | `.pagination-link` | current | `--accent` | `--border-accent` | `--ink-on-accent` | — | `aria-current="page"` |
-| `.breadcrumb a` | hover | — | — | `--accent` | — | |
+| `.breadcrumb a` | hover | — | — | `--accent` | — | underline |
 | `.breadcrumb` | current | — | — | `--ink` | — | `aria-current="page"` |
 
 **Rules of the grammar:**
@@ -1138,7 +1138,7 @@ A `<nav aria-label="Pages">` with a list of `.pagination-link` targets at least 
 
 ### Breadcrumb
 
-Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/` separator in the accent, the current page in ink; the site wraps it in `--s-3 --s-4` of padding, the host's job. The site sets it in the platform's system-ui stack; the system declares Space Mono (divergence recorded at the rule). Hover turns the link mint (derived). An `<ol>` inside `<nav aria-label="Breadcrumb">`.
+Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/` separator in the accent, the current page in ink; the site wraps it in `--s-3 --s-4` of padding, the host's job. The site sets it in the platform's system-ui stack; the system declares Space Mono (divergence recorded at the rule). Hover underlines the link and keeps the accent, as the article page does (`hover:underline`, rendered 2026-10-22). An `<ol>` inside `<nav aria-label="Breadcrumb">`.
 
 ```html
 <nav aria-label="Breadcrumb"><ol class="breadcrumb">
@@ -1540,6 +1540,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Tooltip states removed from the album (2026-10-22, decision: the owner): a show and hide reads in the demo; the states row added nothing.
 - Popover never taller than the view (2026-10-22): a cap on 100dvh, a scroll inside, and the placement takes the larger side when neither holds the panel; the hint of a long arbitration no longer runs off the screen. The album's second demo is named Detailed.
 - The header follows the rendered site (2026-10-22, the owner asked for the site's own bar): the top bar at every width with the brand, the language button (globe, code, chevron) and the menu icon whose bars turn into an X; the menu with its large links opens over the page. New `.nav-brand`, `.nav-end`, `.nav-lang-chevron`, `.nav-toggle`; `.nav-lang` is the accent button; `.nav-btn`, `.nav-sublink` and `.is-active` struck to § Mentioned. `--ground-bar-mobile` reads 0.85, the page's tint (arbitrated). The album's anatomy shows the closed bar over the grid; its Variants show the header in a page at three device widths (laptop, tablet, mobile), as amaca.design: scroll and the bar stays, the icon opens the menu.
+- Breadcrumb hover (2026-10-22): an underline in the accent, as the article page renders it; the mint was a derivation that contradicted its own state row. The language list also stands as a variant on the Select page.
 - Hover leaves every states row of the album (2026-10-22, decision: the owner): a hover is read by pointing at the demo, not from a frozen copy. The hover rules stay in the contract (§ 3.0.1 State grammar, the Motion index).
 - Blur cards (2026-10-22): one line of words crosses the bar's edge, sharp above and blurred below; a larger disc runs under the bar.
 - Popover derived (2026-10-21): the modal's material at `--bw-1`, no shadow, no backdrop; `.popover` `.popover-title` `.popover-body` on the `popover` attribute. It fills the album's empty slot 27 because the docs site uses it: the origin chips explain themselves on hover, and a click on `authored` shows the source beside the system.

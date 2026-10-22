@@ -1253,7 +1253,7 @@
   letter-spacing: var(--tr-normal);
 }
 .breadcrumb a { color: var(--accent); text-decoration: none; transition: var(--transition-all); }
-.breadcrumb a:hover { color: var(--accent-2); }             /* DERIVED: the hover the source gives every accent link (press turns mint) */
+.breadcrumb a:hover { text-decoration-line: underline; }      /* src: the article page trail, hover:underline (rendered 2026-10-22); the colour stays the accent */
 .breadcrumb [aria-current="page"] { color: var(--ink); }
 .breadcrumb-sep { color: var(--accent); }
 
