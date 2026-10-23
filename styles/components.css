@@ -952,38 +952,95 @@
 .nav-toggle[aria-expanded="true"] span:first-child { transform: translateY(calc((var(--s-4) - var(--bw-1) - var(--bw-2)) / 2)) rotate(45deg); }
 .nav-toggle[aria-expanded="true"] span:last-child { transform: translateY(calc((var(--s-4) - var(--bw-1) - var(--bw-2)) / -2)) rotate(-45deg); }
 /* --------------------------------------------------------------------------
-   7 · FOOTER
+   7 · FOOTER — as the site renders it (2026-10-23, at 375, 768, 1024 and
+   1440px): an accent band (the brand lockup, a line inviting to the social
+   row, the page links) over a ground band (the social icons, the legal line).
+   Each width shows its own set: the phone has the lockup and no links, the
+   tablet the links in a row and no lockup, the desktop both, the links
+   stacked on the end. The lockup is an image on the site
+   (carlofrinolli-logo-footer.svg), set as text here, as the header's brand.
    -------------------------------------------------------------------------- */
-.footer { display: flex; flex-flow: column; align-items: stretch; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); background-color: transparent; } /* src: .footer-wrapper · .footer-container */
-.footer-social {                                           /* src: .footer-icon_container n=1 */
-  display: flex; flex-flow: row; align-items: flex-start; justify-content: center;
+.footer { display: flex; flex-direction: column; width: 100%; margin: var(--s-12) var(--s-0) var(--s-0); } /* src: .footer-wrapper · top_container margin-top 3rem below 700px */
+@media (min-width: 700px)  { .footer { margin-top: var(--s-8); } }                 /* src: 2rem at 700px */
+@media (min-width: 1024px) { .footer { margin-top: var(--s-0); } }                 /* rendered: 0 from 1024px */
+.footer-top {                                              /* src: .footer-top_container — color-0, the accent */
+  display: flex; flex-direction: column; align-items: stretch; gap: var(--s-4);
+  padding: var(--s-2);
+  background-color: var(--accent);
+  color: var(--ink-on-accent);
+}
+@media (min-width: 1024px) { .footer-top { flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: var(--s-2) var(--s-8); padding: var(--s-0) var(--s-28); } } /* rendered: row-reverse, padding 0 112px */
+.footer-start { display: flex; flex-direction: column; align-items: flex-start; } /* src: .footer-group_1 — the lockup and the line under it */
+.footer-brand {                                            /* src: .footer-image (the lockup, 66.67% wide, raised 2.5rem over the band's edge) — set as text */
+  display: flex; flex-direction: column; align-items: flex-start;
+  margin: calc(var(--s-10) * -1) var(--s-0) var(--s-0);
+  padding: var(--s-2);
+  color: var(--ink-on-accent);
+  text-decoration: none;
+}
+@media (min-width: 700px)  { .footer-brand { display: none; } }                   /* rendered: no lockup at 768px */
+@media (min-width: 1024px) { .footer-brand { display: flex; margin-top: calc(var(--s-1) * -1); padding-bottom: var(--s-10); } } /* rendered: -4px, 40px under the image */
+.footer-brand-lead { font-family: var(--font-body); font-size: var(--t-h3); font-weight: var(--fw-light); line-height: var(--lh-snug); color: var(--ink); } /* src: the lockup's first line, #FEFEFE — 3.3 : 1 on the accent, kept as drawn (flagged) */
+.footer-brand-name { font-family: var(--font-display); font-size: var(--t-h2); font-weight: var(--fw-bold); line-height: var(--lh-display); letter-spacing: var(--tr-tight); } /* src: the lockup's name, two lines, #011D22 — 47px on the phone */
+.footer-brand-tag  { font-family: var(--font-display); font-size: var(--t-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); text-transform: uppercase; } /* src: the lockup's tag line, uppercase */
+@media (min-width: 1024px) { .footer-brand-lead, .footer-brand-tag { font-size: var(--t-lead); } .footer-brand-name { font-size: var(--t-pull-md); } } /* rendered 204px wide: 42 · 18px */
+.footer-find {                                             /* src: .footer-top_footer_text — Space Mono uppercase, ground */
   width: 100%;
-  gap: var(--s-0) var(--s-3);
   margin: var(--s-0);
   padding: var(--s-2);
-  background-color: var(--ground);
+  color: var(--ink-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--t-lead);                                /* 16px on the phone, 300, centred */
+  font-weight: var(--fw-light);
+  line-height: var(--lh-normal);
+  text-align: center;
+  text-transform: uppercase;
 }
-.footer-social-link {                                      /* src: .footer-link_social n=1 */
-  margin: var(--s-0); padding: var(--s-0);
-  background-color: transparent;
-  color: var(--accent);
-  font-size: var(--t-h3-lg);                               /* --font-2xl */
+@media (min-width: 700px)  { .footer-find { padding: var(--s-2) var(--s-0); font-size: var(--t-small); font-weight: var(--fw-regular); letter-spacing: var(--tr-tight); text-align: start; } } /* src: 12px, 400, -1px, start */
+@media (min-width: 1024px) { .footer-find { padding: var(--s-14) var(--s-0) var(--s-2); font-weight: var(--fw-semibold); letter-spacing: var(--tr-normal); } } /* rendered: 14px 600, 56px above */
+.footer-nav { display: none; }                             /* rendered: no page links on the phone */
+@media (min-width: 700px)  { .footer-nav { display: flex; flex-direction: row; justify-content: space-between; gap: var(--s-2) var(--s-6); padding: var(--s-4); } } /* src: .footer-link_container — a row at 768px */
+@media (min-width: 1024px) { .footer-nav { flex-direction: column; align-items: flex-end; gap: var(--s-2); } } /* rendered: stacked, end-aligned */
+.footer-link {                                             /* src: .footer-link — Open Sans uppercase, end-aligned; black in the source */
+  color: var(--ink-on-accent);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: var(--fw-bold);                             /* DIVERGENCE: 800 at 768px */
   line-height: var(--lh-loose);
+  letter-spacing: var(--tr-normal);
+  text-align: end;
+  text-transform: uppercase;
   text-decoration: none;
-  transition: var(--transition-all);                       /* DERIVED */
 }
-.footer-social-link:hover, .footer-social-link:focus { color: var(--ink); } /* DERIVED: the button's hover (accent → ink) on the footer glyph */
-.footer-legal {                                            /* src: .footer-bottom_footer_text n=2 */
-  background-color: var(--ground);
+@media (min-width: 1024px) { .footer-link { font-size: var(--t-lead); line-height: var(--lh-snug); letter-spacing: var(--tr-wide); } } /* rendered: 20px, 700, 1px */
+.footer-link:hover { text-decoration: underline; }         /* DERIVED: the source has no hover on these links */
+.footer-bottom { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-1) var(--s-2); background-color: var(--ground); } /* src: .footer-bottom_container — color-1, the ground */
+@media (min-width: 700px) { .footer-bottom { padding: var(--s-0) var(--s-2); } }
+.footer-social {                                           /* src: .footer-icon_container */
+  display: flex; flex-flow: row; align-items: flex-start; justify-content: center;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-2);
+}
+@media (min-width: 1024px) { .footer-social { padding: var(--s-0); } }
+.footer-social-link { display: block; padding: var(--s-0); color: var(--accent); transition: var(--transition-all); } /* src: .footer-link_social — the accent */
+.footer-social-link svg { display: block; width: var(--s-8); height: var(--s-8); fill: currentColor; } /* rendered: 32px on the phone */
+@media (min-width: 700px)  { .footer-social-link svg { width: var(--s-10); height: var(--s-10); } } /* 40px at 768px */
+@media (min-width: 1024px) { .footer-social-link { padding: var(--s-0) var(--s-2); } .footer-social-link svg { width: var(--s-8); height: var(--s-8); } } /* 48px box with 8px inline padding */
+.footer-social-link:hover, .footer-social-link:focus { color: var(--ink); } /* DERIVED: the source has no hover; the button's accent → ink */
+.footer-legal {                                            /* src: .footer-bottom_footer_text — Space Mono, bone, centred */
+  margin: var(--s-0);
+  padding: var(--s-0);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   font-weight: var(--fw-regular);
-  letter-spacing: var(--tr-normal);
+  line-height: var(--lh-btn-sm);                           /* DIVERGENCE: 2.143 on the phone */
   text-align: center;
-  /* DIVERGENCE: line-height 2.143 (4 uses) — not declared */
 }
-.footer-logo { display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); } /* src: .footer-image_container */
+@media (min-width: 700px)  { .footer-legal { padding-bottom: var(--s-8); font-size: var(--t-small); } } /* 12px, 2, 2rem under */
+@media (min-width: 1024px) { .footer-legal { padding: var(--s-2) var(--s-0); line-height: var(--lh-loose); } } /* rendered: 14px, 24px, 8px block */
+.footer-legal a { color: inherit; text-decoration: none; }
+.footer-legal a:hover { text-decoration: underline; }       /* DERIVED */
 
 /* --------------------------------------------------------------------------
    8 · NOTICE BAR — the cookie bar as the site renders it: the `cookie_banner-*`
@@ -1035,7 +1092,7 @@
 }
 .notice-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-8); } /* src: .cookie_banner-buttons_container — a column, 2rem */
 @media (min-width: 1024px) { .notice-actions { gap: var(--s-5); } }               /* src: 1.25rem at 1024px */
-.notice-actions .btn { font-size: var(--t-body); font-weight: var(--fw-semibold); line-height: var(--lh-loose); } /* src: .button-main in the bar — 1rem, 600, line-height 28px (1.75); DIVERGENCE: --lh-loose 1.714 */
+.notice-actions .btn { font-size: var(--t-body); line-height: var(--lh-loose); } /* src: .button-main in the bar — 1rem, line-height 28px (1.75); DIVERGENCE: 600 in the source, the button stays 700 (L3); --lh-loose 1.714 */
 .notice-actions .btn-primary { width: 100%; justify-content: center; padding: var(--s-0-5) var(--s-3-5); } /* src: width 100%, padding 2px 14px — the first action spans its column */
 @media (min-width: 1024px) { .notice-actions .btn-primary { padding: var(--s-0-5) var(--s-10) var(--s-0-5) var(--s-12); } } /* src: 2px 40px 2px 48px at 1024px */
 .notice-actions .btn-ghost { padding: var(--s-0); }                                 /* src: the other actions, no box */

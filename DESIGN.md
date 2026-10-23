@@ -614,7 +614,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
 | Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | specified | canonical | `bannerform-*` |
 | Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
-| Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
+| Footer | `.footer` `.footer-top` `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find` `.footer-nav` `.footer-link` `.footer-bottom` `.footer-social` `.footer-social-link` `.footer-legal` | specified | canonical (rendered 2026-10-23, three widths) | `footer-*` · the lockup `carlofrinolli-logo-footer.svg` set as text |
 | Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
 | Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
@@ -922,7 +922,35 @@ The sheet's sublink (`.header-sublink`) and its text button (`.header-button`, a
 
 ### Footer
 
-`.footer-social`: a centred row on `--ground`, gap `--s-3`, padding `--s-2`; icons are the accent at 2xl and turn ink on hover (derived). `.footer-legal`: Space Mono `--t-small` 400, centred, ink on ground.
+```html
+<footer class="footer">
+  <div class="footer-top">
+    <nav class="footer-nav" aria-label="Footer">
+      <a class="footer-link" href="/">Home page</a>
+      <a class="footer-link" href="/contact">Contact me</a>
+    </nav>
+    <div class="footer-start">
+      <a class="footer-brand" href="/"><span class="footer-brand-lead">So, this was</span><span class="footer-brand-name">Carlo<br>Frinolli</span><span class="footer-brand-tag">Design visionary</span></a>
+      <p class="footer-find">Find me on the interwebs</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-social"><a class="footer-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg></a></div>
+    <p class="footer-legal">© 2002 - 2026 - CarloFrinolli - <a href="/privacy">Privacy Policy</a> - <a href="/login">Login</a></p>
+  </div>
+</footer>
+```
+
+As the site renders it (2026-10-23, at 375, 768, 1024 and 1440px). Until then the system had the social row and the legal line only, read off the sheet's keys, with text glyphs for icons and the mark for a logo: the accent band, the brand, the line and the page links were missing.
+
+**Rules.**
+- Two bands. `.footer-top` is the accent with `--ink-on-accent` text, padding `--s-2`; from 1024px a row (the links on the end, the brand on the start), padding `--s-0 --s-28`. `.footer-bottom` is the ground. Above the footer, `--s-12` (`--s-8` from 700px, none from 1024px).
+- **Each width shows its own set.** The phone has the brand and no links; the tablet the links in a row and no brand; the desktop both, the links stacked and end-aligned.
+- `.footer-brand` is the site's lockup, an image there, set as text here (as the header's brand): `.footer-brand-lead` Open Sans 300 in `--ink`, `.footer-brand-name` Space Mono 700 `--t-h2` on `--lh-display` (two lines), `.footer-brand-tag` Space Mono 700 uppercase. On the phone it rises `--s-10` over the band's edge, its first line on the ground. The lead in bone on the accent reads 3.3 : 1, below AA: kept as drawn, flagged.
+- `.footer-find` is the line inviting to the social row: Space Mono uppercase, centred on the phone, start-aligned from 700px.
+- `.footer-link` is Open Sans 700 uppercase, end-aligned, `--t-body`, `--t-lead` with `--tr-wide` from 1024px. The source has no hover; the system underlines (derived).
+- `.footer-social` centres the icons on `--s-3`: the accent, 32 · 40 · 32px (the desktop box is 48px with `--s-2` inline padding); hover `--ink` (derived). The site's icons are brand marks; the slot takes any 24-unit SVG in `currentColor`.
+- `.footer-legal`: Space Mono, `--ink`, centred, `--t-body` on the phone, `--t-small` from 700px.
 
 ### Notice bar
 
@@ -1469,7 +1497,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 ## Iconography
 
-Not evidenced: no `svg`, `.icon` or icon-size rule exists in the source. The social links in the footer are text-sized (`--t-h3-lg`) glyphs in the accent. The derived set uses text glyphs (`×`, `/`, `…`) in the display face, never an emoji (L8). See § GAPS.
+Not evidenced: no `svg`, `.icon` or icon-size rule exists in the source. The footer's social links are SVG icons on the site (rendered 2026-10-23): a slot of 32 · 40 · 32px in `currentColor`, the accent. The derived set uses text glyphs (`×`, `/`, `…`) in the display face, never an emoji (L8). See § GAPS.
 
 ## Accessibility
 
@@ -1642,6 +1670,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
 - Text is a role, not a component (the owner, 2026-10-23): Headings, Paragraph and Quote leave the registry as components and become one `role` row (new state); their rules move under Typography (§ Roles in markup) and their pages leave the album rail, the specimens shown on the Typography page (§ 02.2, § 02.7). KPI and statistics stop being organisms (reverses 2026-10-22): the figures are roles (Figure, Figure label, Trend, new rows of the role table), the titled block (`.kpi`, `.stats` and their titles) a container rule. No class changes.
 - Notice bar rebuilt from the render (the owner, 2026-10-23: "the notice banner is like this"): the cookie bar the page injects (`cookie_banner-*`) replaces the reading of the sheet's `banner-*` family, which is the home's marquee strip. New parts `.notice-text`, `.notice-scrim`, the container rule `.notice-layer`, and `.btn-primary.on-accent`; `.notice-link` and `.notice-btn` retired. Sentence-case title, actions stacked on the right from 1024px; the album shows it with a horizontal anatomy, as the header.
+- Footer rebuilt from the render (the owner, 2026-10-23: "same thing for the footer"): the accent band with the brand lockup (an image on the site, set as text), the line inviting to the social row and the page links, over the ground band with SVG social icons and the legal line; each width shows its own set. New parts `.footer-top`, `.footer-start`, `.footer-brand` (+ lead, name, tag), `.footer-find`, `.footer-nav`, `.footer-link`, `.footer-bottom`; `.footer-logo` retired. Horizontal anatomy and a three-width demo, as the header.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.

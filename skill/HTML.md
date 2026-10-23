@@ -24,7 +24,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Text input · search | derived | `.search-field` `.search-icon` `.search-input` |
 | Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
-| Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
+| Footer | evidenced | `.footer` · `.footer-top` (`.footer-nav` `.footer-link` · `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find`) · `.footer-bottom` (`.footer-social` `.footer-social-link` `.footer-legal`) |
 | Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
@@ -224,8 +224,17 @@ The class list of `styles/components.css` and one example per component. Read af
 
 ```html
 <footer class="footer">
-  <div class="footer-social"><a class="footer-social-link" href="https://example.com" aria-label="Site">S</a></div>
-  <p class="footer-legal">Every value traced.</p>
+  <div class="footer-top">
+    <nav class="footer-nav" aria-label="Footer"><a class="footer-link" href="/">Home page</a><a class="footer-link" href="/contact">Contact me</a></nav>
+    <div class="footer-start">
+      <a class="footer-brand" href="/"><span class="footer-brand-lead">So, this was</span><span class="footer-brand-name">Carlo<br>Frinolli</span><span class="footer-brand-tag">Design visionary</span></a>
+      <p class="footer-find">Find me on the interwebs</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-social"><a class="footer-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/></svg></a></div>
+    <p class="footer-legal">© 2002 - 2026 - CarloFrinolli - <a href="/privacy">Privacy Policy</a></p>
+  </div>
 </footer>
 ```
 
