@@ -1225,13 +1225,13 @@
 .tabs {                                                    /* DERIVED: no source component — built from the tokens */
   display: flex; gap: var(--s-0);
   margin: var(--s-0); padding: var(--s-0);
-  border-bottom: var(--bw-1) solid var(--ink-faint);
+  background: linear-gradient(var(--ink-faint), var(--ink-faint)) left bottom / 100% var(--bw-1) no-repeat; /* the baseline, painted inside the box (2026-10-23): a border sat outside the scroll clip, so the selected tab's 2px line was cut to 1px over the grey and read darker than its label */
   overflow-x: auto;
-  overflow-y: hidden;                                       /* the tab's -1px underline overlap must not open a vertical scroll */
+  overflow-y: hidden;
 }
 .tab {                                                     /* DERIVED */
   flex: none;
-  margin: var(--s-0) var(--s-0) calc(-1 * var(--bw-1));
+  margin: var(--s-0);                                      /* the 2px line covers the 1px baseline from inside, whole */
   padding: var(--s-2) var(--s-4);
   border: none;
   border-bottom: var(--bw-2) solid transparent;

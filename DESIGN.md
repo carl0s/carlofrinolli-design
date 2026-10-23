@@ -1333,13 +1333,14 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Id | Convention | Severity | Check | Source |
 |---|---|---|---|---|
 | C1 | Token names: `--{hue}-{step}` for primitives, `--{role}` for semantics; no value inside a role name | `error` | `review` | § Colors |
-| C2 | Classes BEM-ish: `.card`, `.card-media`; state on an ARIA attribute or a pseudo-class, otherwise `.is-*`. A class that looks like the system's is in the registry | `warn` | `class-off-registry` · `gate` (registry and CSS) | § Code conventions |
+| C2 | Classes BEM-ish: `.card`, `.card-media`; state on an ARIA attribute (`aria-current`, `aria-selected`, `aria-expanded`, `aria-invalid`) or a pseudo-class; `.is-*` only for what ARIA cannot say (`.is-sub`, the second level of the contents; `.is-active`, the option under the keyboard). A class that looks like the system's is in the registry | `warn` | `class-off-registry` · `gate` (registry and CSS) | § Code conventions |
 | C3 | Media queries mobile-first, `min-width`, at 700 and 1024 only | `error` | `breakpoint` | § Layout — 3 515 of 3 515 queries |
 | C4 | Four typefaces, each in its role; `sans-serif` fallback verbatim | `error` | `raw-font` | § Typography |
 | C5 | Files: `tokens.css` → `theme.css` → `components.css` | `warn` | `review` | § Code conventions |
-| C6 | Provenance on every rule: `src:` or `DERIVED:`; a divergence recorded, never rounded silently | `error` | `review` | § Code conventions |
+| C6 | Provenance on every rule: `src:`, `DERIVED:` or `AUTHORED:` with its why (a named category: visual coherence, usability, accessibility…); a value off the scale is a `DIVERGENCE:` to the nearest step, or an arbitrated token of its own (`--d-panel`); never rounded silently | `error` | `review` | § Code conventions |
 | C7 | No `!important`, but inside the reduced-motion override of `theme.css` | `warn` | `important` | § Code conventions · CSS |
 | C8 | Canonical HTML: `<button>` for an action, `<a href>` for navigation; never a `<div>` or `<span>` with `onclick`, never an `<a>` without `href` | `error` | `html-semantics` | § Code conventions · HTML |
+| C9 | Containers are rules: a class that places components and draws nothing of its own sits only in the registry's Containers row (§ Layout · Containers), never as a part of a component; a name ending in `-grid` `-row` `-region` `-stack` `-scroll` `-group` outside that row is a wrapper with behaviour, licensed with its reason in the gate | `error` | `gate` (check f) | § Layout · Containers |
 
 ### Law
 
@@ -1594,6 +1595,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - One button shape per page (the owner, 2026-10-22): square by default, `data-shape="pill"` rounds every button with a box; `.btn-pill` and `data-shape="square"` retired; new L14. L4 names the Motion index as the list of legal pairs for an animation; the section reveal and the marquee get their rows.
 - The stacked card as the journal renders it (the owner, 2026-10-22: "the stacked hover is not right"): a 2px edge, bone and rounded on a phone, accent from 700px, square from 1024px, no hover; the 4px ink edge and its hover came from a sheet variant on no page.
 - The work tile (the owner, 2026-10-22: "the card is this one"): `.card-gallery` rebuilt from the home as rendered (wash, picture, lead with tags, accent title, the tile as the link) and shown first on the Card page; new parts `.card-gallery-media` `-text` `-lead` `-title`; its grid `.card-gallery-grid` is a container rule, listed in § Layout · Containers, not a part.
+- Conventions (the owner, 2026-10-23): C2 names what ARIA carries and what `.is-*` is for; C6 adds `AUTHORED:` with its why and the `DIVERGENCE:` forms; new C9, containers are rules, held by `verify-ds.py` check f (proven: it fails on the work tile's grid filed as a card part). Tabs: the baseline is drawn inside the rail, so the selected tab's 2px line shows whole in its accent; the states row gains selected.
 - Principles reviewed (the owner, 2026-10-23): "Square at rest" becomes "Square everywhere, round only in a circle or under the pointer" (the fields are square); "Flat cards" becomes "The grid separates, the surface rarely does" (the work tile carries a wash); "One move" limits the mint press to the buttons; three new: "Square because together", "Motion never pushes the page", "One edge for what floats". Eight in all.
 - Album rail (the owner, 2026-10-23): Diagrams, Presentations and Case study leave the rail, with the "Layout & templates" group: they are amaca.design's own slots, not this system's. The table demo gains two columns (Client, Role).
 - Search field (the owner, 2026-10-23): the album's search bar becomes a text-input variant (`.search-field`), and the album uses the system's classes for it.

@@ -2,12 +2,15 @@
 """CarloFrinolli — design system gate. Deterministic, stdlib only, no network.
 
 Run from the package root:  python3 verify-ds.py
-Prints one table, exits 1 on any failure. Five checks:
+Prints one table, exits 1 on any failure. Six checks:
   a  components.css carries no hex / px / rem / ms literal outside comments and @media widths
   b  every var(--x) read by components.css and theme.css is declared in tokens.css or theme.css
   c  every token tokens.css declares is read at least once, or sits in its verify-allow-unused list
   d  the DESIGN.md component registry and the class selectors of components.css name the same set
   e  the three load-bearing colour pairs reach WCAG AA (4.5 : 1)
+  f  containers are rules (C9): a class of the Containers row is in no other registry row, and a
+     class named like a container (-grid -row -region -stack -scroll -group) sits only in that row,
+     unless it is a wrapper with behaviour listed in CONTAINER_LIKE below, with its reason
 """
 import re
 import sys
@@ -146,12 +149,48 @@ def check_e():
     return (not fails, " · ".join(report))
 
 
+CONTAINER_SUFFIX = re.compile(r"-(grid|row|region|stack|scroll|group)$")
+CONTAINER_LIKE = {  # named like a container, but a part with behaviour of its component (C9): the reason is the licence
+    "nav-lang-group": "the language button and its list: it binds aria-controls and places the menu under its button",
+}
+
+
+def registry_rows():
+    m = re.search(r"### § 3\.0 Component registry([\s\S]*?)\n### ", DESIGN)
+    rows = []
+    for ln in (m.group(1).splitlines() if m else []):
+        cells = ln.split("|")
+        if ln.startswith("| ") and "`" in ln and len(cells) >= 6:
+            rows.append((cells[1].strip(), re.findall(r"\.([a-zA-Z][\w-]*)", " ".join(re.findall(r"`([^`]*)`", cells[2])))))
+    return rows
+
+
+def check_f():
+    rows = registry_rows()
+    cont = next((set(c) for n, c in rows if n.startswith("Containers")), None)
+    if cont is None:
+        return (False, "no Containers row in the registry")
+    bad = []
+    for name, classes in rows:
+        if name.startswith("Containers"):
+            continue
+        for c in classes:
+            if c in cont:
+                bad.append(f"{c} (a container) in {name}")
+            elif CONTAINER_SUFFIX.search(c) and not c.startswith("is-") and c not in CONTAINER_LIKE:
+                bad.append(f"{c} in {name}: named like a container")
+    if bad:
+        return (False, "; ".join(bad[:4]))
+    return (True, f"{len(cont)} rules in the Containers row, none elsewhere · {len(CONTAINER_LIKE)} wrapper with behaviour licensed")
+
+
 CHECKS = [
     ("a", "no literal in components.css", check_a),
     ("b", "every var() resolves", check_b),
     ("c", "every token is read or allowlisted", check_c),
     ("d", "registry and CSS name the same classes", check_d),
     ("e", "colour pairs reach AA", check_e),
+    ("f", "containers are rules (C9)", check_f),
 ]
 
 if __name__ == "__main__":
