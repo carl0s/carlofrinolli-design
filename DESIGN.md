@@ -599,7 +599,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
 | Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | specified · a11y warning | canonical · authored (reduced motion, L9) | `.animate-text-slide-N` (N = 2 … 8) |
-| Button · round (Icon only) | `.btn-round` `.is-float` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
+| Button · round (Icon only) | `.btn-round` `.is-float` `.is-filled` | specified | canonical | article TOC `[data-toc-share-button]` · the back-to-top button (rendered) |
 | Button · icon (Icon only) | `.btn-icon` | specified | derived | — (the square sibling of the round button, built from `.btn-primary`) |
 | Card | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` · `.card-ruled` | specified | canonical | `cards-*` `cardslist-*` (1 348 + 996 rules) |
 | Timeline | `.card-timeline` `.card-timeline-num` | specified | arbitrated (square as rendered) | `cardstimeline-*` |
@@ -614,7 +614,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
 | Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-top` `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find` `.footer-nav` `.footer-link` `.footer-bottom` `.footer-social` `.footer-social-link` `.footer-legal` | specified | canonical (rendered 2026-10-23, three widths) | `footer-*` · the lockup `carlofrinolli-logo-footer.svg` set as text |
-| Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
+| Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` `.notice-reopen` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
 | Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
 | Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
@@ -706,6 +706,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.avatar` | default | `--surface-raised` | none | `--ink` | — | `--r-full` · static · in a group: masked, not stroked |
 | `.btn-round` | default · hover | transparent · `--surface-raised` | `--bw-1 --border-soft` | `--ink` | `theme.css` ring | `--r-full` |
 | `.btn-round.is-float` | default · hover | `--float-fill` · `--float-fill-hover` | none | `--ink` | `theme.css` ring | fixed, `--z-float` |
+| `.btn-round.is-filled` | default · hover | `--accent` | none | `--ink` · hover `--ink-on-accent` | `theme.css` ring | `--s-12`, `--sh-lift` · the cookie button |
 | `.btn-icon` | default | transparent | `--bw-2 --border-accent` | `--accent` | — | hover `--border` `--ink` · focus `--accent` fill `--ink-on-accent` · active mint |
 | `.skeleton-*` | loading | `--surface-raised` | none | — | — | `--r-sm` (circle `--r-full`) · pulse `--d-pulse` |
 | `.pagination-link` | default | transparent | `--bw-2 transparent` | `--ink` | — | ≥ `--nav-size` |
@@ -973,6 +974,8 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
 - `.notice` is the accent with `--ink-on-accent` text, docked at the bottom: a column with `--s-16` between text and actions, padding `--s-24 --s-8`, `--s-12` from 700px; from 1024px a grid of twelve, the text on nine columns and the actions on three, padding `--s-12 --s-16`.
 - `.notice-title` is Space Mono `--t-h3`, 700, `--lh-label`, **sentence case** (the source: 20 · 20 · 24px). `.notice-body` is Open Sans `--t-lead`, 300, `--lh-ghost`, padding `--s-4` block (16 · 18 · 18px).
 - `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns edge and text to `--ink`, as the page does.
+- **Always anchored at the bottom** (the owner, 2026-10-23). The bar never sits at the top of the page or inline in it: `.notice-layer` docks it to the bottom edge of the viewport at every width.
+- After a choice the bar closes and `.notice-reopen` stays: a `.btn-round.is-filled` with the cookie glyph, fixed at the bottom start (`--s-4`), on `--z-top`, from 700px only (the phone has none, as rendered). It reopens the bar.
 - `.notice-scrim` dims and blurs the page under the bar: `--scrim` (the ground at `--tint-bar`), blur `--blur-bar-mobile`, `--blur-bar` from 700px, the header's own pair. `.notice-layer` is a container rule (§ Layout · Containers): fixed over the page, the bar at its bottom, on `--z-top` (the source writes 1001, one above the header).
 - **Divergence**: the source's buttons render in sentence case (the uppercase sits on a wrapper the `<button>` resets); the system keeps every button uppercase (§ Typography, rule 2).
 
@@ -1244,7 +1247,10 @@ Canonical: the share row of the article's table of contents and the back-to-top 
 ```html
 <div class="btn-round-row"><a class="btn-round" href="https://www.linkedin.com/sharing/share-offsite/?url=…" aria-label="Share on LinkedIn"><svg aria-hidden="true">…</svg></a><button class="btn-round" type="button" aria-label="Copy link"><svg aria-hidden="true">…</svg></button></div>
 <button class="btn-round is-float" type="button" aria-label="Scroll to top"><svg aria-hidden="true">…</svg></button>
+<button class="btn-round is-filled notice-reopen" type="button" aria-label="Cookie preferences"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg></button>
 ```
+
+`.is-filled` is the cookie button (rendered 2026-10-23): 48px, the accent fill, a filled glyph in `--ink` at 24px, `--sh-lift`. The source scales it to 1.1 on hover; a hover never scales (L5), so the glyph turns `--ink-on-accent`. It belongs to the notice bar, which it reopens (§ Notice bar, `.notice-reopen`).
 
 **Rule — a row of round buttons.** Two or more round buttons side by side sit in `.btn-round-row`: a wrapping row on `--s-2`, as the article's share row. It is a layout rule, not a variant: the album shows it in this rule and not among the buttons (2026-10-22).
 
@@ -1703,6 +1709,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Bookmark: the current section follows the scroll, written as a rule (the owner asked, 2026-10-23): a heading becomes current as it passes through the top fifth of the viewport, either way, measured on the harness article. Crawler links `--s-3` apart, the connective its own item (option C).
 - Textarea square (the owner, 2026-10-23): `--r-none` as the input and the select, the last field exception closed; the site's 6 · 8 · 16px stays on record at the rule.
 - Form banner removed (the owner, 2026-10-23): the album's version (newsletter, one field, a success pill, a sprint band) was assembled from the sheet's keys and matched no page; the rendered block is a composition of fields and a button, a container left to the page tool. `.form-banner`, `.form-body`, `.form-inputs`, `.form-submit`, `.form-cta`, `.form-error`, `.form-success`, `.form-eyebrow` retired Nothing of it stays in the contract.
+- Notice bar always anchored at the bottom, stated as a rule; the cookie button joins it as `.notice-reopen` (a new filled round button, `.btn-round.is-filled`, rendered: 48px, accent, `--sh-lift`; the source's hover scale dropped, L5). The cookie button's taxonomy, open since 2026-10-22, is settled. The album's anatomy shows grid above the notice bar and around the crawler.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.

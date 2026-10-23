@@ -24,7 +24,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Text input · search | derived | `.search-field` `.search-icon` `.search-input` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
 | Footer | evidenced | `.footer` · `.footer-top` (`.footer-nav` `.footer-link` · `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find`) · `.footer-bottom` (`.footer-social` `.footer-social-link` `.footer-legal`) |
-| Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
+| Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` `.notice-reopen`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
 | Crawler | evidenced | `.crawler` `.crawler-track` `.crawler-text` (twice, the second `aria-hidden`) `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
@@ -49,7 +49,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Pagination | derived | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` |
 | Breadcrumb | evidenced | `.breadcrumb` `.breadcrumb-sep` |
 | Rotator | evidenced; a11y warning (reduced motion, no pause) | `.rotator` `.rotator-list` `.is-2` … `.is-8` |
-| Round button | canonical | `.btn-round` `.btn-round.is-float` |
+| Round button | canonical | `.btn-round` `.btn-round.is-float` `.btn-round.is-filled` (the cookie button, with `.notice-reopen`) |
 | Icon button | derived | `.btn-icon` |
 
 ## One example per component

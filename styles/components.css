@@ -151,6 +151,15 @@
   color: var(--ink);
 }
 .btn-round.is-float:hover { background-color: var(--float-fill-hover); }
+.btn-round.is-filled {                                     /* src: the cookie button (rendered 2026-10-23) — 48 × 48, color-0 fill, the bone icon at 24px, Tailwind shadow-lg */
+  width: var(--s-12); height: var(--s-12);
+  border: none;
+  background-color: var(--accent);
+  color: var(--ink);
+  box-shadow: var(--sh-lift);
+}
+.btn-round.is-filled svg { width: var(--s-6); height: var(--s-6); fill: currentColor; }
+.btn-round.is-filled:hover, .btn-round.is-filled:focus { background-color: var(--accent); color: var(--ink-on-accent); } /* AUTHORED: the source scales to 1.1 and fades to 0.9; a hover never scales (L5), so the icon turns ground */
 
 /* Icon button — DERIVED: no source component — built from the outline button.
    The square sibling of .btn-round: a 2px accent edge at the touch size, the
@@ -1054,7 +1063,13 @@
 .notice-actions .btn { font-size: var(--t-body); line-height: var(--lh-loose); } /* src: .button-main in the bar — 1rem, line-height 28px (1.75); DIVERGENCE: 600 in the source, the button stays 700 (L3); --lh-loose 1.714 */
 .notice-actions .btn-primary { width: 100%; justify-content: center; padding: var(--s-0-5) var(--s-3-5); } /* src: width 100%, padding 2px 14px — the first action spans its column */
 @media (min-width: 1024px) { .notice-actions .btn-primary { padding: var(--s-0-5) var(--s-10) var(--s-0-5) var(--s-12); } } /* src: 2px 40px 2px 48px at 1024px */
-.notice-actions .btn-ghost { padding: var(--s-0); }                                 /* src: the other actions, no box */
+.notice-actions .btn-ghost { padding: var(--s-0); }
+.notice-reopen {                                           /* src: the cookie button — after a choice the bar closes and this reopens it: fixed bottom-left 16px, z 1050; absent below 700px (rendered) */
+  position: fixed; inset-inline-start: var(--s-4); bottom: var(--s-4);
+  z-index: var(--z-top);
+  display: none;
+}
+@media (min-width: 700px) { .notice-reopen { display: inline-flex; } }                                 /* src: the other actions, no box */
 
 /* --------------------------------------------------------------------------
    9 · DATA VIZ — kpi · statistics · progress
