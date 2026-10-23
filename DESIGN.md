@@ -1,11 +1,11 @@
 ---
 name: CarloFrinolli
 version: 1.0.0
-updated: 2026-10-22
+updated: 2026-10-23
 author: Carlo Frinolli
 license: MIT
 canonical: https://carlofrinolli.it/
-last_synced: 2026-10-19
+last_synced: 2026-10-23
 deploy_targets: [html, figma]
 colors:
   primary: "#FF4500"
@@ -95,7 +95,7 @@ rounded:
 
 ## Overview
 
-**CarloFrinolli** is a dark-ground, accent-forward system: a near-black teal page, near-white text, one vermilion accent that carries eyebrows and every button edge, and a mint second accent that appears under the finger (`:active`) and on a success message. Four typefaces, each with one job. Buttons are square at rest and uppercase; cards are flat (no fill, no edge, no radius) with edged variants for timelines and stacks. Motion is one pair: 150 ms on a standard ease-in-out, applied to `all`.
+**CarloFrinolli** is a dark-ground, accent-forward system: a near-black teal page, near-white text, one vermilion accent that carries eyebrows and every button edge, and a mint second accent that appears under the finger (`:active`), on the current section and on the success alert's edge. Four typefaces, each with one job. Buttons are square and uppercase; fields are square too. The grid separates and the surface rarely does: most cards draw nothing, the work tile carries a wash, the stacked and timeline cards an edge. Interaction moves on one pair, 150 ms on a standard ease-in-out, applied to `all`; a few motions keep their own (the bookmark's widening, the menu's fade) and the page has three of its own (the reveal, the rotator, the crawler).
 
 This is a **specification + a contract**. The CSS of the site is the evidence; `tokens.css` is the token layer read off it; `components.css` is the component layer. Where this file and `components.css` disagree, this file wins and the CSS is corrected. Each scale carries its measurement (how many distinct values the source uses, how many times).
 
@@ -1345,7 +1345,7 @@ new IntersectionObserver((entries) => entries.forEach((e) => {
 8. **Honour `prefers-reduced-motion: reduce`.** `theme.css` sets every transition to `--d-reduced`; a transition added outside the stylesheet needs the same fallback. The rotator is the one exemption, flagged: do not add a second. Motion that runs longer than 5 seconds (the rotator, a marquee) needs a pause control on the page (WCAG 2.2.2); the system ships none, so the page that uses it adds one.
 9. **Show your work.** A one-line comment on a non-obvious token choice.
 10. **Reproduce a composite value verbatim.** `--sh-hard` has one layer; `--sh-lift` two; every font stack ends in `sans-serif`.
-11. **Run the gates.** `python3 verify-ds.py` exits 0, and `node tools/verify-album.js index.html` exits 0 when the docs site changed, before anything ships.
+11. **Run the gates.** `python3 verify-ds.py` exits 0, `node --test tests/mcp.test.js` passes, and `node tools/verify-album.js index.html` exits 0 when the docs site changed, before anything ships.
 
 ### Principles
 
@@ -1644,7 +1644,7 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 **Release checklist (every release):**
 
-0. `python3 verify-ds.py` exits 0; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read, a button's hover moves its icon and never its label, a specimen link never navigates, every overlay opens inside the screen).
+0. `python3 verify-ds.py` exits 0; `node --test tests/mcp.test.js` passes; `node tools/verify-album.js index.html` exits 0 (the rendered album: no script error, each easing ball on its own curve after Replay, nothing spilling out of a card, no sideways page scroll at 1440 and 375px, anatomy plus a demo on every component page, no twin variants, no dead rail link, token values read, a button's hover moves its icon and never its label, a specimen link never navigates, every overlay opens inside the screen, no container as an anatomy, no specimen over the album bar).
 1. Bump `version`, `updated`, `last_synced` in the frontmatter and the `> **Version**` line under the title.
 2. A changelog entry here and in the site's changelog panel.
 3. The site's version stamps: the sidebar meta and the footer.
@@ -1681,6 +1681,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Accessibility reviewed (the owner, 2026-10-23): the focus ring takes `--ink-on-accent` on every accent surface (the footer's top band and the crawler join the notice bar); bone on the accent (3.35 : 1) flagged where it is text and recorded as non-text on the cookie glyph; the mint pair no longer carries text; floor 6 reworded, floor 7 (the notice bar and the keyboard) added; the album page aligned (danger 4.45, not 4.39).
 - Album specimens stay inside their card (the owner, 2026-10-23: "the bookmark leaves the page… the modal too"): every `.kit-stage` isolates its stacking, so a modal, a select menu, the bookmark or the notice scrim never paints over the album bar. `tools/verify-album.js` gains check 13 (each stage scrolled under the bar, the bar wins the hit test; red on the build before, green after) and check 12 (no container as an anatomy, C9).
 - Changelog by date and Mentioned reviewed (the owner, 2026-10-23): entries regrouped by day, superseded ones marked where they stand, the release block named as a snapshot; the sheet's own stacked card joins Mentioned.
+- Overview and Documentation reviewed (the owner, 2026-10-23): counts brought to the day (42 registry rows, 239 classes, 234 Figma Variables, 6 + 13 checks, 18 tests, 5 source defects); the origins named as four sources and one overstate; the album's cheat sheet squares the fields; the overview's opening paragraph follows the principles (the grid separates; one interaction pair, motions of their own); the files table names the album gate, the MCP server and its tests; the release checklist runs all three gates; `updated` and `last_synced` 2026-10-23.
 
 **2026-10-22**
 - Law and Conventions name what holds each rule: a `check_compliance` rule, `gate` or `review`. New rows: L12 (pause for motion over 5 seconds), L13 (the floor in markup), C7 (`!important`), C8 (canonical HTML). L2 names every literal family; L3 records the large button's 600 from 1024px, which the stylesheet already drew; L7 lets a control move the ring to a part.
