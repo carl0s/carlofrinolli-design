@@ -476,7 +476,7 @@ Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
 
 | Material | Fill | Blur | For | Origin |
 |---|---|---|---|---|
-| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the table of contents `.toc-panel` from 700px | canonical |
+| Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the bookmark `.bookmark-panel` from 700px | canonical |
 | Top bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-deep`, 0.85) | `--blur-bar-mobile` below 1024px, `--blur-bar` from 1024px | The top bar `.navbar-mobile-top`, at every width | arbitrated (the sheet 0.9, the page 0.85) |
 | Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The author bar `.byline` | canonical |
 | Veil | `--scrim` (the bar's fill) | `--blur-bar` | The page behind a `.modal` | derived |
@@ -595,7 +595,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` | specified | arbitrated · authored (one shape per page; one text type) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
 | Type roles | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | role | arbitrated (headings, lede) · canonical (quote) · mentioned · authored (the figures, fix 2) | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` · `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` · `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` · `data-viz_*` values and labels · § Typography · Type roles |
 | Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
-| Table of contents | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
+| Bookmark | `.bookmark` `.bookmark-panel` `.bookmark-title` `.bookmark-list` `.bookmark-item` `.is-sub` `.bookmark-link` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
 | Rotator | `.rotator` `.rotator-list` `.is-2` `.is-3` `.is-4` `.is-5` `.is-6` `.is-7` `.is-8` | specified · a11y warning | canonical · authored (reduced motion, L9) | `.animate-text-slide-N` (N = 2 … 8) |
@@ -616,7 +616,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-top` `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find` `.footer-nav` `.footer-link` `.footer-bottom` `.footer-social` `.footer-social-link` `.footer-legal` | specified | canonical (rendered 2026-10-23, three widths) | `footer-*` · the lockup `carlofrinolli-logo-footer.svg` set as text |
 | Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
-| Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · arbitrated (the links in the ground) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
+| Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
 | Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
@@ -717,9 +717,9 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.select-option` | hover · active | — | — | `--accent` | — | keyboard active = `.is-active` |
 | `.select-option` | selected | — | — | `--accent-2` · 700 | — | check shown |
 | `.select-trigger` | open | — | `--border-accent` | — | — | chevron turns 180° |
-| `.toc-link` | default | — | — | `--ink` at `--tint-idle` | — | row `--s-10` (`--s-12` ≥1024) |
-| `.toc-link` | hover | — | — | `--accent` · opacity 1 | — | seen by the owner |
-| `.toc-link` | current | — | `--bw-1` start rule, `--accent-2` | `--accent-2` · 700 | — | `aria-current="true"` |
+| `.bookmark-link` | default | — | — | `--ink` at `--tint-idle` | — | row `--s-10` (`--s-12` ≥1024) |
+| `.bookmark-link` | hover | — | — | `--accent` · opacity 1 | — | seen by the owner |
+| `.bookmark-link` | current | — | `--bw-1` start rule, `--accent-2` | `--accent-2` · 700 | — | `aria-current="true"` |
 | `.breadcrumb a` | hover | — | — | `--accent` | — | underline |
 | `.breadcrumb` | current | — | — | `--ink` | — | `aria-current="page"` |
 
@@ -1001,7 +1001,7 @@ The home's moving strip (rendered 2026-10-23; the owner's name for it). The shee
 **Rules.**
 - `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
 - `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
-- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-6` apart; a connective word ("or") outside the link stays plain. **Arbitrated**: the rule paints them bone, the owner's render shows the ground; the ground is kept (5.09 : 1 on the accent, the bone 3.3 : 1). `.crawler-social` sets 24px icons in the ground, `--s-2` apart. Hover on both turns them `--ink` (derived; the source has none).
+- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-6` apart, in `--ink` (bone) as the reference paints them; a connective word ("or") outside the link stays plain. Bone on the accent reads 3.3 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
 - **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`).
 
 ### Progress — mentioned · authored
@@ -1299,30 +1299,26 @@ Evidenced by the article page: `--t-body`, 400, sentence case; links and the `/`
 </ol></nav>
 ```
 
-### Table of contents
+### Bookmark
 
-Rendered on the article page at 375, 768 and 1440 with the pointer and the scroll worked (2026-10-23). Absent below 700px. A sticky slot beside the body holds a card (`.toc-panel`): from 700px the bar material (`--ground-bar` under `--blur-bar`), from 1024px with a 1px ink edge at `--tint-bar` and the hard shadow (`--sh-hard`). The card lists two levels of titles (`.toc-item`, the second `.is-sub`, inset `--s-3`), each cut to one line with an ellipsis; the section in view is the link with `aria-current="true"`: mint, 700, a 1px rule on its start in the same mint. Under the list, `.toc-share`: a hairline at `--tint-veil`, "Share" and the round buttons (`.btn-round`).
+The owner's name for it (2026-10-23; until then "Table of contents"). 
+Rendered on the article page at 375, 768 and 1440 with the pointer and the scroll worked (2026-10-23). Absent below 700px. A sticky slot beside the body holds a card (`.bookmark-panel`): from 700px the bar material (`--ground-bar` under `--blur-bar`), from 1024px with a 1px ink edge at `--tint-bar` and the hard shadow (`--sh-hard`). The card lists two levels of titles (`.bookmark-item`, the second `.is-sub`, inset `--s-3`), each cut to one line with an ellipsis; the section in view is the link with `aria-current="true"`: mint, 700, a 1px rule on its start in the same mint. No share row: the original the owner sees has no social icons (2026-10-23), so the one the automated read found in the DOM is not part of the component.
 
 ```html
-<nav class="toc" aria-label="Contents">
-  <div class="toc-panel">
-    <p class="toc-title">Table of contents</p>
-    <ul class="toc-list">
-      <li class="toc-item"><a class="toc-link" href="#title">The article's title</a></li>
-      <li class="toc-item is-sub"><a class="toc-link" href="#one" aria-current="true">The first section</a></li>
-      <li class="toc-item is-sub"><a class="toc-link" href="#two">The second section</a></li>
+<nav class="bookmark" aria-label="Contents">
+  <div class="bookmark-panel">
+    <p class="bookmark-title">Table of contents</p>
+    <ul class="bookmark-list">
+      <li class="bookmark-item"><a class="bookmark-link" href="#title">The article's title</a></li>
+      <li class="bookmark-item is-sub"><a class="bookmark-link" href="#one" aria-current="true">The first section</a></li>
+      <li class="bookmark-item is-sub"><a class="bookmark-link" href="#two">The second section</a></li>
     </ul>
-    <div class="toc-share">
-      <span class="toc-share-label">Share</span>
-      <a class="btn-round" href="https://www.linkedin.com/sharing/share-offsite/?url=…" aria-label="Share on LinkedIn"><svg …></svg></a>
-      <button class="btn-round" type="button" aria-label="Copy the link"><svg …></svg></button>
-    </div>
   </div>
 </nav>
 ```
 
 **Rules.**
-- Pointing at the card, or focusing a link in it, widens it to its longest title (`width: max-content`, at most `--content-max-narrow`) over the body, and its ground turns solid; the slot keeps its place. It moves on `--d-panel` (200ms, the source's own) · `--ease-standard`, a Motion index row marked (transition). The source does it with a script and a `::before`; the system draws the card on `.toc-panel` and widens it in CSS.
+- Pointing at the card, or focusing a link in it, widens it to its longest title (`width: max-content`, at most `--content-max-narrow`) over the body, and its ground turns solid; the slot keeps its place. It moves on `--d-panel` (200ms, the source's own) · `--ease-standard`, a Motion index row marked (transition). The source does it with a script and a `::before`; the system draws the card on `.bookmark-panel` and widens it in CSS.
 - Links rest at `--tint-idle` (0.7), Open Sans 600, `--font-sm` in a 40px row, `--font-base` in a 48px row from 1024px. Hover turns them accent (seen by the owner in Chrome; the variant on the page declares none). No press state: unproven.
 - The current rule takes the mint of its text: the source leaves its colour to Tailwind's default grey (arbitrated, the owner).
 - The floating buttons in the corners (back to top, cookies) are not part of it.
@@ -1342,7 +1338,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
   <span class="avatar"><img class="avatar-img" src="…" alt="Author name"></span>
   <div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div>
 </div>
-<nav class="toc" aria-label="Contents"><!-- § Table of contents --></nav>
+<nav class="bookmark" aria-label="Contents"><!-- § Bookmark --></nav>
 <h2 class="article-heading" id="one">Section</h2>
 <p class="text-article">Body with <a href="…">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
 ```
@@ -1352,7 +1348,7 @@ The long-form page, from the second evidence (`/it/article/…`, measured at 375
 - `.text-article` is the body: md → md → lg, 300. `strong` renders 400 (bolder than 300), not 600. Links are ink with an accent underline that turns ink on hover (`.link` outside the body). `code` takes Fira Code (applied fix, known issue 6).
 - `.article-heading` is the section title inside the body: the `.h3` sizes, 700, `--tr-tight`, `--s-8` above and `--s-4` below.
 - `.byline` is the author bar at `--tint-bar-deep` under `--blur-bar`; the avatar is round, 48 → 56 → 64px; label and date in Fira Code, `--ink-muted`.
-- The table of contents is its own component (§ Table of contents); the article places it beside the body.
+- The bookmark is its own component (§ Bookmark); the article places it beside the body.
 
 ## Do's and Don'ts
 
@@ -1691,12 +1687,14 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Album rail (the owner, 2026-10-23): Diagrams, Presentations and Case study leave the rail, with the "Layout & templates" group: they are amaca.design's own slots, not this system's. The table demo gains two columns (Client, Role).
 - Search field (the owner, 2026-10-23): the album's search bar becomes a text-input variant (`.search-field`), and the album uses the system's classes for it.
 - Text input and select square (the owner, 2026-10-23): radius authored to `--r-none` for visual coherence, the site's 6 · 6 · 12px shown as the before; the select's chevron balanced (`--s-3-5` in, the glyph `--s-5` from the edge, as the value). The select becomes the listbox, authored over the arbitrated field (its menu: the popover's material), the check under the chevron, the amaca keyboard; the open menu in the anatomy, as amaca.design.
-- Table of contents becomes its own component (the owner, 2026-10-23), measured on the article with the pointer and the scroll: a sticky slot, a card that widens on hover over the body (`--d-panel`, new, 200ms, arbitrated), two levels cut to one line, the current link mint with a mint rule, the share row inside; Open Sans, not Fira Code, from 700px; the hard shadow from 1024px. Page § 63, "Only in this system".
+- Table of contents becomes its own component (the owner, 2026-10-23), measured on the article with the pointer and the scroll: a sticky slot, a card that widens on hover over the body (`--d-panel`, new, 200ms, arbitrated), two levels cut to one line, the current link mint with a mint rule, the share row inside; Open Sans, not Fira Code, from 700px; the hard shadow from 1024px. Page § 62, "Only in this system".
 - Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
 - Text is a role, not a component (the owner, 2026-10-23): Headings, Paragraph and Quote leave the registry as components and become one `role` row (new state); their rules move under Typography (§ Roles in markup) and their pages leave the album rail, the specimens shown on the Typography page (§ 02.2, § 02.7). KPI and statistics stop being organisms (reverses 2026-10-22): the figures are roles (Figure, Figure label, Trend, new rows of the role table), the titled block (`.kpi`, `.stats` and their titles) a container rule. No class changes.
 - Notice bar rebuilt from the render (the owner, 2026-10-23: "the notice banner is like this"): the cookie bar the page injects (`cookie_banner-*`) replaces the reading of the sheet's `banner-*` family, which is the home's marquee strip. New parts `.notice-text`, `.notice-scrim`, the container rule `.notice-layer`, and `.btn-primary.on-accent`; `.notice-link` and `.notice-btn` retired. Sentence-case title, actions stacked on the right from 1024px; the album shows it with a horizontal anatomy, as the header.
 - Footer rebuilt from the render (the owner, 2026-10-23: "same thing for the footer"): the accent band with the brand lockup (an image on the site, set as text), the line inviting to the social row and the page links, over the ground band with SVG social icons and the legal line; each width shows its own set. New parts `.footer-top`, `.footer-start`, `.footer-brand` (+ lead, name, tag), `.footer-find`, `.footer-nav`, `.footer-link`, `.footer-bottom`; `.footer-logo` retired. Horizontal anatomy and a three-width demo, as the header.
-- Crawler, new component (the owner, 2026-10-23: "the crawler component is missing"): the home's moving strip, the sheet's `banner-*` family; the line slides on `--d-marquee` (tokens already there, no component played them) and gives way, from 700px, to a row of links and icons under the pointer. Links in the ground by the owner's render (arbitrated); the loop pauses under the pointer and the keyboard (authored, L12). Album § 62, horizontal anatomy.
+- Crawler, new component (the owner, 2026-10-23: "the crawler component is missing"): the home's moving strip, the sheet's `banner-*` family; the line slides on `--d-marquee` (tokens already there, no component played them) and gives way, from 700px, to a row of links and icons under the pointer. Links in bone as the reference (the owner); the loop pauses under the pointer and the keyboard (authored, L12). Album § 59, horizontal anatomy, the rest state only.
+- Table of contents renamed Bookmark (the owner, 2026-10-23): classes `.toc*` become `.bookmark*`; the share row (`.toc-share`, `.toc-share-label`) leaves the component, the owner's render of the original has no social icons. Footer: --s-4 more under the accent band (option B), the mail icon filled as the site's.
+- Album rail, "Only in this system" reordered (the owner, 2026-10-23): Rotator 58, Crawler 59, Notice bar 60, Footer 61, Bookmark 62, Form banner 63.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
