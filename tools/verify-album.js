@@ -50,6 +50,20 @@ for(const w of [1440,375]){
  /* 7 — every live rail item lands on a page */
  const dead=await p.evaluate(()=>[...document.querySelectorAll('a.doc-nav-item')].map(a=>a.getAttribute('href')).filter(h=>h&&h[0]==='#'&&!document.getElementById(h.slice(1))));
  ok('7','every rail link has its page',dead.length===0,dead.join(' ')||'0');
+ /* 13 — no specimen paints over the album bar: each stage scrolled under the bar, the bar wins the hit test (2026-10-23: the modal and the bookmark rose over it on their own z-index) */
+ await p.setViewportSize({width:1440,height:360}); /* a short window, so every stage can scroll under the bar */
+ const over=[];const sids=await p.evaluate(()=>{window.__inert=[...document.querySelectorAll('[inert]')];window.__inert.forEach(e=>e.removeAttribute('inert'));const st=document.createElement('style');st.id='__hit';st.textContent='.kit-stage *, .anatomy-specimen{pointer-events:auto!important}';document.head.appendChild(st);return [...document.querySelectorAll('section[data-component]')].map(s=>s.id)}); /* hit-testable for the check only: the anatomy is inert and pointer-transparent */
+ for(const id of sids){const n=await p.evaluate(id=>document.querySelectorAll('#'+id+' .kit-stage').length,id);
+  for(let i=0;i<n;i++){const hit=await p.evaluate(async([id,i])=>{const bar=document.querySelector('.doc-topbar');const st=document.querySelectorAll('#'+id+' .kit-stage')[i];if(!bar||!st)return null;
+   if(location.hash!=='#'+id){location.hash='#'+id;await new Promise(r=>setTimeout(r,150))}const sec=st.closest('section');if(sec&&getComputedStyle(sec).display==='none')return null;
+   const h=st.getBoundingClientRect().height;for(let off=0;off<h;off+=60){
+    const b0=bar.getBoundingClientRect();window.scrollTo({top:st.getBoundingClientRect().top+scrollY-(b0.top+b0.height/2)+off,behavior:'instant'});await new Promise(r=>requestAnimationFrame(()=>r()));const b=bar.getBoundingClientRect(),s=st.getBoundingClientRect();
+    const y=b.top+b.height/2;if(s.top>y||s.bottom<y)continue;
+    for(let x=Math.max(b.left,s.left)+8;x<Math.min(b.right,s.right);x+=80){const e=document.elementFromPoint(x,y);if(e&&!bar.contains(e)&&st.contains(e))return id+'#'+i+' '+String(e.className).split(' ')[0]}}return null},[id,i]);
+   if(hit)over.push(hit)}}
+ await p.evaluate(()=>{(window.__inert||[]).forEach(e=>e.setAttribute('inert',''));const s=document.getElementById('__hit');if(s)s.remove()});
+ await p.setViewportSize({width:1440,height:900});
+ ok('13','no specimen over the album bar',over.length===0,over.slice(0,6).join(' · ')||sids.length+' pages');
  /* 12 — a container is never a component's anatomy (C9, steer BJ): the anatomy specimen's root carries no class of the Containers row.
     A demo may start from a container to show what it places (steer AX), so variant roots are listed, never failed. */
  const fs=require('fs');const dm=path.join(path.dirname(file),'DESIGN.md');
