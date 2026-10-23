@@ -26,6 +26,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
 | Footer | evidenced | `.footer` · `.footer-top` (`.footer-nav` `.footer-link` · `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find`) · `.footer-bottom` (`.footer-social` `.footer-social-link` `.footer-legal`) |
 | Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
+| Crawler | evidenced | `.crawler` `.crawler-track` `.crawler-text` (twice, the second `aria-hidden`) `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` |
@@ -273,6 +274,21 @@ Under its own section title, the `.progress-block` rule wraps it:
     <span class="progress-label">Draft</span><div class="progress-track"><div class="progress-fill" style="width:64%"></div></div><span class="progress-value">64 %</span>
   </div>
 </section>
+```
+
+### Crawler
+
+```html
+<div class="crawler">
+  <div class="crawler-track">
+    <p class="crawler-text">`#^ The line that moves</p>
+    <p class="crawler-text" aria-hidden="true">`#^ The line that moves</p>
+  </div>
+  <div class="crawler-hover">
+    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or <a class="crawler-link" href="/contact">write me a line</a></span></p>
+    <div class="crawler-social"><a class="crawler-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/></svg></a></div>
+  </div>
+</div>
 ```
 
 ### KPI and statistics (a container rule holding type roles)

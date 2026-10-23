@@ -616,6 +616,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-top` `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find` `.footer-nav` `.footer-link` `.footer-bottom` `.footer-social` `.footer-social-link` `.footer-legal` | specified | canonical (rendered 2026-10-23, three widths) | `footer-*` · the lockup `carlofrinolli-logo-footer.svg` set as text |
 | Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
+| Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · arbitrated (the links in the ground) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
 | Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
@@ -979,6 +980,29 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
 - `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns edge and text to `--ink`, as the page does.
 - `.notice-scrim` dims and blurs the page under the bar: `--scrim` (the ground at `--tint-bar`), blur `--blur-bar-mobile`, `--blur-bar` from 700px, the header's own pair. `.notice-layer` is a container rule (§ Layout · Containers): fixed over the page, the bar at its bottom, on `--z-top` (the source writes 1001, one above the header).
 - **Divergence**: the source's buttons render in sentence case (the uppercase sits on a wrapper the `<button>` resets); the system keeps every button uppercase (§ Typography, rule 2).
+
+### Crawler
+
+```html
+<div class="crawler">
+  <div class="crawler-track">
+    <p class="crawler-text">`#^ The line that moves</p>
+    <p class="crawler-text" aria-hidden="true">`#^ The line that moves</p>
+  </div>
+  <div class="crawler-hover">
+    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or <a class="crawler-link" href="/contact">write me a line</a></span></p>
+    <div class="crawler-social"><a class="crawler-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg></a></div>
+  </div>
+</div>
+```
+
+The home's moving strip (rendered 2026-10-23; the owner's name for it). The sheet's `banner-*` family, misread as the notice bar until the same day.
+
+**Rules.**
+- `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
+- `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
+- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-6` apart; a connective word ("or") outside the link stays plain. **Arbitrated**: the rule paints them bone, the owner's render shows the ground; the ground is kept (5.09 : 1 on the accent, the bone 3.3 : 1). `.crawler-social` sets 24px icons in the ground, `--s-2` apart. Hover on both turns them `--ink` (derived; the source has none).
+- **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`).
 
 ### Progress — mentioned · authored
 
@@ -1491,7 +1515,8 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Language list | open · close | opacity (effect) · transform `--s-1` (spatial) | `--d-quick` · `--ease-decel` (transition) | instant (`--d-reduced`) |
 | Menu | open · close | opacity (effect), then display | `--d-fade` · `--ease-standard` (transition) | instant (`--d-reduced`) |
 | Section reveal | in view, once | opacity (effect) · transform (spatial) | `--d-reveal` · `--ease-reveal` | stops (`--d-reduced`) |
-| Marquee | always | transform translateX (spatial) | `--d-marquee` or `--d-marquee-long` · `--ease-linear` · infinite | stops (`--d-reduced`) |
+| Crawler (marquee) | always · paused under the pointer | transform translateX (spatial), `.crawler-track` | `--d-marquee` or `--d-marquee-long` · `--ease-linear` · infinite | stops (`--d-reduced`) |
+| Crawler hover row | hover · focus-within | opacity (effect), `.crawler-hover` | `--d-quick` · `--ease-standard` (transition) | instant (`--d-reduced`) |
 
 **Reduced motion.** The source has one `prefers-reduced-motion` rule (a 150ms fade utility). `theme.css` sets `transition-duration` and `animation-duration` to `--d-reduced` on every element under reduce, and `scroll-behavior` to `auto` — every element but `.rotator-list`, exempted by the author's decision and flagged. Nothing in the system depends on an animation to be visible: a tooltip, a toast and a modal are shown or hidden, not travelled.
 
@@ -1545,7 +1570,7 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 | `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
 | Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
 | The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
-| Infinite motion without a pause | The rotator and the marquees run forever (2.2.2 asks a pause for motion over 5s); the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; the marquees (tokens only) | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
+| Infinite motion without a pause | The rotator and the marquees run forever (2.2.2 asks a pause for motion over 5s); the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; `.crawler` (it pauses under the pointer and the keyboard) | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
 
 ### Focus visibility
 
@@ -1671,6 +1696,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Text is a role, not a component (the owner, 2026-10-23): Headings, Paragraph and Quote leave the registry as components and become one `role` row (new state); their rules move under Typography (§ Roles in markup) and their pages leave the album rail, the specimens shown on the Typography page (§ 02.2, § 02.7). KPI and statistics stop being organisms (reverses 2026-10-22): the figures are roles (Figure, Figure label, Trend, new rows of the role table), the titled block (`.kpi`, `.stats` and their titles) a container rule. No class changes.
 - Notice bar rebuilt from the render (the owner, 2026-10-23: "the notice banner is like this"): the cookie bar the page injects (`cookie_banner-*`) replaces the reading of the sheet's `banner-*` family, which is the home's marquee strip. New parts `.notice-text`, `.notice-scrim`, the container rule `.notice-layer`, and `.btn-primary.on-accent`; `.notice-link` and `.notice-btn` retired. Sentence-case title, actions stacked on the right from 1024px; the album shows it with a horizontal anatomy, as the header.
 - Footer rebuilt from the render (the owner, 2026-10-23: "same thing for the footer"): the accent band with the brand lockup (an image on the site, set as text), the line inviting to the social row and the page links, over the ground band with SVG social icons and the legal line; each width shows its own set. New parts `.footer-top`, `.footer-start`, `.footer-brand` (+ lead, name, tag), `.footer-find`, `.footer-nav`, `.footer-link`, `.footer-bottom`; `.footer-logo` retired. Horizontal anatomy and a three-width demo, as the header.
+- Crawler, new component (the owner, 2026-10-23: "the crawler component is missing"): the home's moving strip, the sheet's `banner-*` family; the line slides on `--d-marquee` (tokens already there, no component played them) and gives way, from 700px, to a row of links and icons under the pointer. Links in the ground by the owner's render (arbitrated); the loop pauses under the pointer and the keyboard (authored, L12). Album § 62, horizontal anatomy.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
@@ -1781,9 +1807,8 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · input hover / focus | none | Resting state only on every control |
 | Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
-| Components · marquee strip | mentioned | the sheet's `banner-*` family is the home's moving strip (a title looping, a hover row of actions and social icons); not built. Until 2026-10-23 it was misread as the notice bar |
 | Components · drawer, stepper, date picker | off-system | Not in the source, not derived in v1.0.0 |
-| Motion · page motions as components | partial | The rotator is a component (§ 14); reveal and marquee are rendered and tokenised, no component plays them |
+| Motion · page motions as components | partial | The rotator and the crawler are components (§ 14, § 15); the reveal is rendered and tokenised, no component plays it |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |
 | Multi-deploy · React, DTCG | none | HTML and Figma only |

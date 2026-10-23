@@ -159,10 +159,11 @@ test('the rules the scan does not flag: the large button at 600, a ring moved to
   assert.deepEqual(JSON.parse(text(call('check_compliance', { code: quiet }))).findings, []);
 });
 
-test('the system\'s own stylesheet passes its scan, but for the reduced-motion override that lives in theme.css', () => {
+test('the system\'s own stylesheet passes its scan, but for the reduced-motion override that lives in theme.css and the crawler\'s flagged loop', () => {
   const css = fs.readFileSync(path.join(ROOT, 'styles/components.css'), 'utf8');
   const rules = JSON.parse(text(call('check_compliance', { code: css }))).findings.map((f) => f.rule);
-  assert.deepEqual([...new Set(rules)], ['reduced-motion']);
+  // the crawler loops with no pause control but the pointer (DESIGN.md § Flagged, L12): reported, as the rule says, never hidden
+  assert.deepEqual([...new Set(rules)], ['reduced-motion', 'loop-pause']);
 });
 
 // ---------------------------------------------------------------- the adapters
