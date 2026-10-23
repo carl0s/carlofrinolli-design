@@ -15,9 +15,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Component | Origin | Classes |
 |---|---|---|
 | Button | evidenced | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` |
-| Headings | evidenced | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` |
-| Paragraph | evidenced | `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` |
-| Quote | evidenced | `.quote` `.pull-quote` `.serif` |
+| Type roles (roles, not components) | role | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.lead.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` — they give text its voice inside a component or a container (DESIGN.md § Typography · Roles in markup) |
 | Card | evidenced | `.card` `.card-eyebrow` `.card-title` `.card-kicker` `.card-body` `.card-media` `.card-caption` `.card-heading` `.card-text` `.card-ruled` · `.card-numeral-num` · `.card-stacked` · `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` · `.card-article` |
 | Accordion | evidenced | `.card-accordion` `.card-accordion-icon` |
 | Timeline | evidenced | `.card-timeline` `.card-timeline-num` |
@@ -29,8 +27,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
 | Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
-| KPI · Statistics (organisms) | mentioned · authored | `.kpi` `.kpi-title` `.kpi-value` `.kpi-trend` `.kpi-comparison` · `.stats` `.stats-title` `.stats-title.is-ink` `.stats-value` `.stats-label` `.stats-icon` |
-| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
+| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` |
 | Table of contents | evidenced (rendered) | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
@@ -69,7 +66,7 @@ The class list of `styles/components.css` and one example per component. Read af
 <button class="btn btn-primary" type="button" disabled>Unavailable</button>
 ```
 
-### Headings · Paragraph · Quote
+### Type roles
 
 ```html
 <p class="eyebrow">Before the title</p>
@@ -82,6 +79,7 @@ The class list of `styles/components.css` and one example per component. Read af
 <p class="eyebrow-mono">Case study 04</p>
 <blockquote class="quote">A centred serif quotation.</blockquote>
 <p class="pull-quote">A pull quote in the case-study size.</p>
+<p class="serif">The serif paragraph of a list card.</p>
 ```
 
 ### Card
@@ -259,7 +257,7 @@ Under its own section title, the `.progress-block` rule wraps it:
 </section>
 ```
 
-### KPI and statistics
+### KPI and statistics (a container rule holding type roles)
 
 ```html
 <section class="kpi"><h3 class="kpi-title">Reach</h3><div class="kpi-grid"><div><p class="kpi-value">12 400</p><p class="kpi-trend">+8 % this month</p></div></div></section>

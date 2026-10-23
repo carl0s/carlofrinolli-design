@@ -290,6 +290,10 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | Micro | `--t-micro` | xs · Fira Code | `.cs-caption-mono-main` |
 | Button | `--t-btn` `--t-btn-sm` `--t-btn-ghost` | lg · sm · md · 700 · uppercase | `.button-main` · small · no-borders |
 | Label | `--t-label` `--t-label-sm` | xl · lg · 600 · accent | input / checkbox / radio labels · textarea label |
+| Serif paragraph | `--t-h3-md` `--t-h3-lg` | xl / xl / 2xl · 300 serif · `--lh-label` | `.cardslist-right-cards-paragraph` (n=5) |
+| Figure (`.kpi-value` `.stats-value`) | `--t-pull-md` | 3xl · 700 · `--lh-snug` · accent | `data-viz_*` value: 28px and 32px in the source, the nearest ramp step |
+| Figure label (`.stats-label` `.kpi-comparison` `.stats-icon`) | `--t-body` | base · Open Sans · accent | `data-viz_*` label: 12px, 14px and 24px in the source |
+| Trend (`.kpi-trend`) | `--t-body` | base · Open Sans · ink | `data-viz_kpi` trend (14px) |
 
 | Line height | Value | Uses | Use |
 |---|---|---|---|
@@ -326,6 +330,34 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 - Buttons are uppercase Space Mono 700 with `--tr-snug`, without exception in the sheet (68 of 69 button keys).
 - Never use a font-size outside the ramp. The 24 raw px sizes in the source are listed as divergences, not licensed.
 - Running text is `--t-body` (14px) or larger. `--t-small` (11.67px) and `--t-caption` are for captions, metadata, badges, chips and small buttons; `--t-micro` (10px) only for a Fira Code annotation. See § Accessibility, known issue 5.
+
+#### Roles in markup
+
+Text is a role, not a component (the owner, 2026-10-23): a heading, a paragraph, a quote or a figure gives text its voice and nothing else. It has no page, no anatomy and no states of its own; it sits inside a component or a container, and the album shows it on the Typography page (§ 02.2, § 02.7). The registry lists the classes in one `role` row.
+
+```html
+<h1 class="h1">Title</h1>
+<p class="eyebrow">Before the title</p>
+<p class="eyebrow-mono">Case study 04</p>
+<p class="kicker">After the title</p>
+<p class="lead">The lede, the first claim of a block.</p>
+<p class="lead is-accent">The lede in the accent.</p>
+<p class="text">Running text in Open Sans 300.</p>
+<p class="text-small text-muted">Metadata.</p>
+<figcaption class="caption">A caption.</figcaption>
+<blockquote class="quote">A centred serif quotation.</blockquote>
+<p class="serif">The serif paragraph of a list card.</p>
+<p class="kpi-value">12 400</p>
+<p class="kpi-trend">+8 % this month</p>
+```
+
+**Rules.**
+- `.h1` is the hero as the site renders it: 5xl → 8xl → 12xl, weight 700, tracking `--tr-tight` then `--tr-caps-neg` from 700px, line-height 1.25 → 1.313 → 0.909. The component sheet's default for `.headings-main` (4xl, 600, `--tr-display` at desktop) is overridden on the page and recorded at the rule. It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
+- `.lead` is the opening claim of a block: Open Sans `--t-lead`, **in ink** as the rendered hero shows it; `.lead.is-accent` is the component sheet's default, the accent (n=13). Weight 500 at base, 300 from 700px; `--tr-snug` and `--t-lead-lg` (lg) at desktop.
+- `.eyebrow` precedes a title: Space Mono `--t-eyebrow`, 400, accent, sentence case. `.eyebrow-mono` is the Fira Code uppercase eyebrow of the case-study register. `.kicker` follows the title: Space Mono xl, 700, accent, **uppercase**.
+- `.caption` is `--caption-ink` (the applied fix: `--ink-muted`), Open Sans `--t-caption`.
+- `.kpi-value` and `.stats-value` are the figure of a data block: Space Mono 3xl, 700, accent; `.stats-label`, `.kpi-comparison` and `.stats-icon` its accent label, `.kpi-trend` its ink trend, all Open Sans `--t-body`. The block that holds them (`.kpi`, `.stats`) is a container rule (§ Layout · Containers).
+- `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size and the article deck (xl → 3xl, 500, line-height 1.125 from 700px); `.serif` is the serif paragraph of a list card.
 
 ## Layout
 
@@ -399,10 +431,13 @@ A container places components and draws nothing of its own, so it is a rule of t
 | `.toast-region` | Toasts arrive at the end corner, `--s-6` from the edges, on `--z-overlay`, at most half of `--content-max-narrow` wide; the newest last | derived |
 | `.skeleton-stack` | The parts of a skeleton stack on `--s-2`, with `aria-busy` on the stack | derived |
 | `.table-scroll` | A table scrolls inside its own wrapper; the page never scrolls sideways | derived |
+| `.kpi` · `.stats` · `.kpi-title` · `.stats-title` | A titled block of figures: the transparent wrapper, padding `--s-8` block, the accent title (`--t-h3-md`, uppercase; `.stats-title` centred, `.stats-title.is-ink` the ink one at `--t-h3-lg`). The figures inside are type roles. **Applied fix**: the source fills the wrapper with the accent under an accent title (accent on accent); transparent, the accent reads on the ground at 5.09 : 1 | `data-viz_kpi` · `data-viz_statistics` (a generator default, raw px) |
 | `.kpi-grid` · `.stats-grid` | KPIs stack in one column; statistics sit two across, on `--s-4` | data-viz containers |
 | `.progress-block` · `.progress-title` | A progress bar under its own section title: the transparent wrapper, padding `--s-8` block, the accent title | Progress |
 
 **A container changes size in motion (L11).** When a container's width or height changes (a tab shows a panel of another size, a frame takes another width), it moves from the old size to the new one on `--d-quick` · `--ease-standard`, the button's hover; under reduced motion it jumps.
+
+**Text is a role.** A heading, a paragraph, a quote or a figure is a type role (§ Typography · Roles in markup), not a component: it has no parts and no states, and the album shows it on the Typography page. A block of figures with its title (`.kpi`, `.stats`) is therefore a rule, not an organism (the owner, 2026-10-23, reverses 2026-10-22).
 
 **Organisms stay components.** Header, footer, the notice bar and the form banner are composed of other components, but each is one recognisable piece with its own parts and states: organisms, kept in the component registry. The article page is not a piece but a page: it is an applied template (§ Article).
 
@@ -550,14 +585,14 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 |---|---|
 | `specified` | Spec in this file; measured from a rule with a clear modal value, or built from the tokens with its states declared |
 | `css-only` | Shipped in `components.css` from a thin source rule (n=1, or a generator default); use as-is, do not extend |
+| `role` | A type role: a class that gives text its voice (face, size, weight, colour). Placed by markup inside a component or a container; no page, no anatomy, no states of its own (§ Typography · Type roles) |
+| `rule` | A container: places components and draws nothing (§ Layout · Containers) |
 | `off-system` | Does not exist. Stop and ask |
 
 | Component | Classes | State | Origin | Source family |
 |---|---|---|---|---|
 | Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` | specified | arbitrated · authored (one shape per page; one text type) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
-| Headings | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` | specified | arbitrated | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` |
-| Paragraph | `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` | specified | arbitrated | `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` |
-| Quote | `.quote` `.pull-quote` `.serif` | specified | canonical | `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` |
+| Type roles | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | role | arbitrated (headings, lede) · canonical (quote) · mentioned · authored (the figures, fix 2) | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` · `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` · `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` · `data-viz_*` values and labels · § Typography · Type roles |
 | Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
 | Table of contents | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
@@ -581,8 +616,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
 | Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
-| KPI · Statistics (organisms) | `.kpi` `.stats` · `.kpi-title` `.stats-title` `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_kpi` · `data-viz_statistics` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
@@ -741,28 +775,6 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `surface` — on the ground (default) · `.on-accent` (a ghost on an accent surface)
 
 **Do / Don't.** Do keep the label uppercase Space Mono 700 and let hover open the icon gap. Don't fill a button to make it important: the outline square is the primary; don't add a second fill colour.
-
-### Heading · Paragraph · Quote
-
-```html
-<h1 class="h1">Title</h1>
-<p class="eyebrow">Before the title</p>
-<p class="eyebrow-mono">Case study 04</p>
-<p class="kicker">After the title</p>
-<p class="lead">The lede, the first claim of a block.</p>
-<p class="lead is-accent">The lede in the accent.</p>
-<p class="text">Running text in Open Sans 300.</p>
-<p class="text-small text-muted">Metadata.</p>
-<figcaption class="caption">A caption.</figcaption>
-<blockquote class="quote">A centred serif quotation.</blockquote>
-```
-
-**Rules.**
-- `.h1` is the hero as the site renders it: 5xl → 8xl → 12xl, weight 700, tracking `--tr-tight` then `--tr-caps-neg` from 700px, line-height 1.25 → 1.313 → 0.909. The component sheet's default for `.headings-main` (4xl, 600, `--tr-display` at desktop) is overridden on the page and recorded at the rule. It repaints to the accent on hover (n=2 — a linked title) and draws a 1px accent edge on focus. `overflow-wrap: anywhere` is derived so a 104px word breaks on a phone.
-- `.lead` is the opening claim of a block: Open Sans `--t-lead`, **in ink** as the rendered hero shows it; `.lead.is-accent` is the component sheet's default, the accent (n=13). Weight 500 at base, 300 from 700px; `--tr-snug` and `--t-lead-lg` (lg) at desktop.
-- `.eyebrow` precedes a title: Space Mono `--t-eyebrow`, 400, accent, sentence case. `.eyebrow-mono` is the Fira Code uppercase eyebrow of the case-study register. `.kicker` follows the title: Space Mono xl, 700, accent, **uppercase**.
-- `.caption` is `--caption-ink` (the applied fix: `--ink-muted`), Open Sans `--t-caption`.
-- `.quote` is Cormorant Garamond, centred, 4xl → 10xl → 12xl; `.pull-quote` is the case-study size and the article deck (xl → 3xl, 500, line-height 1.125 from 700px); `.serif` is the serif paragraph of a list card.
 
 ### Card
 
@@ -928,10 +940,6 @@ The source wraps the bar in a titled block (`.progress-block` with `.progress-ti
   <span class="progress-value">64 %</span>
 </div>
 ```
-
-### KPI and statistics — organisms, mentioned · authored
-
-`css-only`. Two titled blocks of the same family: `.kpi` (a figure with its trend and comparison) and `.stats` (a grid of counters; `.stats-title.is-ink` the one tokenised variant). Like the header, the footer and the notice, each is a component made of parts, not an atom. In the source every size is a raw px (10, 12, 14, 24, 28, 32) and the wrapper and its title are both the accent (accent on accent): the family is a generator default, not a design. **Applied fix**: the wrapper is transparent, so the accent title and values read on the ground (5.09 : 1). Sizes take the nearest ramp step with the source value recorded at the rule. Their grids are container rules.
 
 ### Section shell — a container rule (§ Layout · Containers)
 
@@ -1605,6 +1613,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Text input and select square (the owner, 2026-10-23): radius authored to `--r-none` for visual coherence, the site's 6 · 6 · 12px shown as the before; the select's chevron balanced (`--s-3-5` in, the glyph `--s-5` from the edge, as the value). The select becomes the listbox, authored over the arbitrated field (its menu: the popover's material), the check under the chevron, the amaca keyboard; the open menu in the anatomy, as amaca.design.
 - Table of contents becomes its own component (the owner, 2026-10-23), measured on the article with the pointer and the scroll: a sticky slot, a card that widens on hover over the body (`--d-panel`, new, 200ms, arbitrated), two levels cut to one line, the current link mint with a mint rule, the share row inside; Open Sans, not Fira Code, from 700px; the hard shadow from 1024px. Page § 63, "Only in this system".
 - Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
+- Text is a role, not a component (the owner, 2026-10-23): Headings, Paragraph and Quote leave the registry as components and become one `role` row (new state); their rules move under Typography (§ Roles in markup) and their pages leave the album rail, the specimens shown on the Typography page (§ 02.2, § 02.7). KPI and statistics stop being organisms (reverses 2026-10-22): the figures are roles (Figure, Figure label, Trend, new rows of the role table), the titled block (`.kpi`, `.stats` and their titles) a container rule. No class changes.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.

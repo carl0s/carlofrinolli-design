@@ -257,7 +257,7 @@ const TOOLS = [
   {
     name: 'list_components',
     title: 'List CarloFrinolli components',
-    description: 'Every component of the CarloFrinolli design system, from the registry of DESIGN.md: name, title, state (specified, css-only, template, rule), origin (canonical, arbitrated, mentioned, derived, authored) and classes. A component not listed is off-system.',
+    description: 'Every component of the CarloFrinolli design system, from the registry of DESIGN.md: name, title, state (specified, css-only, template, rule, role), origin (canonical, arbitrated, mentioned, derived, authored) and classes. A component not listed is off-system.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: READ_ONLY,
     run: (repo) => json({ version: repo.version, components: listComponents(repo), off_system: repo.offSystem }),
