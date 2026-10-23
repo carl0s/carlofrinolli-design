@@ -116,7 +116,9 @@
 .btn-ghost:hover  { color: var(--accent); gap: var(--s-4); } /* src: .basic---orange-icon-main:hover */
 .btn-ghost:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
 .btn-ghost:active { color: var(--accent-2); gap: var(--s-2); }
-.btn-ghost.on-accent { color: var(--ink-on-accent); }      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
+.btn-ghost.on-accent { color: var(--ink-on-accent); }
+.btn-primary.on-accent { border-color: var(--ink-on-accent); color: var(--ink-on-accent); }  /* src: the cookie bar's .button-main — 2px ground edge and text on the accent */
+.btn-primary.on-accent:hover, .btn-primary.on-accent:focus { border-color: var(--border); background-color: transparent; color: var(--ink); } /* src: rendered hover (edge and text to the bone) · focus:text-color_2; the accent fill would vanish on the accent */      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
 .btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
 
 /* Round icon button — evidenced (article TOC share row, back-to-top on every page; rendered 2026-10-20).
@@ -984,32 +986,59 @@
 .footer-logo { display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); } /* src: .footer-image_container */
 
 /* --------------------------------------------------------------------------
-   8 · NOTICE BANNER (the `banner-*` family; the only block whose text is
-   ink-on-accent at rest — it sits on the accent surface) [INFERRED: cookie/notice bar]
+   8 · NOTICE BAR — the cookie bar as the site renders it: the `cookie_banner-*`
+   rules the page injects with the bar while no consent is stored (rendered
+   2026-10-23 at 1024px; 375 and 768 read off its own media rules). The bar is
+   the accent, docked at the bottom over a ground scrim with the bar's blur.
+   The sheet's `banner-*` family, read as this bar until 2026-10-23, is the
+   home's marquee strip (`Forging Digital Excellence...`), not a notice.
    -------------------------------------------------------------------------- */
-.notice {                                                  /* DERIVED: the accent surface the family's ink-on-accent text implies; no `banner-wrapper` colour survives in the sheet */
-  display: flex; flex-flow: column; align-items: flex-start;
-  gap: var(--s-4);
-  padding: var(--s-6) var(--s-0);
+.notice-layer {                                            /* CONTAINER RULE · src: .fixed.inset-0.z-[1001] — DIVERGENCE: z-index 1001; --z-top is the nearest token above the header */
+  position: fixed; inset: var(--s-0); z-index: var(--z-top);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.notice-scrim {                                            /* src: .cookie_banner-overlay — ground at 0.8, blur 16px below 700px, 12px from 700px: the bar's own pair */
+  position: absolute; inset: var(--s-0);
+  background-color: var(--scrim);
+  backdrop-filter: blur(var(--blur-bar-mobile));
+}
+@media (min-width: 700px) { .notice-scrim { backdrop-filter: blur(var(--blur-bar)); } }
+.notice {                                                  /* src: .cookie_banner-banner — color-0 (the accent) fill, ground text, row-gap 4rem, padding 6rem 2rem */
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--s-16);
+  width: 100%;
+  padding: var(--s-24) var(--s-8);
   background-color: var(--accent);
   color: var(--ink-on-accent);
 }
-.notice-title {                                            /* src: .banner-title n=3 */
-  margin: var(--s-0) var(--s-6);
-  padding: var(--s-0) var(--s-6);
-  background-color: transparent;
+@media (min-width: 700px)  { .notice { padding: var(--s-12); } }                   /* src: 3rem at 700px */
+@media (min-width: 1024px) { .notice { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: var(--s-12) var(--s-16); } } /* src: grid of 12 at 1024px, padding 3rem 4rem */
+.notice-text { display: flex; flex-direction: column; gap: var(--s-6); }           /* src: .cookie_banner-text_container — row-gap 1.5rem below 700px */
+@media (min-width: 700px)  { .notice-text { gap: var(--s-0); } }                  /* src: 0.125rem at 700px, 0 at 1024px — DIVERGENCE: 0.125rem dropped, the body's own padding spaces it */
+@media (min-width: 1024px) { .notice-text { grid-column: span 9; } .notice-actions { grid-column: span 3; } } /* rendered: 661 + 220 of 881px, nine and three of twelve */
+.notice-title {                                            /* src: .cookie-banner-title---dark-main — Space Mono 700, 1.25rem then 1.5rem, sentence case, ground */
+  margin: var(--s-0);
   color: var(--ink-on-accent);
   font-family: var(--font-display);
-  font-size: var(--t-h3-lg);                               /* --font-2xl */
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tr-wide);
-  line-height: var(--lh-compact);
-  text-transform: uppercase;
+  font-size: var(--t-h3);                                  /* --font-lg: 20.16 · 21.6 · 23.04px for the source's 20 · 20 · 24px */
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-label);                            /* rendered 30 / 24px */
 }
-.notice-body    { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0) var(--s-6); background-color: transparent; font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular); } /* src: .banner-text_container — the body register is DERIVED (Open Sans base) */
-.notice-actions { display: flex; flex-flow: row; align-items: center; justify-content: flex-end; width: 100%; gap: var(--s-2); margin: var(--s-0); padding: var(--s-2) var(--s-6); background-color: var(--ground); } /* src: .banner-icon_container n=2 */
-.notice-link    { margin: var(--s-0); padding: var(--s-0); background-color: transparent; color: var(--ink-on-accent); font-size: var(--t-h3-md); } /* src: .banner-link_social n=1 — DIVERGENCE: line-height 1 */
-.notice-btn     { display: flex; flex-flow: column wrap; align-items: center; gap: var(--s-0); margin: var(--s-0); border-radius: var(--r-none); } /* src: .banner-button n=2 — no colour on the part */
+.notice-body {                                             /* src: .cookie_banner-description — Open Sans 300, 1rem then 1.125rem, padding 1rem 0 */
+  margin: var(--s-0);
+  padding: var(--s-4) var(--s-0);
+  color: var(--ink-on-accent);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);                                /* --font-md: 16.8 · 18 · 19.2px for 16 · 18 · 18px */
+  font-weight: var(--fw-light);
+  line-height: var(--lh-ghost);                            /* rendered 28 / 18px */
+}
+.notice-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-8); } /* src: .cookie_banner-buttons_container — a column, 2rem */
+@media (min-width: 1024px) { .notice-actions { gap: var(--s-5); } }               /* src: 1.25rem at 1024px */
+.notice-actions .btn { font-size: var(--t-body); font-weight: var(--fw-semibold); line-height: var(--lh-loose); } /* src: .button-main in the bar — 1rem, 600, line-height 28px (1.75); DIVERGENCE: --lh-loose 1.714 */
+.notice-actions .btn-primary { width: 100%; justify-content: center; padding: var(--s-0-5) var(--s-3-5); } /* src: width 100%, padding 2px 14px — the first action spans its column */
+@media (min-width: 1024px) { .notice-actions .btn-primary { padding: var(--s-0-5) var(--s-10) var(--s-0-5) var(--s-12); } } /* src: 2px 40px 2px 48px at 1024px */
+.notice-actions .btn-ghost { padding: var(--s-0); }                                 /* src: the other actions, no box */
 
 /* --------------------------------------------------------------------------
    9 · DATA VIZ — kpi · statistics · progress

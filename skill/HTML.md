@@ -25,9 +25,9 @@ The class list of `styles/components.css` and one example per component. Read af
 | Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
 | Footer | evidenced | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` |
-| Notice banner | evidenced | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` |
+| Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
-| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
+| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` |
 | Table of contents | evidenced (rendered) | `.toc` `.toc-panel` `.toc-title` `.toc-list` `.toc-item` `.is-sub` `.toc-link` `.toc-share` `.toc-share-label` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
@@ -232,10 +232,19 @@ The class list of `styles/components.css` and one example per component. Read af
 ### Notice banner
 
 ```html
-<div class="notice">
-  <p class="notice-title">Notice</p>
-  <div class="notice-body">This site keeps no cookie it does not need.</div>
-  <div class="notice-actions"><button class="btn btn-primary btn-sm" type="button">OK</button></div>
+<div class="notice-layer">
+  <div class="notice-scrim"></div>
+  <section class="notice" aria-labelledby="notice-title">
+    <div class="notice-text">
+      <h2 class="notice-title" id="notice-title">We use cookies</h2>
+      <p class="notice-body">This site uses technical cookies and, with your consent, profiling cookies.</p>
+    </div>
+    <div class="notice-actions">
+      <button class="btn btn-primary on-accent" type="button">Accept all</button>
+      <button class="btn btn-ghost on-accent" type="button">Reject all</button>
+      <button class="btn btn-ghost on-accent" type="button">Customise</button>
+    </div>
+  </section>
 </div>
 ```
 

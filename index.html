@@ -630,7 +630,9 @@ html, body { background: var(--ground); color: var(--ink); }
 .btn-ghost:hover  { color: var(--accent); gap: var(--s-4); } /* src: .basic---orange-icon-main:hover */
 .btn-ghost:focus  { color: var(--accent); gap: var(--s-2); background-color: transparent; }
 .btn-ghost:active { color: var(--accent-2); gap: var(--s-2); }
-.btn-ghost.on-accent { color: var(--ink-on-accent); }      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
+.btn-ghost.on-accent { color: var(--ink-on-accent); }
+.btn-primary.on-accent { border-color: var(--ink-on-accent); color: var(--ink-on-accent); }  /* src: the cookie bar's .button-main — 2px ground edge and text on the accent */
+.btn-primary.on-accent:hover, .btn-primary.on-accent:focus { border-color: var(--border); background-color: transparent; color: var(--ink); } /* src: rendered hover (edge and text to the bone) · focus:text-color_2; the accent fill would vanish on the accent */      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
 .btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
 
 /* Round icon button — evidenced (article TOC share row, back-to-top on every page; rendered 2026-10-20).
@@ -1498,32 +1500,59 @@ html, body { background: var(--ground); color: var(--ink); }
 .footer-logo { display: flex; flex-direction: row; align-items: center; justify-content: center; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0); } /* src: .footer-image_container */
 
 /* --------------------------------------------------------------------------
-   8 · NOTICE BANNER (the `banner-*` family; the only block whose text is
-   ink-on-accent at rest — it sits on the accent surface) [INFERRED: cookie/notice bar]
+   8 · NOTICE BAR — the cookie bar as the site renders it: the `cookie_banner-*`
+   rules the page injects with the bar while no consent is stored (rendered
+   2026-10-23 at 1024px; 375 and 768 read off its own media rules). The bar is
+   the accent, docked at the bottom over a ground scrim with the bar's blur.
+   The sheet's `banner-*` family, read as this bar until 2026-10-23, is the
+   home's marquee strip (`Forging Digital Excellence...`), not a notice.
    -------------------------------------------------------------------------- */
-.notice {                                                  /* DERIVED: the accent surface the family's ink-on-accent text implies; no `banner-wrapper` colour survives in the sheet */
-  display: flex; flex-flow: column; align-items: flex-start;
-  gap: var(--s-4);
-  padding: var(--s-6) var(--s-0);
+.notice-layer {                                            /* CONTAINER RULE · src: .fixed.inset-0.z-[1001] — DIVERGENCE: z-index 1001; --z-top is the nearest token above the header */
+  position: fixed; inset: var(--s-0); z-index: var(--z-top);
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.notice-scrim {                                            /* src: .cookie_banner-overlay — ground at 0.8, blur 16px below 700px, 12px from 700px: the bar's own pair */
+  position: absolute; inset: var(--s-0);
+  background-color: var(--scrim);
+  backdrop-filter: blur(var(--blur-bar-mobile));
+}
+@media (min-width: 700px) { .notice-scrim { backdrop-filter: blur(var(--blur-bar)); } }
+.notice {                                                  /* src: .cookie_banner-banner — color-0 (the accent) fill, ground text, row-gap 4rem, padding 6rem 2rem */
+  position: relative;
+  display: flex; flex-direction: column; gap: var(--s-16);
+  width: 100%;
+  padding: var(--s-24) var(--s-8);
   background-color: var(--accent);
   color: var(--ink-on-accent);
 }
-.notice-title {                                            /* src: .banner-title n=3 */
-  margin: var(--s-0) var(--s-6);
-  padding: var(--s-0) var(--s-6);
-  background-color: transparent;
+@media (min-width: 700px)  { .notice { padding: var(--s-12); } }                   /* src: 3rem at 700px */
+@media (min-width: 1024px) { .notice { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding: var(--s-12) var(--s-16); } } /* src: grid of 12 at 1024px, padding 3rem 4rem */
+.notice-text { display: flex; flex-direction: column; gap: var(--s-6); }           /* src: .cookie_banner-text_container — row-gap 1.5rem below 700px */
+@media (min-width: 700px)  { .notice-text { gap: var(--s-0); } }                  /* src: 0.125rem at 700px, 0 at 1024px — DIVERGENCE: 0.125rem dropped, the body's own padding spaces it */
+@media (min-width: 1024px) { .notice-text { grid-column: span 9; } .notice-actions { grid-column: span 3; } } /* rendered: 661 + 220 of 881px, nine and three of twelve */
+.notice-title {                                            /* src: .cookie-banner-title---dark-main — Space Mono 700, 1.25rem then 1.5rem, sentence case, ground */
+  margin: var(--s-0);
   color: var(--ink-on-accent);
   font-family: var(--font-display);
-  font-size: var(--t-h3-lg);                               /* --font-2xl */
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--tr-wide);
-  line-height: var(--lh-compact);
-  text-transform: uppercase;
+  font-size: var(--t-h3);                                  /* --font-lg: 20.16 · 21.6 · 23.04px for the source's 20 · 20 · 24px */
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-label);                            /* rendered 30 / 24px */
 }
-.notice-body    { display: flex; flex-direction: column; align-items: flex-start; width: 100%; gap: var(--s-0); margin: var(--s-0); padding: var(--s-0) var(--s-6); background-color: transparent; font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-regular); } /* src: .banner-text_container — the body register is DERIVED (Open Sans base) */
-.notice-actions { display: flex; flex-flow: row; align-items: center; justify-content: flex-end; width: 100%; gap: var(--s-2); margin: var(--s-0); padding: var(--s-2) var(--s-6); background-color: var(--ground); } /* src: .banner-icon_container n=2 */
-.notice-link    { margin: var(--s-0); padding: var(--s-0); background-color: transparent; color: var(--ink-on-accent); font-size: var(--t-h3-md); } /* src: .banner-link_social n=1 — DIVERGENCE: line-height 1 */
-.notice-btn     { display: flex; flex-flow: column wrap; align-items: center; gap: var(--s-0); margin: var(--s-0); border-radius: var(--r-none); } /* src: .banner-button n=2 — no colour on the part */
+.notice-body {                                             /* src: .cookie_banner-description — Open Sans 300, 1rem then 1.125rem, padding 1rem 0 */
+  margin: var(--s-0);
+  padding: var(--s-4) var(--s-0);
+  color: var(--ink-on-accent);
+  font-family: var(--font-body);
+  font-size: var(--t-lead);                                /* --font-md: 16.8 · 18 · 19.2px for 16 · 18 · 18px */
+  font-weight: var(--fw-light);
+  line-height: var(--lh-ghost);                            /* rendered 28 / 18px */
+}
+.notice-actions { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s-8); } /* src: .cookie_banner-buttons_container — a column, 2rem */
+@media (min-width: 1024px) { .notice-actions { gap: var(--s-5); } }               /* src: 1.25rem at 1024px */
+.notice-actions .btn { font-size: var(--t-body); font-weight: var(--fw-semibold); line-height: var(--lh-loose); } /* src: .button-main in the bar — 1rem, 600, line-height 28px (1.75); DIVERGENCE: --lh-loose 1.714 */
+.notice-actions .btn-primary { width: 100%; justify-content: center; padding: var(--s-0-5) var(--s-3-5); } /* src: width 100%, padding 2px 14px — the first action spans its column */
+@media (min-width: 1024px) { .notice-actions .btn-primary { padding: var(--s-0-5) var(--s-10) var(--s-0-5) var(--s-12); } } /* src: 2px 40px 2px 48px at 1024px */
+.notice-actions .btn-ghost { padding: var(--s-0); }                                 /* src: the other actions, no box */
 
 /* --------------------------------------------------------------------------
    9 · DATA VIZ — kpi · statistics · progress
@@ -2489,7 +2518,8 @@ html, body { background: var(--ground); color: var(--ink); }
 .variants.is-pairs{grid-template-columns:minmax(0,1fr)}@media (min-width:700px){:is(#swatch,#loader) .variants{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:1024px){.variants.is-pairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .variants.is-pairs .variant.is-wide{grid-column:auto}
-:is(#alert,#toast,#skeleton) .variants{grid-template-columns:minmax(0,1fr)}@media (min-width:700px){:is(#alert,#toast,#skeleton) .variants{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){:is(#alert,#toast,#skeleton) .variants{grid-template-columns:repeat(4,minmax(0,1fr))}}:is(#alert,#toast,#skeleton) .variants .variant.is-wide{grid-column:auto}@media (min-width:700px){#rotator .variants .variant{grid-column:span 2}}/* the rotator's line takes two slots so it never wraps (the owner, 2026-10-23) */
+:is(#alert,#toast,#skeleton) .variants{grid-template-columns:minmax(0,1fr)}@media (min-width:700px){:is(#alert,#toast,#skeleton) .variants{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:1024px){:is(#alert,#toast,#skeleton) .variants{grid-template-columns:repeat(4,minmax(0,1fr))}}:is(#alert,#toast,#skeleton) .variants .variant.is-wide{grid-column:auto}@media (min-width:700px){#rotator .variants .variant{grid-column:span 2}}
+.notice-frame{position:relative;width:100%;min-height:36rem;overflow:hidden;background-color:var(--ground)}.notice-frame-page{padding:var(--s-8)}.notice-frame .notice-layer{position:absolute}/* the bar docked inside its card, not over the album (2026-10-23) *//* the rotator's line takes two slots so it never wraps (the owner, 2026-10-23) */
 @media (min-width:700px){#popover .variants{grid-template-columns:repeat(2,minmax(0,1fr))}#popover .variants .variant.is-wide{grid-column:auto}}:is(#alert,#toast,#skeleton) .variants .variant-stage{padding:var(--s-4)}.variant-stage>:is(.alert,.toast,.skeleton-line,.skeleton-block),.anatomy-specimen>:is(.skeleton-line,.skeleton-block){width:100%}
 .doc-cmp-twin{align-items:stretch}.doc-cmp-col .doc-cmp-cell{flex:1}
 .doc-grid.is-four{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2586,7 +2616,7 @@ html, body { background: var(--ground); color: var(--ink); }
 /* kit card: stage + panel */
 .kit{display:grid;grid-template-columns:minmax(0,1fr);border:var(--bw-1) solid var(--ink-faint);margin-bottom:var(--s-6)}
 @media (min-width:1024px){.kit{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.kit[data-kit="article"]{grid-template-columns:minmax(0,1fr)}.kit[data-kit="article"] .kit-panel{border-inline-start:none;border-top:var(--bw-1) solid var(--ink-faint)}
-.kit[data-kit="header"]{grid-template-columns:minmax(0,1fr)}.kit[data-kit="header"] .kit-panel{border-inline-start:none;border-top:var(--bw-1) solid var(--ink-faint)}.kit[data-kit="header"] .kit-stage{justify-content:flex-start;padding:var(--s-0) var(--s-0) var(--s-16)}/* the bar over a strip of grid: the blur shows (2026-10-22) */
+.kit[data-kit="header"]{grid-template-columns:minmax(0,1fr)}.kit[data-kit="header"] .kit-panel{border-inline-start:none;border-top:var(--bw-1) solid var(--ink-faint)}.kit[data-kit="notice"]{grid-template-columns:minmax(0,1fr)}.kit[data-kit="notice"] .kit-panel{border-inline-start:none;border-top:var(--bw-1) solid var(--ink-faint)}.kit[data-kit="header"] .kit-stage{justify-content:flex-start;padding:var(--s-0) var(--s-0) var(--s-16)}/* the bar over a strip of grid: the blur shows (2026-10-22) */
 /* the header in a page, at three device widths: an iframe per width so the media queries are the page's own, scaled to the card (as amaca.design § 30.3) */
 .nav-devices{width:100%;padding:var(--s-0) var(--s-6) var(--s-6)}.nav-device{margin-inline:auto;overflow:hidden;border:var(--bw-1) solid var(--ink-faint);background-color:var(--ground)}.nav-device iframe{display:block;border:none;transform-origin:0 0}}
 .kit-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--s-6);min-width:0;padding:var(--s-8) var(--s-4);background-color:var(--surface-wash);background-image:linear-gradient(var(--surface-wash) var(--bw-1),transparent var(--bw-1)),linear-gradient(to right,var(--surface-wash) var(--bw-1),transparent var(--bw-1));background-size:var(--s-4) var(--s-4);overflow:hidden}
@@ -3166,16 +3196,26 @@ A11y:     ink/ground 17.06 : 1 · accent/ground 5.09 : 1 · accent-2/ground 8.98
 &lt;/footer&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="notice" data-title="The notice bar." data-component="canonical">
-<div class="doc-head"><p class="eyebrow-mono">§ 60 · Only in this system</p><h2 class="doc-title">The notice bar.</h2><p class="doc-lede">The banner family: the only block whose text is ground-coloured at rest, so it sits on an accent surface. Read as the cookie or notice bar; no selector in the site says so.</p></div>
-<div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A site-wide notice with one action.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A message inside a flow: Alert, § 21.</li></ul></div></div><div class="kit" data-kit="notice">
-<div class="kit-stage is-left"><div class="notice"><p class="notice-title">Notice</p><div class="notice-body">This site keeps no cookie it does not need.</div><div class="notice-actions"><button class="btn btn-primary btn-sm" type="button">OK</button><div class="notice-btn"><button class="btn btn-ghost btn-sm on-accent" type="button">Settings</button></div><a class="notice-link" href="#notice" aria-label="Instagram">IG</a></div></div></div>
+<div class="doc-head"><p class="eyebrow-mono">§ 60 · Only in this system</p><h2 class="doc-title">The notice bar.</h2><p class="doc-lede">The cookie bar as the site renders it: the accent, docked at the bottom over a dimmed and blurred page. A title and a line on the left, three actions stacked on the right, the first one edged.</p></div>
+<div class="doc-usage"><div><div class="hd">Use it when</div><ul><li>A site-wide consent or notice the reader must answer before going on.</li></ul></div><div><div class="hd">Use something else when</div><ul><li>A message inside a flow: Alert, § 21.</li><li>A passing confirmation: Toast, § 22.</li></ul></div></div><div class="kit" data-kit="notice">
+<template class="kit-anatomy"><section class="notice" aria-labelledby="nt-a"><div class="notice-text"><h2 class="notice-title" id="nt-a">We use cookies</h2><p class="notice-body">This site uses technical cookies and, with your consent, profiling cookies to improve your visit.</p></div><div class="notice-actions"><button class="btn btn-primary on-accent" type="button">Accept all</button><button class="btn btn-ghost on-accent" type="button">Reject all</button><button class="btn btn-ghost on-accent" type="button">Customise</button></div></section></template>
+<div class="kit-stage is-left"><div class="kit-row" data-group="Variants"><div class="notice-frame" data-name=".notice · docked over the page"><div class="notice-frame-page"><p class="eyebrow">Hey, I'm</p><p class="h1" style="margin:0">Alchemy</p><p class="lead">A page under the bar, dimmed and blurred by the scrim.</p></div><div class="notice-layer"><div class="notice-scrim"></div><section class="notice" aria-labelledby="nt-v"><div class="notice-text"><h2 class="notice-title" id="nt-v">We use cookies</h2><p class="notice-body">This site uses technical cookies and, with your consent, profiling cookies to improve your visit.</p></div><div class="notice-actions"><button class="btn btn-primary on-accent" type="button">Accept all</button><button class="btn btn-ghost on-accent" type="button">Reject all</button><button class="btn btn-ghost on-accent" type="button">Customise</button></div></section></div></div></div></div>
 <div class="kit-panel">
 <div class="tabs" role="tablist" aria-label="Anatomy or code"><button class="tab" role="tab" id="kit-notice-a-tab" aria-selected="true" aria-controls="kit-notice-a">Anatomy</button><button class="tab" role="tab" id="kit-notice-c-tab" aria-selected="false" aria-controls="kit-notice-c" tabindex="-1">Code</button></div>
-<div class="tab-panel" role="tabpanel" id="kit-notice-a" aria-labelledby="kit-notice-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Surface</span><span class="kit-main">--accent · --ink-on-accent · padding --s-6 --s-0<span class="state">derived: the surface the family&#x27;s text implies</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Title</span><span class="kit-main">--font-display --t-h3-lg --fw-semibold uppercase --tr-wide --lh-compact</span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Body</span><span class="kit-main">--font-body --t-body<span class="state">register derived</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Actions</span><span class="kit-main">--ground · end-aligned · gap --s-2 · padding --s-2 --s-6</span></div></div>
-<div class="tab-panel" role="tabpanel" id="kit-notice-c" aria-labelledby="kit-notice-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-notice-code">Copy</button></div><pre class="kit-code" id="kit-notice-code">&lt;div class=&quot;notice&quot;&gt;
-  &lt;p class=&quot;notice-title&quot;&gt;Notice&lt;/p&gt;
-  &lt;div class=&quot;notice-body&quot;&gt;This site keeps no cookie it does not need.&lt;/div&gt;
-  &lt;div class=&quot;notice-actions&quot;&gt;&lt;button class=&quot;btn btn-primary btn-sm&quot; type=&quot;button&quot;&gt;OK&lt;/button&gt;&lt;/div&gt;
+<div class="tab-panel" role="tabpanel" id="kit-notice-a" aria-labelledby="kit-notice-a-tab"><div class="kit-part"><span class="kit-num">1</span><span class="kit-label">Surface</span><span class="kit-main">--accent · --ink-on-accent · gap --s-16 · padding --s-24 --s-8 → --s-12 → --s-12 --s-16<span class="state">from 1024: a grid of twelve, the text on nine, the actions on three</span></span></div><div class="kit-part"><span class="kit-num">2</span><span class="kit-label">Title</span><span class="kit-main">--font-display --t-h3 --fw-bold --lh-label · sentence case<span class="state">source 20 · 20 · 24px, the nearest ramp step</span></span></div><div class="kit-part"><span class="kit-num">3</span><span class="kit-label">Body</span><span class="kit-main">--font-body --t-lead --fw-light --lh-ghost · padding --s-4 block<span class="state">source 16 · 18 · 18px</span></span></div><div class="kit-part"><span class="kit-num">4</span><span class="kit-label">Actions</span><span class="kit-main">--t-body --fw-semibold · a column, centred · gap --s-8 → --s-5 · the first .btn-primary.on-accent at full width, the others .btn-ghost.on-accent<span class="state">hover: edge and text to --ink</span></span></div><div class="kit-part"><span class="kit-num">5</span><span class="kit-label">Scrim</span><span class="kit-main">--scrim (ground × --tint-bar) · blur --blur-bar-mobile → --blur-bar<span class="state">placed by .notice-layer, a container rule: fixed, bottom, --z-top</span></span></div></div>
+<div class="tab-panel" role="tabpanel" id="kit-notice-c" aria-labelledby="kit-notice-c-tab" hidden><div class="kit-code-bar"><span class="lbl">HTML</span><button class="btn btn-ghost btn-sm" type="button" data-copy="kit-notice-code">Copy</button></div><pre class="kit-code" id="kit-notice-code">&lt;div class=&quot;notice-layer&quot;&gt;
+  &lt;div class=&quot;notice-scrim&quot;&gt;&lt;/div&gt;
+  &lt;section class=&quot;notice&quot; aria-labelledby=&quot;notice-title&quot;&gt;
+    &lt;div class=&quot;notice-text&quot;&gt;
+      &lt;h2 class=&quot;notice-title&quot; id=&quot;notice-title&quot;&gt;We use cookies&lt;/h2&gt;
+      &lt;p class=&quot;notice-body&quot;&gt;This site uses technical cookies and, with your consent, profiling cookies.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;notice-actions&quot;&gt;
+      &lt;button class=&quot;btn btn-primary on-accent&quot; type=&quot;button&quot;&gt;Accept all&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost on-accent&quot; type=&quot;button&quot;&gt;Reject all&lt;/button&gt;
+      &lt;button class=&quot;btn btn-ghost on-accent&quot; type=&quot;button&quot;&gt;Customise&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
 &lt;/div&gt;</pre></div>
 </div></div>
 </section><section class="doc-section" id="progress" data-title="Progress." data-component="canonical">

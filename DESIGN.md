@@ -254,7 +254,7 @@ Verbatim from `:root`, ratio ≈ 1.2. **The ramp is responsive**: the same twent
 | `--font-md` | 16.8px | 18px | 19.2px | 112 | Lede (base), ghost buttons, text input, nav sublink |
 | `--font-lg` | 20.16px | 21.6px | 23.04px | 127 | **Button label**, eyebrow, card title (list size) |
 | `--font-xl` | 24.19px | 25.92px | 27.65px | 190 | Card title ≥700px, after-title, labels, lede ≥1024px, quotes (base), modal title |
-| `--font-2xl` | 29.03px | 31.1px | 33.18px | 127 | Card title ≥1024px, eyebrow ≥700px, notice title, footer icons |
+| `--font-2xl` | 29.03px | 31.1px | 33.18px | 127 | Card title ≥1024px, eyebrow ≥700px, footer icons |
 | `--font-3xl` | 34.84px | 37.32px | 39.81px | 72 | Numerals, pull quote ≥700px, accordion icon, KPI value |
 | `--font-4xl` | 41.8px | 44.79px | 47.78px | 50 | Card feature title, quote base, article title ≥700px |
 | `--font-5xl` | 50.16px | 53.75px | 57.33px | 16 | **H1 base** (the rendered hero), serif content title ≥1024px |
@@ -320,7 +320,7 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | `--tr-snug` | −0.03125rem | 400 | Every button, Open Sans small text |
 | `--tr-tight` | −0.0625rem | 70 | H1 base |
 | `--tr-display` | −0.25rem | 12 | The sheet's H1 at ≥1024px; the rendered hero is `--tr-caps-neg` |
-| `--tr-wide` | 0.0625rem | 44 | Labels, notice title, select, table heads, the breadcrumb |
+| `--tr-wide` | 0.0625rem | 44 | Labels, select, table heads, the breadcrumb |
 | `--tr-caps` | 0.1875rem | 25 | Uppercase after-titles, the divider label |
 | `--tr-caps-wide` | 0.375rem | 33 | Numerals, spaced card titles |
 | `--tr-caps-neg` | −0.1875rem | 23 | H1 ≥700px, tight card titles |
@@ -432,6 +432,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 | `.skeleton-stack` | The parts of a skeleton stack on `--s-2`, with `aria-busy` on the stack | derived |
 | `.table-scroll` | A table scrolls inside its own wrapper; the page never scrolls sideways | derived |
 | `.kpi` · `.stats` · `.kpi-title` · `.stats-title` | A titled block of figures: the transparent wrapper, padding `--s-8` block, the accent title (`--t-h3-md`, uppercase; `.stats-title` centred, `.stats-title.is-ink` the ink one at `--t-h3-lg`). The figures inside are type roles. **Applied fix**: the source fills the wrapper with the accent under an accent title (accent on accent); transparent, the accent reads on the ground at 5.09 : 1 | `data-viz_kpi` · `data-viz_statistics` (a generator default, raw px) |
+| `.notice-layer` | The notice bar's layer: fixed over the page on `--z-top`, a column that sets the bar at its bottom over its scrim | `.fixed.inset-0.z-[1001]` (the cookie bar) |
 | `.kpi-grid` · `.stats-grid` | KPIs stack in one column; statistics sit two across, on `--s-4` | data-viz containers |
 | `.progress-block` · `.progress-title` | A progress bar under its own section title: the transparent wrapper, padding `--s-8` block, the accent title | Progress |
 
@@ -614,9 +615,9 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Form banner | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` | specified | canonical | `bannerform-*` |
 | Header / Nav | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-lang-group` `.nav-lang-menu` `.nav-lang-item` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` | specified | canonical · derived (the brand set as text) | `header-*` |
 | Footer | `.footer` `.footer-social` `.footer-social-link` `.footer-legal` `.footer-logo` | specified | canonical | `footer-*` |
-| Notice banner | `.notice` `.notice-title` `.notice-body` `.notice-actions` `.notice-link` `.notice-btn` | css-only [INFERRED: the cookie/notice bar — no selector says "cookie"; `.notice` itself is derived] | canonical | `banner-*` |
+| Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` | rule | as the family they place | § Layout · Containers |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
@@ -662,6 +663,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.btn-ghost` | focus | — | — | `--accent` | — | gap `--s-2` |
 | `.btn-ghost` | active | — | — | `--accent-2` | — | gap `--s-2` |
 | `.btn-ghost.on-accent` | default | — | — | `--ink-on-accent` | — | on an accent surface |
+| `.btn-primary.on-accent` | default | transparent | `--bw-2 --ink-on-accent` | `--ink-on-accent` | — | on an accent surface (the notice bar) |
+| `.btn-primary.on-accent` | hover · focus | transparent | `--border` | `--ink` | `--focus-ring` in `--ink-on-accent` (focus-visible) | the page's hover; the accent fill of `.btn:focus` would vanish on the accent |
 | `.btn-ghost.btn-lg` | hover | — | — | `--accent` | — | gap `--s-8` ≥1024 |
 | `.h1` | hover | — | — | `--accent` | — | a linked title |
 | `.h1` | focus | — | `--bw-1 --border-accent` | — | — | `--r-sm` (`--r-md` ≥700) |
@@ -921,9 +924,33 @@ The sheet's sublink (`.header-sublink`) and its text button (`.header-button`, a
 
 `.footer-social`: a centred row on `--ground`, gap `--s-3`, padding `--s-2`; icons are the accent at 2xl and turn ink on hover (derived). `.footer-legal`: Space Mono `--t-small` 400, centred, ink on ground.
 
-### Notice banner [INFERRED]
+### Notice bar
 
-The `banner-*` family: the title is Space Mono 2xl 600 uppercase `--tr-wide` in `--ink-on-accent` — the only block whose text is ground-coloured at rest, so it sits on an accent surface. `.notice` (derived) is that surface. Its actions row is on `--ground`. No selector in the source says "cookie"; the reading is the author's.
+```html
+<div class="notice-layer">
+  <div class="notice-scrim"></div>
+  <section class="notice" aria-labelledby="notice-title">
+    <div class="notice-text">
+      <h2 class="notice-title" id="notice-title">We use cookies</h2>
+      <p class="notice-body">This site uses technical cookies and, with your consent, profiling cookies.</p>
+    </div>
+    <div class="notice-actions">
+      <button class="btn btn-primary on-accent" type="button">Accept all</button>
+      <button class="btn btn-ghost on-accent" type="button">Reject all</button>
+      <button class="btn btn-ghost on-accent" type="button">Customise</button>
+    </div>
+  </section>
+</div>
+```
+
+The cookie bar as the site renders it (2026-10-23): the page injects the `cookie_banner-*` rules with the bar while no consent is stored, so a reading of the bundled sheet never meets it. Until 2026-10-23 this section read the sheet's `banner-*` family as the bar; that family is the home's marquee strip, and the bar built from it (an uppercase title, an actions row on the ground, a social link) was nowhere on the site.
+
+**Rules.**
+- `.notice` is the accent with `--ink-on-accent` text, docked at the bottom: a column with `--s-16` between text and actions, padding `--s-24 --s-8`, `--s-12` from 700px; from 1024px a grid of twelve, the text on nine columns and the actions on three, padding `--s-12 --s-16`.
+- `.notice-title` is Space Mono `--t-h3`, 700, `--lh-label`, **sentence case** (the source: 20 · 20 · 24px). `.notice-body` is Open Sans `--t-lead`, 300, `--lh-ghost`, padding `--s-4` block (16 · 18 · 18px).
+- `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns edge and text to `--ink`, as the page does.
+- `.notice-scrim` dims and blurs the page under the bar: `--scrim` (the ground at `--tint-bar`), blur `--blur-bar-mobile`, `--blur-bar` from 700px, the header's own pair. `.notice-layer` is a container rule (§ Layout · Containers): fixed over the page, the bar at its bottom, on `--z-top` (the source writes 1001, one above the header).
+- **Divergence**: the source's buttons render in sentence case (the uppercase sits on a wrapper the `<button>` resets); the system keeps every button uppercase (§ Typography, rule 2).
 
 ### Progress — mentioned · authored
 
@@ -1442,7 +1469,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 
 ## Iconography
 
-Not evidenced: no `svg`, `.icon` or icon-size rule exists in the source. The social links in the footer and notice bar are text-sized (`--t-h3-lg` / `--t-h3-md`) glyphs in the accent or the ground colour. The derived set uses text glyphs (`×`, `/`, `…`) in the display face, never an emoji (L8). See § GAPS.
+Not evidenced: no `svg`, `.icon` or icon-size rule exists in the source. The social links in the footer are text-sized (`--t-h3-lg`) glyphs in the accent. The derived set uses text glyphs (`×`, `/`, `…`) in the display face, never an emoji (L8). See § GAPS.
 
 ## Accessibility
 
@@ -1614,6 +1641,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Table of contents becomes its own component (the owner, 2026-10-23), measured on the article with the pointer and the scroll: a sticky slot, a card that widens on hover over the body (`--d-panel`, new, 200ms, arbitrated), two levels cut to one line, the current link mint with a mint rule, the share row inside; Open Sans, not Fira Code, from 700px; the hard shadow from 1024px. Page § 63, "Only in this system".
 - Divider, both axes readable and coherent (the owner, 2026-10-23): the horizontal rule and the label span their container (they collapsed to nothing in a flex parent); the vertical one is the same 1px rule turned, `--s-6` each side.
 - Text is a role, not a component (the owner, 2026-10-23): Headings, Paragraph and Quote leave the registry as components and become one `role` row (new state); their rules move under Typography (§ Roles in markup) and their pages leave the album rail, the specimens shown on the Typography page (§ 02.2, § 02.7). KPI and statistics stop being organisms (reverses 2026-10-22): the figures are roles (Figure, Figure label, Trend, new rows of the role table), the titled block (`.kpi`, `.stats` and their titles) a container rule. No class changes.
+- Notice bar rebuilt from the render (the owner, 2026-10-23: "the notice banner is like this"): the cookie bar the page injects (`cookie_banner-*`) replaces the reading of the sheet's `banner-*` family, which is the home's marquee strip. New parts `.notice-text`, `.notice-scrim`, the container rule `.notice-layer`, and `.btn-primary.on-accent`; `.notice-link` and `.notice-btn` retired. Sentence-case title, actions stacked on the right from 1024px; the album shows it with a horizontal anatomy, as the header.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
@@ -1724,7 +1752,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · input hover / focus | none | Resting state only on every control |
 | Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
-| Components · cookie banner | inferred | `banner-*` read as the notice bar; no "cookie" selector |
+| Components · marquee strip | mentioned | the sheet's `banner-*` family is the home's moving strip (a title looping, a hover row of actions and social icons); not built. Until 2026-10-23 it was misread as the notice bar |
 | Components · drawer, stepper, date picker | off-system | Not in the source, not derived in v1.0.0 |
 | Motion · page motions as components | partial | The rotator is a component (§ 14); reveal and marquee are rendered and tokenised, no component plays them |
 | Iconography | none | No icon rule |

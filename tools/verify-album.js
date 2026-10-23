@@ -50,6 +50,13 @@ for(const w of [1440,375]){
  /* 7 — every live rail item lands on a page */
  const dead=await p.evaluate(()=>[...document.querySelectorAll('a.doc-nav-item')].map(a=>a.getAttribute('href')).filter(h=>h&&h[0]==='#'&&!document.getElementById(h.slice(1))));
  ok('7','every rail link has its page',dead.length===0,dead.join(' ')||'0');
+ /* 12 — a container is never a component's anatomy (C9, steer BJ): the anatomy specimen's root carries no class of the Containers row.
+    A demo may start from a container to show what it places (steer AX), so variant roots are listed, never failed. */
+ const fs=require('fs');const dm=path.join(path.dirname(file),'DESIGN.md');
+ const crow=fs.existsSync(dm)?(fs.readFileSync(dm,'utf8').split('\n').find(l=>l.startsWith('| Containers (rules)'))||''):'';
+ const cont=[...new Set(((crow.split('|')[2]||'').match(/\.([a-zA-Z][\w-]*)/g)||[]).map(c=>c.slice(1)))];
+ const roots=await p.evaluate(c=>{const o={a:[],v:[]};document.querySelectorAll('.anatomy-specimen > *, .variant-stage > *').forEach(e=>{const hit=c.filter(x=>e.classList.contains(x));if(hit.length)o[e.parentElement.classList.contains('anatomy-specimen')?'a':'v'].push((e.closest('section')||{}).id+' .'+hit.join('.'))});return o},cont);
+ ok('12','no container as an anatomy (C9)',cont.length>0&&roots.a.length===0,!cont.length?'no Containers row read':(roots.a.join(' · ')||cont.length+' containers checked')+(roots.v.length?' · demos from a container: '+[...new Set(roots.v)].join(', '):''));
  /* 8 — token values are read, not typed: no swatch or tile shows an empty or NaN value */
  const nan=await p.evaluate(()=>[...document.querySelectorAll('.tok-val, .swatch-tile-hex')].filter(e=>/NaN|undefined|^\s*$/.test(e.textContent)).map(e=>(e.closest('section')||{}).id));
  ok('8','token values read at load',nan.length===0,nan.join(' ')||'0');
