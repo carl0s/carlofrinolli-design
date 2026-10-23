@@ -1698,7 +1698,7 @@
   .crawler:hover .crawler-hover, .crawler:focus-within .crawler-hover { opacity: 1; } /* :focus-within AUTHORED, so the keyboard reaches the links */
 }
 .crawler-links {                                           /* src: .banner-buttons_container — gap 1.5rem, padding .5rem 0 */
-  display: flex; align-items: center; gap: var(--s-6);
+  display: flex; align-items: center; gap: var(--s-3);   /* AUTHORED (the owner, 2026-10-23, option C): the same --s-3 on both sides of the connective; the source's 1.5rem sat between the first link and an "or …" group */
   margin: var(--s-0);
   padding: var(--s-2) var(--s-0);
   color: var(--ink);                                       /* src: .button-main color-2, bone — the reference (the owner, 2026-10-23); 3.3 : 1 on the accent, flagged */

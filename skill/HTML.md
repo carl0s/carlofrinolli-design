@@ -285,7 +285,7 @@ Under its own section title, the `.progress-block` rule wraps it:
     <p class="crawler-text" aria-hidden="true">`#^ The line that moves</p>
   </div>
   <div class="crawler-hover">
-    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or <a class="crawler-link" href="/contact">write me a line</a></span></p>
+    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or</span> <a class="crawler-link" href="/contact">write me a line</a></p>
     <div class="crawler-social"><a class="crawler-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z"/></svg></a></div>
   </div>
 </div>

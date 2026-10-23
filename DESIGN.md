@@ -990,7 +990,7 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
     <p class="crawler-text" aria-hidden="true">`#^ The line that moves</p>
   </div>
   <div class="crawler-hover">
-    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or <a class="crawler-link" href="/contact">write me a line</a></span></p>
+    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or</span> <a class="crawler-link" href="/contact">write me a line</a></p>
     <div class="crawler-social"><a class="crawler-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg></a></div>
   </div>
 </div>
@@ -1001,7 +1001,7 @@ The home's moving strip (rendered 2026-10-23; the owner's name for it). The shee
 **Rules.**
 - `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
 - `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
-- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-6` apart, in `--ink` (bone) as the reference paints them; a connective word ("or") outside the link stays plain. Bone on the accent reads 3.3 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
+- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. Bone on the accent reads 3.3 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
 - **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`).
 
 ### Progress — mentioned · authored
@@ -1321,6 +1321,16 @@ Rendered on the article page at 375, 768 and 1440 with the pointer and the scrol
 - Pointing at the card, or focusing a link in it, widens it to its longest title (`width: max-content`, at most `--content-max-narrow`) over the body, and its ground turns solid; the slot keeps its place. It moves on `--d-panel` (200ms, the source's own) · `--ease-standard`, a Motion index row marked (transition). The source does it with a script and a `::before`; the system draws the card on `.bookmark-panel` and widens it in CSS.
 - Links rest at `--tint-idle` (0.7), Open Sans 600, `--font-sm` in a 40px row, `--font-base` in a 48px row from 1024px. Hover turns them accent (seen by the owner in Chrome; the variant on the page declares none). No press state: unproven.
 - The current rule takes the mint of its text: the source leaves its colour to Tailwind's default grey (arbitrated, the owner).
+- **The current section follows the scroll** (measured on the harness article, 2026-10-23, at 768px tall): a section becomes current when its heading passes through the top fifth of the viewport (it switched between a heading top of 231px and 131px), in either direction, and stays current until another heading passes through that band. Going down, it changes as each heading nears the top; going up, it changes only when you reach the start of the previous section, so while you read a section from its end upwards the next one stays lit. Before any heading reaches the band, the first entry is current. Clicking an entry makes it current at once. The page's script carries it; the system ships the rule and this observer:
+
+```js
+const links = new Map([...document.querySelectorAll('.bookmark-link')].map((a) => [a.hash.slice(1), a]));
+new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  links.forEach((a) => a.removeAttribute('aria-current'));
+  links.get(e.target.id)?.setAttribute('aria-current', 'true');
+}), { rootMargin: '0px 0px -80% 0px' }).observe(...[...links.keys()].map((id) => document.getElementById(id)));
+```
 - The floating buttons in the corners (back to top, cookies) are not part of it.
 
 ### Article — applied template
@@ -1695,6 +1705,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Crawler, new component (the owner, 2026-10-23: "the crawler component is missing"): the home's moving strip, the sheet's `banner-*` family; the line slides on `--d-marquee` (tokens already there, no component played them) and gives way, from 700px, to a row of links and icons under the pointer. Links in bone as the reference (the owner); the loop pauses under the pointer and the keyboard (authored, L12). Album § 59, horizontal anatomy, the rest state only.
 - Table of contents renamed Bookmark (the owner, 2026-10-23): classes `.toc*` become `.bookmark*`; the share row (`.toc-share`, `.toc-share-label`) leaves the component, the owner's render of the original has no social icons. Footer: --s-4 more under the accent band (option B), the mail icon filled as the site's.
 - Album rail, "Only in this system" reordered (the owner, 2026-10-23): Rotator 58, Crawler 59, Notice bar 60, Footer 61, Bookmark 62, Form banner 63.
+- Bookmark: the current section follows the scroll, written as a rule (the owner asked, 2026-10-23): a heading becomes current as it passes through the top fifth of the viewport, either way, measured on the harness article. Crawler links `--s-3` apart, the connective its own item (option C).
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
