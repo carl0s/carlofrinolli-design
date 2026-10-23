@@ -429,6 +429,7 @@
    --s-18  (rendered on the case study's sections; no component in the system uses it yet)
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
+   --r-2xl  (rendered: the site's textarea from 1024px; the system squares the field, 2026-10-23)
    --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
    --tint-bar-solid  (the sheet's top-bar tint, kept; the page renders --tint-bar-deep)
@@ -1136,7 +1137,7 @@ html, body { background: var(--ground); color: var(--ink); }
   padding: var(--s-2);
   background-color: transparent;
   border: var(--bw-1) solid var(--border-accent);
-  border-radius: var(--r-md);
+  border-radius: var(--r-none);                            /* AUTHORED (the owner, 2026-10-23): square as the input and the select, for visual coherence; the site's 6 / 8 / 16px is the before */
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--t-lead);
@@ -1201,8 +1202,6 @@ html, body { background: var(--ground); color: var(--ink); }
   line-height: var(--lh-normal);
   text-transform: uppercase;
 }
-@media (min-width: 700px)  { .textarea { border-radius: var(--r-lg); } }                                   /* src: rendered — 8px */
-@media (min-width: 1024px) { .textarea { border-radius: var(--r-2xl); } } /* src: rendered — 12px · 16px: the field softens as the screen grows */
 /* The desktop field — rendered (contact form, case-study pages, 2026-10-21). The sheet keeps one weight at every width; the page
    thickens the edge to 2px, sets the value in Open Sans 400 at --font-md, and grows the labels from 1024px. Base and ≥700 match the sheet. */
 @media (min-width: 1024px) {

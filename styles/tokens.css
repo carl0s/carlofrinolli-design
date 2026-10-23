@@ -414,6 +414,7 @@
    --s-18  (rendered on the case study's sections; no component in the system uses it yet)
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
+   --r-2xl  (rendered: the site's textarea from 1024px; the system squares the field, 2026-10-23)
    --sh-inset --sh-lift --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
    --tint-bar-solid  (the sheet's top-bar tint, kept; the page renders --tint-bar-deep)

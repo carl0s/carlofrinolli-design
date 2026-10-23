@@ -141,7 +141,7 @@ Type:     Space Mono = display, headings, buttons, labels (uppercase on buttons)
           Cormorant Garamond = quotes. Fira Code = mono eyebrows and captions.
           Ramp --font-xs … --font-14xl, ratio ≈ 1.2, redeclared per width: base 14px / ≥700 15px / ≥1024 16px.
 Spacing:  rem on the 4px grid: --s-0-5 (2) … --s-72 (288). Defaults: gap --s-2, button pad --s-2 --s-6, section pad --s-6 --s-4.
-Radius:   --r-none on every surface at rest. Fields --r-md → --r-xl (textarea → --r-2xl) as the screen grows. Gallery hover --r-lg → --r-xl. --r-full circles. Buttons square; data-shape="pill" on <html> rounds them all.
+Radius:   --r-none on every surface at rest. Fields --r-none, the textarea included (authored). Gallery hover --r-lg → --r-xl. --r-full circles. Buttons square; data-shape="pill" on <html> rounds them all.
 Border:   --bw-2 accent on every bordered button and the stacked card. --bw-1 on inputs and hairlines.
 Motion:   --d-quick (150ms) · --ease-standard cubic-bezier(.4,0,.2,1), on `all`. Hover opens the icon gap --s-2 → --s-6.
 Focus:    :focus-visible outline --focus-width (2px) --focus-ring (accent) offset --focus-offset (2px), on every focusable element.
@@ -499,9 +499,9 @@ Eight values, all in the sheet, all but one seen on the page. **The site is squa
 | `--r-xs` | 2 | 48 | The image on focus and press | The language dropdown on focus (the switch never renders) |
 | `--r-sm` | 4 | 6 | The loading skeleton | H1 focus edge |
 | `--r-md` | 6 | 28 | **Every field** below 1024px | — |
-| `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the textarea from 700px | Timeline card |
+| `--r-lg` | 8 | 38 | The gallery card in hover below 700px; the site's textarea from 700px (the system squares it) | Timeline card |
 | `--r-xl` | 12 | 29 | The gallery card in hover from 700px; input and select from 1024px | — |
-| `--r-2xl` | 16 | 7 | The textarea from 1024px | Timeline card ≥1024px |
+| `--r-2xl` | 16 | 7 | The site's textarea from 1024px (the system squares it; allow-listed) | Timeline card ≥1024px |
 | `--r-full` | 9999 | 175 | The avatar, the timeline disc, the share and back-to-top buttons; the chip (derived) | The buttons under `data-shape="pill"` (the sheet draws `.basic-main`, `.basicfull-main`, `.accentfull-main` as pills; the page renders them square), success message, progress track |
 
 ### Tints and opacity
@@ -555,7 +555,7 @@ No icon or width token exists in the source: the sheet has no `svg` or `.icon` r
 | `.btn-lg` | content | md below 700px · `--s-2 --s-8 --s-2 --s-10` · `--s-2 --s-10 --s-2 --s-12` ≥1024 (the ghost keeps its own) | md · `--font-xl` 700 ≥700 · `--font-2xl` 600 ≥1024 | the type's | the type's |
 | `.btn-ghost` | content | `--s-2 0` | the size's | `--r-none` | none |
 | `.input` | width 100 % | `--s-4` | `--t-lead` 300 (`--font-md` 400 ≥1024) | `--r-md` (`--r-xl` ≥1024) | `--bw-1` accent (`--bw-2` ≥1024) |
-| `.textarea` `.select` | width 100 % | `--s-2` · select `--s-4 --s-12 --s-4 --s-5` | `--t-lead` 400 · `--t-body` 400 | textarea `--r-md` → `--r-lg` → `--r-2xl` · select as the input | `--bw-1` accent |
+| `.textarea` `.select` | width 100 % | `--s-2` · select `--s-4 --s-12 --s-4 --s-5` | `--t-lead` 400 · `--t-body` 400 | `--r-none` (authored; the site's 6 · 8 · 16px on record) | `--bw-1` accent |
 | `.card` | content | `0` (`--s-2` ≥1024) | — | `--r-none` | none |
 | `.card-timeline` | content | `--s-3 --s-3 --s-2` (`--s-6 --s-8` ≥1024) | — | `--r-none` (rendered; the sheet's 8 / 16px never show) | `--bw-1` (`--bw-2` ≥1024) accent |
 | `.card-stacked` | content | `--s-4` (`--s-2` ≥700 · `--s-4` ≥1024) | — | `--r-lg` (`--r-none` ≥1024) | `--bw-2` bone (accent ≥700) |
@@ -675,7 +675,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.card-gallery` | focus | `--surface-raised` | — | — | — | `--r-lg` (`--r-xl` ≥700 · `--r-none` ≥1024) · no press state: the sheet's `:active` is unproven on a device |
 | `.card-accordion` | open | — | — | icon `--accent` | — | icon rotates 45° (derived) |
 | `.media-well` | hover · focus · active | — | — | — | — | `--r-xs` |
-| `.input` `.textarea` `.select` | default | transparent | `--bw-1 --border-accent` | `--ink` | — | `--r-md`, softer per width (§ Radius) · no hover rule |
+| `.input` `.textarea` `.select` | default | transparent | `--bw-1 --border-accent` | `--ink` | — | `--r-none` (authored) · no hover rule |
 | `.input` `.textarea` `.select` | error | — | `--bw-2 --danger` | — | — | `aria-invalid` + `.help.is-error` (derived); the hue is the accent, the width carries the state |
 | `.input` `.textarea` `.select` | disabled | — | — | — | — | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
 | `.check-option` `.radio-option` | default | — | — | `--ink` | — | glyph `native`, `accent-color --accent` · uppercase |
@@ -1706,6 +1706,7 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Table of contents renamed Bookmark (the owner, 2026-10-23): classes `.toc*` become `.bookmark*`; the share row (`.toc-share`, `.toc-share-label`) leaves the component, the owner's render of the original has no social icons. Footer: --s-4 more under the accent band (option B), the mail icon filled as the site's.
 - Album rail, "Only in this system" reordered (the owner, 2026-10-23): Rotator 58, Crawler 59, Notice bar 60, Footer 61, Bookmark 62, Form banner 63.
 - Bookmark: the current section follows the scroll, written as a rule (the owner asked, 2026-10-23): a heading becomes current as it passes through the top fifth of the viewport, either way, measured on the harness article. Crawler links `--s-3` apart, the connective its own item (option C).
+- Textarea square (the owner, 2026-10-23): `--r-none` as the input and the select, the last field exception closed; the site's 6 · 8 · 16px stays on record at the rule.
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
