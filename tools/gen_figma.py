@@ -26,7 +26,7 @@ def fig(name):
     if m: return f"color/{m.group(1)}/{m.group(2)}"
     if n in ("black", "transparent"): return f"color/{n}"
     if n.startswith("tint-") or n == "opacity-disabled": return "color/opacity/" + n.replace("tint-", "")
-    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","success-ink","danger","warning","info","caption-ink","placeholder-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill","float-fill-hover","border-soft"):
+    if n in ("ground","ground-bar","ground-bar-mobile","ink","ink-muted","ink-faint","ink-on-accent","accent","accent-deep","accent-2","border","border-accent","border-accent-2","success","danger","warning","info","caption-ink","placeholder-ink","surface-wash","surface-raised","scrim","focus-ring","float-fill","float-fill-hover","border-soft"):
         return "color/role/" + n
     if n in ("font-display", "font-body", "font-serif", "font-mono"): return "type/family/" + n[5:]
     if n.startswith("font-"): return "type/size/" + n[5:]
@@ -47,6 +47,7 @@ def fig(name):
     if n == "transition-all": return "motion/transition/all"
     if n == "gradient-accent": return "color/gradient/accent"
     if n == "icon-chevron": return "icon/chevron"
+    if n == "slider-fill": return "component/slider/fill"  # a runtime share the page sets from the value; carried for the record
     raise SystemExit("unmapped " + name)
 
 def px(v):
@@ -138,6 +139,6 @@ for t, c in counts.items():
     out.append(f"| {t} | {c} |")
 out.append(f"| **Total** | **{sum(counts.values())}** |")
 out.extend(body)
-out.append("\n## Component bindings\n\nThe component artboards bind to the role Variables, never to a primitive: a button's edge is `color/role/border-accent`, its label `color/role/accent`, its padding `spacing/2` and `spacing/6`, its corner `radius/none`; a card's edge is `color/role/border`; an input's edge `color/role/border-accent` at `border/1` with corner `radius/md`. Each artboard carries the state coverage of DESIGN.md § 3.0.1 (default · hover · focus · active · disabled, plus the component's own rows), one frame per state, named `component/variant/state`. Motion is not a Figma Variable type: `motion/duration/quick` and `motion/easing/standard` are carried as Numbers and Strings for a prototype's Smart Animate settings (150 ms, ease-in-out).\n")
+out.append("\n## Component bindings\n\nThe component artboards bind to the role Variables, never to a primitive: a button's edge is `color/role/border-accent`, its label `color/role/accent`, its padding `spacing/2` and `spacing/6`, its corner `radius/none`; a card's edge is `color/role/border`; an input's edge `color/role/border-accent` at `border/1` with corner `radius/none`. Each artboard carries the state coverage of DESIGN.md § 3.0.1 (default · hover · focus · active · disabled, plus the component's own rows), one frame per state, named `component/variant/state`. Motion is not a Figma Variable type: `motion/duration/quick` and `motion/easing/standard` are carried as Numbers and Strings for a prototype's Smart Animate settings (150 ms, ease-in-out).\n")
 (ROOT / "figma" / "carlofrinolli-figma.md").write_text("\n".join(out) + "\n", encoding="utf-8")
 print(counts, sum(counts.values()))

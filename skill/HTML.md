@@ -22,7 +22,6 @@ The class list of `styles/components.css` and one example per component. Read af
 | Form controls | evidenced | `.field` `.label` `.label-sm` `.help` `.help.is-error` `.input` `.input-strong` `.textarea` (+ `.textarea-wrap` `.textarea-count` for a field with `maxlength`; the host writes `n / max`, `.is-full` at the limit) `.select` `.select-label` `.select-help` · `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` |
 | Select · listbox | authored (the select) | `.select-wrap` `.select-trigger` `.select-value` `.select-menu` `.select-option` `.select-check` `.is-active` |
 | Text input · search | derived | `.search-field` `.search-icon` `.search-input` |
-| Form banner | evidenced | `.form-banner` `.form-body` `.form-inputs` `.form-submit` `.form-cta` `.form-error` `.form-success` `.form-eyebrow` |
 | Header / Nav | evidenced | `.navbar-mobile-top` `.nav-brand` `.nav-end` `.nav-lang` `.nav-lang-chevron` `.nav-toggle` · `.navbar` `.nav-link` `.navbar-mobile-menu` |
 | Footer | evidenced | `.footer` · `.footer-top` (`.footer-nav` `.footer-link` · `.footer-start` `.footer-brand` `.footer-brand-lead` `.footer-brand-name` `.footer-brand-tag` `.footer-find`) · `.footer-bottom` (`.footer-social` `.footer-social-link` `.footer-legal`) |
 | Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
@@ -185,19 +184,6 @@ The class list of `styles/components.css` and one example per component. Read af
   <label class="radio-option"><input type="radio" name="sz" value="s" checked> Small</label>
   <label class="radio-option"><input type="radio" name="sz" value="l"> Large</label>
 </fieldset>
-```
-
-### Form banner
-
-```html
-<section class="form-banner">
-  <p class="form-eyebrow">newsletter</p>
-  <form class="form-body">
-    <div class="form-inputs"><label class="label label-sm" for="nl">Email</label><input class="input" id="nl" type="email"></div>
-    <button class="btn btn-primary form-submit" type="submit">Subscribe</button>
-    <p class="form-success" role="status">Done</p>
-  </form>
-</section>
 ```
 
 ### Header / Nav

@@ -594,7 +594,7 @@
   font-weight: var(--fw-light);
   line-height: var(--lh-ghost);
 }
-.help.is-error { color: var(--danger); font-weight: var(--fw-regular); } /* DERIVED: the error line under a field — the .form-error register (accent, Open Sans) on the help part */
+.help.is-error { color: var(--danger); font-weight: var(--fw-regular); } /* DERIVED: the error line under a field — the source's error-line register (Open Sans) on the help part */
 .input {                                                   /* src: .input-text-basic-input n=1 — radius 6 / 6 / 12px across the widths (rendered, four pages, 2026-10-20) */
   width: 100%;
   margin: var(--s-0);
@@ -770,45 +770,6 @@
   color: var(--accent); font-family: var(--font-body); font-size: var(--t-body); font-weight: var(--fw-light);
   line-height: var(--lh-normal); margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
 }
-
-/* --------------------------------------------------------------------------
-   5 · FORM BANNER (the newsletter / contact block)
-   -------------------------------------------------------------------------- */
-.form-banner {                                             /* src: .bannerform-wrapper n=1 */
-  display: flex; flex-flow: column; justify-content: flex-start;
-  gap: var(--s-0);
-  margin: var(--s-4) var(--s-0) var(--s-0);
-  padding: var(--s-6) var(--s-0);
-}
-.form-body   { display: flex; flex-flow: column; align-items: center; gap: var(--s-6); margin: var(--s-0); padding: var(--s-0); width: var(--col-11); } /* src: .bannerform-form_container */
-.form-inputs { display: flex; flex-flow: column; align-items: center; gap: var(--s-2); margin: var(--s-2) var(--s-0); padding: var(--s-0); width: 100%; } /* src: .bannerform-inputs_container */
-.form-submit { /* = .btn */ }                              /* src: .bannerform-button_form n=1 — identical contract to .button-main */
-.form-cta    { /* = .btn-filled */ }                       /* src: .bannerform-button n=1 — identical contract to .basicfull-main */
-.form-error {                                              /* src: .bannerform-error_message n=1 */
-  margin: var(--s-0); padding: var(--s-0) var(--s-0) var(--s-4);
-  color: var(--danger);
-  font-family: var(--font-body);
-  font-size: var(--t-body);
-  font-weight: var(--fw-regular);
-  letter-spacing: var(--tr-wide);
-  line-height: var(--lh-normal);
-  text-align: center;
-}
-.form-success {                                            /* src: .bannerform-success_message n=1 */
-  margin: var(--s-0); padding: var(--s-2) var(--s-6);
-  background-color: var(--success);
-  color: var(--success-ink);
-  border-radius: var(--r-full);
-  font-family: var(--font-body);
-  font-size: var(--t-body);
-  font-weight: var(--fw-bold);                             /* DIVERGENCE: the source says 800 (4 uses), off the weight scale; --fw-bold (700) is the nearest step */
-  letter-spacing: var(--tr-snug);
-  line-height: var(--lh-normal);
-  text-align: center;
-  text-transform: uppercase;
-}
-.form-eyebrow { color: var(--accent); font-family: var(--font-mono); font-size: var(--t-lead); } /* src: .bannerform-before_title (Fira Code --font-md) */
-@media (min-width: 700px) { .form-eyebrow { font-size: var(--t-btn); } }
 
 /* --------------------------------------------------------------------------
    6 · HEADER / NAV — the bar material: ground at 80 % under a 12px blur

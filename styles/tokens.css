@@ -90,7 +90,6 @@
   --border-accent: var(--vermilion-500);      /* src: border: 2px solid rgb(var(--color-0-rgb)/…) — 105 (the button edge) */
   --border-accent-2: var(--mint-500);         /* src: .button-main:active border-color: rgb(var(--color-3-rgb)/…) */
   --success:       var(--mint-500);           /* src: .bannerform-success_message background-color */
-  --success-ink:   var(--abyss-500);          /* src: .bannerform-success_message color */
   --danger:        var(--vermilion-700);      /* DERIVED · AUTHORED (2026-10-22): the source paints its one error line (.bannerform-error_message, catalog only, never rendered) in the accent; an error must not be the brand colour, so the ramp's most legible red, the 700 step. A11Y below-aa: 4.45 : 1 on --ground (no red of the ramp reaches 4.5) — passes for edges (3 : 1), fails for text; flagged by decision */
   --warning:       var(--vermilion-100);      /* DERIVED (2026-10-22): the source has no warning hue; the amber step of the accent's ramp, 9.23 : 1 on --ground */
   --placeholder-ink: var(--gray-500);                         /* src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) */

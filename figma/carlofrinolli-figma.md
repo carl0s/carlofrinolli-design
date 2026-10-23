@@ -7,14 +7,14 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | Collection | Variables |
 |---|---|
 | Color primitives | 28 |
-| Color roles | 38 |
+| Color roles | 37 |
 | Type | 84 |
 | Spacing | 48 |
 | Radius | 8 |
 | Border | 5 |
 | Shadow | 6 |
-| Motion | 16 |
-| **Total** | **233** |
+| Motion | 18 |
+| **Total** | **234** |
 
 ## Color primitives
 
@@ -65,7 +65,6 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/role/border-accent` | `--border-accent` | Color (alias) | color/vermilion/500 | evidenced | src: border: 2px solid rgb(var(--color-0-rgb)/…) — 105 (the button edge) |
 | `color/role/border-accent-2` | `--border-accent-2` | Color (alias) | color/mint/500 | evidenced | src: .button-main:active border-color: rgb(var(--color-3-rgb)/…) |
 | `color/role/success` | `--success` | Color (alias) | color/mint/500 | evidenced | src: .bannerform-success_message background-color |
-| `color/role/success-ink` | `--success-ink` | Color (alias) | color/abyss/500 | evidenced | src: .bannerform-success_message color |
 | `color/role/danger` | `--danger` | Color (alias) | color/vermilion/700 | derived | DERIVED · AUTHORED (2026-10-22): the source paints its one error line (.bannerform-error_message, catalog only, never rendered) in the accent; an error must not be the brand colour, so the ramp's most legible red, the 700 step. A11Y below-aa: 4.45 : 1 on --ground (no red of the ramp reaches 4.5) — passes for edges (3 : 1), fails for text; flagged by decision |
 | `color/role/warning` | `--warning` | Color (alias) | color/vermilion/100 | derived | DERIVED (2026-10-22): the source has no warning hue; the amber step of the accent's ramp, 9.23 : 1 on --ground |
 | `color/role/placeholder-ink` | `--placeholder-ink` | Color (alias) | color/gray/500 | evidenced | src: the placeholder as the site renders it — 3.62 : 1 on --ground, below AA: FLAGGED, kept as is (2026-10-21) |
@@ -79,7 +78,7 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `color/opacity/bar-deep` | `--tint-bar-deep` | Number | 0.85 | evidenced | src: --tw-bg-opacity: 0.85 — 4 |
 | `color/opacity/bar-solid` | `--tint-bar-solid` | Number | 0.9 | evidenced | src: --tw-bg-opacity: 0.9 — 1 (.header-top_container_mobile) |
 | `color/role/ground-bar` | `--ground-bar` | Color (alias + alpha) | color/role/ground at color/opacity/bar | evidenced | src: .header-container background-color + --tw-bg-opacity: 0.8 |
-| `color/role/ground-bar-mobile` | `--ground-bar-mobile` | Color (alias + alpha) | color/role/ground at color/opacity/bar-solid | evidenced | src: .header-top_container_mobile |
+| `color/role/ground-bar-mobile` | `--ground-bar-mobile` | Color (alias + alpha) | color/role/ground at color/opacity/bar-deep | evidenced | src: .header-top_container_mobile. ARBITRATED: the sheet sets 0.9 (--tint-bar-solid); the page renders 0.85 at 375 and 1440px (2026-10-22) |
 | `color/role/surface-wash` | `--surface-wash` | Color (alias + alpha) | color/role/ink at color/opacity/faint | evidenced | src: .contentimage-*-image_container bg rgb(var(--color-2-rgb)/0.05) |
 | `color/role/surface-raised` | `--surface-raised` | Color (alias + alpha) | color/role/ink at color/opacity/fill | evidenced | src: .cardsstacked-*-card:active bg rgb(var(--color-2-rgb)/0.1) |
 | `color/role/scrim` | `--scrim` | Color (alias + alpha) | color/role/ground at color/opacity/bar | derived | DERIVED: the page behind a modal — the bar material (--ground at --tint-bar) reused as a veil; no new value |
@@ -279,6 +278,8 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 | `motion/transition/all` | `--transition-all` | String (alias) | all motion/duration/quick motion/easing/standard | evidenced | src: transition-property: all + the pair above |
 | `motion/duration/reduced` | `--d-reduced` | Number (ms) | 0 | derived | DERIVED: the duration every transition takes under prefers-reduced-motion: reduce (theme.css); the source has no such rule. Zero is not a value of the scale |
 | `motion/duration/reveal` | `--d-reveal` | Number (ms) | 800 | evidenced | src: rendered — opacity + transform on scroll (the platform's wireframe container), every section |
+| `motion/duration/fade` | `--d-fade` | Number (ms) | 300 | evidenced | src: rendered 2026-10-22 — the menu fades in and out: opacity 0.3s ease on its wrapper, display none after |
+| `motion/duration/panel` | `--d-panel` | Number (ms) | 200 | evidenced | src: rendered 2026-10-23 — the article TOC widens on hover: width 200ms standard on its panel. ARBITRATED (the owner): kept as the source runs it, a duration of its own beside --d-quick |
 | `motion/easing/reveal` | `--ease-reveal` | String | ease-out | evidenced | src: idem — the CSS keyword, verbatim |
 | `motion/duration/rotate` | `--d-rotate` | Number (ms) | 12500 | evidenced | src: rendered — .animate-text-slide-5, the home hero's cycle (BUILDS / HACKS / SHIPS …) = 5 × --d-word; kept for the record, the rotator reads --d-word |
 | `motion/easing/overshoot` | `--ease-overshoot` | String | cubic-bezier(0.83, -0.5, 0.6, 1.65) | evidenced | src: idem — the rotator's curve, overshooting both ends |
@@ -291,5 +292,5 @@ Generated from `styles/tokens.css` (every `:root` declaration, in file order). R
 
 ## Component bindings
 
-The component artboards bind to the role Variables, never to a primitive: a button's edge is `color/role/border-accent`, its label `color/role/accent`, its padding `spacing/2` and `spacing/6`, its corner `radius/none`; a card's edge is `color/role/border`; an input's edge `color/role/border-accent` at `border/1` with corner `radius/md`. Each artboard carries the state coverage of DESIGN.md § 3.0.1 (default · hover · focus · active · disabled, plus the component's own rows), one frame per state, named `component/variant/state`. Motion is not a Figma Variable type: `motion/duration/quick` and `motion/easing/standard` are carried as Numbers and Strings for a prototype's Smart Animate settings (150 ms, ease-in-out).
+The component artboards bind to the role Variables, never to a primitive: a button's edge is `color/role/border-accent`, its label `color/role/accent`, its padding `spacing/2` and `spacing/6`, its corner `radius/none`; a card's edge is `color/role/border`; an input's edge `color/role/border-accent` at `border/1` with corner `radius/none`. Each artboard carries the state coverage of DESIGN.md § 3.0.1 (default · hover · focus · active · disabled, plus the component's own rows), one frame per state, named `component/variant/state`. Motion is not a Figma Variable type: `motion/duration/quick` and `motion/easing/standard` are carried as Numbers and Strings for a prototype's Smart Animate settings (150 ms, ease-in-out).
 
