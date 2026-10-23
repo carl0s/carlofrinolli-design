@@ -1,6 +1,6 @@
 ---
 name: carlofrinolli-frontend
-description: Build HTML and CSS that complies with the CarloFrinolli design system (DESIGN.md at the package root). Use when the user asks for a page, a component or a mockup in Carlo Frinolli's style, names CarloFrinolli, or works inside a repo that ships styles/tokens.css, theme.css and components.css. The skill reads DESIGN.md first, writes var(--token) references only (no hex, px, rem, ms or cubic-bezier literal), applies the six-button grammar (btn-primary is the outline square, btn-filled the one fill), keeps the reduced-motion rule, uses only registered classes and marks any derived part, then runs verify-ds.py and hands over on exit 0 only. Surfaces a gap instead of inventing a value.
+description: Build HTML and CSS that complies with the CarloFrinolli design system (DESIGN.md at the package root). Use when the user asks for a page, a component or a mockup in Carlo Frinolli's style, names CarloFrinolli, or works inside a repo that ships styles/tokens.css, theme.css and components.css. The skill reads DESIGN.md first, writes var(--token) references only (no hex, px, rem, ms or cubic-bezier literal), applies the button grammar (three types on one size scale, one shape per page: btn-primary is the outline square, btn-filled the one fill), sets text with the type roles, keeps the reduced-motion rule, uses only registered classes and marks any derived part, then runs verify-ds.py and hands over on exit 0 only. Surfaces a gap instead of inventing a value.
 version: 1.0.0
 ---
 
@@ -29,7 +29,7 @@ For each thing the user asks for, find its row in the component registry.
 - A composite value (`--sh-hard`, a font stack) is reproduced verbatim, by its token.
 - Mark every rule you add that the spec does not have with `/* DERIVED: ... */` and say so in the hand-over.
 
-## 4 · Apply the six-button grammar
+## 4 · Apply the button grammar
 
 | Need | Class | Note |
 |---|---|---|
@@ -40,10 +40,16 @@ For each thing the user asks for, find its row in the component registry.
 
 Sizes: `.btn-sm`, md (default), `.btn-lg` — one scale for every type; a size changes measures only. Shape: one per page, square by default; `<html data-shape="pill">` rounds every button with a box at once (ask the user which one the page uses). Never round one button among square ones, never a `border-radius` on a button (rule L14). Labels never break. Icon-only: `.btn-round` (the site's) or `.btn-icon` (square, derived). A skeleton takes the tone of the text it replaces (rule L10). A ghost on an accent surface adds `.on-accent`. Disabled is the `disabled` attribute. Never a second fill colour, never a shadow on a button, never a bold label removed: Space Mono 700 uppercase is the label.
 
+## 4.5 · Text is a role; containers are rules
+
+- A heading, a paragraph, a quote or a figure is a type role (`.h1` … `.caption`, `.quote`, `.kpi-value`), not a component: put it inside a component or a container, never give it states (DESIGN.md § Typography · Roles in markup).
+- A class that only places components (`.card-grid`, `.card-actions`, `.section`, `.notice-layer`) is a container rule: use it as written, never style it as a part (C9).
+- The notice bar is always docked at the bottom (`.notice-layer`); the cookie button (`.btn-round.is-filled.notice-reopen`) reopens it after a choice.
+
 ## 5 · Keep the states and the motion
 
 - `hover`, `focus` (fill inversion), `active` (mint) come from the site and live in `components.css`. `focus-visible` (the ring), `disabled` and `error` are global: do not restate them per component.
-- Every component transition is `var(--transition-all)` (150 ms, `--ease-standard`). The page motions the site renders: the word rotator is a component (`.rotator`, `.rotator-list.is-N`, on `--d-word` and `--ease-overshoot`); the reveal and the marquee exist only as tokens (`--d-reveal`, `--ease-reveal`, `--d-marquee`, `--ease-linear`). Use them only when the user asks for that motion, and write no other duration, easing or keyframe. The rotator plays under reduced motion and has no pause control, both flagged accessibility warnings: when you use it, say so, and give the page a pause control. Its words are always uppercase (rule L9).
+- Every component transition is `var(--transition-all)` (150 ms, `--ease-standard`); a few motions keep a pair of their own, listed in the Motion index of DESIGN.md (the bookmark's widening on `--d-panel`, the menu's fade on `--d-fade`). The page motions the site renders are components: the word rotator (`.rotator`, `.rotator-list.is-N`, on `--d-word` and `--ease-overshoot`) and the crawler (`.crawler`, on `--d-marquee` and `--ease-linear`); the reveal exists only as tokens (`--d-reveal`, `--ease-reveal`).
 - `theme.css` sets every transition to `--d-reduced` under `prefers-reduced-motion: reduce`. A transition written outside the three stylesheets must carry the same fallback.
 - State is mirrored in the markup: `aria-pressed`, `aria-selected`, `aria-current`, `aria-invalid`, `disabled`.
 

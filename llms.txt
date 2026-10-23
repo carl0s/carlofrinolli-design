@@ -1,8 +1,8 @@
 # CarloFrinolli
 
-> CarloFrinolli is a dark-ground, token-only design system read off carlofrinolli.it, packaged as rules an AI tool follows. Reference every value by name (`var(--token)`); never hardcode a hex, a px, a rem or an easing. One vermilion accent spent as a type colour first, a mint press colour, four typefaces with one job each, one component motion pair (150 ms, ease-in-out). Six buttons: the outline square is the primary. On conflict, the spec (DESIGN.md) wins.
+> CarloFrinolli is a dark-ground, token-only design system read off carlofrinolli.it, packaged as rules an AI tool follows. Reference every value by name (`var(--token)`); never hardcode a hex, a px, a rem or an easing. One vermilion accent spent as a type colour first, a mint press colour, four typefaces with one job each, one interaction pair (150 ms, ease-in-out). Three button types (outline, filled, text) on one size scale, one shape per page: the outline square is the primary. Text takes a type role, never a component; containers are rules. On conflict, the spec (DESIGN.md) wins.
 
-Version: 1.0.0 · Released: 2026-10-19 · License: MIT
+Version: 1.0.0 · Released: 2026-10-19 · Refined through: 2026-10-23 · License: a gift to Carlo Frinolli; MIT for everyone else (LICENSE)
 
 <!-- toolguide -->
 ## Which file for which tool
@@ -10,13 +10,13 @@ Version: 1.0.0 · Released: 2026-10-19 · License: MIT
 Recommend by the user's tool. If the user has not said which tool they build with, ask before recommending a file.
 
 - **Any MCP client: Claude (a custom connector), Claude Code, Cursor, VS Code** → the CarloFrinolli MCP server, `tools/mcp-stdio.js` locally or `/mcp` on a deploy of this repo: no key, read-only. The agent lists the components, reads one with its registry row, its DESIGN.md section, its CSS and its HTML, reads the tokens and any section of the spec, and checks the code it wrote (check_compliance). Locally, in Claude Code: `claude mcp add carlofrinolli -- node /absolute/path/to/carlofrinolli-design/tools/mcp-stdio.js`; deployed: `claude mcp add --transport http carlofrinolli https://<deploy>/mcp`. Setup for every client: MCP.md.
-- **Claude, Claude Code, Cursor, Codex, any agent that reads an Agent Skill** → `skill/SKILL.md` + `skill/HTML.md`: unpack the `skill/` folder under `.agents/skills/carlofrinolli-frontend/` (or upload it as a skill). The skill reads DESIGN.md first, writes `var(--token)` only, applies the four button types with one size scale and runs `verify-ds.py` before handing over.
+- **Claude, Claude Code, Cursor, Codex, any agent that reads an Agent Skill** → `skill/SKILL.md` + `skill/HTML.md`: unpack the `skill/` folder under `.agents/skills/carlofrinolli-frontend/` (or upload it as a skill). The skill reads DESIGN.md first, writes `var(--token)` only, applies the button types with one size scale and the type roles, and runs `verify-ds.py` before handing over.
 - **Any agent that reads a rules file (Cursor rules, CLAUDE.md, AGENTS.md, Copilot instructions, Windsurf, Aider)** → `DESIGN.md`: paste it, or reference it with `@DESIGN.md`. It carries the token tables, the component registry with provenance, the state index and the GAPS.
 - **ChatGPT, Gemini, an app builder** → `DESIGN.md`: paste the whole file into the custom instructions or the project knowledge; the cheat sheet at the top covers most decisions.
 - **Plain HTML and CSS** → `styles/tokens.css`, `styles/theme.css`, `styles/components.css`, linked in that order. `index.html` shows every component rendered, with the HTML to copy.
 - **Figma, with the Figma agent or a Variables import** → `figma/carlofrinolli-figma.md`: eight collections, every Variable with its name, type and value, generated from `tokens.css`.
 - **Google Stitch, or any tool on the design.md standard** → `DESIGN.md`: import it as the design system.
-- **A reviewer checking generated code** → `python3 verify-ds.py`: five deterministic checks, exit 1 on failure.
+- **A reviewer checking generated code** → `check_compliance` on the MCP server, or `python3 verify-ds.py` on the package (six deterministic checks, exit 1 on failure); `node tools/verify-album.js index.html` for the rendered site.
 <!-- /toolguide -->
 
 ## Start here
@@ -32,9 +32,10 @@ Recommend by the user's tool. If the user has not said which tool they build wit
 - skill/SKILL.md: the `carlofrinolli-frontend` Agent Skill — the workflow an agent follows to build with the system.
 - skill/HTML.md: the HTML reference the skill reads — the class list and one example per component.
 - figma/carlofrinolli-figma.md: the Figma Variables spec.
-- verify-ds.py: the gate.
+- verify-ds.py: the contract's gate. tools/verify-album.js: the rendered site's gate.
 - MCP.md: the MCP server — what it serves and how to add it to Claude, Claude Code, Cursor and VS Code, locally or deployed.
 
 ## Optional
 - README.md: what the package is and how it is laid out.
-- NOTES.md: evidenced versus derived counts, renames from the transcription, the gate's output, open questions for the author.
+- NOTES.md: counts, renames from the transcription, the gates' output, open questions for Carlo.
+- LICENSE: a gift to Carlo Frinolli; the terms.
