@@ -28,7 +28,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Crawler | evidenced | `.crawler` `.crawler-track` `.crawler-text` (twice, the second `aria-hidden`) `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
 | Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
-| Article | evidenced · applied template (a page, not a component) | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` |
+| Link | evidenced | `.link` — a link inside running text: ink, an accent underline that turns ink on hover |
 | Bookmark | evidenced (rendered) | `.bookmark` `.bookmark-panel` `.bookmark-title` `.bookmark-list` `.bookmark-item` `.is-sub` `.bookmark-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
 | Chip | derived | `.chip` `.chip-dismiss` |
@@ -349,15 +349,10 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 <div class="divider-label">Earlier</div>
 ```
 
-### Article
+### Link
 
 ```html
-<h1 class="article-title">Title of the piece</h1>
-<p class="pull-quote">The deck, in the serif.</p>
-<div class="byline"><span class="avatar"><img class="avatar-img" src="author.jpg" alt="Author name"></span><div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div></div>
-<nav class="bookmark" aria-label="Contents"><div class="bookmark-panel"><p class="bookmark-title">Table of contents</p><ul class="bookmark-list"><li class="bookmark-item"><a class="bookmark-link" href="#title">The article's title</a></li><li class="bookmark-item is-sub"><a class="bookmark-link" href="#one" aria-current="true">The first section</a></li><li class="bookmark-item is-sub"><a class="bookmark-link" href="#two">The second section</a></li></ul></div></nav>
-<h2 class="article-heading" id="one">Section</h2>
-<p class="text-article">Body with <a href="/source">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
+<p class="text">Read <a class="link" href="/source">the source</a> before the summary.</p>
 ```
 
 ### Pagination · Breadcrumb

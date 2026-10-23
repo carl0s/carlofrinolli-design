@@ -302,7 +302,7 @@
 @media (min-width: 700px)  { .lead { font-weight: var(--fw-light); } }    /* src: rendered 300 at 768 and 1440px; the sheet's default is 400 */
 @media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-snug); } }
 
-.text {                                                    /* src: .contentimage-left-paragraph. The article body (.basic-white---full-main) is .text-article (§ 13) */
+.text {                                                    /* src: .contentimage-left-paragraph. */
   width: 100%;
   margin: var(--s-2) var(--s-0);
   padding: var(--s-2) var(--s-0) var(--s-4);
@@ -948,7 +948,7 @@
 }
 @media (min-width: 700px)  { .footer-brand { display: none; } }                   /* rendered: no lockup at 768px */
 @media (min-width: 1024px) { .footer-brand { display: flex; margin-top: calc(var(--s-1) * -1); padding-bottom: var(--s-10); } } /* rendered: -4px, 40px under the image */
-.footer-brand-lead { font-family: var(--font-body); font-size: var(--t-h3); font-weight: var(--fw-light); line-height: var(--lh-snug); color: var(--ink); } /* src: the lockup's first line, #FEFEFE — 3.3 : 1 on the accent, kept as drawn (flagged) */
+.footer-brand-lead { font-family: var(--font-body); font-size: var(--t-h3); font-weight: var(--fw-light); line-height: var(--lh-snug); color: var(--ink); } /* src: the lockup's first line, #FEFEFE — 3.35 : 1 on the accent, kept as drawn (flagged) */
 .footer-brand-name { font-family: var(--font-display); font-size: var(--t-h2); font-weight: var(--fw-bold); line-height: var(--lh-display); letter-spacing: var(--tr-tight); } /* src: the lockup's name, two lines, #011D22 — 47px on the phone */
 .footer-brand-tag  { font-family: var(--font-display); font-size: var(--t-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); text-transform: uppercase; } /* src: the lockup's tag line, uppercase */
 @media (min-width: 1024px) { .footer-brand-lead, .footer-brand-tag { font-size: var(--t-lead); } .footer-brand-name { font-size: var(--t-pull-md); } } /* rendered 204px wide: 42 · 18px */
@@ -1586,7 +1586,7 @@
    The global ring is the accent; on the notice bar, the language switch and
    the on-accent ghost it would read 1.00 : 1. There it takes the token those
    surfaces already use for text, --ink-on-accent (5.09 : 1). */
-.notice :focus-visible, .btn-ghost.on-accent:focus-visible { outline-color: var(--ink-on-accent); }
+.notice :focus-visible, .footer-top :focus-visible, .crawler :focus-visible, .btn-ghost.on-accent:focus-visible { outline-color: var(--ink-on-accent); } /* every accent surface: the notice bar, the footer's top band, the crawler (2026-10-23) */
 
 /* ==========================================================================
    14 · ROTATOR — the hero word rotator (home, rendered 2026-10-20)
@@ -1675,7 +1675,7 @@
   display: flex; align-items: center; gap: var(--s-3);   /* AUTHORED (the owner, 2026-10-23, option C): the same --s-3 on both sides of the connective; the source's 1.5rem sat between the first link and an "or …" group */
   margin: var(--s-0);
   padding: var(--s-2) var(--s-0);
-  color: var(--ink);                                       /* src: .button-main color-2, bone — the reference (the owner, 2026-10-23); 3.3 : 1 on the accent, flagged */
+  color: var(--ink);                                       /* src: .button-main color-2, bone — the reference (the owner, 2026-10-23); 3.35 : 1 on the accent, flagged */
   font-family: var(--font-display);
   font-size: var(--t-body);
   font-weight: var(--fw-semibold);
@@ -1690,99 +1690,20 @@
 .crawler-social-link:hover svg, .crawler-social-link:focus svg { fill: var(--ink); } /* DERIVED: the source has no hover colour */
 
 /* ==========================================================================
-   13 · ARTICLE — the long-form page (second evidence, 2026-10-20)
-   Measured on /it/article/harness-designer-ai-designer at 375, 768 and
-   1440px. Every family below is evidenced; where the source writes a
-   line-height in px, the nearest step is declared and the px recorded.
+   13 · LINK and BOOKMARK — from the long-form page (second evidence,
+   2026-10-20; measured on /it/article/harness-designer-ai-designer). The
+   article template itself left the system on 2026-10-23 (the owner): the
+   page is Carlo's to compose; the link and the bookmark stay.
    ========================================================================== */
 
-/* 13.1 · Article title — the H1 of a long-form page */
-.article-title {                                           /* src: .cs-section-title-mono-main — Space Mono 700, 2xl → 4xl → 8xl, -1px */
-  margin: var(--s-0) var(--s-0) var(--s-2); padding: var(--s-0);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--t-article-title);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tr-tight);
-  line-height: var(--lh-label);                            /* DIVERGENCE: 36 / 52 / 88px in the source (1.24 / 1.16 / 1.07) */
-  overflow-wrap: anywhere;                                 /* DERIVED: as .h1 */
-  /* Not transcribed: the source changes the line-height on :hover and :focus (40 / 56 / 88px), a layout shift (DESIGN.md § Accessibility, known issue 7) */
-}
-@media (min-width: 700px)  { .article-title { margin-bottom: var(--s-4); font-size: var(--t-article-title-md); line-height: var(--lh-heading); } }
-@media (min-width: 1024px) { .article-title { margin-bottom: var(--s-0); font-size: var(--t-article-title-lg); line-height: var(--lh-tight); } }
-
-/* 13.2 · Article heading — the section title inside the body */
-.article-heading {                                         /* src: .article-inner-title-mono-main — Space Mono 700, the .h3 triplet, -1px, 32 / 16 margin */
-  margin: var(--s-8) var(--s-0) var(--s-4); padding: var(--s-0);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--t-h3);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tr-tight);
-  line-height: var(--lh-btn);                              /* src: 1.4 at 375px */
-}
-@media (min-width: 700px)  { .article-heading { font-size: var(--t-h3-md); line-height: var(--lh-label); } }    /* src: 1.25 at 768px */
-@media (min-width: 1024px) { .article-heading { font-size: var(--t-h3-lg); line-height: var(--lh-compact); } } /* src: 1.286 at 1440px */
-
-/* 13.3 · Article text — the long-form body, its links, emphasis and code */
-.text-article {                                            /* src: .basic-white---full-main — Open Sans 300 ink, md → md → lg */
-  margin: var(--s-2) var(--s-0);
-  padding: var(--s-2) var(--s-0) var(--s-4);
-  color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--t-article);
-  font-weight: var(--fw-light);
-  letter-spacing: var(--tr-normal);
-  line-height: var(--lh-btn);                              /* DIVERGENCE: 24px at 375 (1.43), 32px at 1440 (1.39) */
-  text-wrap: pretty;
-}
-@media (min-width: 700px)  { .text-article { margin: var(--s-0); padding: var(--s-4) var(--s-0) var(--s-6); line-height: var(--lh-normal); } } /* src: 27px on 18px */
-@media (min-width: 1024px) { .text-article { padding: var(--s-6) var(--s-0) var(--s-10); font-size: var(--t-article-lg); line-height: var(--lh-btn); } }
-.text-article strong, .text-article b { font-weight: var(--fw-regular); }  /* src: strong renders 400 on the 300 body (bolder), not 600 */
-.text-article code { font-family: var(--font-mono); }                      /* APPLIED FIX: the source sets code in ui-monospace, not Fira Code (DESIGN.md § Accessibility, known issue 6) */
-.link, .text-article a {                                   /* src: .basic-white---full-main a — ink text, accent underline */
+/* 13.1 · Link — a link inside running text */
+.link {                                                    /* src: .basic-white---full-main a — ink text, accent underline */
   color: var(--ink);
   text-decoration-line: underline;
   text-decoration-color: var(--accent);
   transition: var(--transition-all);
 }
-.link:hover, .text-article a:hover { text-decoration-color: var(--ink); }  /* src: a:hover text-decoration-color: rgb(var(--color-2-rgb)/1) */
-
-/* 13.4 · Byline — the author bar */
-.byline {                                                  /* src: .contentauthor-information-*-wrapper — the deep bar under a 12px blur */
-  display: flex; align-items: center; gap: var(--s-3);
-  padding: var(--s-5) var(--s-4) var(--s-10);
-  background-color: rgb(var(--ground-rgb) / var(--tint-bar-deep));
-  backdrop-filter: blur(var(--blur-bar));
-  transition: padding var(--d-quick) var(--ease-standard);  /* src: transition-property: padding */
-}
-@media (min-width: 700px)  { .byline { gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-10); } }
-@media (min-width: 1024px) { .byline { gap: var(--s-5); padding: var(--s-8) var(--s-40) var(--s-14); } }
-.byline .avatar { position: relative; z-index: var(--z-media); width: var(--s-12); height: var(--s-12); }  /* src: 48px, z-30 */
-@media (min-width: 700px)  { .byline .avatar { width: var(--s-14); height: var(--s-14); } }  /* src: 56px */
-@media (min-width: 1024px) { .byline .avatar { width: var(--s-16); height: var(--s-16); } }  /* src: 64px */
-.byline-text { display: flex; flex-direction: column; gap: var(--s-1); min-width: var(--s-0); }  /* src: *-text_container gap 4px */
-.byline-label, .byline-date {                              /* src: *-after_title — Fira Code, xs → sm, bone-700, -0.5px */
-  margin: var(--s-0);
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--t-micro);
-  font-weight: var(--fw-regular);
-  letter-spacing: var(--tr-snug);
-  line-height: var(--lh-btn-sm);                           /* DIVERGENCE: 1.833 at 375px; 2 at 768 and 1440px */
-}
-@media (min-width: 700px) { .byline-label, .byline-date { font-size: var(--t-caption); } }
-.byline-name {                                             /* src: author headings-main — Space Mono 700, lg → lg → xl */
-  margin: var(--s-0);
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--t-byline);
-  font-weight: var(--fw-bold);
-  letter-spacing: var(--tr-normal);
-  line-height: var(--lh-normal);
-}
-@media (min-width: 700px)  { .byline-name { letter-spacing: var(--tr-wide); } }                                  /* src: +1px */
-@media (min-width: 1024px) { .byline-name { font-size: var(--t-byline-lg); line-height: var(--lh-label); } }
+.link:hover { text-decoration-color: var(--ink); }         /* src: a:hover text-decoration-color: rgb(var(--color-2-rgb)/1) */
 
 /* 13.5 · Bookmark (the owner's name, 2026-10-23; was "Table of contents") — its own component (2026-10-23): a sticky slot beside the body, a card inside it that widens on hover to show every title, two levels, the section in view in mint, a share row */
 .bookmark {                                                     /* src: .contentlong-form-toc_container — the slot; the parent is display:none below 700px */

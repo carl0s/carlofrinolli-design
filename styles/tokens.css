@@ -181,13 +181,6 @@
   --t-btn-ghost: var(--font-md);    /* src: .no-borders---negative-main · .basic---no-borders-main */
   --t-label:     var(--font-xl);    /* src: .input-text-basic-label · .checkbox-basic-label · .radio-basic-label */
   --t-label-sm:  var(--font-lg);    /* src: .textarea-basic-label · .basic-input-text-label */
-  --t-article-title:    var(--font-2xl);  /* src: .cs-section-title-mono-main at 375px (article page) */
-  --t-article-title-md: var(--font-4xl);  /* src: idem at 768px */
-  --t-article-title-lg: var(--font-8xl);  /* src: idem at 1440px */
-  --t-article:    var(--font-md);   /* src: .basic-white---full-main (article body) at 375 and 768px */
-  --t-article-lg: var(--font-lg);   /* src: idem at 1440px */
-  --t-byline:     var(--font-lg);   /* src: .contentauthor-information headings-main (author name) at 375 and 768px */
-  --t-byline-lg:  var(--font-xl);   /* src: idem at 1440px */
 
   /* Weights — the five the sheet uses with ≥ 16 occurrences; the rest are divergences (see DESIGN.md § GAPS) */
   --fw-light:    300;   /* src: 130 rules · Open Sans body (58), Cormorant (21) */
@@ -414,6 +407,8 @@
    --content-max --content-max-wide --content-max-text --content-max-read
    --bp-md --bp-lg
    --r-2xl  (rendered: the site's textarea from 1024px; the system squares the field, 2026-10-23)
+   --z-media  (rendered: the byline avatar's z-30; the article left the system, 2026-10-23)
+   --s-40  (rendered: the article byline's inline padding at 1024px; the article left the system, 2026-10-23)
    --sh-inset --blur-deep --ease-accel --ease-decel
    --lh-lead --tr-display  (the component sheet's defaults, kept; the rendered .lead and .h1 use other steps)
    --tint-bar-solid  (the sheet's top-bar tint, kept; the page renders --tint-bar-deep)

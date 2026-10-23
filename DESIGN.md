@@ -281,10 +281,6 @@ Responsive triplets base / ≥700 / ≥1024, read off the canonical selector.
 | Pull quote · article deck | `--t-pull` `--t-pull-md` | xl / 3xl / 3xl · 500 serif · lh 1 → 1.125 | `.cs-pull-quote-main` (home and article) |
 | Lede | `--t-lead` `--t-lead-lg` | md / md / lg · 500 → 300 · lh 1.556 → 1.5 · **ink**, `.is-accent` for the accent | `.paragraph-main`: colour, weight, line-height and the lg step from the rendered hero lede; the sheet's default is the accent (n=13 accent, n=6 ink) |
 | Body | `--t-body` | base · 300 · ink | `.contentimage-left-paragraph` |
-| Article title | `--t-article-title` `-md` `-lg` | 2xl / 4xl / 8xl · 700 · `--tr-tight` | `.cs-section-title-mono-main` (article) |
-| Article heading | `--t-h3` triplet | lg / xl / 2xl · 700 · `--tr-tight` · lh 1.4 → 1.25 → 1.286 | `.article-inner-title-mono-main` |
-| Article text | `--t-article` `--t-article-lg` | md / md / lg · 300 · ink | `.basic-white---full-main` |
-| Byline name | `--t-byline` `--t-byline-lg` | lg / lg / xl · 700 | author `headings-main` |
 | Small | `--t-small` | sm · 400 · `--tr-snug` · lh 1.714 | cards `*-paragraph` modal |
 | Caption | `--t-caption` | sm · 400 · lh 1.714 · `--caption-ink` | `*-image_caption` |
 | Micro | `--t-micro` | xs · Fira Code | `.cs-caption-mono-main` |
@@ -440,7 +436,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 
 **Text is a role.** A heading, a paragraph, a quote or a figure is a type role (§ Typography · Roles in markup), not a component: it has no parts and no states, and the album shows it on the Typography page. A block of figures with its title (`.kpi`, `.stats`) is therefore a rule, not an organism (the owner, 2026-10-23, reverses 2026-10-22).
 
-**Organisms stay components.** Header, footer, the notice bar and the form banner are composed of other components, but each is one recognisable piece with its own parts and states: organisms, kept in the component registry. The article page is not a piece but a page: it is an applied template (§ Article).
+**Organisms stay components.** Header, footer and the notice bar are composed of other components, but each is one recognisable piece with its own parts and states: organisms, kept in the component registry.
 
 ### Stacking
 
@@ -478,7 +474,7 @@ Three values, 8 uses in 5 197 rules: shadow is not a material of this system.
 |---|---|---|---|---|
 | Bar | `--ground-bar` (`--ground` at `--tint-bar`, 0.8) | `--blur-bar` | The open menu `.navbar`; the bookmark `.bookmark-panel` from 700px | canonical |
 | Top bar | `--ground-bar-mobile` (`--ground` at `--tint-bar-deep`, 0.85) | `--blur-bar-mobile` below 1024px, `--blur-bar` from 1024px | The top bar `.navbar-mobile-top`, at every width | arbitrated (the sheet 0.9, the page 0.85) |
-| Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The author bar `.byline` | canonical |
+| Deep bar | `--ground` at `--tint-bar-deep` (0.85) | `--blur-bar` | The source's author bar; no component reads it since the article left the system (2026-10-23) | canonical |
 | Veil | `--scrim` (the bar's fill) | `--blur-bar` | The page behind a `.modal` | derived |
 
 **Rules.**
@@ -594,7 +590,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 |---|---|---|---|---|
 | Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` | specified | arbitrated · authored (one shape per page; one text type) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
 | Type roles | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | role | arbitrated (headings, lede) · canonical (quote) · mentioned · authored (the figures, fix 2) | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` · `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` · `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` · `data-viz_*` values and labels · § Typography · Type roles |
-| Article | `.article-title` `.article-heading` `.text-article` `.link` · `.byline` `.byline-text` `.byline-label` `.byline-name` `.byline-date` | template (applied) | canonical · authored (fixes 6, 7) | `cs-section-title-mono` · `article-inner-title-mono` · `basic-white---full` · `contentauthor-information` · `contentlong-form-toc_*` |
+| Link | `.link` | specified | canonical | `basic-white---full` `a` (the article body) |
 | Bookmark | `.bookmark` `.bookmark-panel` `.bookmark-title` `.bookmark-list` `.bookmark-item` `.is-sub` `.bookmark-link` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
 | Breadcrumb | `.breadcrumb` `.breadcrumb-sep` | specified | canonical | article page `main` trail |
@@ -943,7 +939,7 @@ As the site renders it (2026-10-23, at 375, 768, 1024 and 1440px). Until then th
 **Rules.**
 - Two bands. `.footer-top` is the accent with `--ink-on-accent` text, padding `--s-2`; from 1024px a row (the links on the end, the brand on the start), padding `--s-0 --s-28`. `.footer-bottom` is the ground. Above the footer, `--s-12` (`--s-8` from 700px, none from 1024px).
 - **Each width shows its own set.** The phone has the brand and no links; the tablet the links in a row and no brand; the desktop both, the links stacked and end-aligned.
-- `.footer-brand` is the site's lockup, an image there, set as text here (as the header's brand): `.footer-brand-lead` Open Sans 300 in `--ink`, `.footer-brand-name` Space Mono 700 `--t-h2` on `--lh-display` (two lines), `.footer-brand-tag` Space Mono 700 uppercase. On the phone it rises `--s-10` over the band's edge, its first line on the ground. The lead in bone on the accent reads 3.3 : 1, below AA: kept as drawn, flagged.
+- `.footer-brand` is the site's lockup, an image there, set as text here (as the header's brand): `.footer-brand-lead` Open Sans 300 in `--ink`, `.footer-brand-name` Space Mono 700 `--t-h2` on `--lh-display` (two lines), `.footer-brand-tag` Space Mono 700 uppercase. On the phone it rises `--s-10` over the band's edge, its first line on the ground. The lead in bone on the accent reads 3.35 : 1, below AA: kept as drawn, flagged.
 - `.footer-find` is the line inviting to the social row: Space Mono uppercase, centred on the phone, start-aligned from 700px.
 - `.footer-link` is Open Sans 700 uppercase, end-aligned, `--t-body`, `--t-lead` with `--tr-wide` from 1024px. The source has no hover; the system underlines (derived).
 - `.footer-social` centres the icons on `--s-3`: the accent, 32 · 40 · 32px (the desktop box is 48px with `--s-2` inline padding); hover `--ink` (derived). The site's icons are brand marks; the slot takes any 24-unit SVG in `currentColor`.
@@ -974,6 +970,7 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
 - `.notice` is the accent with `--ink-on-accent` text, docked at the bottom: a column with `--s-16` between text and actions, padding `--s-24 --s-8`, `--s-12` from 700px; from 1024px a grid of twelve, the text on nine columns and the actions on three, padding `--s-12 --s-16`.
 - `.notice-title` is Space Mono `--t-h3`, 700, `--lh-label`, **sentence case** (the source: 20 · 20 · 24px). `.notice-body` is Open Sans `--t-lead`, 300, `--lh-ghost`, padding `--s-4` block (16 · 18 · 18px).
 - `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns edge and text to `--ink`, as the page does.
+- **Keyboard** (derived, 2026-10-23): while open, the bar comes first in the tab order, the page behind it is `inert`, and the bar is named by its title (`aria-labelledby`); the page's script carries it (§ Accessibility, floor 7).
 - **Always anchored at the bottom** (the owner, 2026-10-23). The bar never sits at the top of the page or inline in it: `.notice-layer` docks it to the bottom edge of the viewport at every width.
 - After a choice the bar closes and `.notice-reopen` stays: a `.btn-round.is-filled` with the cookie glyph, fixed at the bottom start (`--s-4`), on `--z-top`, from 700px only (the phone has none, as rendered). It reopens the bar.
 - `.notice-scrim` dims and blurs the page under the bar: `--scrim` (the ground at `--tint-bar`), blur `--blur-bar-mobile`, `--blur-bar` from 700px, the header's own pair. `.notice-layer` is a container rule (§ Layout · Containers): fixed over the page, the bar at its bottom, on `--z-top` (the source writes 1001, one above the header).
@@ -999,7 +996,7 @@ The home's moving strip (rendered 2026-10-23; the owner's name for it). The shee
 **Rules.**
 - `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
 - `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
-- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. Bone on the accent reads 3.3 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
+- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. Bone on the accent reads 3.35 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
 - **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`).
 
 ### Progress — mentioned · authored
@@ -1334,33 +1331,6 @@ new IntersectionObserver((entries) => entries.forEach((e) => {
 ```
 - The floating buttons in the corners (back to top, cookies) are not part of it.
 
-### Article — applied template
-
-A template, not a component: how a page of long reading composes from the system's parts, in this order — breadcrumb, title, deck, byline, headings and body, table of contents from 700px, sources. The album shows it under Applied.
-
-
-The long-form page, from the second evidence (`/it/article/…`, measured at 375, 768 and 1440px on 2026-10-20). The family pairs Space Mono titles with an Open Sans 300 body, a serif deck, a deep author bar and a sticky table of contents.
-
-```html
-<nav aria-label="Breadcrumb"><ol class="breadcrumb">…</ol></nav>
-<h1 class="article-title">Title of the piece</h1>
-<p class="pull-quote">The deck, in the serif.</p>
-<div class="byline">
-  <span class="avatar"><img class="avatar-img" src="…" alt="Author name"></span>
-  <div class="byline-text"><p class="byline-label">Written by</p><p class="byline-name">Author name</p><p class="byline-date">13 Oct 2026</p></div>
-</div>
-<nav class="bookmark" aria-label="Contents"><!-- § Bookmark --></nav>
-<h2 class="article-heading" id="one">Section</h2>
-<p class="text-article">Body with <a href="…">a link</a>, <strong>emphasis</strong> and <code>code</code>.</p>
-```
-
-**Rules.**
-- `.article-title` is the page's H1 in the long-form register: 2xl → 4xl → 8xl, 700, `--tr-tight`. It does not change line-height on hover (the source does; known issue 7).
-- `.text-article` is the body: md → md → lg, 300. `strong` renders 400 (bolder than 300), not 600. Links are ink with an accent underline that turns ink on hover (`.link` outside the body). `code` takes Fira Code (applied fix, known issue 6).
-- `.article-heading` is the section title inside the body: the `.h3` sizes, 700, `--tr-tight`, `--s-8` above and `--s-4` below.
-- `.byline` is the author bar at `--tint-bar-deep` under `--blur-bar`; the avatar is round, 48 → 56 → 64px; label and date in Fira Code, `--ink-muted`.
-- The bookmark is its own component (§ Bookmark); the article places it beside the body.
-
 ## Do's and Don'ts
 
 ### For the AI agent
@@ -1543,14 +1513,15 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink-muted` on `--ground` | 9.21 : 1 | Secondary text, captions (after the fix), tabs at rest | pass |
 | `--accent-2` on `--ground` | 8.98 : 1 | Pressed button text, the mint badge | pass |
 | `--accent` on `--ground` | 5.09 : 1 | Eyebrows, labels, the accent lede, outlined button label, the badge | pass (normal text) |
-| `--ink-on-accent` on `--accent` | 5.09 : 1 | Filled button, focused button, timeline disc, filled badge, current page | pass |
-| `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Mint button, success message | pass |
+| `--ink-on-accent` on `--accent` | 5.09 : 1 | Filled button, focused button, timeline disc, filled badge, current page, the notice bar, the footer's top band, the crawler | pass |
+| `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Not used as a text pair since the form banner left (the mint button is under Mentioned) | — |
 | `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
 | `--accent-deep` on `--ground` | 4.45 : 1 | 3 text rules in the source; no component reads it | **fail** (normal) · pass (large) |
 | `--danger` on `--ground` | 4.45 : 1 | Error text and edge | **fail** (normal) · pass (edges, large) · flagged |
 | `--warning` on `--ground` | 9.23 : 1 | Warning title and edge | pass |
 | `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
-| `--ink` on `--accent` | 3.35 : 1 | Not used as a text pair | — |
+| `--ink` on `--accent` | 3.35 : 1 | The footer brand's first line, the crawler's links (bone on the accent, as the reference) | **fail** (normal) · flagged |
+| `--ink` on `--accent`, non-text | 3.35 : 1 | The cookie button's glyph (`.btn-round.is-filled`); 1.4.11 asks 3 : 1 | pass |
 | `--accent` on `--ink` | 3.35 : 1 | The current item of the language list | **fail** (normal) · flagged |
 | `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
 
@@ -1560,11 +1531,9 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 |---|---|---|---|
 | 1 | **Captions are invisible.** `*-image_caption` sets `color: rgb(0 0 0)` on a `#011d22` ground in every card and content family (144 rules) | 1.20 : 1 | `--caption-ink` is re-aliased to `--ink-muted` (9.21 : 1). One token; the source value stays recorded at the token |
 | 2 | **Data-viz is accent on accent.** Title, values and labels are `--accent` on an `--accent` wrapper; the progress fill matches its track | 1.00 : 1 | The wrappers are transparent, so the accent reads on the ground (5.09 : 1); the track takes `--surface-raised`. Source values recorded at each rule |
-| 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays. On an accent surface (the notice bar, the on-accent ghost; the language switch too, though it never renders) the accent ring would read 1.00 : 1, so it takes `--ink-on-accent` there (5.09 : 1) |
+| 3 | **No focus ring.** Focus is a fill inversion on buttons and nothing on inputs; no `outline`, no ring anywhere | — | `theme.css` draws `--focus-width` `--focus-ring` at `--focus-offset` on every focusable element's `:focus-visible`; the button's inversion stays. On every accent surface (the notice bar, the footer's top band, the crawler, the on-accent ghost) the accent ring would read 1.00 : 1, so it takes `--ink-on-accent` there (5.09 : 1) |
 | 4 | **No disabled state** for any control (0 rules) | — | § 12 of `components.css`: `--opacity-disabled` and the no-entry cursor on every control (pointer events stay on so the cursor shows) |
 | 5 | **Small text.** `--t-small` / `--t-caption` are 11.67px, `--t-micro` 10px; `--font-sm` is the most used size (330 rules) | below a 12px floor | The ramp is kept (the values are the site's). The rule: running text is `--t-body` or larger; `--t-small` is for captions, metadata, badges, chips and small buttons; `--t-micro` only for a Fira Code annotation. The article byline's label and date are `--t-micro` (10px) below 700px, as the site renders them. Raising the step is a MAJOR decision for the author |
-| 6 | **Code is not in the mono.** `code` in the article body renders in `ui-monospace`, not Fira Code | — | `.text-article code` reads `--font-mono` |
-| 7 | **Hover moves the layout.** `.cs-section-title-mono-main` changes its `line-height` on `:hover` and `:focus` (40 / 56 / 88px) | layout shift | Not transcribed: `.article-title` keeps one line-height per width |
 
 ### Flagged warnings
 
@@ -1575,9 +1544,10 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 | `--accent` on `--ink` | 3.35 : 1 (AA 1.4.3 asks 4.5) | The current item of the language list (`.nav-lang-item[aria-current]`) | As the site renders it (2026-10-22). The current language is also marked by `aria-current` and is the code on the button; the colour is not the only signal |
 | `--danger` on `--ground` | 4.45 : 1 (AA 1.4.3 asks 4.5) | Error text (`.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20, red step 2026-10-22): an error must not be the brand colour, and no red of the ramp reaches 4.5 : 1; the 700 step is the most legible. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
 | `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
+| `--ink` on `--accent` | 3.35 : 1 (AA 1.4.3 asks 4.5) | The footer brand's first line (`.footer-brand-lead`), the crawler's links (`.crawler-link`) | The owner's decision (2026-10-23): bone on the accent, as the reference draws them. Neither carries what the page needs alone: the brand is also the header's, the crawler's links are shortcuts |
 | Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
 | The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
-| Infinite motion without a pause | The rotator and the marquees run forever (2.2.2 asks a pause for motion over 5s); the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; `.crawler` (it pauses under the pointer and the keyboard) | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
+| Infinite motion without a pause | The rotator and the crawler run forever (2.2.2 asks a pause for motion over 5s); the crawler pauses under the pointer and the keyboard, not under touch; the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; `.crawler` | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
 
 ### Focus visibility
 
@@ -1590,7 +1560,8 @@ Two patterns ship. The source's own: `:focus` on a bordered button fills it with
 3. Every image has `alt`; a decorative one carries `alt=""`.
 4. Every focusable element shows the ring.
 5. A dismiss, a close and a page link are at least `--nav-size` (44px) square.
-6. Nothing auto-advances or auto-dismisses.
+6. Nothing that carries something to read or act on advances or dismisses on its own (the rotator and the crawler are flagged above).
+7. The notice bar, while open, comes first in the tab order, makes the page behind it inert (`inert`) and is named by its title (`aria-labelledby`). The page's script carries it (derived, 2026-10-23).
 
 ## Code conventions
 
@@ -1710,6 +1681,8 @@ Initial release, built from the live stylesheet of carlofrinolli.it (captured 20
 - Textarea square (the owner, 2026-10-23): `--r-none` as the input and the select, the last field exception closed; the site's 6 · 8 · 16px stays on record at the rule.
 - Form banner removed (the owner, 2026-10-23): the album's version (newsletter, one field, a success pill, a sprint band) was assembled from the sheet's keys and matched no page; the rendered block is a composition of fields and a button, a container left to the page tool. `.form-banner`, `.form-body`, `.form-inputs`, `.form-submit`, `.form-cta`, `.form-error`, `.form-success`, `.form-eyebrow` retired Nothing of it stays in the contract.
 - Notice bar always anchored at the bottom, stated as a rule; the cookie button joins it as `.notice-reopen` (a new filled round button, `.btn-round.is-filled`, rendered: 48px, accent, `--sh-lift`; the source's hover scale dropped, L5). The cookie button's taxonomy, open since 2026-10-22, is settled. The album's anatomy shows grid above the notice bar and around the crawler.
+- Article template removed with its rail group, Applied (the owner, 2026-10-23: Carlo keeps the freedom to compose his pages): `.article-title`, `.article-heading`, `.text-article`, `.byline` and its parts retired, with the article type roles and their tokens; `.link` stays as its own row, the Bookmark stays. Known issues 6 and 7 (article code, article title leading) go with it.
+- Accessibility reviewed (the owner, 2026-10-23): the focus ring takes `--ink-on-accent` on every accent surface (the footer's top band and the crawler join the notice bar); bone on the accent (3.35 : 1) flagged where it is text and recorded as non-text on the cookie glyph; the mint pair no longer carries text; floor 6 reworded, floor 7 (the notice bar and the keyboard) added; the album page aligned (danger 4.45, not 4.39).
 - Accordion opens and closes in motion (L11), and its anatomy shows one open row (the owner, 2026-10-22).
 - Accordion and Timeline leave the Card page (the owner, 2026-10-22): each has its own page and its own DESIGN.md section; classes unchanged, the registry row `Card · timeline` is now `Timeline`.
 - Pagination arrows and window (the owner, 2026-10-22): seven boxes, six on the first and last page (no arrow there); five consecutive pages, the current one in the centre from page 3 to last − 2; the album demo pages for real.
