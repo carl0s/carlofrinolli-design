@@ -84,13 +84,13 @@
   color: var(--ink-on-accent);
   letter-spacing: var(--tr-normal);
   line-height: var(--lh-normal);
-  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-6);
+  padding: var(--s-2) var(--s-6);                          /* AUTHORED (2026-10-27) · visual coherence: without the icon the label sits centred, as on .btn */
 }
+.btn-filled:has(> svg) { padding-right: var(--s-4); }     /* src: .basicfull-main padding 8 16 8 24 — kept with the icon, in every state: the arrow's side bearing balances the shorter end */
 .btn-filled:hover, .btn-filled:focus {                     /* src: .basicfull-main:focus,:hover n=3 — the fill drains to the outline */
   background-color: transparent;
   border-color: var(--border-accent);
   color: var(--accent);
-  padding-right: var(--s-4);
   gap: var(--s-2);
 }
 .btn-filled:focus { gap: var(--s-10); }                    /* src: .basicfull-main:focus gap: 2.5rem */
@@ -98,7 +98,6 @@
   background-color: transparent;
   border-color: var(--border);
   color: var(--ink);
-  padding-right: var(--s-4);
 }
 
 /* Text — one type, the icon optional. AUTHORED (2026-10-22) · decision, duplicate: the sheet draws the text

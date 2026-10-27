@@ -651,8 +651,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.btn` `.btn-primary` | focus | `--accent` | `--border-accent` | `--ink-on-accent` | `--focus-ring` (focus-visible) | gap `--s-6` · the fill inverts |
 | `.btn` `.btn-primary` | active | — | `--border-accent-2` | `--accent-2` | — | |
 | `.btn` (every variant) | disabled | — | — | — | none | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
-| `.btn-filled` | default | `--accent` | `--bw-2 --border-accent` | `--ink-on-accent` | — | `--r-full` |
-| `.btn-filled` | hover · focus | transparent | — | `--accent` | — | padding-right `--s-4` · focus gap `--s-10` — the fill drains |
+| `.btn-filled` | default | `--accent` | `--bw-2 --border-accent` | `--ink-on-accent` | — | `--r-full` · padding `--s-2` `--s-6`; with the icon padding-right `--s-4`, in every state |
+| `.btn-filled` | hover · focus | transparent | — | `--accent` | — | focus gap `--s-10` — the fill drains |
 | `.btn-filled` | active | transparent | `--border` | `--ink` | — | |
 | `.btn-ghost` | default | transparent | none | `--ink` | — | the size's type |
 | `.btn-ghost` | hover | — | — | `--accent` | — | gap `--s-4` |
@@ -1472,7 +1472,7 @@ What this file does not do: it does not prescribe sentence length, person, humou
 | Button | hover | gap `--s-2`→`--s-6` (spatial) · border-color · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Button | focus | background · color · border-color (effect) · gap (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Button | active | border-color · color → mint (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
-| Button (filled) | hover · focus | background drains · color (effect) · padding-right (spatial) | `--d-quick` · `--ease-standard` | `--d-reduced` |
+| Button (filled) | hover · focus | background drains · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Card (gallery) | hover | background · radius (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Accordion | open · close | the answer's height 0 ↔ auto (spatial, L11) · icon rotate 0→45° (spatial) · color (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
 | Media well | hover | border-radius 0→`--r-xs` (effect) | `--d-quick` · `--ease-standard` | `--d-reduced` |
@@ -1657,6 +1657,9 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 ### v1.0.0 — 2026.10.19
 
 Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked against a second page, the article `/it/article/harness-designer-ai-designer`, measured at 375, 768 and 1440px on 2026-10-20. 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; a responsive size ramp (base 14 / 15 / 16px); 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 component duration and easing plus three page motions; 8 z-index values; 2 breakpoints.
+
+**2026-10-27**
+- Filled button balanced (the owner, 2026-10-27): without the icon the label sits centred, `--s-2` `--s-6` as `.btn`; the source's 8 · 16 · 8 · 24 holds only with the icon, in every state (`.btn-filled:has(> svg)`), where the arrow's side bearing balances the shorter end. The hover and active `padding-right` rows, which restated the default, are gone. Authored, visual coherence.
 
 **2026-10-23**
 - State at the end of the day: 42 registry rows (36 specified, 4 css-only, one `role` row for the type roles, one `rule` row for the containers), 239 classes, the same set in `components.css`; `verify-ds.py` 6 checks, `tools/verify-album.js` 13 checks, the MCP suite 18 tests.
