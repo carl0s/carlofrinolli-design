@@ -76,6 +76,8 @@ describe('Componenti/Drawer', () => {
     const rule = css.match(/(^|\n)\.drawer\s*\{([^}]*)\}/)?.[2] ?? '';
     expect(rule).toMatch(/margin-inline:\s*auto var\(--s-0\)/);
     expect(rule).toMatch(/height:\s*100dvh/);
+    // wide enough for the Modal's foot (Cancel + Proceed) on one row: --s-72 alone wraps them, tokens only
+    expect(rule).toMatch(/width:\s*min\(100%, calc\(var\(--s-72\) \+ var\(--s-16\)\)\)/);
     expect(css).toMatch(/\.drawer\[open\]\s*\{[^}]*flex-direction:\s*column/);
     expect(css).toMatch(/\.drawer \.modal-body\s*\{[^}]*overflow-y:\s*auto/);
   });
