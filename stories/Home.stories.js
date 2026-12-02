@@ -8,7 +8,7 @@
 // The pause controls (L12) are the page's: pauseControl() in _behaviours.js, the DS rule reads data-paused.
 import { el, svg } from './_dom.js';
 import { pauseControl } from './_behaviours.js';
-import { PICTURE, PICTURE_ALT, TILES, note, withNote } from './_fixtures.js';
+import { PICTURE, PICTURE_ALT, TILES, note, uid, withNote } from './_fixtures.js';
 import footerStories from './Footer.stories.js';
 import noticeStories from './NoticeBar.stories.js';
 
@@ -74,10 +74,11 @@ const strip = () => {
 };
 
 const resultTile = ({ title, lead: result, tags }, i) => {
-  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-label': `Open the case study: ${title}` });
+  const leadId = uid('case-lead');
+  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': leadId });
   a.append(el('img', { class: 'card-gallery-media', src: PICTURE, alt: PICTURE_ALT, width: '400', height: '300' }));
   const text = el('div', { class: 'card-gallery-text' });
-  const l = el('p', { class: 'card-gallery-lead' });
+  const l = el('p', { class: 'card-gallery-lead', id: leadId });
   l.append(document.createTextNode(result), el('br'), el('strong', {}, `${title.toUpperCase()} · ${tags}`));
   text.append(l);
   a.append(text);

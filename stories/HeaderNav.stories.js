@@ -16,9 +16,9 @@ const header = ({ brand = 'Carlo Frinolli', current = 'it' } = {}) => {
   const root = el('div');
   const menuId = uid('menu');
   const listId = uid('lang-list');
-  const [, code, name] = LANGS.find(([l]) => l === current);
+  const [, code] = LANGS.find(([l]) => l === current);
 
-  const lang = el('button', { class: 'nav-lang', type: 'button', 'aria-expanded': 'false', 'aria-controls': listId, 'aria-label': `Language: ${name}` });
+  const lang = el('button', { class: 'nav-lang', type: 'button', 'aria-expanded': 'false', 'aria-controls': listId, 'aria-label': `${code}, language` });
   const chevron = icon();
   chevron.setAttribute('class', 'nav-lang-chevron');
   lang.append(svg({ viewBox: '0 0 24 24', 'aria-hidden': 'true' }, GLOBE), document.createTextNode(code), chevron);

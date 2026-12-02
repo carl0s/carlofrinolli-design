@@ -29,7 +29,7 @@ describe('Componenti/Card gallery', () => {
 
   it('the link says where it goes, the picture says what it shows, and the picture has its size', () => {
     const tile = mount('Single').canvas.querySelector('a.card-gallery');
-    expect(tile.getAttribute('aria-label')).toMatch(/^Open the case study: .+/);
+    expect(tile.getAttribute("aria-labelledby")).toBeTruthy();
     const img = tile.querySelector('img');
     expect(img.getAttribute('alt').length).toBeGreaterThan(8);
     expect(img.getAttribute('width')).toBeTruthy();

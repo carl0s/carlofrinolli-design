@@ -38,7 +38,7 @@ describe('Componenti/Header nav', () => {
     expect(lang.hasAttribute('aria-haspopup')).toBe(false);
     expect(lang.getAttribute('aria-expanded')).toBe('false');
     expect(lang.getAttribute('aria-controls')).toBe(list.id);
-    expect(lang.getAttribute('aria-label')).toMatch(/^Language: /);
+    expect(lang.getAttribute('aria-label')).toBe('IT, language');
     expect(lang.querySelector('svg.nav-lang-chevron')).not.toBeNull();
     expect(list.getAttribute('aria-label')).toBe('Language');
     expect(items.length).toBe(2);

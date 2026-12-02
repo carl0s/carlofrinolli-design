@@ -50,12 +50,14 @@ export const TILES = [
   { title: 'DESaiN', lead: 'A podcast and a newsletter on AI and design', tags: 'PODCAST · NEWSLETTER' },
 ];
 export function tile({ title, lead, tags }, i = 0) {
-  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-label': `Open the case study: ${title}` });
+  const leadId = uid('case-lead');
+  const titleId = uid('case-title');
+  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': `${leadId} ${titleId}` });
   a.append(el('img', { class: 'card-gallery-media', src: PICTURE, alt: PICTURE_ALT, width: '400', height: '300' }));
   const text = el('div', { class: 'card-gallery-text' });
-  const l = el('p', { class: 'card-gallery-lead' });
+  const l = el('p', { class: 'card-gallery-lead', id: leadId });
   l.append(document.createTextNode(lead), el('br'), el('strong', {}, tags));
-  text.append(l, el('p', { class: 'card-gallery-title' }, title));
+  text.append(l, el('p', { class: 'card-gallery-title', id: titleId }, title));
   a.append(text);
   return a;
 }
