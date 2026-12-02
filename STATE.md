@@ -1,10 +1,10 @@
 # STATE
 
 ## Now
-- Goal: PB-10, Storybook (@storybook/html-vite) with the first story Componenti/Button tested
+- Goal: PB-11, Fondamenta pages in Storybook (Colori, Tipografia, Spazi, Raggi, Focus), values read from the tokens
 - Branch: feat/storybook (not pushed)
-- Step: done, awaiting review. Code commit 5958cfb
-- Last command: yarn test (node --test tests/mcp.test.js: 18 pass; vitest: 17 pass), yarn build-storybook ok
-- Next: review, then merge. Check the Vercel preview is unaffected (package.json is new)
+- Step: done, awaiting review. Code commit d33ff50
+- Last command: yarn test (node --test: 18 pass; vitest: 50 pass), yarn build-storybook ok, verify-ds.py 6 of 6
+- Next: review, then merge with PB-10
 
 ## Queue
