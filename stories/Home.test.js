@@ -246,3 +246,12 @@ describe('owner review of 2026-12-02', () => {
     });
   });
 });
+
+describe('the hero is a centred section (owner approval 2026-12-02)', () => {
+  it.each([375, 1440])('at %i the title and the lede are centred, by the DS modifier', (w) => {
+    at(w, 'Hero', (c) => {
+      expect(c.querySelector('section.section-hero').classList.contains('is-centered')).toBe(true);
+      for (const sel of ['.h1', '.lead']) expect(getComputedStyle(c.querySelector(sel)).textAlign, sel).toBe('center');
+    });
+  });
+});

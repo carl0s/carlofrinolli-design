@@ -43,7 +43,7 @@ const hero = () => {
   const { r, list } = rotator();
   const kicker = p('kicker', 'Design leader who ');
   kicker.append(r);
-  return section('section section-hero',
+  return section('section section-hero is-centered',
     p('eyebrow', 'Hey, I\'m'),
     p('h1', 'Carlo Frinolli', 'h1'),
     kicker,
@@ -113,7 +113,7 @@ const footer = () => footerStories.render({ name: 'Carlo' }).querySelector('foot
 const cookie = () => noticeStories.render({});
 
 const NOTES = {
-  hero: 'The DS has no photograph: the live hero\'s portrait is the DS mark here. The hero has no layout class in the DS, the blocks stack in one column. The rotator takes the kicker, as the live hero does; the pause control is the page\'s (L12).',
+  hero: 'The DS has no photograph: the live hero\'s portrait is the DS mark here. The hero is a centred section (.is-centered): the blocks stack in one column. The rotator takes the kicker, as the live hero does; the pause control is the page\'s (L12).',
   strip: 'The links show under the pointer or the keyboard from the tablet width, as the DS crawler does. They take the h3 role so the light text on the accent is large text (3.35 : 1 passes at 3 : 1); the owner chose light over dark on the accent.',
   cases: 'The live tile ends in an accent title (card-gallery-title, 3.86 : 1 on the raised surface on a phone): the tile here has no card-gallery-title and says the result in the ink lead. The DS has no carousel: the live home\'s two sliders and their pause buttons are not built, the cards sit in the DS card grid (one, two, three columns).',
   about: 'The arrow is Material arrow_forward, the site\'s own icon (DESIGN.md § Button); the DS has no icon set. The live "Powerful solutions" block is left out: its copy is not in the audit.',
