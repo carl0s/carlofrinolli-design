@@ -5,6 +5,6 @@
 - Branch: feat/storybook (not pushed)
 - Step: done, awaiting review
 - Last command: yarn test (54 files, 1124 pass), yarn build-storybook ok, verify-ds 6 of 6
-- Next: review of PB-14; docs site index.html and tools/build_index.py still show the old off-system list and `.lead.is-ink`
+- Next: review of PB-14 (drawer width and group edge fixed 2026-12-02). Docs site: index.html is hand-edited and build_index.py is retired (tools/README.md): not regenerated; owner decides how to update the album pages
 
 ## Queue
