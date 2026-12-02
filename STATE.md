@@ -7,4 +7,6 @@
 - Last command: yarn test (node 19 pass, vitest 295 pass), yarn build-storybook ok (60 new stories), verify-ds 6 of 6
 - Next: review, then batches B and C
 
+- PB-11 review fixes done, awaiting review. Code commit 5271233 (yarn test 301 pass, build-storybook ok, verify-ds 6 of 6)
+
 ## Queue
