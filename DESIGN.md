@@ -417,7 +417,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 
 | Class | Rule | Source |
 |---|---|---|
-| `.section` · `.section-ground` · `.section-tall` · `.section-hero` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground | `*-wrapper`, 352 rules |
+| `.section` · `.section-ground` · `.section-tall` · `.section-hero` · `.is-centered` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground; `.is-centered` centres the text of the section and of its direct children (the type roles set their own start alignment) | `*-wrapper`, 352 rules |
 | `.media-well` | A content image sits on the ink wash at 5 %, padding `--s-16 --s-6`; its corners soften to `--r-xs` under the pointer | `contentimage-*-image_container` |
 | `.card-gallery-grid` | Work tiles sit one column, two from 700px, still two at desktop, on `--s-4` (rendered on the home) | `cardsgallery-*-cards_container` |
 | `.card-grid` | Cards sit in a grid: one column, two from 700px, three from 1024px; from 1024px a list card (`.card-ruled`) takes a hairline on its end and bottom | `*-cards_container` |
@@ -613,7 +613,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` `.notice-reopen` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
 | Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.is-centered` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
@@ -1017,7 +1017,7 @@ The source wraps the bar in a titled block (`.progress-block` with `.progress-ti
 
 ### Section shell — a container rule (§ Layout · Containers)
 
-`.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
+`.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`); `.section.is-centered` centres the text of the section and of its direct children, no new value (authored, the owner, 2026-12-02: the home hero). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
 
 ### Badge — derived
 

@@ -1118,6 +1118,7 @@
   .section-tall   { padding: var(--s-20) var(--s-28); }     /* src: ≥1024px padding 5rem 7rem (7) */
   .section-hero   { padding: var(--s-56) var(--s-28) var(--s-48); } /* src: ≥1024px padding 14rem 7rem 12rem (6) */
 }
+.section.is-centered, .section.is-centered > * { text-align: center; } /* AUTHORED (the owner, 2026-12-02): the type roles set text-align: start on themselves, so the children are named; no new value */
 .media-well {                                              /* src: .contentimage-left-image_container n=3: ink at 5 % · padding 4rem 1.5rem · radius 0 → 2px on hover */
   display: flex; align-items: center; justify-content: center;
   width: 100%;

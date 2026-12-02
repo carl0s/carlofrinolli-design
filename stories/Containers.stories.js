@@ -33,6 +33,8 @@ export const SectionGround = { render: ({ title }) => section('section section-g
 // .section-tall takes the deeper paddings
 export const SectionTall = { render: ({ title }) => section('section section-tall', title) };
 export const SectionHero = { render: ({ title }) => section('section section-hero', title) };
+// .is-centered centres the section's text and its direct children (the roles set their own start alignment)
+export const SectionCentered = { render: ({ title }) => section('section is-centered', title) };
 // the ink wash at 5 % behind a content image; the corners soften under the pointer
 export const MediaWell = {
   render: () => {

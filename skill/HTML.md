@@ -27,7 +27,7 @@ The class list of `styles/components.css` and one example per component. Read af
 | Notice bar | evidenced | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` `.notice-reopen`, inside the `.notice-layer` rule; actions `.btn-primary.on-accent` then `.btn-ghost.on-accent` |
 | Crawler | evidenced | `.crawler` `.crawler-track` `.crawler-text` (twice, the second `aria-hidden`) `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` |
 | Progress | mentioned · authored | `.progress` `.progress-label` `.progress-track` `.progress-fill` `.progress-value` · `role="progressbar"`; under a section title: the `.progress-block` rule |
-| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
+| Containers (rules, not components) | rule | `.section` `.section-ground` `.section-tall` `.section-hero` `.is-centered` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.notice-layer` · `.kpi` `.stats` `.kpi-title` `.stats-title.is-ink` `.kpi-grid` `.stats-grid` — they place components and draw nothing; use them as written (DESIGN.md § Layout · Containers) |
 | Link | evidenced | `.link` — a link inside running text: ink, an accent underline that turns ink on hover |
 | Bookmark | evidenced (rendered) | `.bookmark` `.bookmark-panel` `.bookmark-title` `.bookmark-list` `.bookmark-item` `.is-sub` `.bookmark-link` |
 | Badge | derived | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` |
@@ -287,6 +287,7 @@ Under its own section title, the `.progress-block` rule wraps it:
 
 ```html
 <section class="section section-ground"><h2 class="h2">A section</h2></section>
+<section class="section is-centered"><h2 class="h2">A centred section</h2><p class="lead">The text of the section and of its direct children is centred.</p></section>
 <div class="media-well"><img src="figure.png" alt="The figure"></div>
 ```
 
