@@ -36,16 +36,18 @@ export const mounter = (stories) => (name) => {
   return { story, canvas };
 };
 
-// a style attribute may only set a component's own custom property, from a token or a share: --sw, --slider-fill
-const STYLE_OK = /^--[a-z-]+:\s*(var\(--[a-z0-9-]+\)|\d+%);?$/;
+// a style attribute may only set a component's own custom property, from a token or a share: --sw, --slider-fill;
+// or the width of a progress fill, a share as the DS example writes it: width:64%
+const STYLE_OK = /^(--[a-z-]+:\s*(var\(--[a-z0-9-]+\)|\d+%)|width:\s*\d+%);?$/;
 
 /**
  * The checks every Componenti/* page passes.
  * rows: the registry rows (DESIGN.md first cell) whose classes the stories may use; the containers and
  * type-role rows are always allowed (a story sits a component in a container or in a paragraph).
  * probe: { args, selector } renders with a label that looks like markup and expects it as text.
+ * axeRules: axe rule overrides for a story whose DS markup trips a rule; the story keeps the DS markup and the test says why.
  */
-export function componentSuite({ title, stories, names, rows, probe }) {
+export function componentSuite({ title, stories, names, rows, probe, axeRules = {} }) {
   const meta = stories.default;
   const mount = mounter(stories);
   const allowed = new Set([...rows, 'Containers (rules)', 'Type roles'].flatMap((r) => [...registryClasses(r)]));
@@ -80,7 +82,7 @@ export function componentSuite({ title, stories, names, rows, probe }) {
     it.each(names)('%s has no axe violations', async (name) => {
       mount(name);
       // jsdom has no layout or computed colours: contrast is covered by verify-ds.py check e. A story is a fragment, not a page: no landmark rule
-      const r = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } });
+      const r = await axe.run(document.body, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false }, ...axeRules } });
       expect(r.violations.map((v) => v.id)).toEqual([]);
     });
 
