@@ -161,10 +161,34 @@ describe('Componenti/Select listbox', () => {
     expect(document.activeElement).toBe(canvas.querySelector('.select-trigger'));
   });
 
-  it('Disabled: the trigger is disabled and does not open', () => {
+  it('Disabled: the trigger is disabled and the script ignores every path that would open it', () => {
     const { trigger, menu } = parts(mount('Disabled').canvas);
     expect(trigger.disabled).toBe(true);
     trigger.click();
+    trigger.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    for (const k of ['Enter', ' ', 'ArrowDown']) key(trigger, k);
     expect(menu.hidden).toBe(true);
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closing clears aria-activedescendant (Escape, commit, outside click, trigger click)', () => {
+    const { canvas } = mount('Closed');
+    const { trigger, menu } = parts(canvas);
+    const open = () => { key(trigger, 'ArrowDown'); expect(menu.getAttribute('aria-activedescendant')).toBeTruthy(); };
+    open(); key(trigger, 'Escape'); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); key(trigger, 'Enter'); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); document.body.click(); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); trigger.click(); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+  });
+
+  it('every render gets its own ids: two selects share no id, aria-controls or aria-labelledby', () => {
+    const a = mount('Closed').canvas;
+    const b = mount('Closed').canvas;
+    const ids = (c) => [...c.querySelectorAll('[id]')].map((n) => n.id);
+    expect(ids(a).filter((i) => ids(b).includes(i))).toEqual([]);
+    const ta = parts(a).trigger; const tb = parts(b).trigger;
+    expect(ta.getAttribute('aria-controls')).not.toBe(tb.getAttribute('aria-controls'));
+    expect(ta.getAttribute('aria-labelledby')).not.toBe(tb.getAttribute('aria-labelledby'));
+    expect(parts(a).menu.getAttribute('aria-labelledby')).not.toBe(parts(b).menu.getAttribute('aria-labelledby'));
   });
 });

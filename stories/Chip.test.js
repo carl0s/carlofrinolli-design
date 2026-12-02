@@ -37,6 +37,25 @@ describe('Componenti/Chip', () => {
     expect(canvas.querySelector('.chip').textContent).toContain('Motion');
   });
 
+  it('dismiss moves focus to the next chip\'s dismiss button, else the previous, else the container', () => {
+    const { canvas } = mount('Dismissible');
+    const dismiss = () => [...canvas.querySelectorAll('.chip-dismiss')];
+    const [first, second] = dismiss();
+    first.focus();
+    first.click();
+    expect(document.activeElement).toBe(second);
+    second.click();
+    expect(document.activeElement).toBe(canvas.firstElementChild);
+  });
+
+  it('dismissing the last chip of several focuses the previous one\'s dismiss button', () => {
+    const { canvas } = mount('Dismissible');
+    const [first, second] = [...canvas.querySelectorAll('.chip-dismiss')];
+    second.focus();
+    second.click();
+    expect(document.activeElement).toBe(first);
+  });
+
   it('the Dismissible play dismisses the first chip', async () => {
     const { story, canvas } = mount('Dismissible');
     await story.play({ canvasElement: canvas });

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import axe from 'axe-core';
 import * as stories from './Button.stories.js';
+import { registryClasses } from './_component-suite.js';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -56,14 +57,15 @@ describe('Componenti/Button', () => {
     for (const c of classes) expect(el.classList.contains(c), c).toBe(true);
   });
 
-  it('every class in every story exists in components.css, and btn-family ones in the Button registry row', () => {
+  it('every class in every story exists in components.css and in the Button row (or the Notice bar, Containers or Type roles rows)', () => {
     expect(buttonClasses.has('btn-primary')).toBe(true);
+    const allowed = new Set([...buttonClasses, ...['Notice bar', 'Containers (rules)', 'Type roles'].flatMap((r) => [...registryClasses(r)])]);
     for (const n of names) {
       const { canvas } = mount(n);
       for (const el of canvas.querySelectorAll('[class]')) {
         for (const c of el.classList) {
           expect(cssClasses.has(c), `${n}: .${c} not in components.css`).toBe(true);
-          if (/^(btn|on-accent)/.test(c)) expect(buttonClasses.has(c), `${n}: .${c} not in the Button row`).toBe(true);
+          expect(allowed.has(c), `${n}: .${c} not in the Button row`).toBe(true);
         }
       }
     }
@@ -127,6 +129,6 @@ describe('Componenti/Button', () => {
 
   it('verify-ds.py passes', () => {
     const out = execFileSync('python3', ['verify-ds.py'], { cwd: ROOT, encoding: 'utf8' });
-    expect(out).toMatch(/(\d+) of \1 checks pass/);
+    expect(out).toMatch(/([1-9]\d*) of \1 checks pass/);
   });
 });

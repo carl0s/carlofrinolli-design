@@ -38,7 +38,7 @@ export const mounter = (stories) => (name) => {
 
 // a style attribute may only set a component's own custom property, from a token or a share: --sw, --slider-fill;
 // or the width of a progress fill, a share as the DS example writes it: width:64%
-const STYLE_OK = /^(--[a-z-]+:\s*(var\(--[a-z0-9-]+\)|\d+%)|width:\s*\d+%);?$/;
+export const STYLE_OK = /^(--sw:\s*var\(--[a-z0-9-]+\)|--slider-fill:\s*\d+(\.\d+)?%|width:\s*\d+(\.\d+)?%);?$/;
 
 /**
  * The checks every Componenti/* page passes.
@@ -117,7 +117,7 @@ export function componentSuite({ title, stories, names, rows, probe, axeRules = 
 
     it('verify-ds.py passes', () => {
       const out = execFileSync('python3', ['verify-ds.py'], { cwd: ROOT, encoding: 'utf8' });
-      expect(out).toMatch(/(\d+) of \1 checks pass/);
+      expect(out).toMatch(/([1-9]\d*) of \1 checks pass/);
     });
   });
 

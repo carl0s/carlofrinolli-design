@@ -1,5 +1,6 @@
 // Componenti/Slider: DS markup (DESIGN.md § Slider), the fill and value behaviour and the shared DS gates.
 import { describe, it, expect } from 'vitest';
+import { slider } from './_behaviours.js';
 import * as stories from './Slider.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
@@ -57,5 +58,38 @@ describe('Componenti/Slider', () => {
     const { story, canvas } = mount('Focus');
     await story.play({ canvasElement: canvas });
     expect(document.activeElement).toBe(canvas.querySelector('.slider-input'));
+  });
+
+  const build = (min, max, step, value) => {
+    const root = document.createElement('div');
+    root.innerHTML = `<input class="slider-input" type="range" min="${min}" max="${max}" step="${step}" value="${value}"><output class="slider-value"></output>`;
+    slider(root);
+    return root;
+  };
+  const move = (root, v) => {
+    const i = root.querySelector('input');
+    i.value = v;
+    i.dispatchEvent(new Event('input', { bubbles: true }));
+    return fill(i);
+  };
+
+  it('handles decimal scales: the share of 0.25 on 0 to 1 is 25%, of 0.3 on 0 to 0.5 is 60%', () => {
+    expect(fill(build(0, 1, 0.05, 0.25).querySelector('input'))).toBe('25%');
+    expect(fill(build(0, 0.5, 0.1, 0.3).querySelector('input'))).toBe('60%');
+  });
+
+  it('rounds the share to a clean percentage', () => {
+    expect(fill(build(0, 3, 1, 1).querySelector('input'))).toMatch(/^33(\.\d{1,2})?%$/);
+  });
+
+  it('min equal to max never writes NaN: the fill is 0%', () => {
+    const root = build(5, 5, 1, 5);
+    expect(fill(root.querySelector('input'))).toBe('0%');
+    expect(move(root, '5')).toBe('0%');
+    expect(root.querySelector('output').textContent).toBe('5');
+  });
+
+  it('a negative scale: -10 on -20 to 20 is 25%', () => {
+    expect(fill(build(-20, 20, 5, -10).querySelector('input'))).toBe('25%');
   });
 });

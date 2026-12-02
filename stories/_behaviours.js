@@ -8,6 +8,7 @@ export function listbox(wrap) {
   const options = [...wrap.querySelectorAll('.select-option')];
   let index = 0;
   const open = () => {
+    if (trigger.disabled) return;
     for (const other of document.querySelectorAll('.select-trigger[aria-expanded="true"]')) {
       if (other !== trigger) other.closest('.select-wrap')?.dispatchEvent(new CustomEvent('select-close'));
     }
@@ -18,6 +19,7 @@ export function listbox(wrap) {
   const close = () => {
     trigger.setAttribute('aria-expanded', 'false');
     menu.hidden = true;
+    menu.removeAttribute('aria-activedescendant');
     for (const o of options) o.classList.remove('is-active');
   };
   const activate = (i) => {
@@ -77,7 +79,9 @@ export function slider(root) {
   const out = root.querySelector('.slider-value');
   const update = () => {
     const min = +input.min;
-    const share = ((+input.value - min) / (+input.max - min)) * 100;
+    const span = +input.max - min;
+    // a scale with no width has no share to fill; two decimals keep a third from printing sixteen
+    const share = span > 0 ? Math.round(((+input.value - min) / span) * 10000) / 100 : 0;
     input.style.setProperty('--slider-fill', `${share}%`);
     out.textContent = input.value;
   };
@@ -85,9 +89,19 @@ export function slider(root) {
   update();
 }
 
-/** Chip · dismiss: the close button removes its own chip. */
+/** Chip · dismiss: the close button removes its own chip, and focus goes on: the next chip's dismiss button, else the previous one's, else the container. */
 export function chipDismiss(chip) {
-  chip.querySelector('.chip-dismiss').addEventListener('click', () => chip.remove());
+  chip.querySelector('.chip-dismiss').addEventListener('click', () => {
+    const near = (dir) => {
+      for (let n = chip[dir]; n; n = n[dir]) { const d = n.matches?.('.chip') && n.querySelector('.chip-dismiss'); if (d) return d; }
+      return null;
+    };
+    const host = chip.parentElement;
+    const target = near('nextElementSibling') ?? near('previousElementSibling');
+    chip.remove();
+    if (target) target.focus();
+    else if (host) { if (!host.hasAttribute('tabindex')) host.setAttribute('tabindex', '-1'); host.focus(); }
+  });
 }
 
 /** Toast · dismiss: the button removes its own toast. Nothing dismisses on a timer (DESIGN.md floor 6). */
