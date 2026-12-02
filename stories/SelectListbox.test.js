@@ -22,7 +22,10 @@ describe('Componenti/Select listbox', () => {
   it('Closed: a button trigger (haspopup listbox, expanded false) and a hidden listbox of options', () => {
     const { trigger, menu, options } = parts(mount('Closed').canvas);
     expect(trigger.tagName).toBe('BUTTON');
+    expect(trigger.getAttribute('role')).toBe('combobox'); // WAI-ARIA select-only combobox: the trigger keeps focus
     expect(trigger.getAttribute('aria-haspopup')).toBe('listbox');
+    expect(trigger.hasAttribute('aria-activedescendant')).toBe(false);
+    expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(trigger.getAttribute('aria-controls')).toBe(menu.id);
     expect(menu.getAttribute('role')).toBe('listbox');
@@ -50,7 +53,7 @@ describe('Componenti/Select listbox', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(menu.hidden).toBe(false);
     expect(options[0].classList.contains('is-active')).toBe(true);
-    expect(menu.getAttribute('aria-activedescendant')).toBe(options[0].id);
+    expect(trigger.getAttribute('aria-activedescendant')).toBe(options[0].id);
     trigger.click();
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
     expect(menu.hidden).toBe(true);
@@ -171,14 +174,23 @@ describe('Componenti/Select listbox', () => {
     expect(trigger.getAttribute('aria-expanded')).toBe('false');
   });
 
+  it('the active option is named on the combobox, never on the listbox, and focus stays on the trigger', () => {
+    const { trigger, menu, options } = parts(mount('Closed').canvas);
+    trigger.focus();
+    key(trigger, 'ArrowDown'); key(trigger, 'ArrowDown');
+    expect(trigger.getAttribute('aria-activedescendant')).toBe(options[1].id);
+    expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it('closing clears aria-activedescendant (Escape, commit, outside click, trigger click)', () => {
     const { canvas } = mount('Closed');
     const { trigger, menu } = parts(canvas);
-    const open = () => { key(trigger, 'ArrowDown'); expect(menu.getAttribute('aria-activedescendant')).toBeTruthy(); };
-    open(); key(trigger, 'Escape'); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
-    open(); key(trigger, 'Enter'); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
-    open(); document.body.click(); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
-    open(); trigger.click(); expect(menu.hasAttribute('aria-activedescendant')).toBe(false);
+    const open = () => { key(trigger, 'ArrowDown'); expect(trigger.getAttribute('aria-activedescendant')).toBeTruthy(); };
+    open(); key(trigger, 'Escape'); expect(trigger.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); key(trigger, 'Enter'); expect(trigger.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); document.body.click(); expect(trigger.hasAttribute('aria-activedescendant')).toBe(false);
+    open(); trigger.click(); expect(trigger.hasAttribute('aria-activedescendant')).toBe(false);
   });
 
   it('every render gets its own ids: two selects share no id, aria-controls or aria-labelledby', () => {

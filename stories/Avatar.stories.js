@@ -4,7 +4,7 @@ import { el } from './_dom.js';
 // a stand-in picture: the DS ships no portrait (a transparent 1 x 1 gif)
 const PICTURE = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
 const initials = (size = '', name = 'Dana Vale', text = 'DV') =>
-  el('span', { class: ['avatar', size].filter(Boolean).join(' '), 'aria-label': name }, text);
+  el('span', { class: ['avatar', size].filter(Boolean).join(' '), role: 'img', 'aria-label': name }, text);
 
 export default {
   title: 'Componenti/Avatar',

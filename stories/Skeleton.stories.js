@@ -3,7 +3,7 @@
 import { el } from './_dom.js';
 
 const stack = (...shapes) => {
-  const s = el('div', { class: 'skeleton-stack', 'aria-busy': 'true', 'aria-label': 'Loading' });
+  const s = el('div', { class: 'skeleton-stack', role: 'status', 'aria-busy': 'true', 'aria-label': 'Loading' });
   s.append(...shapes.map((c) => el('div', { class: c })));
   return s;
 };

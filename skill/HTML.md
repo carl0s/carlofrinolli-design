@@ -151,7 +151,7 @@ The class list of `styles/components.css` and one example per component. Read af
 <div class="field">
   <span class="select-label" id="t-l">Topic</span>
   <div class="select-wrap">
-    <button class="select select-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="t-l t-v" aria-controls="t-m"><span class="select-value" id="t-v">Design</span></button>
+    <button class="select select-trigger" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="t-l t-v" aria-controls="t-m"><span class="select-value" id="t-v">Design</span></button>
     <ul class="select-menu" role="listbox" id="t-m" aria-labelledby="t-l" hidden>
       <li class="select-option" role="option" aria-selected="true"><span>Design</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li>
       <li class="select-option" role="option" aria-selected="false"><span>Code</span><svg class="select-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12.5l3 3 7-7.5"/></svg></li>
@@ -342,9 +342,9 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 
 ```html
 <div class="table-scroll"><table class="table"><thead><tr><th>Project</th><th>Year</th><th class="is-num">Weeks</th></tr></thead><tbody><tr><td>Potion</td><td>2024</td><td class="is-num">12</td></tr></tbody></table></div>
-<span class="avatar" aria-label="Dana Vale">DV</span>
-<div class="avatar-group"><span class="avatar" aria-label="Dana Vale">DV</span><span class="avatar" aria-label="Ivo Mar">IM</span></div>
-<div class="skeleton-stack" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
+<span class="avatar" role="img" aria-label="Dana Vale">DV</span>
+<div class="avatar-group"><span class="avatar" role="img" aria-label="Dana Vale">DV</span><span class="avatar" role="img" aria-label="Ivo Mar">IM</span></div>
+<div class="skeleton-stack" role="status" aria-busy="true" aria-label="Loading"><div class="skeleton-line"></div><div class="skeleton-line is-short"></div><div class="skeleton-block"></div></div>
 <hr class="divider">
 <div class="divider-label">Earlier</div>
 ```

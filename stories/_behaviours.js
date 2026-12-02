@@ -19,13 +19,13 @@ export function listbox(wrap) {
   const close = () => {
     trigger.setAttribute('aria-expanded', 'false');
     menu.hidden = true;
-    menu.removeAttribute('aria-activedescendant');
+    trigger.removeAttribute('aria-activedescendant');
     for (const o of options) o.classList.remove('is-active');
   };
   const activate = (i) => {
     index = i;
     options.forEach((o, k) => o.classList.toggle('is-active', k === i));
-    menu.setAttribute('aria-activedescendant', options[i].id);
+    trigger.setAttribute('aria-activedescendant', options[i].id);
     options[i].scrollIntoView?.({ block: 'nearest' });
   };
   const commit = (i) => {

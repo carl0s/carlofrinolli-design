@@ -13,7 +13,7 @@ const select = ({ label = 'Topic', disabled = false } = {}) => {
   field.append(el('span', { class: 'select-label', id: `${id}-l` }, label));
   const wrap = el('div', { class: 'select-wrap' });
   const trigger = el('button', {
-    class: 'select select-trigger', type: 'button', 'aria-haspopup': 'listbox', 'aria-expanded': 'false',
+    class: 'select select-trigger', type: 'button', role: 'combobox', 'aria-haspopup': 'listbox', 'aria-expanded': 'false',
     'aria-labelledby': `${id}-l ${id}-v`, 'aria-controls': `${id}-m`,
   });
   trigger.disabled = disabled;
