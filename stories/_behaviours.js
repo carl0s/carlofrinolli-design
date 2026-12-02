@@ -175,3 +175,69 @@ export function noticeBar(host, bar, reopen) {
   }
   reopen.addEventListener('click', () => { reopen.replaceWith(bar); first.focus(); });
 }
+
+/**
+ * Header / Nav (DESIGN.md): the toggle shows and hides the menu with `hidden` and sets aria-expanded (the bars turn into an X);
+ * the language button opens its list (the CSS shows it by aria-expanded); a click outside or Escape closes it, Escape returns focus to the button.
+ * The DS says nothing about arrow keys in the list: the items are links and Tab walks them.
+ */
+export function headerNav(root) {
+  const toggle = root.querySelector('.nav-toggle');
+  const menu = root.querySelector('.navbar');
+  const lang = root.querySelector('.nav-lang');
+  const group = root.querySelector('.nav-lang-group');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  });
+  const isOpen = () => lang.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open) => lang.setAttribute('aria-expanded', String(open));
+  lang.addEventListener('click', () => setOpen(!isOpen()));
+  group.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !isOpen()) return;
+    e.preventDefault();
+    setOpen(false);
+    lang.focus();
+  });
+  // a click outside closes; the listener leaves with the story (the root is no longer in the page)
+  const outside = (e) => {
+    if (!root.isConnected) { document.removeEventListener('click', outside, true); return; }
+    if (isOpen() && !group.contains(e.target)) setOpen(false);
+  };
+  document.addEventListener('click', outside, true);
+}
+
+/**
+ * Bookmark · the current section follows the scroll (DESIGN.md § Bookmark): a section becomes current when its heading passes through
+ * the top fifth of the viewport, in either direction, and stays current until another heading passes through that band. A click makes
+ * an entry current at once. DESIGN.md's snippet calls observe(...ids), which watches the first heading only (observe takes one target):
+ * each heading is observed here.
+ */
+export function bookmarkFollow(nav, scope) {
+  const links = new Map([...nav.querySelectorAll('.bookmark-link')].map((a) => [a.hash.slice(1), a]));
+  const setCurrent = (id) => {
+    if (!links.has(id)) return;
+    links.forEach((a) => a.removeAttribute('aria-current'));
+    links.get(id).setAttribute('aria-current', 'true');
+  };
+  links.forEach((a, id) => a.addEventListener('click', (e) => { e.preventDefault(); setCurrent(id); scope.querySelector(`[id="${id}"]`)?.scrollIntoView?.(); }));
+  if (typeof IntersectionObserver !== 'function') return;
+  const observer = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) setCurrent(e.target.id); }), { rootMargin: '0px 0px -80% 0px' });
+  for (const id of links.keys()) { const h = scope.querySelector(`[id="${id}"]`); if (h) observer.observe(h); }
+}
+
+/**
+ * The pause control the DS asks the page to add for the rotator and the crawler (rule L12, WCAG 2.2.2): the system ships none.
+ * One button, its label says what it does. The animation is paused through the Web Animations API, on the target and under it.
+ * A pause chosen here is kept when the crawler's own pause under the pointer or the keyboard ends.
+ */
+export function pauseControl(button, target, labels = ['Pause motion', 'Play motion']) {
+  let paused = false;
+  const anims = () => target.getAnimations?.({ subtree: true }) ?? [];
+  const apply = () => anims().forEach((a) => (paused ? a.pause() : a.play()));
+  button.textContent = labels[0];
+  button.addEventListener('click', () => { paused = !paused; button.textContent = labels[paused ? 1 : 0]; apply(); });
+  // the crawler's CSS pause ends on leave and would run the loop again: the choice made here stands
+  for (const type of ['mouseout', 'focusout']) target.addEventListener(type, () => { if (paused) apply(); });
+}

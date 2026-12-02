@@ -110,7 +110,8 @@ export function componentSuite({ title, stories, names, rows, probe, axeRules = 
         document.body.replaceChildren(canvas);
         const out = meta.render({ ...meta.args, ...probe.args });
         canvas.append(out);
-        expect(canvas.querySelector('img')).toBeNull();
+        // the injected markup is the one that must not come alive: a story may carry its own pictures (cards, gallery)
+        expect(canvas.querySelector('img[src="x"], [onerror]')).toBeNull();
         expect(canvas.querySelector(probe.selector).textContent).toContain('<img src=x onerror=alert(1)>');
       });
     }
