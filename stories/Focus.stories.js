@@ -1,5 +1,5 @@
 // Fondamenta/Focus: the three focus tokens, and the ring on real focusable elements.
-import { focusTokens, section, hydrate } from './_foundations.js';
+import { focusTokens, section, watch } from './_foundations.js';
 
 const token = (n) =>
   `<div class="swatch-tile is-row"><div class="swatch-tile-meta"><span class="swatch-tile-name">${n}</span>` +
@@ -16,7 +16,7 @@ export default {
 
 export const Token = {
   render: () => section('focus-tokens', 'Token del focus', `<div class="card-grid">${focusTokens().map(token).join('')}</div>`),
-  play: ({ canvasElement }) => hydrate(canvasElement),
+  play: ({ canvasElement }) => watch(canvasElement),
 };
 
 export const Anello = {

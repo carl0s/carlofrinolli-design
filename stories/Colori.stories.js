@@ -1,12 +1,10 @@
 // Fondamenta/Colori: the colour tokens of styles/tokens.css, the hex read at runtime,
 // and the text/ground pairs of DESIGN.md § Accessibility with their WCAG ratio.
-import { ramps, roles, contrastPairs, claimedFloor, swatchTile, tileGrid, section, play } from './_foundations.js';
-
-const family = (n) => n.match(/^--([a-z]+)-\d+$/)?.[1];
+import { ramps, rampFamily, roles, contrastPairs, claimedFloor, esc, swatchTile, tileGrid, section, play } from './_foundations.js';
 
 const rampsPage = () =>
-  [...new Set(ramps().map(family))]
-    .map((f) => section(`ramp-${f}`, f, tileGrid(ramps().filter((n) => family(n) === f).map((n) => swatchTile(n)))))
+  [...new Set(ramps().map(rampFamily))]
+    .map((f) => section(`ramp-${f}`, f, tileGrid(ramps().filter((n) => rampFamily(n) === f).map((n) => swatchTile(n)))))
     .join('');
 
 const rolesPage = () => section('roles', 'Ruoli e alias', tileGrid(roles().map((n) => swatchTile(n))));
@@ -17,9 +15,9 @@ const pairRow = (p) => {
     `<td><span class="swatch" style="--sw: var(${p.fg})"></span> <code>var(${p.fg})</code></td>` +
     `<td><span class="swatch" style="--sw: var(${p.bg})"></span> <code>var(${p.bg})</code></td>` +
     `<td class="is-num" data-ratio="${p.fg} ${p.bg}"></td>` +
-    `<td>${p.aa}${p.nonText ? ' (non-text)' : ''}</td>` +
+    `<td>${esc(p.aa)}${p.nonText ? ' (non-text)' : ''}</td>` +
     `<td data-verdict="${p.fg} ${p.bg} ${floor ?? 'none'}"></td>` +
-    `<td>${p.where}</td></tr>`;
+    `<td>${esc(p.where)}</td></tr>`;
 };
 
 const pairsPage = () => section('pairs', 'Coppie di contrasto documentate',

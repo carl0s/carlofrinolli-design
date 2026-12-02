@@ -3,6 +3,7 @@
 // from the computed style at runtime. Nothing is typed here.
 import tokensCss from '../styles/tokens.css?raw';
 import designMd from '../DESIGN.md?raw';
+import componentsCss from '../styles/components.css?raw';
 
 const strip = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -18,6 +19,7 @@ export const declared = (() => {
 const names = () => [...declared.keys()];
 const HEX = /^#[0-9a-f]{3,8}$/i;
 const ALPHA = /^rgb\(var\(--[a-z0-9-]+-rgb\)/;
+const GRADIENT = /^linear-gradient\(/;
 
 /** Follows var() aliases down to the literal declared in tokens.css. */
 export function resolveDeclared(name, seen = new Set()) {
@@ -35,13 +37,15 @@ export const colourTokens = () =>
   names().filter((n) => {
     if (n.endsWith('-rgb') || NOT_COLOUR.has(n)) return false;
     const v = resolveDeclared(n);
-    return v !== undefined && (HEX.test(v) || ALPHA.test(declared.get(n)));
+    return v !== undefined && (HEX.test(v) || ALPHA.test(declared.get(n)) || GRADIENT.test(v) || v === 'transparent');
   });
 export const spaceTokens = () => names().filter((n) => /^--s-/.test(n));
 export const radiusTokens = () => names().filter((n) => /^--r-/.test(n));
 export const focusTokens = () => names().filter((n) => /^--focus-/.test(n));
 
-export const ramps = () => colourTokens().filter((n) => /^--(vermilion|abyss|bone|mint|cobalt)-\d+$/.test(n));
+// A ramp step is a colour declared as a literal hex under a name ending in a 3-digit step.
+export const ramps = () => colourTokens().filter((n) => /^--[a-z]+-\d{3}$/.test(n) && HEX.test(declared.get(n)));
+export const rampFamily = (n) => n.match(/^--([a-z]+)-\d{3}$/)?.[1];
 export const roles = () => {
   const r = new Set(ramps());
   return colourTokens().filter((n) => !r.has(n));
@@ -52,6 +56,12 @@ export function typeRoleClasses() {
   const row = designMd.split('\n').find((l) => l.startsWith('| Type roles |'));
   const cell = row.split('|')[2];
   return [...cell.matchAll(/`\.([a-zA-Z][\w-]*)`/g)].map((m) => m[1]);
+}
+
+/** The role a modifier class (`is-*`) rides on, read from the compound selectors of components.css. */
+export function baseOfModifier(cls) {
+  const m = strip(componentsCss).match(new RegExp(`\\.([a-z][\\w-]*)\\.${cls}(?![\\w-])`));
+  return m ? m[1] : null;
 }
 
 /** The contrast pairs of DESIGN.md § Accessibility · Contrast pairs. */
@@ -116,7 +126,8 @@ export const section = (id, title, body) =>
 export function hydrate(canvas) {
   for (const el of canvas.querySelectorAll('[data-read]')) el.textContent = readToken(el.dataset.read);
   for (const el of canvas.querySelectorAll('[data-measure]')) {
-    const cs = getComputedStyle(el.closest('[data-sample]') ?? el);
+    const role = el.closest('[data-sample]')?.querySelector('[data-role]') ?? el;
+    const cs = getComputedStyle(role);
     el.textContent = el.dataset.measure.split(' ').map((p) => `${p} ${cs.getPropertyValue(p) || '–'}`).join(' · ');
   }
   for (const el of canvas.querySelectorAll('[data-ratio]')) {
@@ -129,9 +140,21 @@ export function hydrate(canvas) {
     if (!HEX.test(a) || !HEX.test(b)) continue;
     const r = contrast(a, b);
     el.textContent = `normal ${r >= 4.5 ? 'pass' : 'fail'} · large and UI ${r >= 3 ? 'pass' : 'fail'}`;
-    el.dataset.ok = floor === 'none' ? '' : String(r >= Number(floor));
+    const ok = floor === 'none' ? '' : String(r >= Number(floor));
+    el.dataset.ok = ok;
+    if (ok === 'false') el.textContent += ' · contraddice il dichiarato';
   }
 }
 
-export const play = ({ canvasElement }) => hydrate(canvasElement);
+// The size ramp is redeclared at the breakpoints: read again whenever the viewport changes.
+const watchers = new WeakMap();
+export function watch(canvas) {
+  hydrate(canvas);
+  if (watchers.has(canvas)) return;
+  const again = () => (canvas.isConnected ? hydrate(canvas) : window.removeEventListener('resize', again));
+  watchers.set(canvas, again);
+  window.addEventListener('resize', again);
+}
+
+export const play = ({ canvasElement }) => watch(canvasElement);
 export { esc, designMd, tokensCss };

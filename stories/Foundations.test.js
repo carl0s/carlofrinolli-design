@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import axe from 'axe-core';
 import tokensCss from '../styles/tokens.css?raw';
 import designMd from '../DESIGN.md?raw';
+import componentsCss from '../styles/components.css?raw';
 import * as colori from './Colori.stories.js';
 import * as tipografia from './Tipografia.stories.js';
 import * as spazi from './Spazi.stories.js';
@@ -39,8 +40,23 @@ const resolve = (name, seen = new Set()) => {
 };
 const all = [...decl.keys()];
 const isHex = (v) => /^#[0-9a-f]{3,8}$/i.test(v ?? '');
-const colourTokens = all.filter((n) => !n.endsWith('-rgb') && n !== '--focus-ring'
-  && (isHex(resolve(n)) || /^rgb\(var\(--[a-z0-9-]+-rgb\)/.test(decl.get(n))));
+// Every custom property of tokens.css is a colour token unless it sits in this allow-list of
+// non-visual families (each prefix is a family that is not a colour). Written here, not derived
+// from the stories' filter: a new colour token must show up on Colori, a new family must be listed.
+const NOT_COLOUR = [
+  /-rgb$/,                                   // triplet twins of a colour: the colour itself is the token
+  /^--font-/, /^--t-/, /^--fw-/, /^--lh-/, /^--tr-/,   // type: faces, sizes, weights, leading, tracking
+  /^--s-/,                                   // space (Spazi)
+  /^--r-/,                                   // radius (Raggi)
+  /^--focus-/,                               // focus (Focus)
+  /^--bw-/, /^--sh-/, /^--blur-/,            // border width, shadow, blur
+  /^--d-/, /^--ease-/, /^--transition-/,     // motion
+  /^--z-/,                                   // stacking
+  /^--tint-/, /^--opacity-disabled$/,        // alpha numbers, not colours
+  /^--content-max/, /^--col-/, /^--bp-/, /^--nav-size$/,   // layout measures
+  /^--icon-/, /^--sw$/, /^--slider-fill$/,   // an icon url, the swatch hook, a slider share
+];
+const colourTokens = all.filter((n) => !NOT_COLOUR.some((re) => re.test(n)));
 const spaceTokens = all.filter((n) => n.startsWith('--s-'));
 const radiusTokens = all.filter((n) => n.startsWith('--r-'));
 const focusTokens = all.filter((n) => n.startsWith('--focus-'));
@@ -119,6 +135,8 @@ describe('Fondamenta: structure', () => {
 describe('Fondamenta: every token is on its page', () => {
   it('the token source has tokens to check', () => {
     expect(colourTokens.length).toBeGreaterThan(30);
+    expect(colourTokens).toContain('--gradient-accent');
+    expect(colourTokens).toContain('--transparent');
     expect(spaceTokens.length).toBeGreaterThan(20);
     expect(radiusTokens.length).toBe(8);
     expect(focusTokens.length).toBe(3);
@@ -167,19 +185,20 @@ describe('Fondamenta/Tipografia: the type roles of DESIGN.md', () => {
   });
 
   it('every role class has a sample that carries it', () => {
-    const { canvas } = mount('tipografia', storyNames('tipografia')[0]);
     const html = storyNames('tipografia').map((n) => mount('tipografia', n).canvas);
     for (const c of typeRoleClasses) {
       const hit = html.some((cv) => cv.querySelector(`.${c}`));
       expect(hit, `.${c}`).toBe(true);
     }
-    expect(canvas).toBeTruthy();
   });
 
-  it('a modifier is shown on a role that takes it', () => {
+  it('a modifier is shown on a role that components.css gives it to', () => {
     const cv = storyNames('tipografia').map((n) => mount('tipografia', n).canvas);
-    expect(cv.some((c) => c.querySelector('.lead.is-accent'))).toBe(true);
-    expect(cv.some((c) => c.querySelector('.lead.is-ink'))).toBe(true);
+    for (const c of typeRoleClasses.filter((x) => x.startsWith('is-'))) {
+      const el = cv.map((x) => x.querySelector(`.${c}`)).find(Boolean);
+      const base = [...el.classList].find((k) => k !== c);
+      expect(componentsCss, `.${base}.${c}`).toMatch(new RegExp(`\\.${base}\\.${c}(?![\\w-])`));
+    }
   });
 
   it('each sample reads its size, leading, tracking and weight from the class', async () => {
@@ -225,6 +244,62 @@ describe('Fondamenta/Colori: documented contrast pairs', () => {
     expect(violations(bad)).toHaveLength(1);
     const largeOk = [{ fg: '--accent-deep', bg: '--ground', nonText: false, aa: 'fail (normal) · pass (large)' }];
     expect(violations(largeOk)).toHaveLength(0);
+  });
+});
+
+describe('Fondamenta: review fixes', () => {
+  it('Tipografia measures the role element, not the tile around it', async () => {
+    const st = document.createElement('style');
+    st.textContent = '[data-sample]{font-size:10px;font-weight:100} .h1{font-size:77px;font-weight:700}';
+    document.head.append(st);
+    try {
+      const { canvas } = await mountPlayed('tipografia', 'Ruoli');
+      const read = canvas.querySelector('[data-sample]:has(.h1) [data-measure]').textContent;
+      expect(read).toContain('font-size 77px');
+      expect(read).not.toContain('10px');
+    } finally { st.remove(); }
+  });
+
+  it('every is-* role is rendered on a base role taken from components.css', () => {
+    const { canvas } = mount('tipografia', 'Ruoli');
+    for (const c of typeRoleClasses.filter((x) => x.startsWith('is-'))) {
+      const el = canvas.querySelector(`.${c}`);
+      expect(el.classList.length, `.${c}`).toBeGreaterThan(1);
+    }
+  });
+
+  it('values are read again when the viewport resizes', async () => {
+    const { canvas } = await mountPlayed('spazi', 'Scala');
+    const el = canvas.querySelector('[data-read="--s-4"]');
+    const before = el.textContent;
+    document.documentElement.style.setProperty('--s-4', '99rem');
+    window.dispatchEvent(new Event('resize'));
+    expect(el.textContent).toBe('99rem');
+    document.documentElement.style.setProperty('--s-4', before);
+    window.dispatchEvent(new Event('resize'));
+    expect(el.textContent).toBe(before);
+  });
+
+  it('a pair that contradicts its documented claim is visible on the page', async () => {
+    const { canvas } = await mountPlayed('colori', 'Contrasto');
+    const row = canvas.querySelector('tr[data-fg="--ink"][data-bg="--ground"] [data-verdict]');
+    expect(row.textContent).not.toMatch(/contraddice/);
+    document.documentElement.style.setProperty('--ink', resolve('--ground'));
+    window.dispatchEvent(new Event('resize'));
+    expect(row.textContent).toMatch(/contraddice/);
+    document.documentElement.style.setProperty('--ink', resolve('--ink'));
+  });
+
+  it('the documented text is escaped in the table', () => {
+    const { canvas } = mount('colori', 'Contrasto');
+    expect(canvas.querySelectorAll('script, [onerror]').length).toBe(0);
+  });
+
+  it('every ramp family of tokens.css has its own group on Colori', () => {
+    const { canvas } = mount('colori', 'Rampe');
+    const fams = new Set(all.filter((n) => /^--[a-z]+-\d{3}$/.test(n) && isHex(decl.get(n))).map((n) => n.match(/^--([a-z]+)-/)[1]));
+    expect(fams.size).toBeGreaterThanOrEqual(5);
+    for (const f of fams) expect(canvas.querySelector(`#ramp-${f}`), f).not.toBeNull();
   });
 });
 

@@ -1,17 +1,15 @@
 // Fondamenta/Tipografia: one sample per type role of the DESIGN.md registry row; size, leading,
 // tracking and weight are read from the class at runtime.
-import { typeRoleClasses, section, play } from './_foundations.js';
+import { typeRoleClasses, baseOfModifier, section, play } from './_foundations.js';
 
-const MODIFIERS = { 'is-accent': 'lead', 'is-ink': 'lead' };
-const INLINE = new Set(['stats-icon', 'kpi-comparison', 'stats-label']);
-
+// A modifier (is-*) is shown on the role components.css puts it on; the rest stand alone.
 const sample = (cls) => {
-  const classes = MODIFIERS[cls] ? `${MODIFIERS[cls]} ${cls}` : cls;
-  const tag = INLINE.has(cls) ? 'span' : cls.includes('quote') ? 'p' : 'p';
+  const base = cls.startsWith('is-') ? baseOfModifier(cls) : null;
+  const classes = base ? `${base} ${cls}` : cls;
   return `<div class="swatch-tile is-row" data-sample>` +
     `<div class="swatch-tile-meta"><code class="swatch-tile-name">.${classes.replace(' ', '.')}</code>` +
     `<span data-measure="font-size line-height letter-spacing font-weight"></span></div>` +
-    `<${tag} class="${classes}">Un tema, smontato e rimontato</${tag}></div>`;
+    `<p class="${classes}" data-role>Un tema, smontato e rimontato</p></div>`;
 };
 
 export default {
