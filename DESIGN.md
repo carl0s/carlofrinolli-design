@@ -14,7 +14,7 @@ colors:
   tertiary: "#145189"
   success: "#02D2A6"
   warning: "#FFAB00"
-  danger: "#FF0021"
+  danger: "#FF2817"
   vermilion-100: "#FFAB00"
   vermilion-300: "#FF7800"
   vermilion-500: "#FF4500"
@@ -189,7 +189,7 @@ Role aliases on the ramps; no new values.
 | `--surface-wash` | `--bone-500` at 0.05 | The image well; the alert; a hovered table row | evidenced |
 | `--surface-raised` | `--bone-500` at 0.1 | The avatar, skeleton and progress track; a pressed chip | evidenced |
 | `--success` | `--mint-500` | The success alert's edge (was also the form banner's success pill) | evidenced |
-| `--danger` | `--vermilion-700` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; an error must not be the brand colour, so the system takes the ramp's most legible red, the 700 step (no red of the ramp reaches 4.5 : 1). **A11y flag: 4.45 : 1 on the ground, below AA for text** | derived · authored · flagged |
+| `--danger` | `#ff2817` | Error text and edge. The source's one error line (`.bannerform-error_message`, catalog only, never rendered) uses the accent; an error must not be the brand colour, so the system takes the ramp's 700 step lightened by the least that reaches 4.5 : 1 on every surface the token is used on: 4.64 : 1 on the ground, the toast and the field, 4.51 : 1 on the alert's accent wash (owner approval 2026-12-02; it was `--vermilion-700`, `#ff1200`, 4.45 : 1) | derived · authored |
 | `--warning` | `--vermilion-100` | A warning: the amber step of the accent's ramp, 9.23 : 1 on the ground. The source has no warning hue | derived |
 | `--placeholder-ink` | `--gray-500` | The placeholder of every field, as the site renders it (Tailwind's gray-500). 3.62 : 1 on the ground: kept and flagged, § Flagged warnings | evidenced, flagged |
 | `--caption-ink` | `--ink-muted` | Image captions. The source paints `--black` (1.20 : 1); the alias is the applied fix, § Accessibility | evidenced, fixed |
@@ -418,7 +418,7 @@ A container places components and draws nothing of its own, so it is a rule of t
 
 | Class | Rule | Source |
 |---|---|---|
-| `.section` · `.section-ground` · `.section-tall` · `.section-hero` · `.is-centered` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground; `.is-centered` centres the text of the section and of its direct children (the type roles set their own start alignment) | `*-wrapper`, 352 rules |
+| `.section` · `.section-ground` · `.section-tall` · `.section-hero` · `.is-centered` | The wrapper of every block: a centred column, padding `--s-6 --s-4`, `--s-20 --s-16` from 1024px. Tall and hero blocks take the deeper paddings (§ Section shell); ground fills the block with the ground; `.is-centered` centres the text of the section and of its direct children (only `.h1` sets its own start alignment) | `*-wrapper`, 352 rules |
 | `.media-well` | A content image sits on the ink wash at 5 %, padding `--s-16 --s-6`; its corners soften to `--r-xs` under the pointer | `contentimage-*-image_container` |
 | `.card-gallery-grid` | Work tiles sit one column, two from 700px, still two at desktop, on `--s-4` (rendered on the home) | `cardsgallery-*-cards_container` |
 | `.card-grid` | Cards sit in a grid: one column, two from 700px, three from 1024px; from 1024px a list card (`.card-ruled`) takes a hairline on its end and bottom | `*-cards_container` |
@@ -605,7 +605,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Card · gallery | `.card-gallery` `.card-gallery-media` `.card-gallery-text` `.card-gallery-lead` `.card-gallery-title` | specified | arbitrated (as rendered on the home: title by its utilities, hover radius) | `cardsgallery-*` |
 | Card · article | `.card-article` | css-only (n=1) | canonical | `cardsarticles-slider-cards-card` |
 | Accordion | `.card-accordion` `.card-accordion-icon` | css-only (n=1) | canonical (the `<details>` behaviour is derived) | `cardsaccordion-*` |
-| Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.select` `.select-label` `.select-help` | specified | authored (input and select radius 0: visual coherence) · arbitrated (textarea radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
+| Input · textarea · select | `.field` `.label` `.label-sm` `.help` `.is-error` `.input` `.input-strong` `.textarea` `.textarea-wrap` `.textarea-count` `.is-full` `.textarea-status` `.select` `.select-label` `.select-help` | specified | authored (input and select radius 0: visual coherence) · arbitrated (textarea radius as rendered) · derived (error, disabled) · authored (the textarea: no grip, grows, optional count) | `input-text-basic-*` · `basic-input-text-*` · `textarea-basic-*` · `basic-select-*` |
 | Select · listbox | `.select-wrap` `.select-trigger` `.select-value` `.select-menu` `.select-option` `.select-check` `.is-active` | specified | authored over the arbitrated select (visual coherence, the owner, 2026-10-23): the source opens the browser's native list | `.basic-select-input` |
 | Text input · search | `.search-field` `.search-icon` `.search-input` | specified | derived (the album's own search bar, shown as a variant; the owner, 2026-10-23) | — |
 | Checkbox · Radio | `.check` `.radio` `.check-option` `.radio-option` `.check-help` `.radio-help` | css-only (native glyph, `accent-color` derived) | canonical | `checkbox-basic-*` · `radio-basic-*` |
@@ -663,9 +663,9 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.btn-ghost` | hover | — | — | `--accent` | — | gap `--s-4` |
 | `.btn-ghost` | focus | — | — | `--accent` | — | gap `--s-2` |
 | `.btn-ghost` | active | — | — | `--accent-2` | — | gap `--s-2` |
-| `.btn-ghost.on-accent` | default | — | — | `--ink-on-accent` | — | on an accent surface |
+| `.btn-ghost.on-accent` | default · hover · focus · active | — | — | `--ink-on-accent` | — | on an accent surface; held in every state (owner approval 2026-12-02) |
 | `.btn-primary.on-accent` | default | transparent | `--bw-2 --ink-on-accent` | `--ink-on-accent` | — | on an accent surface (the notice bar) |
-| `.btn-primary.on-accent` | hover · focus | transparent | `--border` | `--ink` | `--focus-ring` in `--ink-on-accent` (focus-visible) | the page's hover; the accent fill of `.btn:focus` would vanish on the accent |
+| `.btn-primary.on-accent` | hover · focus | transparent | `--border` | `--ink-on-accent` | `--focus-ring` in `--ink-on-accent` (focus-visible) | the page's hover, the text held (owner approval 2026-12-02); the accent fill of `.btn:focus` would vanish on the accent |
 | `.btn-ghost.btn-lg` | hover | — | — | `--accent` | — | gap `--s-8` ≥1024 |
 | `.h1` | hover | — | — | `--accent` | — | a linked title |
 | `.h1` | focus | — | `--bw-1 --border-accent` | — | — | `--r-sm` (`--r-md` ≥700) |
@@ -779,6 +779,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `shape` — square (default) · pill, page-wide only: `data-shape="pill"` on `<html>`, or on a container that holds the whole page
 - `size` — `.btn-sm` · md (default) · `.btn-lg`, the same scale for every type
 - `surface` — on the ground (default) · `.on-accent` (a ghost on an accent surface)
+- On an accent surface, hover and focus keep the text in `--ink-on-accent` (5.09 : 1), not the page's bone (3.35 : 1, below 1.4.3 at button size). The owner prefers light on the orange; this exception was approved because at button size light cannot pass (owner approval 2026-12-02). The edge still turns to the bone: an edge is non-text, 3 : 1 is enough.
 
 **Do / Don't.** Do keep the label uppercase Space Mono 700 and let hover open the icon gap. Don't fill a button to make it important: the outline square is the primary; don't add a second fill colour.
 
@@ -879,7 +880,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
   <label class="label label-sm" for="bio">Bio</label>
   <span class="textarea-wrap">
     <textarea class="textarea" id="bio" maxlength="280" aria-describedby="bio-count"></textarea>
-    <span class="textarea-count" id="bio-count" aria-live="polite">0 / 280</span>
+    <span class="textarea-count" id="bio-count">0 / 280</span>
+    <span class="textarea-status" aria-live="polite"></span>
   </span>
 </div>
 <div class="field">
@@ -896,8 +898,8 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.select`: same box as `.input` with `--s-4 --s-12 --s-4 --s-5` padding (rendered: the site's 8px wrapper plus the select's 8 40 8 12, one box here; the sheet's 8px set the value on the edge), base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The chevron is the site's own (24px, ink, `--icon-chevron`), not the browser's; its box sits `--s-3-5` inside the edge so the glyph is `--s-5` from it, as the value is from the start (balanced, the owner, 2026-10-23; the site's 8px left it unbalanced). Radius `--r-none`, authored with `.input`; the control stays native (`appearance: none`).
 - **Search field (derived, the owner, 2026-10-23).** The text input as a search bar, the one this album's search uses: `.search-field` (a `<label>`, the field's accent edge at `--bw-2`, square, at least `--s-12` high, padding `--s-0 --s-3`) holds `.search-icon` (16px, `--ink-muted`) and `.search-input` (`type="search"`, Open Sans `--t-body`, no edge of its own, the native clear button hidden). The focus ring of theme.css goes round the whole bar. The hint is `--ink-muted` (9.21 : 1), not the form's flagged grey: inside a search bar it is the only label.
 - **Select · listbox (authored over the arbitrated select, the owner, 2026-10-23).** The select is the site's field, authored: for visual coherence it opens a menu of the system's own instead of the browser's native list: `.select-wrap` > `<button class="select select-trigger" role="combobox">` (the select's box, with `.select-value`; the chevron is drawn by `::after` and turns 180° when open) and `<ul class="select-menu" role="listbox">` of `.select-option`s. The menu takes the popover's material: `--ground`, a `--bw-1` accent edge, square, `--s-1` under the trigger, at most `--s-64` high and scrolling inside. An option has the value's type; its start padding is the value's `--s-5`, so the labels sit under it, and its end padding is the chevron's `--s-3-5` with the check in a `--s-6` box, so the check sits under the chevron. Hover and the keyboard's active option turn accent; the selected one is mint, 700, with the check. **Pattern: the WAI-ARIA select-only combobox** (the owner, 2026-12-02): the trigger carries `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` (the menu's id) and, while open, `aria-activedescendant` (the id of the active option, removed on close); the `<ul>` keeps `role="listbox"` and takes no `aria-activedescendant`; focus stays on the trigger. Keyboard as amaca: Enter, Space, Down open; Up, Down, Home, End move; Enter, Space commit; Esc closes; a click outside closes; one menu open at a time. A native `<select class="select">` keeps the same closed box where a script cannot run.
-- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`, on the input, the textarea and the select alike (one rule, the same tokens; owner approval 2026-12-02); `.help.is-error` names the fault. `--danger` is below AA as text (4.45 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
-- `.textarea` (authored, 2026-10-21): the site's field collapses to one line and shows the native grip, a white square on the ground. The system holds five lines at rest (`--s-32`), grows with the text (`field-sizing: content`) and has no grip (`resize: none`). **Optional count:** wrap it in `.textarea-wrap`, give it `maxlength`, add `.textarea-count` in the corner the grip left; the host script writes `n / max` on input and adds `.is-full` at the limit (accent, 5.09 : 1). Leave the count out when there is no limit.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`, on the input, the textarea and the select alike (one rule, the same tokens; owner approval 2026-12-02); `.help.is-error` names the fault. `--danger` reaches 4.5 : 1 on every surface it is used on (owner approval 2026-12-02), and colour alone still never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
+- `.textarea` (authored, 2026-10-21): the site's field collapses to one line and shows the native grip, a white square on the ground. The system holds five lines at rest (`--s-32`), grows with the text (`field-sizing: content`) and has no grip (`resize: none`). **Optional count:** wrap it in `.textarea-wrap`, give it `maxlength`, add `.textarea-count` in the corner the grip left; the host script writes `n / max` on input and adds `.is-full` at the limit (accent, 5.09 : 1). The count is not live: it changes on every keystroke. `.textarea-status` (visually hidden) is the live region: the host writes `n / max` in it when the limit is reached and clears it below, so a screen reader hears the limit once (owner approval 2026-12-02). Leave both out when there is no limit.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`, with no edge (the group is a `<fieldset>`; the browser's own edge sat under the legend, fixed 2026-12-02); the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
 ### Header / Nav
@@ -908,7 +910,7 @@ Two pieces, as the site renders them at 375 and 1440px (2026-10-22).
 
 - `.nav-brand` — the mark (`assets/mark-ink.svg`, `--s-5`) and the name in Space Mono bold, `--font-md`, on one line. The site draws it as one image, the logotype; the system sets the name as text (derived).
 - `.nav-end` — the language and the menu icon, `--s-4` apart, `--s-8` from 700px.
-- `.nav-lang` — the language button. Below 700px the code alone, in the ink, `--font-xl` 700. From 700px in the accent, `--font-md` 600, between the globe (Material `language`, 20px) and the chevron (Material `expand_more`, 16px). It opens `.nav-lang-menu` (both inside `.nav-lang-group`): a list under the button, end-aligned, `--s-1` below, on `--ink` with a `--bw-2` `--ink` edge, padding `--s-4`, at least `--s-24` wide. It rises `--s-1` and fades in on `--d-quick` · `--ease-decel` (the site: 0.2s ease-out); the chevron turns over. `.nav-lang-item` is Open Sans 700 `--font-md` in `--ground`; the current one carries `aria-current="true"` and the accent (3.35 : 1 on the bone, flagged). A click outside or Escape closes it.
+- `.nav-lang` — the language button. Below 700px the code alone, in the ink, `--font-xl` 700. From 700px in the accent, `--font-md` 600, between the globe (Material `language`, 20px) and the chevron (Material `expand_more`, 16px). It is a disclosure of links, not a menu: no `aria-haspopup`, `aria-expanded` and `aria-controls` only. It opens `.nav-lang-menu` (both inside `.nav-lang-group`): a list under the button, end-aligned, `--s-1` below, on `--ink` with a `--bw-2` `--ink` edge, padding `--s-4`, at least `--s-24` wide. It rises `--s-1` and fades in on `--d-quick` · `--ease-decel` (the site: 0.2s ease-out); the chevron turns over. `.nav-lang-item` is Open Sans 700 `--font-md` in `--ground`; the current one carries `aria-current="true"` and the accent (3.35 : 1 on the bone, flagged). A click outside or Escape closes it.
 - `.nav-toggle` — the menu icon: two bars of the ink, 3px (`--bw-1` plus `--bw-2`), 24 × 16px. `aria-expanded="true"` turns them ±45° into an X, on the component motion pair.
 
 The bar sticks to the top of the page on `--z-header` (the site fixes it; sticky needs no offset under it).
@@ -945,7 +947,7 @@ As the site renders it (2026-10-23, at 375, 768, 1024 and 1440px). Until then th
 **Rules.**
 - Two bands. `.footer-top` is the accent with `--ink-on-accent` text, padding `--s-2`; from 1024px a row (the links on the end, the brand on the start), padding `--s-0 --s-28`. `.footer-bottom` is the ground. Above the footer, `--s-12` (`--s-8` from 700px, none from 1024px).
 - **Each width shows its own set.** The phone has the brand and no links; the tablet the links in a row and no brand; the desktop both, the links stacked and end-aligned.
-- `.footer-brand` is the site's lockup, an image there, set as text here (as the header's brand): `.footer-brand-lead` Open Sans 300 in `--ink`, `.footer-brand-name` Space Mono 700 `--t-h2` on `--lh-display` (two lines), `.footer-brand-tag` Space Mono 700 uppercase. On the phone it rises `--s-10` over the band's edge, its first line on the ground. The lead in bone on the accent reads 3.35 : 1, below AA: kept as drawn, flagged.
+- `.footer-brand` is the site's lockup, an image there, set as text here (as the header's brand): `.footer-brand-lead` Open Sans 300 in `--ink`, `.footer-brand-name` Space Mono 700 `--t-h2` on `--lh-display` (two lines), `.footer-brand-tag` Space Mono 700 uppercase. On the phone it rises `--s-10` over the band's edge, its first line on the ground. The lead is light on the accent (3.35 : 1) as drawn, set as large text (owner approval 2026-12-02): `--t-h3-md`, 24.19px at the phone and up, where 3 : 1 is the floor and it passes; the source's 20px did not.
 - `.footer-find` is the line inviting to the social row: Space Mono uppercase, centred on the phone, start-aligned from 700px.
 - `.footer-link` is Open Sans 700 uppercase, end-aligned, `--t-body`, `--t-lead` with `--tr-wide` from 1024px. The source has no hover; the system underlines (derived).
 - `.footer-social` centres the icons on `--s-3`: the accent, 32 · 40 · 32px (the desktop box is 48px with `--s-2` inline padding); hover `--ink` (derived). The site's icons are brand marks; the slot takes any 24-unit SVG in `currentColor`.
@@ -975,7 +977,7 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
 **Rules.**
 - `.notice` is the accent with `--ink-on-accent` text, docked at the bottom: a column with `--s-16` between text and actions, padding `--s-24 --s-8`, `--s-12` from 700px; from 1024px a grid of twelve, the text on nine columns and the actions on three, padding `--s-12 --s-16`.
 - `.notice-title` is Space Mono `--t-h3`, 700, `--lh-label`, **sentence case** (the source: 20 · 20 · 24px). `.notice-body` is Open Sans `--t-lead`, 300, `--lh-ghost`, padding `--s-4` block (16 · 18 · 18px).
-- `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns edge and text to `--ink`, as the page does.
+- `.notice-actions` stacks the actions in a centred column, `--s-8` apart, `--s-5` from 1024px. The first is `.btn-primary.on-accent` at full width (an edge in `--ink-on-accent`); the others are `.btn-ghost.on-accent`. Hover turns the edge to `--ink`, as the page does, and holds the text in `--ink-on-accent` (owner approval 2026-12-02).
 - **Keyboard** (derived, 2026-10-23): while open, the bar comes first in the tab order, the page behind it is `inert`, and the bar is named by its title (`aria-labelledby`); the page's script carries it (§ Accessibility, floor 7).
 - **Always anchored at the bottom** (the owner, 2026-10-23). The bar never sits at the top of the page or inline in it: `.notice-layer` docks it to the bottom edge of the viewport at every width.
 - After a choice the bar closes and `.notice-reopen` stays: a `.btn-round.is-filled` with the cookie glyph, fixed at the bottom start (`--s-4`), on `--z-top`, from 700px only (the phone has none, as rendered). It reopens the bar.
@@ -991,7 +993,7 @@ The cookie bar as the site renders it (2026-10-23): the page injects the `cookie
     <p class="crawler-text" aria-hidden="true">`#^ The line that moves</p>
   </div>
   <div class="crawler-hover">
-    <p class="crawler-links"><a class="crawler-link" href="/process">See the process</a> <span>or</span> <a class="crawler-link" href="/contact">write me a line</a></p>
+    <p class="crawler-links"><a class="crawler-link h3" href="/process">See the process</a> <span class="h3">or</span> <a class="crawler-link h3" href="/contact">write me a line</a></p>
     <div class="crawler-social"><a class="crawler-social-link" href="mailto:hello@example.com" aria-label="Mail"><svg viewBox="0 0 24 24" aria-hidden="true">…</svg></a></div>
   </div>
 </div>
@@ -1002,7 +1004,7 @@ The home's moving strip (rendered 2026-10-23; the owner's name for it). The shee
 **Rules.**
 - `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
 - `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
-- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. Bone on the accent reads 3.35 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
+- `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. The links and the connective carry the `.h3` role as part of the component (owner approval 2026-12-02): bold, `--t-h3-md` and up, which the hover layer (from 700px) always has, so bone on the accent (3.35 : 1) is large text and 3 : 1 is the floor. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
 - **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`). The page's pause control sets `data-paused` on `.crawler` and the rule `.crawler[data-paused] .crawler-track` stops the motion (WCAG 2.2.2; the owner, 2026-12-02); the same attribute on `.rotator-list` stops the rotator.
 
 ### Progress — mentioned · authored
@@ -1023,7 +1025,7 @@ The source wraps the bar in a titled block (`.progress-block` with `.progress-ti
 
 ### Section shell — a container rule (§ Layout · Containers)
 
-`.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`); `.section.is-centered` centres the text of the section and of its direct children, no new value (authored, the owner, 2026-12-02: the home hero). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
+`.section`: a centred column, padding `--s-6 --s-4` (`--s-20 --s-16` at desktop); `.section-tall` `--s-10 --s-4` (`--s-20 --s-28`); `.section-hero` `--s-12 --s-4 --s-72` (`--s-56 --s-28 --s-48`); `.section.is-centered` centres the text of the section and of its direct children (only `.h1` sets its own start alignment, so the children are named), no new value (authored, the owner, 2026-12-02: the home hero). `.media-well`: the 5 % ink wash behind a content image, padding `--s-16 --s-6`, rounding to `--r-xs` on hover.
 
 ### Badge — derived
 
@@ -1089,7 +1091,7 @@ A `<dialog class="modal">` on the ground, edged `--bw-2` in the ink (`--border`)
 
 ### Drawer — derived
 
-The Modal anchored to the end side (owner approval 2026-12-02). A `<dialog class="modal drawer">`: the modal's material, head, body and foot, opened with `showModal()`, so Escape, the focus trap and the return of focus to the trigger are the browser's. Full height (`100dvh`), at most `--s-72` + `--s-16` wide (`100%` on a narrower screen), enough for the foot's two buttons on one row, flush with the end edge; the edge `--bw-2` stays on the start side only and `--sh-hard` is dropped, as it would fall off the screen. The body scrolls, the head and the foot stay. For a menu or a set of filters that enters from the side without leaving the page; a choice that must be answered is a Modal, what the reader only reads is a Popover. Not for page navigation: the header's menu is its own.
+The Modal anchored to the end side (owner approval 2026-12-02). A `<dialog class="modal drawer">`: the modal's material, head, body and foot, opened with `showModal()`, so Escape, the focus trap and the return of focus to the trigger are the browser's. Full height (`100dvh`), at most `--s-72` + `--s-16` wide (`max-width: 100%`: the browser caps a modal dialog at `100%` less its margins, which left a gap on a narrower screen), enough for the foot's two buttons on one row, flush with the end edge; the edge `--bw-2` stays on the start side only and `--sh-hard` is dropped, as it would fall off the screen. The body scrolls, the head and the foot stay. For a menu or a set of filters that enters from the side without leaving the page; a choice that must be answered is a Modal, what the reader only reads is a Popover. Not for page navigation: the header's menu is its own.
 
 ```html
 <button class="btn btn-primary" type="button" onclick="drw.showModal()">Open filters</button>
@@ -1564,11 +1566,11 @@ Ratios computed with the WCAG 2.x relative-luminance formula on the hex values o
 | `--ink-on-accent` on `--accent-2` | 8.98 : 1 | Not used as a text pair since the form banner left (the mint button is under Mentioned) | — |
 | `--ground` on `--ink` | 17.06 : 1 | The tooltip | pass |
 | `--accent-deep` on `--ground` | 4.45 : 1 | 3 text rules in the source; no component reads it | **fail** (normal) · pass (large) |
-| `--danger` on `--ground` | 4.45 : 1 | Error text and edge | **fail** (normal) · pass (edges, large) · flagged |
+| `--danger` on `--ground` | 4.64 : 1 | Error text and edge; 4.51 : 1 on the alert's accent wash, 4.64 : 1 on the toast and the field | pass |
 | `--warning` on `--ground` | 9.23 : 1 | Warning title and edge | pass |
 | `--ink-faint` on `--ground` | 4.19 : 1 | Hairlines (non-text; the 3 : 1 floor passes) | — |
-| `--ink` on `--accent` | 3.35 : 1 | The footer brand's first line (bone on the accent, as the reference) | **fail** (normal) · flagged |
-| `--ink` on `--accent` | 3.35 : 1 | The crawler's links as large text (`.crawler-link` with the `.h3` role, bold, large from the tablet width; 1.4.3 asks 3 : 1) | fail (normal) · pass (large) |
+| `--ink` on `--accent` | 3.35 : 1 | The footer brand's first line (`.footer-brand-lead`, bone on the accent as the reference, set as large text from `--t-h3-md`) | fail (normal) · pass (large) |
+| `--ink` on `--accent` | 3.35 : 1 | The crawler's links as large text (`.crawler-link` with the `.h3` role, which is part of the component: bold, `--t-h3-md` and up in the hover layer; 1.4.3 asks 3 : 1) | fail (normal) · pass (large) |
 | `--ink` on `--accent`, non-text | 3.35 : 1 | The cookie button's glyph (`.btn-round.is-filled`); 1.4.11 asks 3 : 1 | pass |
 | `--accent` on `--ink` | 3.35 : 1 | The current item of the language list | **fail** (normal) · flagged |
 | `--black` on `--ground` | 1.20 : 1 | The source's caption colour; no longer read by any rule | — |
@@ -1590,12 +1592,14 @@ Kept below the criterion by decision and reported as warnings, not failures (the
 | Warning | Measure | Where | Why it stays |
 |---|---|---|---|
 | `--accent` on `--ink` | 3.35 : 1 (AA 1.4.3 asks 4.5) | The current item of the language list (`.nav-lang-item[aria-current]`) | As the site renders it (2026-10-22). The current language is also marked by `aria-current` and is the code on the button; the colour is not the only signal |
-| `--danger` on `--ground` | 4.45 : 1 (AA 1.4.3 asks 4.5) | Error text (`.help.is-error`, alert and toast titles); error edges pass (3 : 1) | Author's decision (2026-10-20, red step 2026-10-22): an error must not be the brand colour, and no red of the ramp reaches 4.5 : 1; the 700 step is the most legible. The state is carried by the edge's width and by text, never by colour alone (§ Input) |
 | `--placeholder-ink` on `--ground` | 3.62 : 1 (AA 1.4.3 asks 4.5) | The placeholder of `.input` and `.textarea` | Author's decision (2026-10-21): kept as the site renders it, flagged. The placeholder never carries what the field needs: the label is persistent and the help line says the rest. A page that writes instructions in the placeholder fails 1.4.3 |
-| `--ink` on `--accent` | 3.35 : 1 (AA 1.4.3 asks 4.5) | The footer brand's first line (`.footer-brand-lead`) | The owner's decision (2026-10-23): bone on the accent, as the reference draws it. It does not carry what the page needs alone: the brand is also the header's. The crawler's links are large text when they take the `.h3` role (Pattern/Home, owner approval 2026-12-02): 3 : 1 is required and 3.35 : 1 passes |
-| Small targets | ≈ 23px (`.btn-ghost`, no padding) · ≈ 18px (`.chip-dismiss`) — 2.5.8 asks 24 × 24 | The ghost button, the chip's dismiss | Author's decision (2026-10-20): the site's ghost has no padding. A page that sets them apart from other targets by 24px meets the spacing exception |
+| Small targets | The tab is 42px high on the phone (2.5.8 asks 24 × 24, the DS asks 44 below 700px); links stacked closer than the area share it | `.tab`; `.footer-link` and `.footer-legal a` in a column | The look is not changed to reach the number (owner approval 2026-12-02): every other small target has an invisible area (§ Hit areas); the tablist clips the tab's, and a neighbour takes the shared strip of a stack |
 | The rotator under reduced motion | Plays in full under `prefers-reduced-motion: reduce` (2.3.3) | `.rotator-list`, exempted in `theme.css` | Author's decision (2026-10-20): the rotator is the hero's voice. Nothing depends on it to be read: the list is in the DOM, every word is text |
 | Infinite motion without a pause | The rotator and the crawler run forever (2.2.2 asks a pause for motion over 5s); the crawler pauses under the pointer and the keyboard, not under touch; the skeleton pulses while it loads, and stops under reduced motion | `.rotator`; `.crawler` | The site has no control; the system ships none. The page that uses them adds a pause control (rule 8) |
+
+### Hit areas
+
+WCAG 2.2.5 · 2.5.8 (owner approval 2026-12-02). A small target keeps its look and gets an invisible area: a `::before` centred on it, at least `--nav-size` (44px) square below 700px and `--s-6` (24px) from it, drawn with no colour and out of the flow, so nothing moves. It covers the chip and its dismiss, the buttons (`.btn`, so the ghost, the small button, the tooltip trigger and the notice bar's actions), the round button, the header's menu icon and language button, the footer's social and page links, the legal links, the switch and the check and radio rows. A target already larger keeps its box. `:where()` keeps the specificity at zero, so a rule that positions a target (the float button is fixed) still wins. The search input and the slider are boxes of their own: the input is `--nav-size` high inside the bar, the slider `--nav-size` high with a negative block margin that gives its room back. Not covered: the tab, whose tablist clips the area, and links stacked closer than the area, where the neighbour takes the shared strip (§ Flagged warnings).
 
 ### Focus visibility
 
@@ -1707,6 +1711,7 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked against a second page, the article `/it/article/harness-designer-ai-designer`, measured at 375, 768 and 1440px on 2026-10-20. 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; a responsive size ramp (base 14 / 15 / 16px); 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 component duration and easing plus three page motions; 8 z-index values; 2 breakpoints.
 
 **2026-12-02**
+- Accessibility fixes, batch A (owner approval 2026-12-02, PB-15): `--danger` moves from `#ff1200` (the 700 step, 4.45 : 1 on the ground, 4.32 : 1 on the alert wash) to `#ff2817`, the least that reaches 4.5 : 1 on every surface it is used on (4.64 : 1 on the ground, the toast and the field, 4.51 : 1 on the alert wash); the flag is lifted. The `.on-accent` buttons keep `--ink-on-accent` text on hover and focus (the owner's exception: light cannot pass at button size). `.footer-brand-lead` is large text (`--t-h3-md`) and `.card-gallery-title` is `--font-xl` at the phone, so the light and accent pairs pass as large text. Invisible hit areas (§ Hit areas). The crawler's links take `.h3` as part of the component. `.textarea-status` (the count's live region, `.textarea-count` is no longer live). The language button loses `aria-haspopup`. `.pagination-list` wraps, `.drawer` has `max-width: 100%`, `.is-centered` is worded for `.h1` alone.
 - Added (owner approval 2026-12-02): the Drawer (`.drawer`, the modal anchored to the end side), and two compositions with a registry row and no class, the Date picker and the Empty state. The Stepper and the File upload stay off-system, postponed until a flow needs them.
 - The round button, the icon button and the link take the disabled treatment of the button (§ 12). The textarea and the select take the input's error edge through the one `aria-invalid` rule. `.is-ink` is the ink title of `.stats-title`, not a lede variant: the lede is ink by default and `.is-accent` is its variant.
 

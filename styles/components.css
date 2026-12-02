@@ -118,8 +118,8 @@
 .btn-ghost:active { color: var(--accent-2); gap: var(--s-2); }
 .btn-ghost.on-accent { color: var(--ink-on-accent); }
 .btn-primary.on-accent { border-color: var(--ink-on-accent); color: var(--ink-on-accent); }  /* src: the cookie bar's .button-main — 2px ground edge and text on the accent */
-.btn-primary.on-accent:hover, .btn-primary.on-accent:focus { border-color: var(--border); background-color: transparent; color: var(--ink); } /* src: rendered hover (edge and text to the bone) · focus:text-color_2; the accent fill would vanish on the accent */      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
-.btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink); }
+.btn-primary.on-accent:hover, .btn-primary.on-accent:focus { border-color: var(--border); background-color: transparent; color: var(--ink-on-accent); } /* src: rendered hover (the edge to the bone) · focus:text-color_2; the accent fill would vanish on the accent. APPLIED FIX (owner approval 2026-12-02): the text stays --ink-on-accent (5.09 : 1); the source's bone read 3.35 : 1 at button size, below 1.4.3 */      /* src: .no-borders---negative---small---dark-main n=2 — the ghost on an accent surface */
+.btn-ghost.on-accent:hover, .btn-ghost.on-accent:focus, .btn-ghost.on-accent:active { color: var(--ink-on-accent); } /* APPLIED FIX (owner approval 2026-12-02): was --ink (3.35 : 1 on the accent); the ghost has no fill to turn, so hover and focus hold the text */
 
 /* Round icon button — evidenced (article TOC share row, back-to-top on every page; rendered 2026-10-20).
    38px circle, 1px ink edge at 0.3, the icon in ink at 20px; hover lays the raised wash. */
@@ -505,7 +505,7 @@
 .card-gallery-lead strong { font-weight: var(--fw-bold); } /* src: the tag line is a <strong> after a <br>, typed in capitals */
 .card-gallery-title {                                      /* src: *-cards-paragraph + its xs:text-lg md:text-xl lg:text-3xl utilities (rendered 20 · 24 · 32px): Space Mono 400, accent */
   margin: var(--s-0);
-  font-family: var(--font-display); font-size: var(--font-lg); font-weight: var(--fw-regular);
+  font-family: var(--font-display); font-size: var(--font-xl); font-weight: var(--fw-regular); /* DIVERGENCE (owner approval 2026-12-02): the source's 20px at 375 is --font-lg; the accent on the raised wash reads 3.87 : 1, so the title is large text (24.19px) from the phone up and 3 : 1 is the floor */
   line-height: var(--lh-btn); letter-spacing: var(--tr-tight);
   color: var(--accent);
 }
@@ -655,6 +655,15 @@
   pointer-events: none;
 }
 .textarea-count.is-full { color: var(--accent); }          /* AUTHORED: at the limit, the accent (5.09 : 1) */
+.textarea-status {                                         /* AUTHORED (owner approval 2026-12-02): the live region of the count, visually hidden. The count itself is not live (it changed on every keystroke); the host writes "n / max" here only at the limit and clears it below, so a screen reader hears the limit once */
+  position: absolute;
+  width: var(--bw-1); height: var(--bw-1);
+  margin: calc(-1 * var(--bw-1)); padding: var(--s-0);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* 11.4b · Search field — DERIVED (the owner, 2026-10-23): the text input as a search bar, the one the album's own search uses. The field's edge at --bw-2, square; an icon at the start in --ink-muted; the ring goes round the whole bar */
 .search-field {
@@ -670,6 +679,7 @@
 .search-icon { flex: none; width: var(--s-4); height: var(--s-4); fill: none; stroke: currentColor; stroke-width: var(--bw-2); stroke-linecap: round; color: var(--ink-muted); }
 .search-input {
   flex: 1; min-width: 0;
+  box-sizing: border-box; min-height: var(--nav-size);     /* 2.5.8 (owner approval 2026-12-02): a --nav-size box inside the bar's --s-12; the bar and the text do not move */
   margin: var(--s-0); padding: var(--s-2) var(--s-0);
   background-color: transparent; border: 0;
   color: var(--ink);
@@ -951,10 +961,10 @@
 }
 @media (min-width: 700px)  { .footer-brand { display: none; } }                   /* rendered: no lockup at 768px */
 @media (min-width: 1024px) { .footer-brand { display: flex; margin-top: calc(var(--s-1) * -1); padding-bottom: var(--s-10); } } /* rendered: -4px, 40px under the image */
-.footer-brand-lead { font-family: var(--font-body); font-size: var(--t-h3); font-weight: var(--fw-light); line-height: var(--lh-snug); color: var(--ink); } /* src: the lockup's first line, #FEFEFE — 3.35 : 1 on the accent, kept as drawn (flagged) */
+.footer-brand-lead { font-family: var(--font-body); font-size: var(--t-h3-md); font-weight: var(--fw-light); line-height: var(--lh-snug); color: var(--ink); } /* src: the lockup's first line, #FEFEFE, light on the accent (3.35 : 1) as drawn. APPLIED FIX (owner approval 2026-12-02): large text, 24.19px and up at every width, so 3 : 1 is the floor and it passes; the source's 20px is not */
 .footer-brand-name { font-family: var(--font-display); font-size: var(--t-h2); font-weight: var(--fw-bold); line-height: var(--lh-display); letter-spacing: var(--tr-tight); } /* src: the lockup's name, two lines, #011D22 — 47px on the phone */
 .footer-brand-tag  { font-family: var(--font-display); font-size: var(--t-h3); font-weight: var(--fw-bold); line-height: var(--lh-snug); text-transform: uppercase; } /* src: the lockup's tag line, uppercase */
-@media (min-width: 1024px) { .footer-brand-lead, .footer-brand-tag { font-size: var(--t-lead); } .footer-brand-name { font-size: var(--t-pull-md); } } /* rendered 204px wide: 42 · 18px */
+@media (min-width: 1024px) { .footer-brand-tag { font-size: var(--t-lead); } .footer-brand-name { font-size: var(--t-pull-md); } } /* rendered 204px wide: 42 · 18px (the lead keeps --t-h3-md: large text) */
 .footer-find {                                             /* src: .footer-top_footer_text — Space Mono uppercase, ground */
   width: 100%;
   margin: var(--s-0);
@@ -1121,7 +1131,7 @@
   .section-tall   { padding: var(--s-20) var(--s-28); }     /* src: ≥1024px padding 5rem 7rem (7) */
   .section-hero   { padding: var(--s-56) var(--s-28) var(--s-48); } /* src: ≥1024px padding 14rem 7rem 12rem (6) */
 }
-.section.is-centered, .section.is-centered > * { text-align: center; } /* AUTHORED (the owner, 2026-12-02): the type roles set text-align: start on themselves, so the children are named; no new value */
+.section.is-centered, .section.is-centered > * { text-align: center; } /* AUTHORED (the owner, 2026-12-02): only .h1 sets text-align: start on itself, so the children are named; no new value */
 .media-well {                                              /* src: .contentimage-left-image_container n=3: ink at 5 % · padding 4rem 1.5rem · radius 0 → 2px on hover */
   display: flex; align-items: center; justify-content: center;
   width: 100%;
@@ -1261,8 +1271,8 @@
 .modal-close:hover  { color: var(--accent); }
 .modal-close:active { color: var(--accent-2); }
 
-/* 11.5b · Drawer — the modal anchored to the end side (owner approval 2026-12-02). A <dialog class="modal drawer">: the same material, head, body and foot, opened with showModal(), so Escape, the focus trap and the return of focus are the browser's. Full height, at most --s-72 wide, its edge on the side facing the page only; no shadow (it would fall off the screen) */
-.drawer { width: min(100%, calc(var(--s-72) + var(--s-16))); height: 100dvh; max-height: 100dvh; margin-block: var(--s-0); margin-inline: auto var(--s-0); border-block: none; border-inline-end: none; box-shadow: none; }
+/* 11.5b · Drawer — the modal anchored to the end side (owner approval 2026-12-02). A <dialog class="modal drawer">: the same material, head, body and foot, opened with showModal(), so Escape, the focus trap and the return of focus are the browser's. Full height, at most --s-72 + --s-16 wide (max-width 100%: the browser caps a modal dialog at 100% less its margins, which would leave a gap on a narrow screen), its edge on the side facing the page only; no shadow (it would fall off the screen) */
+.drawer { width: min(100%, calc(var(--s-72) + var(--s-16))); max-width: 100%; height: 100dvh; max-height: 100dvh; margin-block: var(--s-0); margin-inline: auto var(--s-0); border-block: none; border-inline-end: none; box-shadow: none; }
 .drawer[open] { display: flex; flex-direction: column; }
 .drawer .modal-body { flex: 1; overflow-y: auto; }
 
@@ -1396,7 +1406,7 @@
 
 /* 11.12 · Pagination — square targets at the touch size; the current page is the inverted button */
 .pagination { display: flex; align-items: center; justify-content: center; gap: var(--s-2); font-family: var(--font-display); }  /* DERIVED: no source component — built from the tokens */
-.pagination-list { display: flex; gap: var(--s-1); margin: var(--s-0); padding: var(--s-0); list-style: none; }
+.pagination-list { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1); margin: var(--s-0); padding: var(--s-0); list-style: none; }
 .pagination-link {                                         /* DERIVED */
   display: inline-flex; align-items: center; justify-content: center;
   min-width: var(--nav-size); min-height: var(--nav-size);
@@ -1535,8 +1545,8 @@
 .slider-scale { display: flex; justify-content: space-between; color: var(--ink-muted); font-family: var(--font-mono); font-size: var(--t-micro); font-variant-numeric: tabular-nums; }
 .slider-input {
   -webkit-appearance: none; appearance: none;
-  display: block; width: 100%; height: var(--s-8);
-  margin: var(--s-0); padding: var(--s-0);
+  display: block; width: 100%; height: var(--nav-size);    /* 2.5.8 (owner approval 2026-12-02): a --nav-size box; the margin below takes back the 6px each side, so the control keeps its --s-8 of room and the track and thumb sit where they were */
+  margin-block: calc((var(--s-8) - var(--nav-size)) / 2); margin-inline: var(--s-0); padding: var(--s-0);
   background: transparent;
   cursor: pointer;
 }
@@ -1784,4 +1794,23 @@
   font-weight: var(--fw-bold);
   border-inline-start: var(--bw-1) solid currentColor;     /* ARBITRATED (the owner): the source leaves the rule's colour to Tailwind's default grey; it takes the mint of its text */
   opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   16 · HIT AREAS — WCAG 2.5.8 (owner approval 2026-12-02). DERIVED: the source sizes a target by its
+   look. Each small target gets an invisible area around it, a ::before centred on the target that is at
+   least --nav-size square on the phone and --s-6 square from 700px; it takes no room and draws nothing,
+   so the look does not move. A target already larger keeps its own box (max(100%, …)). :where() keeps the
+   specificity at zero: a rule that positions a target (the float button is fixed) still wins.
+   The text field and the slider cannot hold a ::before: their own box is the area (see .search-input,
+   .slider-input). Not covered: the tab (its tablist clips the area) and stacked links closer than the
+   area, where a neighbour takes the shared strip (DESIGN.md § Accessibility · Hit areas).
+   -------------------------------------------------------------------------- */
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option) { position: relative; }
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option)::before {
+  content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%;
+  width: max(100%, var(--nav-size)); height: max(100%, var(--nav-size));
+}
+@media (min-width: 700px) {
+  :where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option)::before { width: max(100%, var(--s-6)); height: max(100%, var(--s-6)); }
 }
