@@ -2,11 +2,10 @@
 // The focus trap, Escape and the return of focus are the browser's, as for the Modal: jsdom has no <dialog>
 // methods, so these tests check what the story does (showModal, close, no blocked Escape) and not what a browser does.
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import fs from 'node:fs';
-import path from 'node:path';
 import * as stories from './Drawer.stories.js';
-import { componentSuite, PROBE, ROOT } from './_component-suite.js';
+import { componentSuite, PROBE } from './_component-suite.js';
 import { installBrowserStubs } from './_stubs.js';
+import { atWidth } from './_media.js';
 
 beforeAll(installBrowserStubs);
 
@@ -17,7 +16,6 @@ const { mount } = componentSuite({
 });
 
 const parts = (canvas) => ({ opener: canvas.querySelector('button[data-opens]'), dlg: canvas.querySelector('dialog.modal.drawer') });
-const css = fs.readFileSync(path.join(ROOT, 'styles/components.css'), 'utf8');
 
 describe('Componenti/Drawer', () => {
   it('is the Modal\'s <dialog> with .drawer: named by its title, closed, with head, body and foot', () => {
@@ -72,13 +70,20 @@ describe('Componenti/Drawer', () => {
     expect(parts(canvas).dlg.hasAttribute('open')).toBe(true);
   });
 
-  it('the CSS anchors .drawer to the end side, full height, and builds on .modal', () => {
-    const rule = css.match(/(^|\n)\.drawer\s*\{([^}]*)\}/)?.[2] ?? '';
-    expect(rule).toMatch(/margin-inline:\s*auto var\(--s-0\)/);
-    expect(rule).toMatch(/height:\s*100dvh/);
-    // wide enough for the Modal's foot (Cancel + Proceed) on one row: --s-72 alone wraps them, tokens only
-    expect(rule).toMatch(/width:\s*min\(100%, calc\(var\(--s-72\) \+ var\(--s-16\)\)\)/);
-    expect(css).toMatch(/\.drawer\[open\]\s*\{[^}]*flex-direction:\s*column/);
-    expect(css).toMatch(/\.drawer \.modal-body\s*\{[^}]*overflow-y:\s*auto/);
+  it('the CSS anchors .drawer to the end side, full height, and builds on .modal (computed on the mounted drawer)', () => {
+    const off = atWidth(1440);
+    try {
+      const { dlg } = parts(mount('Closed').canvas);
+      dlg.setAttribute('open', '');
+      const cs = getComputedStyle(dlg);
+      expect(cs.marginInline).toMatch(/^auto 0(px)?$/);
+      expect(cs.height).toBe(`${window.innerHeight}px`); // 100dvh
+      // wide enough for the Modal's foot (Cancel + Proceed) on one row: --s-72 alone wraps them, tokens only
+      const px = (token) => { const probe = document.createElement('div'); probe.style.width = `var(${token})`; document.body.append(probe); const v = parseFloat(getComputedStyle(probe).width); probe.remove(); return v; };
+      expect(cs.width).toBe(`min(100%, ${px('--s-72') + px('--s-16')}px)`);
+      expect(cs.display).toBe('flex');
+      expect(cs.flexDirection).toBe('column');
+      expect(getComputedStyle(dlg.querySelector('.modal-body')).overflowY).toBe('auto');
+    } finally { off(); }
   });
 });

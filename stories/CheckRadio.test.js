@@ -1,9 +1,8 @@
 // Componenti/Checkbox radio: DS markup (skill/HTML.md § Form controls) and the shared DS gates.
 import { describe, it, expect } from 'vitest';
 import * as stories from './CheckRadio.stories.js';
-import fs from 'node:fs';
-import path from 'node:path';
-import { componentSuite, ROOT } from './_component-suite.js';
+import { componentSuite } from './_component-suite.js';
+import { atWidth } from './_media.js';
 
 const names = ['Checkbox', 'Radio', 'Checked', 'Disabled', 'WithHelp', 'Focus'];
 const { mount } = componentSuite({
@@ -11,11 +10,16 @@ const { mount } = componentSuite({
 });
 
 describe('Componenti/Checkbox radio', () => {
-  it('the group draws no browser fieldset edge: the legend must not sit on a border', () => {
-    const css = fs.readFileSync(path.join(ROOT, 'styles/components.css'), 'utf8');
-    const rule = css.match(/\n\.check, \.radio \{([^}]*)\}/)?.[1] ?? '';
-    expect(rule).toMatch(/border:\s*none/);
-    expect(rule).toMatch(/min-width:\s*var\(--s-0\)/);
+  it('the group draws no browser fieldset edge: the legend must not sit on a border (computed on the mounted groups)', () => {
+    const off = atWidth(1440);
+    try {
+      const { canvas } = mount('WithHelp');
+      for (const kind of ['check', 'radio']) {
+        const cs = getComputedStyle(canvas.querySelector(`fieldset.${kind}`));
+        expect(cs.borderStyle, kind).toBe('none');
+        expect(parseFloat(cs.minWidth), kind).toBe(0);
+      }
+    } finally { off(); }
   });
 
   it('WithHelp: .check-help and .radio-help sit under their legend and describe the group', () => {

@@ -6,11 +6,10 @@ import * as round from './ButtonRound.stories.js';
 import * as icon from './ButtonIcon.stories.js';
 import * as link from './Link.stories.js';
 import { mounter, ROOT } from './_component-suite.js';
+import { atWidth } from './_media.js';
+import { resolveDeclared } from './_foundations.js';
 
-const css = fs.readFileSync(path.join(ROOT, 'styles/components.css'), 'utf8');
 const design = fs.readFileSync(path.join(ROOT, 'DESIGN.md'), 'utf8');
-// the § 12 block: the selector list that carries --opacity-disabled
-const block = css.match(/12 · DISABLED[\s\S]*?\{\s*opacity: var\(--opacity-disabled\)/)?.[0] ?? '';
 
 describe('the stories', () => {
   it('Button round / Disabled is a disabled <button class="btn-round"> with its label', () => {
@@ -39,9 +38,20 @@ describe('the stories', () => {
 });
 
 describe('the DS: one treatment', () => {
-  it('§ 12 names the round button, the icon button and the link beside the button', () => {
-    expect(block).toContain('.btn:disabled');
-    for (const s of ['.btn-round:disabled', '.btn-round[aria-disabled="true"]', '.btn-icon:disabled', '.btn-icon[aria-disabled="true"]', '.link[aria-disabled="true"]']) expect(block, s).toContain(s);
+  it('§ 12 gives the button, the round button, the icon button and the link one treatment: the disabled opacity token and not-allowed (computed)', () => {
+    const off = atWidth(1440);
+    try {
+      document.body.innerHTML = '<button class="btn btn-primary" disabled>a</button><button class="btn-round" disabled>b</button><button class="btn-round" aria-disabled="true">c</button>' +
+        '<button class="btn-icon" disabled>d</button><button class="btn-icon" aria-disabled="true">e</button><a class="link" aria-disabled="true">f</a>';
+      const want = resolveDeclared('--opacity-disabled');
+      const nodes = [...document.body.children];
+      expect(nodes.length).toBe(6);
+      for (const n of nodes) {
+        const cs = getComputedStyle(n);
+        expect(parseFloat(cs.opacity), n.outerHTML).toBe(parseFloat(want));
+        expect(cs.cursor, n.outerHTML).toBe('not-allowed');
+      }
+    } finally { off(); }
   });
   it('DESIGN.md says it in the state index, one line each, and in the disabled rule', () => {
     expect(design).toMatch(/\| `\.btn-round` `\.btn-icon` `\.link` \| disabled \|[^\n]*`opacity --opacity-disabled`[^\n]*`cursor: not-allowed`/);
