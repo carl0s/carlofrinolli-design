@@ -20,7 +20,7 @@ const textarea = ({ id = 'msg', label = 'Message', count } = {}) => {
   t.setAttribute('maxlength', String(count));
   t.setAttribute('aria-describedby', `${id}-count`);
   const wrap = el('span', { class: 'textarea-wrap' });
-  wrap.append(t, el('span', { class: 'textarea-count', id: `${id}-count`, 'aria-live': 'polite' }, `0 / ${count}`));
+  wrap.append(t, el('span', { class: 'textarea-count', id: `${id}-count` }, `0 / ${count}`), el('span', { class: 'textarea-status', 'aria-live': 'polite' }));
   textareaCount(wrap);
   return field(el('label', { class: 'label label-sm', for: id }, label), wrap);
 };

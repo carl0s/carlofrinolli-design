@@ -28,7 +28,8 @@ describe('Componenti/Crawler', () => {
   it('the links are a sentence: link, a connective of its own, link; the social row has named icon links', () => {
     const c = mount('Default').canvas;
     const p = c.querySelector('p.crawler-links');
-    expect([...p.children].map((x) => x.tagName + (x.className ? '.' + x.className : ''))).toEqual(['A.crawler-link', 'SPAN', 'A.crawler-link']);
+    // the h3 role is part of the component: bold large text, so the bone on the accent passes 1.4.3 (owner approval 2026-12-02)
+    expect([...p.children].map((x) => x.tagName + (x.className ? '.' + x.className.split(' ').join('.') : ''))).toEqual(['A.crawler-link.h3', 'SPAN.h3', 'A.crawler-link.h3']);
     expect(p.children[1].textContent).toBe('or');
     for (const a of c.querySelectorAll('.crawler-social > a.crawler-social-link')) {
       expect(a.getAttribute('aria-label')).toBeTruthy();

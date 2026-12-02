@@ -79,12 +79,12 @@ describe('Componenti/Input textarea select', () => {
   });
 
   describe('the textarea count', () => {
-    it('is in .textarea-wrap with maxlength, aria-live polite, starting at 0 / max', () => {
+    it('is in .textarea-wrap with maxlength, a count that is not live, starting at 0 / max', () => {
       const w = mount('TextareaCount').canvas.querySelector('.textarea-wrap');
       const t = w.querySelector('textarea.textarea');
       const c = w.querySelector('.textarea-count');
       expect(t.getAttribute('maxlength')).toBe('280');
-      expect(c.getAttribute('aria-live')).toBe('polite');
+      expect(c.hasAttribute('aria-live')).toBe(false);
       expect(t.getAttribute('aria-describedby')).toBe(c.id);
       expect(c.textContent).toBe('0 / 280');
     });
@@ -101,6 +101,21 @@ describe('Componenti/Input textarea select', () => {
       expect(c.classList.contains('is-full')).toBe(true);
       input(t, 'x'.repeat(279));
       expect(c.classList.contains('is-full')).toBe(false);
+    });
+
+    it('a separate polite status says the count only at the limit: empty on every keystroke before it', () => {
+      const w = mount('TextareaCount').canvas.querySelector('.textarea-wrap');
+      const t = w.querySelector('textarea');
+      const s = w.querySelector('.textarea-status');
+      expect(s.getAttribute('aria-live')).toBe('polite');
+      expect(s.textContent).toBe('');
+      input(t, 'Hello');
+      input(t, 'x'.repeat(279));
+      expect(s.textContent).toBe('');
+      input(t, 'x'.repeat(280));
+      expect(s.textContent).toBe('280 / 280');
+      input(t, 'x'.repeat(279));
+      expect(s.textContent).toBe('');
     });
 
     it('the TextareaCount play types into the field and the count follows', async () => {

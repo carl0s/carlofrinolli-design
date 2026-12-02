@@ -60,14 +60,17 @@ export function listbox(wrap) {
   document.addEventListener('click', outside, true);
 }
 
-/** Textarea · optional count: the host writes "n / max" on input and adds .is-full at the limit. */
+/** Textarea · optional count: the host writes "n / max" on input and adds .is-full at the limit. The count is not live: the status is, and it holds "n / max" only at the limit (owner approval 2026-12-02). */
 export function textareaCount(wrap) {
   const t = wrap.querySelector('textarea[maxlength]');
   const c = wrap.querySelector('.textarea-count');
+  const status = wrap.querySelector('.textarea-status');
   const update = () => {
     const max = +t.getAttribute('maxlength');
+    const full = t.value.length >= max;
     c.textContent = `${t.value.length} / ${max}`;
-    c.classList.toggle('is-full', t.value.length >= max);
+    c.classList.toggle('is-full', full);
+    if (status) status.textContent = full ? c.textContent : '';
   };
   t.addEventListener('input', update);
   update();

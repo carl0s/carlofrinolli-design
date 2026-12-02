@@ -16,7 +16,8 @@ const strip = ({ line = '`#^ Strategy, service design, accessible by design' } =
   const track = el('div', { class: 'crawler-track' });
   track.append(el('p', { class: 'crawler-text' }, line), el('p', { class: 'crawler-text', 'aria-hidden': 'true' }, line));
   const links = el('p', { class: 'crawler-links' });
-  links.append(el('a', { class: 'crawler-link', href: '/process' }, 'See the process'), document.createTextNode(' '), el('span', {}, 'or'), document.createTextNode(' '), el('a', { class: 'crawler-link', href: '/contact' }, 'write me a line'));
+  // the h3 role is part of the component: bold large text, so the bone on the accent passes 1.4.3 (owner approval 2026-12-02)
+  links.append(el('a', { class: 'crawler-link h3', href: '/process' }, 'See the process'), document.createTextNode(' '), el('span', { class: 'h3' }, 'or'), document.createTextNode(' '), el('a', { class: 'crawler-link h3', href: '/contact' }, 'write me a line'));
   const mail = el('a', { class: 'crawler-social-link', href: 'mailto:scrivi@carlofrinolli.it', 'aria-label': 'Mail' });
   mail.append(svg({ viewBox: '0 0 24 24', 'aria-hidden': 'true' }, MAIL));
   const social = el('div', { class: 'crawler-social' });

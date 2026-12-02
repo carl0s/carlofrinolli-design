@@ -33,9 +33,9 @@ describe('Componenti/Header nav', () => {
     expect(lang.nextElementSibling).toBe(list);
   });
 
-  it('the language button is wired: a list popup, collapsed, controlling the list, named', () => {
+  it('the language button is wired: a disclosure of links (no aria-haspopup), collapsed, controlling the list, named', () => {
     const { lang, list, items } = parts(mount('Desktop').canvas);
-    expect(lang.getAttribute('aria-haspopup')).toBe('true');
+    expect(lang.hasAttribute('aria-haspopup')).toBe(false);
     expect(lang.getAttribute('aria-expanded')).toBe('false');
     expect(lang.getAttribute('aria-controls')).toBe(list.id);
     expect(lang.getAttribute('aria-label')).toMatch(/^Language: /);
