@@ -12,12 +12,21 @@ import * as containers from './Containers.stories.js';
 import * as home from './Home.stories.js';
 import { mounter } from './_component-suite.js';
 
+const stripComments = (src) => src.replace(/^\s*\/\/.*$/gm, ''); // whole-line comments only: a "//" inside a line is often "https://"
+
 const files = import.meta.glob(['./_fixtures.js', './TypeRoles.stories.js', './Containers.stories.js', './Card*.stories.js', './Timeline.stories.js', './Home.stories.js', './Drawer.stories.js', './EmptyState.stories.js', './DatePicker.stories.js', './Button.stories.js'], { query: '?raw', import: 'default' });
 
 describe('the copy', () => {
+  it('scans the crawler-link copy of Home.stories.js: a line with a URL is not cut at "https://"', async () => {
+    const src = stripComments(await files['./Home.stories.js']());
+    expect(src).toContain('Discover my process');
+    expect(src).toContain('Drop me a line');
+    expect(stripComments('a // note\nb = "https://x.y"; // tail\n// whole line\nc')).toContain('"https://x.y"');
+  });
+
   it('invents no year and names no confidential client in the fixtures and the type-role stories', async () => {
     for (const [file, load] of Object.entries(files)) {
-      const src = (await load()).replace(/\/\/.*$/gm, '');
+      const src = stripComments(await load());
       expect(src, file).not.toMatch(/\b(2023|2024|2025|2026)\b/);
       expect(src, file).not.toMatch(/Loquis/i);
       expect(src, file).not.toMatch(/Feature card title|List card title/);
