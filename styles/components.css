@@ -1645,6 +1645,7 @@
 }
 .crawler-track { display: flex; width: max-content; animation: crawler var(--d-marquee) var(--ease-linear) infinite; } /* src: ekm-loop 20s linear infinite on the two copies */
 .crawler:hover .crawler-track, .crawler:focus-within .crawler-track { animation-play-state: paused; } /* AUTHORED: the loop pauses under the pointer and the keyboard (L12); the source runs on */
+.rotator-list[data-paused], .crawler[data-paused] .crawler-track { animation-play-state: paused; } /* AUTHORED (the owner, 2026-12-02): the page's pause control sets data-paused; WCAG 2.2.2 */
 @keyframes crawler { to { transform: translateX(-50%); } }  /* src: @keyframes ekm-loop, verbatim */
 .crawler-text {                                            /* src: .banner-title — Space Mono 700 uppercase, ground, padding 0 4px */
   flex-shrink: 0;

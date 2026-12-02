@@ -68,7 +68,7 @@ describe('Componenti/Crawler', () => {
 
   describe('the pause control the DS asks the page to add (WCAG 2.2.2)', () => {
     // Same contract as the rotator: data-paused on the strip, no Web Animations pause() (it would switch off the CSS :hover and
-    // :focus-within pause for good). TODO for the DS: .crawler[data-paused] .crawler-track { animation-play-state: paused }.
+    // :focus-within pause for good). The sheet's .crawler[data-paused] .crawler-track rule stops the motion.
     it('WithPauseControl is the strip and a ghost button that says what it does', () => {
       const b = mount('WithPauseControl').canvas.querySelector('button.btn.btn-ghost');
       expect(b.textContent).toBe('Pause motion');
@@ -97,8 +97,19 @@ describe('Componenti/Crawler', () => {
       expect(strip.getAttribute('style')).toBeNull();
     });
 
-    it('the DS has no paused-state rule for the crawler: this is the gap the story reports', () => {
-      expect(read('styles/components.css')).not.toMatch(/\[data-paused\]|\.is-paused/);
+    it('the DS has the paused-state rule (owner approval 2026-12-02): data-paused on the strip computes animation-play-state paused on the track', () => {
+      expect(read('styles/components.css')).toMatch(/\.crawler\[data-paused\] \.crawler-track/);
+      const { canvas } = mount('WithPauseControl');
+      const strip = canvas.querySelector('.crawler');
+      const track = strip.querySelector('.crawler-track');
+      const style = document.createElement('style');
+      style.textContent = read('styles/components.css');
+      document.head.append(style);
+      try {
+        expect(getComputedStyle(track).animationPlayState).not.toBe('paused');
+        strip.setAttribute('data-paused', '');
+        expect(getComputedStyle(track).animationPlayState).toBe('paused');
+      } finally { style.remove(); }
     });
 
     it('the other stories ship no control: the system ships none (DS)', () => {

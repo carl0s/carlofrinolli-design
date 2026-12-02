@@ -261,10 +261,10 @@ export function bookmarkFollow(nav, scope) {
 
 /**
  * The pause control the DS asks the page to add for the rotator and the crawler (rule L12, WCAG 2.2.2): the system ships none.
- * One button, its label says what it does. The DS has no paused-state class or rule, and a style attribute is not allowed by the style gate:
+ * One button, its label says what it does. A style attribute is not allowed by the style gate:
  * the control records the state in data-paused on the target and nothing more. It never calls the Web Animations pause()/play(), which would
  * override animation-play-state for good and switch off the crawler's own CSS pause under the pointer and the keyboard.
- * TODO for the DS (styles/ is not touched here): a rule that honours it, e.g. `.rotator-list[data-paused], .crawler[data-paused] .crawler-track { animation-play-state: paused; }`.
+ * The sheet's rule `.rotator-list[data-paused], .crawler[data-paused] .crawler-track { animation-play-state: paused; }` honours it.
  */
 export function pauseControl(button, target, labels = ['Pause motion', 'Play motion']) {
   button.textContent = labels[0];

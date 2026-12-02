@@ -56,8 +56,7 @@ describe('Componenti/Rotator', () => {
   });
 
   describe('the pause control the DS asks the page to add (WCAG 2.2.2)', () => {
-    // The DS has no paused-state class and no attribute rule: the control records the state in data-paused on the list, and the
-    // pause itself needs a rule in the sheet (TODO for the DS: .rotator-list[data-paused] { animation-play-state: paused }).
+    // The control records the state in data-paused on the list; the sheet's .rotator-list[data-paused] rule stops the motion.
     // No Web Animations pause()/play(): that would override animation-play-state for good.
     it('WithPauseControl is the heading and a ghost button that says what it does', () => {
       const { canvas } = mount('WithPauseControl');
@@ -88,8 +87,17 @@ describe('Componenti/Rotator', () => {
       expect(list(canvas).getAttribute('style')).toBeNull();
     });
 
-    it('the DS has no paused-state rule for the rotator: this is the gap the story reports', () => {
-      expect(read('styles/components.css')).not.toMatch(/\[data-paused\]|\.is-paused/);
+    it('the DS has the paused-state rule (owner approval 2026-12-02): data-paused on the list computes animation-play-state paused', () => {
+      expect(read('styles/components.css')).toMatch(/\.rotator-list\[data-paused\]/);
+      const { canvas } = mount('WithPauseControl');
+      const style = document.createElement('style');
+      style.textContent = read('styles/components.css');
+      document.head.append(style);
+      try {
+        expect(getComputedStyle(list(canvas)).animationPlayState).not.toBe('paused');
+        list(canvas).setAttribute('data-paused', '');
+        expect(getComputedStyle(list(canvas)).animationPlayState).toBe('paused');
+      } finally { style.remove(); }
     });
 
     it('the other stories ship none: the system ships no control (DS)', () => {

@@ -42,7 +42,7 @@ export const WithPauseControl = {
     const root = el('div');
     const s = strip(args);
     const button = el('button', { class: 'btn btn-ghost', type: 'button' });
-    root.append(s, button, note(`${WARNING} The DS has no paused-state rule: the button records data-paused on the strip and the motion does not stop until the sheet has one.`));
+    root.append(s, button, note(`${WARNING} The button sets data-paused on the strip and the DS rule stops the motion.`));
     pauseControl(button, s);
     return root;
   },

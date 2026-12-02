@@ -37,7 +37,7 @@ export const WithPauseControl = {
     const root = el('div');
     const h = heading(args);
     const button = el('button', { class: 'btn btn-ghost', type: 'button' });
-    root.append(h, button, note(`${WARNING} The DS has no paused-state rule: the button records data-paused on the list and the motion does not stop until the sheet has one.`));
+    root.append(h, button, note(`${WARNING} The button sets data-paused on the list and the DS rule stops the motion.`));
     pauseControl(button, h.querySelector('.rotator-list'));
     return root;
   },

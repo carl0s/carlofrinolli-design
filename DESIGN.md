@@ -997,7 +997,7 @@ The home's moving strip (rendered 2026-10-23; the owner's name for it). The shee
 - `.crawler` is an accent band, padding `--s-2`, edge to edge. `.crawler-track` holds the line twice (the second `aria-hidden`) and slides it left by half its width, `--d-marquee` · `--ease-linear`, forever (`ekm-loop`, verbatim). `.crawler-text` is Space Mono 700 uppercase, `--t-h3` → `--t-h3-md` → `--t-h3-lg` (20 · 24 · 32px).
 - `.crawler-hover` covers the strip from 700px and fades in under the pointer, `--d-quick` · `--ease-standard`; on the phone it does not exist and the strip only moves. `:focus-within` shows it too (authored), so the keyboard reaches the links.
 - `.crawler-links`: Space Mono 600 uppercase, `--t-body`, underlined, `--s-3` apart (authored, the owner: one gap on both sides of the connective), in `--ink` (bone) as the reference paints them; a connective word ("or") is its own item, plain, the same gap on both sides. Bone on the accent reads 3.35 : 1, below AA: kept as the source draws it, flagged. Hover turns a link `--ink-on-accent` (derived). `.crawler-social` sets 24px icons in the ground, `--s-2` apart, the footer's set; hover `--ink` (derived).
-- **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`).
+- **Motion.** The loop pauses under the pointer and the keyboard (authored, rule L12: the source runs on); under reduced motion it stops (`theme.css`). The page's pause control sets `data-paused` on `.crawler` and the rule `.crawler[data-paused] .crawler-track` stops the motion (WCAG 2.2.2; the owner, 2026-12-02); the same attribute on `.rotator-list` stops the rotator.
 
 ### Progress — mentioned · authored
 
