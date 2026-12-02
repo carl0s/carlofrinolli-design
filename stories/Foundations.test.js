@@ -9,6 +9,7 @@ import axe from 'axe-core';
 import tokensCss from '../styles/tokens.css?raw';
 import designMd from '../DESIGN.md?raw';
 import componentsCss from '../styles/components.css?raw';
+import { esc } from './_foundations.js';
 import * as colori from './Colori.stories.js';
 import * as tipografia from './Tipografia.stories.js';
 import * as spazi from './Spazi.stories.js';
@@ -290,9 +291,16 @@ describe('Fondamenta: review fixes', () => {
     document.documentElement.style.setProperty('--ink', resolve('--ink'));
   });
 
-  it('the documented text is escaped in the table', () => {
-    const { canvas } = mount('colori', 'Contrasto');
-    expect(canvas.querySelectorAll('script, [onerror]').length).toBe(0);
+  // DESIGN.md has no "<" in its contrast table, so the page can't show whether text is escaped: esc() is tested directly
+  it('esc() turns markup in documented text into text, and & first so an entity is not read twice', () => {
+    const probe = '<img src=x onerror=alert(1)>';
+    const out = esc(probe);
+    expect(out).not.toContain('<');
+    const box = document.createElement('div');
+    box.innerHTML = `<td>${out}</td>`;
+    expect(box.querySelector('img')).toBeNull();
+    expect(box.textContent).toBe(probe);
+    expect(esc('a &lt; b')).toBe('a &amp;lt; b');
   });
 
   it('every ramp family of tokens.css has its own group on Colori', () => {

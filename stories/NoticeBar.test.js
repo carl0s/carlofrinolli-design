@@ -1,6 +1,6 @@
 // Componenti/Notice bar: DS markup (DESIGN.md § Notice bar), actions and reopen, shared DS gates.
 // Rendered without the fixed full-screen .notice-layer and its scrim (they would cover the canvas).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import * as stories from './NoticeBar.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
@@ -39,6 +39,32 @@ describe('Componenti/Notice bar', () => {
     expect(r.classList.contains('is-filled')).toBe(true);
     expect(r.getAttribute('aria-label')).toBeTruthy();
     expect(document.activeElement).toBe(r);
+  });
+
+  describe('focus after a choice', () => {
+    afterEach(() => vi.restoreAllMocks());
+    const hideReopen = (hidden) => {
+      const real = window.getComputedStyle.bind(window);
+      vi.spyOn(window, 'getComputedStyle').mockImplementation((n, ...r) => (
+        n.classList?.contains('notice-reopen') ? { display: hidden ? 'none' : 'inline-flex' } : real(n, ...r)
+      ));
+    };
+
+    it('the reopen button is displayed: it takes focus', () => {
+      hideReopen(false);
+      const { canvas } = mount('Open');
+      bar(canvas).querySelector('.btn-primary').click();
+      expect(document.activeElement).toBe(reopen(canvas));
+    });
+
+    it('the reopen button is not displayed (under 700px): focus goes to the story container, not to body', () => {
+      hideReopen(true);
+      const { canvas } = mount('Open');
+      bar(canvas).querySelector('.btn-primary').click();
+      expect(document.activeElement).not.toBe(document.body);
+      expect(document.activeElement).toBe(canvas.firstElementChild);
+      expect(document.activeElement.getAttribute('tabindex')).toBe('-1');
+    });
   });
 
   it('the reopen button brings the bar back, takes itself away and puts focus on the first action', () => {

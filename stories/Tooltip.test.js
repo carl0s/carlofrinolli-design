@@ -61,6 +61,27 @@ describe('Componenti/Tooltip', () => {
     expect(tip.hidden).toBe(false);
   });
 
+  it('Escape on the document hides a hovered note even when focus is elsewhere (WCAG 1.4.13)', () => {
+    const { canvas, } = mount('Default');
+    const { wrap, tip } = parts(canvas);
+    const other = document.createElement('button');
+    canvas.append(other);
+    other.focus();
+    wrap.dispatchEvent(new MouseEvent('mouseenter'));
+    expect(tip.hidden).toBe(false);
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(tip.hidden).toBe(true);
+    expect(document.activeElement).toBe(other);
+  });
+
+  it('the Escape listener leaves with the story', () => {
+    const { canvas } = mount('Default');
+    const { tip } = parts(canvas);
+    canvas.remove();
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(tip.hidden).toBe(false);
+  });
+
   it('Dismissed: the play focuses the trigger and presses Escape', async () => {
     const { story, canvas } = mount('Dismissed');
     await story.play({ canvasElement: canvas });

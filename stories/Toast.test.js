@@ -48,6 +48,29 @@ describe('Componenti/Toast', () => {
     expect(canvas.querySelector('.toast-region')).not.toBeNull();
   });
 
+  describe('focus after a dismiss', () => {
+    it('goes to the next toast\'s dismiss button, then to the region when none is left', () => {
+      const { canvas } = mount('Region');
+      const region = canvas.querySelector('.toast-region');
+      const [first, second] = [...canvas.querySelectorAll('.toast-dismiss')];
+      first.focus();
+      first.click();
+      expect(document.activeElement).toBe(second);
+      second.click();
+      expect(document.activeElement).toBe(region);
+      expect(region.getAttribute('tabindex')).toBe('-1');
+    });
+
+    it('does not steal focus when the focus was elsewhere', () => {
+      const { canvas } = mount('Region');
+      const other = document.createElement('button');
+      canvas.append(other);
+      other.focus();
+      canvas.querySelector('.toast-dismiss').click();
+      expect(document.activeElement).toBe(other);
+    });
+  });
+
   it('a toast is not dismissed on a timer (DS: floor 6)', async () => {
     const { canvas } = mount('Success');
     await new Promise((r) => setTimeout(r, 50));

@@ -37,8 +37,15 @@ export const mounter = (stories) => (name) => {
 };
 
 // a style attribute may only set a component's own custom property, from a token or a share: --sw, --slider-fill;
-// or the width of a progress fill, a share as the DS example writes it: width:64%
+// or the width of a progress fill, a share as the DS example writes it: width:64%, on .progress-fill only (styleAllowed)
 export const STYLE_OK = /^(--sw:\s*var\(--[a-z0-9-]+\)|--slider-fill:\s*\d+(\.\d+)?%|width:\s*\d+(\.\d+)?%);?$/;
+
+const WIDTH_ONLY = /^width:/;
+/** A style attribute passes STYLE_OK, and a width only on .progress-fill. */
+export const styleAllowed = (node) => {
+  const s = node.getAttribute('style');
+  return STYLE_OK.test(s) && (!WIDTH_ONLY.test(s) || node.classList.contains('progress-fill'));
+};
 
 /**
  * The checks every Componenti/* page passes.
@@ -89,7 +96,7 @@ export function componentSuite({ title, stories, names, rows, probe, axeRules = 
     it('uses no literal value: classes and tokens only', () => {
       for (const n of names) {
         const { canvas } = mount(n);
-        for (const el of canvas.querySelectorAll('[style]')) expect(el.getAttribute('style'), n).toMatch(STYLE_OK);
+        for (const el of canvas.querySelectorAll('[style]')) expect(styleAllowed(el), `${n}: .${el.className} style="${el.getAttribute('style')}"`).toBe(true);
         const bare = canvas.innerHTML.replace(/ style="[^"]*"/g, '');
         expect(bare, n).not.toMatch(/style=|#[0-9a-f]{3,8}\b|\d(px|rem|ms)\b/i);
       }

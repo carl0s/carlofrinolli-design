@@ -106,7 +106,16 @@ export function chipDismiss(chip) {
 
 /** Toast · dismiss: the button removes its own toast. Nothing dismisses on a timer (DESIGN.md floor 6). */
 export function toastDismiss(toast) {
-  toast.querySelector('.toast-dismiss').addEventListener('click', () => toast.remove());
+  toast.querySelector('.toast-dismiss').addEventListener('click', () => {
+    // a dismiss that held focus must not drop it to body: the next toast's dismiss, else the container (the region)
+    const held = toast.contains(document.activeElement);
+    const next = toast.nextElementSibling?.querySelector('.toast-dismiss');
+    const box = toast.parentElement;
+    toast.remove();
+    if (!held) return;
+    if (next) next.focus();
+    else if (box) { if (!box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1'); box.focus(); }
+  });
 }
 
 /** Modal: an opener calls showModal() on the dialog; the close buttons call close(). The browser handles the focus trap, Escape and the return of focus. */
@@ -115,10 +124,14 @@ export function modal(opener, dlg) {
   for (const b of dlg.querySelectorAll('[data-closes]')) b.addEventListener('click', () => dlg.close());
 }
 
-/** Tooltip · dismiss: Escape hides the note while the trigger keeps focus (WCAG 1.4.13); the next hover or focus shows it again. The CSS does the showing. */
+/** Tooltip · dismiss: Escape hides the note wherever focus is (WCAG 1.4.13: a hovered note too); the next hover or focus shows it again. The CSS does the showing. */
 export function tooltipDismiss(wrap) {
   const tip = wrap.querySelector('.tooltip');
-  wrap.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.hidden = true; });
+  const onKey = (e) => {
+    if (!wrap.isConnected) { document.removeEventListener('keydown', onKey); return; }
+    if (e.key === 'Escape') tip.hidden = true;
+  };
+  document.addEventListener('keydown', onKey);
   wrap.addEventListener('mouseenter', () => { tip.hidden = false; });
   wrap.addEventListener('focusin', () => { tip.hidden = false; });
 }
@@ -167,11 +180,17 @@ export function tabs(root) {
   });
 }
 
-/** Notice bar: a choice closes the bar and leaves the reopen button; the reopen button brings the bar back, with focus on its first action. */
+/** Notice bar: a choice closes the bar and leaves the reopen button; the reopen button brings the bar back, with focus on its first action.
+ *  The reopen button is not displayed under 700px (display:none): focus then goes to the host (the story's container), never to body. */
 export function noticeBar(host, bar, reopen) {
   const first = bar.querySelector('.notice-actions button');
   for (const b of bar.querySelectorAll('.notice-actions button')) {
-    b.addEventListener('click', () => { bar.replaceWith(reopen); reopen.focus(); });
+    b.addEventListener('click', () => {
+      bar.replaceWith(reopen);
+      if (getComputedStyle(reopen).display !== 'none') { reopen.focus(); return; }
+      host.setAttribute('tabindex', '-1');
+      host.focus();
+    });
   }
   reopen.addEventListener('click', () => { reopen.replaceWith(bar); first.focus(); });
 }
