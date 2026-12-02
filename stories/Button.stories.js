@@ -1,4 +1,5 @@
 // Componenti/Button — markup from DESIGN.md / skill/HTML.md. Styles come from styles/*.css, unchanged.
+import { forcePseudoStates } from './_force.js';
 const el = (tag, attrs = {}, text) => {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
@@ -45,3 +46,15 @@ export const OnAccent = {
     return bar;
   },
 };
+// hover and pressed held still: the DS's own :hover and :active rules, cloned onto [data-force] by _force.js; the DS has no class for them
+const forced = (state) => {
+  const row = el('div', { class: 'card-actions' });
+  for (const [type, label] of [['btn-primary', 'Get in touch'], ['btn-filled', 'Send'], ['btn-ghost', 'Read more']]) {
+    const b = button({ type, label });
+    b.setAttribute('data-force', state);
+    row.append(b);
+  }
+  return row;
+};
+export const Hover = { render: () => forced('hover'), play: () => forcePseudoStates() };
+export const Pressed = { render: () => forced('active'), play: () => forcePseudoStates() };

@@ -4,7 +4,7 @@ import * as stories from './ButtonRound.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
 const { mount } = componentSuite({
-  title: 'Componenti/Button round', stories, names: ['Row', 'Float', 'Filled', 'Focus'],
+  title: 'Componenti/Button round', stories, names: ['Row', 'Float', 'Filled', 'Disabled', 'Focus'],
   rows: ['Button · round (Icon only)', 'Notice bar'],
 });
 

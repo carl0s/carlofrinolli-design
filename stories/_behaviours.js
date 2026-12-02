@@ -124,6 +124,11 @@ export function modal(opener, dlg) {
   for (const b of dlg.querySelectorAll('[data-closes]')) b.addEventListener('click', () => dlg.close());
 }
 
+/** Disabled link: a link cannot be disabled natively, so a click on one marked aria-disabled="true" is stopped (DESIGN.md § Accessibility, § 12). */
+export function disabledLink(a) {
+  a.addEventListener('click', (e) => { if (a.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
+}
+
 /** Tooltip · dismiss: Escape hides the note wherever focus is (WCAG 1.4.13: a hovered note too); the next hover or focus shows it again. The CSS does the showing. */
 export function tooltipDismiss(wrap) {
   const tip = wrap.querySelector('.tooltip');

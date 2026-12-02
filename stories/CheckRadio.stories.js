@@ -35,4 +35,18 @@ export const Disabled = {
     return box;
   },
 };
+// the help line of a group sits under its legend and describes the fieldset
+export const WithHelp = {
+  render: () => {
+    const box = el('div');
+    const c = checks();
+    const r = radios();
+    c.querySelector('legend').after(el('p', { class: 'check-help', id: 'ch-help' }, 'Where the news arrives.'));
+    c.setAttribute('aria-describedby', 'ch-help');
+    r.querySelector('legend').after(el('p', { class: 'radio-help', id: 'sz-help' }, 'One only.'));
+    r.setAttribute('aria-describedby', 'sz-help');
+    box.append(c, r);
+    return box;
+  },
+};
 export const Focus = { play: ({ canvasElement }) => canvasElement.querySelector('input').focus() };

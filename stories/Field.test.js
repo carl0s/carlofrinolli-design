@@ -1,13 +1,15 @@
 // Componenti/Input textarea select: DS markup (DESIGN.md § Input · textarea · select), the textarea count and the shared DS gates.
 import { describe, it, expect } from 'vitest';
 import * as stories from './Field.stories.js';
-import { componentSuite, PROBE } from './_component-suite.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { componentSuite, PROBE, ROOT } from './_component-suite.js';
 
-const names = ['Input', 'InputStrong', 'Textarea', 'TextareaCount', 'TextareaLimit', 'Invalid', 'Disabled', 'NativeSelect', 'Focus'];
+const names = ['Input', 'InputStrong', 'Textarea', 'TextareaCount', 'TextareaLimit', 'Invalid', 'TextareaInvalid', 'SelectInvalid', 'Disabled', 'NativeSelect', 'Focus'];
 const { mount } = componentSuite({
   title: 'Componenti/Input textarea select', stories, names,
   rows: ['Input · textarea · select'],
-  probe: { args: { label: PROBE }, selector: '.label', fixed: ['InputStrong', 'Textarea', 'TextareaCount', 'TextareaLimit', 'Invalid', 'Disabled'] },
+  probe: { args: { label: PROBE }, selector: '.label', fixed: ['InputStrong', 'Textarea', 'TextareaCount', 'TextareaLimit', 'Invalid', 'TextareaInvalid', 'SelectInvalid', 'Disabled'] },
 });
 
 const input = (el, text) => { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); };
@@ -40,6 +42,20 @@ describe('Componenti/Input textarea select', () => {
     const help = f.querySelector('.help.is-error');
     expect(help.textContent.length).toBeGreaterThan(0);
     expect(c.getAttribute('aria-describedby')).toBe(help.id);
+  });
+
+  it.each([['TextareaInvalid', 'textarea.textarea'], ['SelectInvalid', 'select.select']])('%s: aria-invalid on the control, described by a .help.is-error: the input\'s error, same tokens', (name, sel) => {
+    const f = mount(name).canvas.querySelector('.field');
+    const c = f.querySelector(sel);
+    expect(c.getAttribute('aria-invalid')).toBe('true');
+    const help = f.querySelector('.help.is-error');
+    expect(help.textContent.length).toBeGreaterThan(0);
+    expect(c.getAttribute('aria-describedby')).toBe(help.id);
+  });
+
+  it('the CSS gives the textarea and the select the input\'s error edge (--bw-2 --danger), one rule', () => {
+    const css = fs.readFileSync(path.join(ROOT, 'styles/components.css'), 'utf8');
+    expect(css).toMatch(/\.input\[aria-invalid="true"\], \.textarea\[aria-invalid="true"\], \.select\[aria-invalid="true"\] \{ border-width: var\(--bw-2\); border-color: var\(--danger\); \}/);
   });
 
   it('Disabled disables the input, the textarea and the select', () => {

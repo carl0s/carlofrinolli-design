@@ -15,3 +15,10 @@ export default {
 
 export const Default = {};
 export const Focus = { play: ({ canvasElement }) => canvasElement.querySelector('.btn-icon').focus() };
+export const Disabled = {
+  render: (args) => {
+    const b = iconButton(args);
+    b.disabled = true;
+    return b;
+  },
+};

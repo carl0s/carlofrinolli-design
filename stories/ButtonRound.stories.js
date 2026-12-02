@@ -26,3 +26,10 @@ export const Row = {
 export const Float = { render: () => round({ label: 'Scroll to top', extra: 'is-float' }) };
 export const Filled = { render: () => round({ label: 'Cookie preferences', extra: 'is-filled notice-reopen' }) };
 export const Focus = { play: ({ canvasElement }) => canvasElement.querySelector('.btn-round').focus() };
+export const Disabled = {
+  render: ({ label }) => {
+    const b = round({ label });
+    b.disabled = true;
+    return b;
+  },
+};

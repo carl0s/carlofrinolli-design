@@ -4,7 +4,7 @@ import * as stories from './Link.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
 const { mount } = componentSuite({
-  title: 'Componenti/Link', stories, names: ['Default', 'Focus'], rows: ['Link'],
+  title: 'Componenti/Link', stories, names: ['Default', 'Disabled', 'Focus'], rows: ['Link'],
   probe: { args: { label: PROBE }, selector: '.link' },
 });
 

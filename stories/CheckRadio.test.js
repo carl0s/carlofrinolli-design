@@ -3,12 +3,23 @@ import { describe, it, expect } from 'vitest';
 import * as stories from './CheckRadio.stories.js';
 import { componentSuite } from './_component-suite.js';
 
-const names = ['Checkbox', 'Radio', 'Checked', 'Disabled', 'Focus'];
+const names = ['Checkbox', 'Radio', 'Checked', 'Disabled', 'WithHelp', 'Focus'];
 const { mount } = componentSuite({
   title: 'Componenti/Checkbox radio', stories, names, rows: ['Checkbox · Radio', 'Input · textarea · select'],
 });
 
 describe('Componenti/Checkbox radio', () => {
+  it('WithHelp: .check-help and .radio-help sit under their legend and describe the group', () => {
+    const { canvas } = mount('WithHelp');
+    for (const [kind, help] of [['check', 'check-help'], ['radio', 'radio-help']]) {
+      const f = canvas.querySelector(`fieldset.${kind}`);
+      const p = f.querySelector(`legend.label + p.${help}`);
+      expect(p, help).not.toBeNull();
+      expect(p.textContent.length).toBeGreaterThan(0);
+      expect(f.getAttribute('aria-describedby')).toBe(p.id);
+    }
+  });
+
   it('Checkbox is a fieldset.check with a legend.label and checkbox options', () => {
     const f = mount('Checkbox').canvas.querySelector('fieldset.check');
     expect(f.querySelector('legend.label')).not.toBeNull();

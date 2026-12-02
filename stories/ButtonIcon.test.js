@@ -4,7 +4,7 @@ import * as stories from './ButtonIcon.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
 const { mount } = componentSuite({
-  title: 'Componenti/Button icon', stories, names: ['Default', 'Focus'], rows: ['Button · icon (Icon only)'],
+  title: 'Componenti/Button icon', stories, names: ['Default', 'Disabled', 'Focus'], rows: ['Button · icon (Icon only)'],
 });
 
 describe('Componenti/Button icon', () => {

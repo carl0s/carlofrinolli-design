@@ -15,7 +15,7 @@ const core = require('../api/_mcp/core');
 const compliance = require('../api/_mcp/compliance');
 
 const meta = stories.default;
-const names = ['Primary', 'Ghost', 'Filled', 'Small', 'Large', 'Focus', 'Disabled', 'Link', 'OnAccent'];
+const names = ['Primary', 'Ghost', 'Filled', 'Small', 'Large', 'Focus', 'Disabled', 'Link', 'OnAccent', 'Hover', 'Pressed'];
 
 // the DS side, read from the repo: the Button registry row and every class components.css draws
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -35,7 +35,7 @@ function mount(name) {
 describe('Componenti/Button', () => {
   beforeEach(() => { document.body.replaceChildren(); });
 
-  it('is titled Componenti/Button and exports the nine stories', () => {
+  it('is titled Componenti/Button and exports the eleven stories', () => {
     expect(meta.title).toBe('Componenti/Button');
     for (const n of names) expect(stories[n], n).toBeTruthy();
   });
@@ -50,6 +50,8 @@ describe('Componenti/Button', () => {
     ['Disabled', ['btn', 'btn-primary']],
     ['Link', ['btn', 'btn-primary']],
     ['OnAccent', ['btn', 'btn-primary', 'on-accent']],
+    ['Hover', ['btn', 'btn-primary']],
+    ['Pressed', ['btn', 'btn-primary']],
   ])('%s renders the DS classes', (name, classes) => {
     const { canvas } = mount(name);
     const el = canvas.querySelector('.btn');

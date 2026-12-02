@@ -12,7 +12,7 @@ import * as containers from './Containers.stories.js';
 import * as home from './Home.stories.js';
 import { mounter } from './_component-suite.js';
 
-const files = import.meta.glob(['./_fixtures.js', './TypeRoles.stories.js', './Containers.stories.js', './Card*.stories.js', './Timeline.stories.js', './Home.stories.js'], { query: '?raw', import: 'default' });
+const files = import.meta.glob(['./_fixtures.js', './TypeRoles.stories.js', './Containers.stories.js', './Card*.stories.js', './Timeline.stories.js', './Home.stories.js', './Drawer.stories.js', './EmptyState.stories.js', './DatePicker.stories.js', './Button.stories.js'], { query: '?raw', import: 'default' });
 
 describe('the copy', () => {
   it('invents no year and names no confidential client in the fixtures and the type-role stories', async () => {

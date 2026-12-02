@@ -67,6 +67,24 @@ export const Invalid = {
     el('p', { class: 'help is-error', id: 'bad-help' }, 'A name is required.'),
   ),
 };
+export const TextareaInvalid = {
+  render: () => field(
+    el('label', { class: 'label label-sm', for: 'msg-bad' }, 'Message'),
+    el('textarea', { class: 'textarea', id: 'msg-bad', rows: '4', 'aria-invalid': 'true', 'aria-describedby': 'msg-bad-help' }),
+    el('p', { class: 'help is-error', id: 'msg-bad-help' }, 'A message is required.'),
+  ),
+};
+export const SelectInvalid = {
+  render: () => {
+    const s = el('select', { class: 'select', id: 'topic-bad', 'aria-invalid': 'true', 'aria-describedby': 'topic-bad-help' });
+    s.append(el('option', {}, 'Design'), el('option', {}, 'Code'));
+    return field(
+      el('label', { class: 'select-label', for: 'topic-bad' }, 'Topic'),
+      s,
+      el('p', { class: 'help is-error', id: 'topic-bad-help' }, 'A topic is required.'),
+    );
+  },
+};
 export const Disabled = {
   render: () => {
     const i = el('input', { class: 'input', id: 'off-input' });
