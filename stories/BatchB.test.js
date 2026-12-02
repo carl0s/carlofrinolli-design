@@ -98,3 +98,49 @@ describe('item 21: _media.js', () => {
     }
   });
 });
+
+describe('hit areas at 375: tabs, breadcrumb, brand, language items, strong input', () => {
+  const html = '<div class="tabs"><button class="tab" type="button">Tab</button></div><nav class="breadcrumb"><a href="/">Home</a></nav>' +
+    '<a class="nav-brand" href="/">Brand</a><ul class="nav-lang-menu"><li><a class="nav-lang-item" href="/en">EN</a></li></ul><input class="input input-strong" type="text">';
+  const sheetRules = (list = [...document.styleSheets].flatMap((s) => [...s.cssRules])) => list.flatMap((r) => (r.selectorText === undefined && r.cssRules ? sheetRules([...r.cssRules]) : [r]));
+  const px = (token) => { const p = document.createElement('div'); p.style.width = `var(${token})`; document.body.append(p); const v = parseFloat(getComputedStyle(p).width); p.remove(); return v; };
+  const areaOf = (node, size) => {
+    const hit = sheetRules().filter((r) => r.selectorText?.endsWith('::before') && r.selectorText.match(/^:where\((.*)\)::before$/)?.[1].split(/,\s*/).some((item) => node.matches(item)) && r.style.width.startsWith('max('));
+    expect(hit.length, node.outerHTML).toBeGreaterThan(0);
+    const w = hit[hit.length - 1].style.width;
+    expect(w).toContain(`var(${size})`);
+    expect(hit[hit.length - 1].style.height).toContain(`var(${size})`);
+    return px(size);
+  };
+
+  for (const [width, size, min] of [[375, '--nav-size', 44], [1024, '--s-6', 24]]) {
+    it(`at ${width}px each of the four gets an invisible area of at least ${min}px`, async () => {
+      const { atWidth } = await import('./_media.js');
+      const off = atWidth(width);
+      try {
+        document.body.innerHTML = html;
+        for (const sel of ['.tab', '.breadcrumb a', '.nav-brand', '.nav-lang-item']) {
+          const node = document.querySelector(sel);
+          expect(getComputedStyle(node).position, sel).toBe('relative');
+          expect(areaOf(node, size), sel).toBeGreaterThanOrEqual(min);
+        }
+      } finally { off(); }
+    });
+  }
+
+  it('.input-strong is a box of at least 44px at 375, the token the search input uses', async () => {
+    const { atWidth } = await import('./_media.js');
+    const off = atWidth(375);
+    try {
+      document.body.innerHTML = html;
+      const cs = getComputedStyle(document.querySelector('.input-strong'));
+      expect(parseFloat(cs.minHeight)).toBeGreaterThanOrEqual(44);
+      expect(cs.boxSizing).toBe('border-box');
+    } finally { off(); }
+  });
+
+  it('DESIGN.md names them in the hit-area section', () => {
+    const sec = fs.readFileSync(path.join(ROOT, 'DESIGN.md'), 'utf8').split('### Hit areas')[1].split('\n### ')[0];
+    for (const w of ['`.nav-brand`', '`.nav-lang-item`', '`.breadcrumb a`', '`.input-strong`']) expect(sec).toContain(w);
+  });
+});

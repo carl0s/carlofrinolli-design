@@ -626,6 +626,7 @@
   font-size: var(--t-body);
   font-weight: var(--fw-regular);
   line-height: var(--lh-normal);
+  box-sizing: border-box; min-height: var(--nav-size);     /* 2.5.8 (owner approval 2026-12-02): a --nav-size box, about 3px taller on the phone; a field cannot hold a ::before */
 }
 .textarea {                                                /* src: .textarea-basic-input n=1 — radius 6 / 8 / 16px across the widths (rendered, /contattami, 2026-10-20) */
   width: 100%;
@@ -1803,14 +1804,14 @@
    so the look does not move. A target already larger keeps its own box (max(100%, …)). :where() keeps the
    specificity at zero: a rule that positions a target (the float button is fixed) still wins.
    The text field and the slider cannot hold a ::before: their own box is the area (see .search-input,
-   .slider-input). Not covered: the tab (its tablist clips the area) and stacked links closer than the
-   area, where a neighbour takes the shared strip (DESIGN.md § Accessibility · Hit areas).
+   .slider-input, .input-strong). The tab is in the rule but its tablist clips the area, so it stays as high as its
+   box; stacked links closer than the area stay uncovered: where a neighbour takes the shared strip (DESIGN.md § Accessibility · Hit areas).
    -------------------------------------------------------------------------- */
-:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option) { position: relative; }
-:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option)::before {
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item) { position: relative; }
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item)::before {
   content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%;
   width: max(100%, var(--nav-size)); height: max(100%, var(--nav-size));
 }
 @media (min-width: 700px) {
-  :where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option)::before { width: max(100%, var(--s-6)); height: max(100%, var(--s-6)); }
+  :where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item)::before { width: max(100%, var(--s-6)); height: max(100%, var(--s-6)); }
 }
