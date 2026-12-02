@@ -35,6 +35,8 @@ The class list of `styles/components.css` and one example per component. Read af
 | Alert | derived | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` |
 | Toast | derived | `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` |
 | Modal | derived | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` |
+| Drawer | derived | `.drawer` — on a `<dialog class="modal drawer">`: the modal anchored to the end side, with the modal's parts |
+| Date picker · Empty state | derived (compositions) | no class of their own: `<input class="input" type="date">` in a `.field`; `.section.is-centered` + `.h3` + `.text` + one button |
 | Tooltip | derived | `.tooltip-wrap` `.tooltip` |
 | Popover | derived | `.popover` `.popover-title` `.popover-body` |
 | Switch | derived · authored (the owner asked) | `.switch` — a pill edged in ink, filled with the accent when on; `role="switch"` on the input |
@@ -176,11 +178,25 @@ The class list of `styles/components.css` and one example per component. Read af
   <input class="input" id="bad" aria-invalid="true" aria-describedby="bad-help">
   <p class="help is-error" id="bad-help">A name is required.</p>
 </div>
-<fieldset class="check"><legend class="label">Channels</legend>
+<!-- the textarea and the select take the same error: aria-invalid on the control, the fault in .help.is-error -->
+<div class="field">
+  <label class="label label-sm" for="msg-bad">Message</label>
+  <textarea class="textarea" id="msg-bad" rows="4" aria-invalid="true" aria-describedby="msg-bad-help"></textarea>
+  <p class="help is-error" id="msg-bad-help">A message is required.</p>
+</div>
+<div class="field">
+  <label class="select-label" for="topic-bad">Topic</label>
+  <select class="select" id="topic-bad" aria-invalid="true" aria-describedby="topic-bad-help"><option>Design</option><option>Code</option></select>
+  <p class="help is-error" id="topic-bad-help">A topic is required.</p>
+</div>
+<!-- the help line of a group sits under its legend and describes the fieldset -->
+<fieldset class="check" aria-describedby="ch-help"><legend class="label">Channels</legend>
+  <p class="check-help" id="ch-help">Where the news arrives.</p>
   <label class="check-option"><input type="checkbox" name="ch" value="mail"> Mail</label>
   <label class="check-option"><input type="checkbox" name="ch" value="rss"> RSS</label>
 </fieldset>
-<fieldset class="radio"><legend class="label">Size</legend>
+<fieldset class="radio" aria-describedby="sz-help"><legend class="label">Size</legend>
+  <p class="radio-help" id="sz-help">One only.</p>
   <label class="radio-option"><input type="radio" name="sz" value="s" checked> Small</label>
   <label class="radio-option"><input type="radio" name="sz" value="l"> Large</label>
 </fieldset>
@@ -318,6 +334,47 @@ Under its own section title, the `.progress-block` rule wraps it:
 </dialog>
 ```
 
+### Drawer
+
+```html
+<button class="btn btn-primary" type="button" onclick="drw.showModal()">Open filters</button>
+<dialog class="modal drawer" id="drw" aria-labelledby="drw-title">
+  <div class="modal-head"><h2 class="modal-title" id="drw-title">Filters</h2><button class="modal-close" type="button" aria-label="Close" onclick="drw.close()">×</button></div>
+  <div class="modal-body">
+    <div class="field">
+      <label class="select-label" for="drw-topic">Topic</label>
+      <select class="select" id="drw-topic"><option>Design</option><option>Code</option></select>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="drw.close()">Cancel</button><button class="btn btn-primary" type="button" onclick="drw.close()">Proceed</button></div>
+</dialog>
+```
+
+The Modal, anchored to the end side: same parts, same `showModal()`; Escape, the focus trap and the return of focus are the browser's. For a menu or filters that enter from the side; a choice that blocks the page is a Modal.
+
+### Empty state
+
+```html
+<section class="section is-centered">
+  <h3 class="h3">No results</h3>
+  <p class="text">Try another search.</p>
+  <button class="btn btn-primary" type="button">Clear search</button>
+</section>
+```
+
+A composition, no class of its own: what is empty, what to do, one button.
+
+### Date picker
+
+```html
+<div class="field">
+  <label class="label" for="when">Date</label>
+  <input class="input" id="when" type="date">
+</div>
+```
+
+The browser's own date field in the input's box; no calendar of the system's. Help, error and disabled are the input's.
+
 ### Popover
 
 Not modal: the `popover` attribute and a `popovertarget` button; the browser closes it on a click outside and on Escape. For what the reader reads or compares, never for a blocking choice (Modal) or a glyph's name (Tooltip).
@@ -354,6 +411,7 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 
 ```html
 <p class="text">Read <a class="link" href="/source">the source</a> before the summary.</p>
+<p class="text">Read <a class="link" href="/source" aria-disabled="true">the source</a> before the summary.</p> <!-- disabled: the page stops the click -->
 ```
 
 ### Pagination · Breadcrumb
@@ -371,7 +429,7 @@ Not modal: the `popover` attribute and a `popovertarget` button; the browser clo
 <button class="btn-icon" type="button" aria-label="Copy link"><svg aria-hidden="true">…</svg></button>
 ```
 
-The round one is the site's; `.btn-icon` is the square, derived sibling. Every icon button has `aria-label`.
+The round one is the site's; `.btn-icon` is the square, derived sibling. Every icon button has `aria-label`. Disabled, as the button: `disabled` on a `<button>`; a round button that is a link, and `.link`, take `aria-disabled="true"` and the page stops the click.
 
 ### Rotator
 

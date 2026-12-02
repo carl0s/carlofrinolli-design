@@ -1260,6 +1260,11 @@
 .modal-close:hover  { color: var(--accent); }
 .modal-close:active { color: var(--accent-2); }
 
+/* 11.5b · Drawer — the modal anchored to the end side (owner approval 2026-12-02). A <dialog class="modal drawer">: the same material, head, body and foot, opened with showModal(), so Escape, the focus trap and the return of focus are the browser's. Full height, at most --s-72 wide, its edge on the side facing the page only; no shadow (it would fall off the screen) */
+.drawer { width: min(100%, var(--s-72)); height: 100dvh; max-height: 100dvh; margin-block: var(--s-0); margin-inline: auto var(--s-0); border-block: none; border-inline-end: none; box-shadow: none; }
+.drawer[open] { display: flex; flex-direction: column; }
+.drawer .modal-body { flex: 1; overflow-y: auto; }
+
 /* 11.6 · Tooltip — a mono note in the ink, shown on hover and on focus-within */
 .tooltip-wrap { position: relative; display: inline-flex; }  /* DERIVED: no source component — built from the tokens */
 .tooltip {                                                 /* DERIVED */
@@ -1577,13 +1582,16 @@
 .input:disabled, .textarea:disabled, .select:disabled,
 .chip:disabled, .chip[aria-disabled="true"],
 .tab:disabled, .pagination-link[aria-disabled="true"],
-.toast-dismiss:disabled, .modal-close:disabled {
+.toast-dismiss:disabled, .modal-close:disabled,
+.btn-round:disabled, .btn-round[aria-disabled="true"],
+.btn-icon:disabled, .btn-icon[aria-disabled="true"],
+.link[aria-disabled="true"] {
   opacity: var(--opacity-disabled);
   cursor: not-allowed;                                     /* the no-entry cursor, as the album's empty slots (2026-10-22) */
 }
 .check-option:has(input:disabled), .radio-option:has(input:disabled) { color: var(--ink-faint); cursor: not-allowed; } /* the browser already greys a disabled box; the row takes the faint ink instead of the opacity, so the box is not dimmed twice and a disabled check stays readable (2026-10-22) */
 .check-option:has(input:disabled) input, .radio-option:has(input:disabled) input { cursor: not-allowed; }
-/* A link cannot be disabled natively: it keeps the cursor and the page stops its click (aria-disabled="true" + preventDefault). */
+/* A link cannot be disabled natively: it keeps the cursor and the page stops its click (aria-disabled="true" + preventDefault). The round button, the icon button and the link take the same treatment as the button (owner approval 2026-12-02). */
 
 /* Focus on an accent surface — DERIVED (DESIGN.md § Accessibility, known issue 3)
    The global ring is the accent; on the notice bar, the language switch and

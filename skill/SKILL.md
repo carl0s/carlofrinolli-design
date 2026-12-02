@@ -20,7 +20,7 @@ For each thing the user asks for, find its row in the component registry.
 
 - **Listed, evidenced or derived** → use the class as the registry names it. Do not restyle it, do not add a variant.
 - **Listed as `css-only`** → use it as-is; never extend it.
-- **Not listed** (drawer, stepper, date picker, empty state, file upload) → it is `off-system`. Stop and tell the user. Offer the nearest listed component. Do not invent it.
+- **Not listed** (stepper, file upload) → it is `off-system`. Stop and tell the user. Offer the nearest listed component. Do not invent it.
 
 ## 3 · Write token-only code
 

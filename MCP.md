@@ -99,7 +99,7 @@ Ask the client, in a new conversation:
 
 - "Which components does the CarloFrinolli design system have?"
 - "Build a contact section in Carlo's style: a title, a text input, a textarea and the primary button. Check it before you show it to me."
-- "Is there a drawer?" — it should answer that it is off-system and offer the nearest component.
+- "Is there a stepper?" — it should answer that it is off-system and offer the nearest component.
 - "Show me the motion rules of the system."
 
 ## For whoever maintains it

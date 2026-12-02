@@ -590,7 +590,7 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Component | Classes | State | Origin | Source family |
 |---|---|---|---|---|
 | Button | `.btn` · `.btn-primary` `.btn-filled` `.btn-ghost` · `.btn-sm` `.btn-lg` · `.on-accent` | specified | arbitrated · authored (one shape per page; one text type) | `button-main` (n=28) · `basic-main` · `basicfull-main` · `accentfull-main` · `no-borders---negative-main` · `basic---orange-icon-main` · `basic---small---white-main` · cards `*-buttonsecondary` |
-| Type roles | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.is-accent` `.is-ink` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | role | arbitrated (headings, lede) · canonical (quote) · mentioned · authored (the figures, fix 2) | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` · `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` · `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` · `data-viz_*` values and labels · § Typography · Type roles |
+| Type roles | `.h1` `.h2` `.h3` `.eyebrow` `.eyebrow-mono` `.kicker` · `.lead` `.is-accent` `.text` `.text-small` `.text-muted` `.caption` `.caption-mono` · `.quote` `.pull-quote` `.serif` · `.kpi-value` `.stats-value` `.kpi-trend` `.kpi-comparison` `.stats-label` `.stats-icon` | role | arbitrated (headings, lede) · canonical (quote) · mentioned · authored (the figures, fix 2) | `headings-main` (n=36) · cards `*-title` `*-before_title` `*-after_title` · `cs-eyebrow-mono-accent-main` · `paragraph-main` (n=13) · `*-paragraph` · `*-image_caption` · `cs-caption-mono-main` · `quotes---centered-main` · `cs-pull-quote-main` · `cardslist-right-cards-paragraph` · `data-viz_*` values and labels · § Typography · Type roles |
 | Link | `.link` | specified | canonical | `basic-white---full` `a` (the article body) |
 | Bookmark | `.bookmark` `.bookmark-panel` `.bookmark-title` `.bookmark-list` `.bookmark-item` `.is-sub` `.bookmark-link` | specified | canonical (rendered 2026-10-23) · arbitrated (the widening's duration, the current rule's colour, the hover seen by the owner) | `contentlong-form-toc_*` · `.toc-share` |
 | Avatar | `.avatar` `.avatar-sm` `.avatar-lg` `.avatar-img` | specified | canonical (round, the byline image) · derived (sizes, ink initials, group) | `contentauthor-information-*-image` |
@@ -614,12 +614,13 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Notice bar | `.notice` `.notice-text` `.notice-title` `.notice-body` `.notice-actions` `.notice-scrim` `.notice-reopen` | specified | canonical (rendered 2026-10-23) | `cookie_banner-*` (injected with the bar) · `cookie-banner-title---dark-main` |
 | Crawler | `.crawler` `.crawler-track` `.crawler-text` `.crawler-hover` `.crawler-links` `.crawler-link` `.crawler-social` `.crawler-social-link` | specified · a11y warning | canonical (rendered 2026-10-23) · authored (pause under the pointer) | `banner-*` (the home's strip) · `ekm-loop` |
 | Progress | `.progress` `.progress-track` `.progress-fill` `.progress-label` `.progress-value` | css-only (generator default, raw px; applied fix § Accessibility) | mentioned · authored (fix 2) | `data-viz_progress` |
-| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.is-centered` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
+| Containers (rules) | `.section` `.section-ground` `.section-tall` `.section-hero` `.is-centered` `.media-well` · `.card-grid` `.card-gallery-grid` `.card-actions` · `.btn-round-row` · `.avatar-group` · `.toast-region` · `.skeleton-stack` · `.table-scroll` · `.kpi` `.stats` `.kpi-title` `.stats-title` `.is-ink` `.kpi-grid` `.stats-grid` · `.progress-block` `.progress-title` · `.notice-layer` | rule | as the family they place | § Layout · Containers |
 | Badge | `.badge` `.badge-filled` `.badge-accent` `.badge-muted` | specified | derived | — |
 | Chip | `.chip` `.chip-dismiss` | specified | derived (the pressed chip inverts) | — |
 | Alert | `.alert` `.alert-title` `.alert-body` `.alert-success` `.alert-danger` `.alert-warning` | specified | derived | — |
 | Toast | `.toast` `.toast-body` `.toast-dismiss` `.toast-success` `.toast-danger` | specified | derived | — |
 | Modal | `.modal` `.modal-head` `.modal-title` `.modal-body` `.modal-foot` `.modal-close` | specified | derived | — |
+| Drawer | `.drawer` | specified | derived (the modal anchored to the end side; owner approval 2026-12-02) | — |
 | Tooltip | `.tooltip-wrap` `.tooltip` | specified | derived | — |
 | Popover | `.popover` `.popover-title` `.popover-body` | specified | derived | — |
 | Switch | `.switch` | specified | derived · authored (the owner asked; the album's slot 13) | — |
@@ -631,7 +632,9 @@ Every component maps 1:1 to a class in `styles/components.css`. **Reuse classes;
 | Loader | `.loader` `.loader-mark` `.loader-label` `.loader-lg` `.loader-xl` | specified | derived · authored (the owner asked; the album's slot 24) | — |
 | Divider | `.divider` `.divider-vertical` `.divider-label` | specified | derived | — |
 | Pagination | `.pagination` `.pagination-list` `.pagination-link` `.pagination-gap` | specified | derived | — |
-| Drawer · Stepper · Date picker · Empty state · File upload | — | off-system | — | Not in the source, not derived in v1.0.0 |
+| Date picker | — | specified | derived (the native date field in `.input`, a composition with no class of its own; owner approval 2026-12-02) | — |
+| Empty state | — | specified | derived (`.section.is-centered` + `.h3` + `.text` + one button, a composition with no class of its own; owner approval 2026-12-02) | — |
+| Stepper · File upload | — | off-system | — | Not in the source, not derived in v1.0.0; postponed by the owner 2026-12-02 until a flow needs them |
 
 **Counts.** 25 evidenced families (151 classes: canonical or arbitrated, including the Article family from the second evidence, the avatar and breadcrumb it confirmed, the rotator read off the running home page, the round button and the skeleton the rendered pages show), 14 derived families (55 classes). 213 classes in `components.css`; the gate (check d) holds this table and the stylesheet to the same set.
 
@@ -652,6 +655,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.btn` `.btn-primary` | focus | `--accent` | `--border-accent` | `--ink-on-accent` | `--focus-ring` (focus-visible) | gap `--s-6` · the fill inverts |
 | `.btn` `.btn-primary` | active | — | `--border-accent-2` | `--accent-2` | — | |
 | `.btn` (every variant) | disabled | — | — | — | none | `opacity --opacity-disabled` · `cursor: not-allowed` (derived) |
+| `.btn-round` `.btn-icon` `.link` | disabled | — | — | — | none | `opacity --opacity-disabled` · `cursor: not-allowed` (as `.btn`, derived; `aria-disabled="true"` on a link, its click stopped by the page) |
 | `.btn-filled` | default | `--accent` | `--bw-2 --border-accent` | `--ink-on-accent` | — | `--r-full` |
 | `.btn-filled` | hover · focus | transparent | — | `--accent` | — | padding-right `--s-4` · focus gap `--s-10` — the fill drains |
 | `.btn-filled` | active | transparent | `--border` | `--ink` | — | |
@@ -692,6 +696,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 | `.toast` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · `--z-overlay` |
 | `.toast-dismiss` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
 | `.modal` | default | `--ground` | `--bw-2 --border` | `--ink` | — | `--sh-hard` · backdrop `--scrim` under `--blur-bar` |
+| `.drawer` | default | `--ground` | `--bw-2 --border` on the start side only | `--ink` | — | the modal's, anchored to the end side · `--s-72` wide, full height · no `--sh-hard` |
 | `.modal-close` | hover · active | — | — | `--accent` · `--accent-2` | — | `--nav-size` target |
 | `.tooltip` | default | `--ink` | none | `--ground` | — | hidden; shown on hover and focus-within of `.tooltip-wrap` |
 | `.popover` | open | `--ground` | `--bw-1 --border-accent` | `--ink` | — | `[popover]`: light dismiss and Escape by the browser · `--z-overlay` |
@@ -723,7 +728,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 **Rules of the grammar:**
 - A state not listed is not styled.
 - The `focus` row on an evidenced button is a **fill inversion**: the source has no ring. The ring is the `theme.css` `:focus-visible` outline, on every focusable element, so the keyboard sees both.
-- `disabled` is one treatment for every control (§ 12 of `components.css`): `--opacity-disabled` and the no-entry cursor (`cursor: not-allowed`) on the control and its label. Pointer events stay on, or the cursor would never show; a disabled control does not act natively, and a link marked `aria-disabled="true"` has its click stopped by the page.
+- `disabled` is one treatment for every control (§ 12 of `components.css`): `--opacity-disabled` and the no-entry cursor (`cursor: not-allowed`) on the control and its label. Pointer events stay on, or the cursor would never show; a disabled control does not act natively, and a link marked `aria-disabled="true"` has its click stopped by the page. The round button, the icon button and the link take it as the button does (owner approval 2026-12-02).
 - Motion is not repeated here: every state change rides `--d-quick` · `--ease-standard` on `all` (§ Motion).
 
 ### Button
@@ -891,7 +896,7 @@ Same six columns everywhere. Value cells take tokens, `—` (unchanged from defa
 - `.select`: same box as `.input` with `--s-4 --s-12 --s-4 --s-5` padding (rendered: the site's 8px wrapper plus the select's 8 40 8 12, one box here; the sheet's 8px set the value on the edge), base size, `--tr-wide`, **uppercase**; `--bw-2` from 1024px. The chevron is the site's own (24px, ink, `--icon-chevron`), not the browser's; its box sits `--s-3-5` inside the edge so the glyph is `--s-5` from it, as the value is from the start (balanced, the owner, 2026-10-23; the site's 8px left it unbalanced). Radius `--r-none`, authored with `.input`; the control stays native (`appearance: none`).
 - **Search field (derived, the owner, 2026-10-23).** The text input as a search bar, the one this album's search uses: `.search-field` (a `<label>`, the field's accent edge at `--bw-2`, square, at least `--s-12` high, padding `--s-0 --s-3`) holds `.search-icon` (16px, `--ink-muted`) and `.search-input` (`type="search"`, Open Sans `--t-body`, no edge of its own, the native clear button hidden). The focus ring of theme.css goes round the whole bar. The hint is `--ink-muted` (9.21 : 1), not the form's flagged grey: inside a search bar it is the only label.
 - **Select · listbox (authored over the arbitrated select, the owner, 2026-10-23).** The select is the site's field, authored: for visual coherence it opens a menu of the system's own instead of the browser's native list: `.select-wrap` > `<button class="select select-trigger" role="combobox">` (the select's box, with `.select-value`; the chevron is drawn by `::after` and turns 180° when open) and `<ul class="select-menu" role="listbox">` of `.select-option`s. The menu takes the popover's material: `--ground`, a `--bw-1` accent edge, square, `--s-1` under the trigger, at most `--s-64` high and scrolling inside. An option has the value's type; its start padding is the value's `--s-5`, so the labels sit under it, and its end padding is the chevron's `--s-3-5` with the check in a `--s-6` box, so the check sits under the chevron. Hover and the keyboard's active option turn accent; the selected one is mint, 700, with the check. **Pattern: the WAI-ARIA select-only combobox** (the owner, 2026-12-02): the trigger carries `role="combobox"`, `aria-haspopup="listbox"`, `aria-expanded`, `aria-controls` (the menu's id) and, while open, `aria-activedescendant` (the id of the active option, removed on close); the `<ul>` keeps `role="listbox"` and takes no `aria-activedescendant`; focus stays on the trigger. Keyboard as amaca: Enter, Space, Down open; Up, Down, Home, End move; Enter, Space commit; Esc closes; a click outside closes; one menu open at a time. A native `<select class="select">` keeps the same closed box where a script cannot run.
-- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`; `.help.is-error` names the fault. `--danger` is below AA as text (4.45 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
+- **Error.** `aria-invalid="true"` widens the edge to `--bw-2` in `--danger`, on the input, the textarea and the select alike (one rule, the same tokens; owner approval 2026-12-02); `.help.is-error` names the fault. `--danger` is below AA as text (4.45 : 1, flagged), so colour alone never carries the state: the width and the text do. From 1024px the resting edge is already `--bw-2`, so there the text carries it alone: `.help.is-error` is required.
 - `.textarea` (authored, 2026-10-21): the site's field collapses to one line and shows the native grip, a white square on the ground. The system holds five lines at rest (`--s-32`), grows with the text (`field-sizing: content`) and has no grip (`resize: none`). **Optional count:** wrap it in `.textarea-wrap`, give it `maxlength`, add `.textarea-count` in the corner the grip left; the host script writes `n / max` on input and adds `.is-full` at the limit (accent, 5.09 : 1). Leave the count out when there is no limit.
 - `.check` / `.radio`: a column, gap `--s-2`, on `--ground`; the option row is Open Sans base 300 uppercase; the native glyph takes `accent-color: var(--accent)` (derived) and is otherwise unstyled.
 
@@ -1080,6 +1085,47 @@ A `<dialog class="modal">` on the ground, edged `--bw-2` in the ink (`--border`)
   <div class="modal-body">The note and its drafts are removed.</div>
   <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="dlg.close()">Cancel</button><button class="btn btn-primary" type="button">Proceed</button></div>
 </dialog>
+```
+
+### Drawer — derived
+
+The Modal anchored to the end side (owner approval 2026-12-02). A `<dialog class="modal drawer">`: the modal's material, head, body and foot, opened with `showModal()`, so Escape, the focus trap and the return of focus to the trigger are the browser's. Full height (`100dvh`), at most `--s-72` wide (`100%` on a narrower screen), flush with the end edge; the edge `--bw-2` stays on the start side only and `--sh-hard` is dropped, as it would fall off the screen. The body scrolls, the head and the foot stay. For a menu or a set of filters that enters from the side without leaving the page; a choice that must be answered is a Modal, what the reader only reads is a Popover. Not for page navigation: the header's menu is its own.
+
+```html
+<button class="btn btn-primary" type="button" onclick="drw.showModal()">Open filters</button>
+<dialog class="modal drawer" id="drw" aria-labelledby="drw-title">
+  <div class="modal-head"><h2 class="modal-title" id="drw-title">Filters</h2><button class="modal-close" type="button" aria-label="Close" onclick="drw.close()">×</button></div>
+  <div class="modal-body">
+    <div class="field">
+      <label class="select-label" for="drw-topic">Topic</label>
+      <select class="select" id="drw-topic"><option>Design</option><option>Code</option></select>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" type="button" onclick="drw.close()">Cancel</button><button class="btn btn-primary" type="button" onclick="drw.close()">Proceed</button></div>
+</dialog>
+```
+
+### Empty state — derived
+
+What a list or a search says when it has no results, and what to do next (owner approval 2026-12-02). A composition, no class of its own: a centred `.section` (`.is-centered`) holding one `.h3` (what is empty), one `.text` (what to do) and one button (the way out). One button only; the heading level follows the page's outline.
+
+```html
+<section class="section is-centered">
+  <h3 class="h3">No results</h3>
+  <p class="text">Try another search.</p>
+  <button class="btn btn-primary" type="button">Clear search</button>
+</section>
+```
+
+### Date picker — derived
+
+The browser's own date field in the input's box (owner approval 2026-12-02): `<input class="input" type="date">` in a `.field`, with a persistent `.label`. A composition, no class of its own and no calendar of the system's: a custom calendar is costly to make accessible, and the native one follows the keyboard and the language of the person. Help, error (`aria-invalid` + `.help.is-error`) and disabled are the input's. The page's `color-scheme: dark` (`theme.css`) makes the browser draw the calendar glyph light: measured in Chrome on the ground, white on `--ground` at 17.5 : 1 (WCAG 1.4.11 asks 3 : 1). Other browsers draw their own glyph and were not measured.
+
+```html
+<div class="field">
+  <label class="label" for="when">Date</label>
+  <input class="input" id="when" type="date">
+</div>
 ```
 
 ### Switch — derived · authored
@@ -1660,6 +1706,10 @@ Strict SemVer. v1.0.0 is the **first ratified release**: the token layer traced,
 
 Initial release, built from the live stylesheet of carlofrinolli.it (captured 2026-10-19) and cross-checked against a second page, the article `/it/article/harness-designer-ai-designer`, measured at 375, 768 and 1440px on 2026-10-20. 75 root properties, 5 197 component rules measured. 5 colour ramps with 4 in use; 4 typefaces with roles; a responsive size ramp (base 14 / 15 / 16px); 28 spacing atoms; 8 radii; 3 border widths; 3 shadows; 1 component duration and easing plus three page motions; 8 z-index values; 2 breakpoints.
 
+**2026-12-02**
+- Added (owner approval 2026-12-02): the Drawer (`.drawer`, the modal anchored to the end side), and two compositions with a registry row and no class, the Date picker and the Empty state. The Stepper and the File upload stay off-system, postponed until a flow needs them.
+- The round button, the icon button and the link take the disabled treatment of the button (§ 12). The textarea and the select take the input's error edge through the one `aria-invalid` rule. `.is-ink` is the ink title of `.stats-title`, not a lede variant: the lede is ink by default and `.is-accent` is its variant.
+
 **2026-10-23**
 - State at the end of the day: 42 registry rows (36 specified, 4 css-only, one `role` row for the type roles, one `rule` row for the containers), 239 classes, the same set in `components.css`; `verify-ds.py` 6 checks, `tools/verify-album.js` 13 checks, the MCP suite 18 tests.
 - Law (the owner, 2026-10-23): L4 names the three (transition) rows; L5 keeps the mint press to the buttons; L7 lets a control move the ring to its whole box (the search field); L10 cites the accent principle; L13 names the search field's exception (icon and `aria-label`); new L15 Square everywhere and L16 One edge for what floats, both `review`.
@@ -1807,7 +1857,7 @@ Every section the source cannot support, and what is missing inside the ones it 
 | Components · input hover / focus | none | Resting state only on every control |
 | Components · checkbox / radio glyph | native | `accent-color` is the one derived touch |
 | Components · numerals right rule | gap | `border-right-width` is an empty value in the source |
-| Components · drawer, stepper, date picker | off-system | Not in the source, not derived in v1.0.0 |
+| Components · stepper, file upload | off-system | Not in the source, not derived in v1.0.0; postponed by the owner (2026-12-02) |
 | Motion · page motions as components | partial | The rotator and the crawler are components (§ 14, § 15); the reveal is rendered and tokenised, no component plays it |
 | Iconography | none | No icon rule |
 | Voice & tone | partial | A vocabulary and a typographic register read off the copy; no rules stated by the author |

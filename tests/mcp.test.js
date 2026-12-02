@@ -46,8 +46,17 @@ test('list_components is the registry of DESIGN.md, without the off-system row',
   const r = JSON.parse(text(call('list_components', {})));
   const names = r.components.map((c) => c.name);
   for (const n of ['button', 'card', 'modal', 'popover', 'switch', 'slider', 'progress', 'tooltip']) assert.ok(names.includes(n), n);
-  assert.ok(r.off_system.includes('Drawer'));
-  assert.ok(!names.includes('drawer'));
+  // the owner approved the drawer, the date picker and the empty state on 2026-12-02; the stepper and the file upload stay off-system
+  assert.deepEqual(r.off_system, ['Stepper', 'File upload']);
+  for (const n of ['drawer', 'date-picker', 'empty-state']) assert.ok(names.includes(n), n);
+});
+
+test('the drawer, the date picker and the empty state are components; the stepper and the file upload are refused', () => {
+  const drawer = JSON.parse(text(call('get_component', { name: 'drawer' })));
+  assert.deepEqual(drawer.contract.registry.classes, ['.drawer']);
+  assert.ok(drawer.css.includes('.drawer'));
+  for (const n of ['date-picker', 'empty-state']) assert.equal(JSON.parse(text(call('get_component', { name: n }))).name, n);
+  for (const n of ['stepper', 'file-upload']) { const r = call('get_component', { name: n }); assert.equal(r.isError, true, n); assert.match(text(r), /off-system/); }
 });
 
 test('get_component returns the registry row, its DESIGN.md section, its CSS and an HTML example', () => {
@@ -64,7 +73,7 @@ test('get_component returns the registry row, its DESIGN.md section, its CSS and
 });
 
 test('an off-system component is refused with the rule, an unknown one with the list', () => {
-  const r = call('get_component', { name: 'drawer' });
+  const r = call('get_component', { name: 'stepper' });
   assert.equal(r.isError, true);
   assert.match(text(r), /off-system/);
   assert.equal(call('get_component', { name: 'spaceship' }).isError, true);
