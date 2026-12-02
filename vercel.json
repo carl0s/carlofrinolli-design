@@ -1,5 +1,7 @@
 {
   "cleanUrls": true,
+  "installCommand": "",
+  "framework": null,
   "functions": {
     "api/mcp.js": {
       "includeFiles": "{DESIGN.md,llms.txt,styles/tokens.css,styles/components.css,skill/HTML.md}",

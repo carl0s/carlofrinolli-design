@@ -211,4 +211,15 @@ test('vercel.json bundles every file the server reads and rewrites /mcp', () => 
   const inc = v.functions['api/mcp.js'].includeFiles;
   for (const f of core.FILES) assert.ok(inc.includes(f), f);
   assert.ok(v.rewrites.some((r) => r.source === '/mcp' && r.destination === '/api/mcp'));
+  // the dev-tool package.json must not make Vercel install or detect Storybook
+  assert.equal(v.installCommand, '');
+  assert.equal(v.framework, null);
+});
+
+test('.vercelignore keeps dev tooling out of the deploy and nothing the deploy reads', () => {
+  const lines = fs.readFileSync(path.join(ROOT, '.vercelignore'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
+  for (const f of ['stories/', '.storybook/', 'package.json', 'yarn.lock', 'vitest.config.mjs', 'storybook-static/']) assert.ok(lines.includes(f), f);
+  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const inc = v.functions['api/mcp.js'].includeFiles;
+  for (const l of lines) assert.ok(!inc.includes(l.replace(/\/$/, '')) && !inc.includes(l), `${l} is needed by the function`);
 });

@@ -1,0 +1,6 @@
+stories/
+.storybook/
+package.json
+yarn.lock
+vitest.config.mjs
+storybook-static/
