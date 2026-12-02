@@ -6,6 +6,9 @@
 // uses it adds one (rule L12, WCAG 2.2.2). WithPauseControl is that page-side control, built from the DS button; the other stories ship none.
 import { el } from './_dom.js';
 import { pauseControl } from './_behaviours.js';
+import { note } from './_fixtures.js';
+
+const WARNING = 'A11y warning, as the DS states it: the rotator keeps playing under reduced motion and runs forever; the system ships no pause control, the page adds one.';
 
 const WORDS = ['builds', 'hacks', 'ships', 'mentors', 'foresees'];
 
@@ -22,7 +25,7 @@ const heading = ({ words = WORDS } = {}) => {
 
 export default {
   title: 'Componenti/Rotator',
-  render: (args) => heading(args),
+  render: (args) => { const d = el('div'); d.append(heading(args), note(WARNING)); return d; },
   args: { words: WORDS },
 };
 
@@ -34,7 +37,7 @@ export const WithPauseControl = {
     const root = el('div');
     const h = heading(args);
     const button = el('button', { class: 'btn btn-ghost', type: 'button' });
-    root.append(h, button);
+    root.append(h, button, note(`${WARNING} The DS has no paused-state rule: the button records data-paused on the list and the motion does not stop until the sheet has one.`));
     pauseControl(button, h.querySelector('.rotator-list'));
     return root;
   },

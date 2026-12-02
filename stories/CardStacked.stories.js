@@ -17,9 +17,9 @@ export default {
 
 export const Default = {};
 export const List = {
-  render: () => {
+  render: ({ title }) => {
     const list = el('div');
-    ENTRIES.forEach(([t, b]) => list.append(plainCard('card-stacked', t, b)));
+    ENTRIES.forEach(([t, b], i) => list.append(plainCard('card-stacked', i === 0 ? title : t, b)));
     return list;
   },
 };

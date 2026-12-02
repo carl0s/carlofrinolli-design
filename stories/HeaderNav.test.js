@@ -97,6 +97,50 @@ describe('Componenti/Header nav', () => {
     expect(ev.defaultPrevented).toBe(false);
   });
 
+  it('Escape closes the menu overlay and puts focus back on the toggle; it does nothing when the menu is closed', () => {
+    const { toggle, menu, items } = parts(mount('Desktop').canvas);
+    const ev0 = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    toggle.dispatchEvent(ev0);
+    expect(ev0.defaultPrevented).toBe(false);
+    toggle.click();
+    const link = menu.querySelector('.nav-link');
+    link.focus();
+    key(link, 'Escape');
+    expect(menu.hidden).toBe(true);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+    expect(items.length).toBe(2);
+  });
+
+  it('with both open, Escape from inside the language list closes the list first and the menu stays', () => {
+    const { toggle, menu, lang, items } = parts(mount('Desktop').canvas);
+    toggle.click();
+    lang.click();
+    items[0].focus();
+    key(items[0], 'Escape');
+    expect(lang.getAttribute('aria-expanded')).toBe('false');
+    expect(menu.hidden).toBe(false);
+    expect(document.activeElement).toBe(lang);
+  });
+
+  it('the list closes when focus leaves the language group, and stays open while focus moves inside it', () => {
+    const { canvas } = mount('Desktop');
+    const { lang, items, toggle } = parts(canvas);
+    lang.click();
+    items[0].focus();
+    items[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: items[1] }));
+    expect(lang.getAttribute('aria-expanded')).toBe('true');
+    items[1].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: toggle }));
+    expect(lang.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('a focusout to nowhere (the window loses focus) leaves the list as it is', () => {
+    const { lang, items } = parts(mount('Desktop').canvas);
+    lang.click();
+    items[0].dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
+    expect(lang.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('the menu and the language list work independently', () => {
     const { toggle, menu, lang } = parts(mount('Desktop').canvas);
     lang.click(); toggle.click();

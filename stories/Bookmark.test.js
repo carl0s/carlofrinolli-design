@@ -1,7 +1,7 @@
 // Componenti/Bookmark: DS markup (DESIGN.md § Bookmark), the widening, the current rule, the scroll observer, shared DS gates.
 // DESIGN.md's observer calls `.observe(...ids)`: observe takes one target, so that snippet watches the first heading only.
 // The story's script observes each heading; the test pins that.
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, afterEach, vi } from 'vitest';
 import * as stories from './Bookmark.stories.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
@@ -105,12 +105,39 @@ describe('Componenti/Bookmark', () => {
       expect(current(mount('Following').canvas)).toEqual([true, false, false, false]);
     });
 
-    it('a click on an entry makes it current at once', () => {
+    it('a click on an entry makes it current at once, and the anchor stays native (no preventDefault)', () => {
       fake();
       const { canvas } = mount('Following');
       const links = [...canvas.querySelectorAll('.bookmark-link')];
-      links[3].click();
+      const ev = new MouseEvent('click', { bubbles: true, cancelable: true });
+      links[3].dispatchEvent(ev);
+      expect(ev.defaultPrevented).toBe(false);
       expect(current(canvas)).toEqual([false, false, false, true]);
+    });
+
+    it('after a click the observer is ignored until the scroll ends: the last entry stays current although the previous heading is reported', () => {
+      const seen = fake();
+      const { canvas } = mount('Following');
+      [...canvas.querySelectorAll('.bookmark-link')][3].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      seen.callback([{ target: seen.targets[2], isIntersecting: true }]);
+      expect(current(canvas)).toEqual([false, false, false, true]);
+      document.dispatchEvent(new Event('scrollend'));
+      seen.callback([{ target: seen.targets[2], isIntersecting: true }]);
+      expect(current(canvas)).toEqual([false, false, true, false]);
+    });
+
+    it('with no scrollend (nothing scrolled, or a browser without it) a timeout lets the observer back in', () => {
+      vi.useFakeTimers();
+      try {
+        const seen = fake();
+        const { canvas } = mount('Following');
+        [...canvas.querySelectorAll('.bookmark-link')][3].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        seen.callback([{ target: seen.targets[1], isIntersecting: true }]);
+        expect(current(canvas)).toEqual([false, false, false, true]);
+        vi.advanceTimersByTime(2000);
+        seen.callback([{ target: seen.targets[1], isIntersecting: true }]);
+        expect(current(canvas)).toEqual([false, true, false, false]);
+      } finally { vi.useRealTimers(); }
     });
 
     it('with no IntersectionObserver in the browser the markup still works', () => {

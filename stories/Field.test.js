@@ -7,7 +7,7 @@ const names = ['Input', 'InputStrong', 'Textarea', 'TextareaCount', 'TextareaLim
 const { mount } = componentSuite({
   title: 'Componenti/Input textarea select', stories, names,
   rows: ['Input · textarea · select'],
-  probe: { args: { label: PROBE }, selector: '.label' },
+  probe: { args: { label: PROBE }, selector: '.label', fixed: ['InputStrong', 'Textarea', 'TextareaCount', 'TextareaLimit', 'Invalid', 'Disabled'] },
 });
 
 const input = (el, text) => { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); };

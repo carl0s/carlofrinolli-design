@@ -6,7 +6,7 @@ import { componentSuite, PROBE } from './_component-suite.js';
 const names = ['Pressable', 'Selected', 'Link', 'Dismissible', 'Focus', 'Disabled'];
 const { mount } = componentSuite({
   title: 'Componenti/Chip', stories, names, rows: ['Chip'],
-  probe: { args: { label: PROBE }, selector: '.chip' },
+  probe: { args: { label: PROBE }, selector: '.chip', fixed: ['Dismissible'] },
 });
 
 describe('Componenti/Chip', () => {

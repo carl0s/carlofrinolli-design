@@ -3,11 +3,12 @@
 // .stats-value, .stats-label (class lists only): they sit on a <p> like their siblings. .stats-icon is a glyph slot with no markup: not shown.
 import { describe, it, expect } from 'vitest';
 import * as stories from './TypeRoles.stories.js';
-import { componentSuite, registryClasses } from './_component-suite.js';
+import { componentSuite, registryClasses, PROBE } from './_component-suite.js';
 
 const names = ['Headings', 'EyebrowKickerLead', 'Text', 'Captions', 'Quotes', 'Figures'];
 const { mount } = componentSuite({
   title: 'Componenti/Type roles', stories, names, rows: ['Type roles'],
+  probe: { args: { title: PROBE }, selector: '.h1' },
 });
 const SKIPPED = ['stats-icon'];
 const classesIn = (n) => new Set([...mount(n).canvas.querySelectorAll('[class]')].flatMap((e) => [...e.classList]));

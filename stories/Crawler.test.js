@@ -67,38 +67,38 @@ describe('Componenti/Crawler', () => {
   });
 
   describe('the pause control the DS asks the page to add (WCAG 2.2.2)', () => {
-    const fakeAnimations = (canvas) => {
-      const state = { paused: 0, played: 0 };
-      canvas.querySelector('.crawler').getAnimations = () => [{ pause: () => { state.paused++; }, play: () => { state.played++; } }];
-      return state;
-    };
-
+    // Same contract as the rotator: data-paused on the strip, no Web Animations pause() (it would switch off the CSS :hover and
+    // :focus-within pause for good). TODO for the DS: .crawler[data-paused] .crawler-track { animation-play-state: paused }.
     it('WithPauseControl is the strip and a ghost button that says what it does', () => {
       const b = mount('WithPauseControl').canvas.querySelector('button.btn.btn-ghost');
       expect(b.textContent).toBe('Pause motion');
       expect(b.getAttribute('type')).toBe('button');
     });
 
-    it('the button pauses and plays the strip and swaps its label', () => {
+    it('the button records the pause on the strip and swaps its label', () => {
       const { canvas } = mount('WithPauseControl');
-      const state = fakeAnimations(canvas);
+      const strip = canvas.querySelector('.crawler');
       const b = canvas.querySelector('button.btn');
+      expect(strip.hasAttribute('data-paused')).toBe(false);
       b.click();
-      expect(state).toEqual({ paused: 1, played: 0 });
+      expect(strip.hasAttribute('data-paused')).toBe(true);
       expect(b.textContent).toBe('Play motion');
       b.click();
-      expect(state).toEqual({ paused: 1, played: 1 });
+      expect(strip.hasAttribute('data-paused')).toBe(false);
     });
 
-    it('a pause chosen on the button survives the pointer or focus leaving the strip', () => {
+    it('it never touches the animation itself, so the CSS pause under pointer and keyboard keeps working', () => {
       const { canvas } = mount('WithPauseControl');
-      const state = fakeAnimations(canvas);
+      const strip = canvas.querySelector('.crawler');
+      let called = 0;
+      strip.getAnimations = () => { called++; return []; };
       canvas.querySelector('button.btn').click();
-      const before = state.paused;
-      canvas.querySelector('.crawler').dispatchEvent(new MouseEvent('mouseout', { bubbles: true }));
-      canvas.querySelector('.crawler').dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
-      expect(state.paused).toBeGreaterThan(before);
-      expect(state.played).toBe(0);
+      expect(called).toBe(0);
+      expect(strip.getAttribute('style')).toBeNull();
+    });
+
+    it('the DS has no paused-state rule for the crawler: this is the gap the story reports', () => {
+      expect(read('styles/components.css')).not.toMatch(/\[data-paused\]|\.is-paused/);
     });
 
     it('the other stories ship no control: the system ships none (DS)', () => {

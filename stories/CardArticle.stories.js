@@ -14,4 +14,4 @@ export default {
 };
 
 export const Default = {};
-export const InGrid = { render: () => grid(ARTICLES.map(([t, b]) => plainCard('card-article', t, b))) };
+export const InGrid = { render: ({ title }) => grid(ARTICLES.map(([t, b], i) => plainCard('card-article', i === 0 ? title : t, b))) };

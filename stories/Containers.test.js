@@ -3,12 +3,13 @@
 // .notice-layer is fixed over the whole viewport with a scrim and is not shown (its page renders the bar without it).
 import { describe, it, expect } from 'vitest';
 import * as stories from './Containers.stories.js';
-import { componentSuite, registryClasses } from './_component-suite.js';
+import { componentSuite, registryClasses, PROBE } from './_component-suite.js';
 
 const names = ['Section', 'SectionGround', 'SectionTall', 'SectionHero', 'MediaWell', 'CardGrid', 'CardGalleryGrid', 'CardActions', 'KpiGrid', 'StatsGrid', 'ProgressBlock'];
 const { mount } = componentSuite({
   title: 'Componenti/Containers', stories, names,
   rows: ['Card', 'Card · gallery', 'Button', 'Progress'],
+  probe: { args: { title: PROBE }, selector: '.h2, .card-title, .card-gallery-title, .kpi-title, .stats-title, .progress-title' },
 });
 const ELSEWHERE = { 'btn-round-row': 'ButtonRound', 'avatar-group': 'Avatar', 'toast-region': 'Toast', 'skeleton-stack': 'Skeleton', 'table-scroll': 'Table' };
 const NOT_SHOWN = ['notice-layer'];

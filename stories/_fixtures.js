@@ -10,9 +10,9 @@ let seq = 0;
 export const uid = (prefix) => `${prefix}${++seq}`;
 
 export const CASES = [
-  { eyebrow: '2024 · Service design', title: 'Nine thousand six hundred minutes down to ten', kicker: 'Accredia', caption: 'The monthly process, before the rebuild.', body: 'A manual process of 9,600 minutes a month, rebuilt without AI and on open source products.' },
-  { eyebrow: '2023 · Accessibility', title: 'Five products shipped accessible by design', kicker: 'Caffeina', caption: 'One team of fourteen, five products.', body: 'Accessibility moved from the final review to the first sketch, product by product.' },
-  { eyebrow: '2014 · Community', title: 'Two thousand designers around one table', kicker: 'WUDRome', caption: 'Meetups in Rome since 2014.', body: 'A community of over 2,000 professionals that still meets in person.' },
+  { eyebrow: 'Service design', title: 'Nine thousand six hundred minutes down to ten', kicker: 'Accredia', caption: 'The monthly process, before the rebuild.', body: 'A manual process of 9,600 minutes a month, rebuilt without AI and on open source products.' },
+  { eyebrow: 'Accessibility', title: 'Five products shipped accessible by design', kicker: 'Caffeina', caption: 'One team of fourteen, five products.', body: 'Accessibility moved from the final review to the first sketch, product by product.' },
+  { eyebrow: 'Community', title: 'Two thousand designers around one table', kicker: 'WUDRome', caption: 'Meetups in Rome since 2014.', body: 'A community of over 2,000 professionals that still meets in person.' },
 ];
 
 const link = (cls, href, text) => el('a', { class: cls, href }, text);
@@ -35,14 +35,19 @@ export function card({ eyebrow, title, kicker, caption, body, ruled = false, slu
 }
 
 /** The three cards of the grid, each with its own slug. */
-export const cards = (opts = {}) => CASES.map((c, i) => card({ ...c, ...opts, slug: `case-${i + 1}` }));
+export const cards = ({ title, ruled } = {}) => CASES.map((c, i) => card({ ...c, ...(i === 0 && title ? { title } : {}), ruled, slug: `case-${i + 1}` }));
+
+/** A short note under a story, shown in Storybook: how it was built where the DS has no example, or a warning the DS states. */
+export const note = (text) => el('p', { class: 'text-small text-muted', 'data-note': '' }, text);
+/** The node, then its note, in one box. */
+export const withNote = (node, text) => { const d = el('div'); d.append(node, note(text)); return d; };
 
 /** The work tile (DESIGN.md § Card, Gallery): the whole tile is the link. */
 export const TILES = [
   { title: 'Accredia', lead: 'Nine thousand six hundred minutes down to ten', tags: 'SERVICE DESIGN · OPEN SOURCE' },
   { title: 'Caffeina', lead: 'Five products, accessible by design', tags: 'ACCESSIBILITY · PRODUCT' },
   { title: 'WUDRome', lead: 'A community in Rome since 2014', tags: 'COMMUNITY · EVENTS' },
-  { title: 'Loquis', lead: 'Geolocated audio storytelling', tags: 'PRODUCT · DESIGN LEADERSHIP' },
+  { title: 'DESaiN', lead: 'A podcast and a newsletter on AI and design', tags: 'PODCAST · NEWSLETTER' },
 ];
 export function tile({ title, lead, tags }, i = 0) {
   const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-label': `Open the case study: ${title}` });

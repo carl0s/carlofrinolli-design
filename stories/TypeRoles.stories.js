@@ -3,14 +3,14 @@
 // The DS has no markup for .caption-mono, .kpi-comparison, .stats-value and .stats-label (class lists only): they sit on a <p> like their
 // siblings. .stats-icon is a glyph slot with no markup in the DS: not shown. The picture in Captions is the DS mark.
 import { el } from './_dom.js';
-import { PICTURE, PICTURE_ALT } from './_fixtures.js';
+import { PICTURE, PICTURE_ALT, note } from './_fixtures.js';
 
 const box = (...nodes) => { const d = el('div'); d.append(...nodes); return d; };
 const p = (cls, text, tag = 'p') => el(tag, { class: cls }, text);
 
 export default {
   title: 'Componenti/Type roles',
-  render: ({ title }) => box(p('h1', title, 'h1'), p('h2', 'Feature card title', 'h2'), p('h3', 'List card title', 'h3')),
+  render: ({ title }) => box(p('h1', title, 'h1'), p('h2', 'The accent is a type colour first', 'h2'), p('h3', 'Square everywhere, round only in a circle', 'h3')),
   args: { title: 'Design that ships' },
 };
 
@@ -19,7 +19,7 @@ export const Headings = {};
 // the eyebrow before a title, the kicker after it, the lede in ink and in the accent
 export const EyebrowKickerLead = {
   render: () => box(
-    p('eyebrow', '2024 · Service design'),
+    p('eyebrow', 'Service design'),
     p('h2', 'A process of 9,600 minutes a month', 'h2'),
     p('kicker', 'Accredia'),
     p('eyebrow-mono', 'Case study 04'),
@@ -31,14 +31,14 @@ export const Text = {
   render: () => box(
     p('text', 'Running text is Open Sans 300 in the ink, at the size of the page. It carries the argument; everything else on the page only points at it.'),
     p('text-small', 'Small text is for cards and metadata: Open Sans 400, a notch under the body.'),
-    p('text-small text-muted', 'Updated 23 October 2026 · 4 minute read'),
+    p('text-small text-muted', 'Service design · Case study'),
   ),
 };
 export const Captions = {
   render: () => {
     const fig = el('figure');
     fig.append(el('img', { src: PICTURE, alt: PICTURE_ALT, width: '120', height: '120' }), p('caption', 'The mark, as it sits in the header and on the loader.', 'figcaption'));
-    return box(fig, p('caption-mono', 'Fig. 04 · The CarloFrinolli mark'));
+    return box(fig, p('caption-mono', 'Fig. 04 · The CarloFrinolli mark'), note('No markup in the DS for .caption-mono: it sits on a <p>, like .caption on a <figcaption>.'));
   },
 };
 export const Quotes = {
@@ -54,8 +54,8 @@ export const Figures = {
     const kpi = el('section', { class: 'kpi' });
     const kpiGrid = el('div', { class: 'kpi-grid' });
     kpiGrid.append(
-      figure('kpi-value', '12 400', p('kpi-trend', '+8 % this month'), p('kpi-comparison', 'against 11 480 in September')),
-      figure('kpi-value', '9 600', p('kpi-trend', '−99 % of the minutes'), p('kpi-comparison', 'against 10 after the rebuild')),
+      figure('kpi-value', '12 400', p('kpi-trend', '+8 % this month'), p('kpi-comparison', 'against the month before')),
+      figure('kpi-value', '9 600', p('kpi-trend', '−99 % of the minutes'), p('kpi-comparison', 'before the rebuild')),
     );
     kpi.append(p('kpi-title', 'Reach', 'h3'), kpiGrid);
     const stats = el('section', { class: 'stats' });
@@ -67,6 +67,6 @@ export const Figures = {
       figure('stats-value', '2014', p('stats-label', 'the first meetup')),
     );
     stats.append(p('stats-title is-ink', 'In numbers', 'h3'), statsGrid);
-    return box(kpi, stats);
+    return box(kpi, stats, note('No markup in the DS for .kpi-comparison, .stats-value and .stats-label: they sit on a <p>, like .kpi-value and .kpi-trend. .stats-icon has none either and is not shown.'));
   },
 };

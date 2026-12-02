@@ -56,37 +56,40 @@ describe('Componenti/Rotator', () => {
   });
 
   describe('the pause control the DS asks the page to add (WCAG 2.2.2)', () => {
-    const fakeAnimations = (canvas) => {
-      const state = { paused: 0, played: 0 };
-      list(canvas).getAnimations = () => [{ pause: () => { state.paused++; }, play: () => { state.played++; } }];
-      return state;
-    };
-
+    // The DS has no paused-state class and no attribute rule: the control records the state in data-paused on the list, and the
+    // pause itself needs a rule in the sheet (TODO for the DS: .rotator-list[data-paused] { animation-play-state: paused }).
+    // No Web Animations pause()/play(): that would override animation-play-state for good.
     it('WithPauseControl is the heading and a ghost button that says what it does', () => {
       const { canvas } = mount('WithPauseControl');
       const b = canvas.querySelector('button.btn.btn-ghost');
       expect(b.textContent).toBe('Pause motion');
       expect(b.getAttribute('type')).toBe('button');
       expect(b.hasAttribute('aria-pressed')).toBe(false);
+      expect(list(canvas).hasAttribute('data-paused')).toBe(false);
     });
 
-    it('the button pauses the animation and turns into "Play motion", then plays it again', () => {
+    it('the button records the pause on the list and turns into "Play motion", then clears it', () => {
       const { canvas } = mount('WithPauseControl');
-      const state = fakeAnimations(canvas);
       const b = canvas.querySelector('button.btn');
       b.click();
-      expect(state).toEqual({ paused: 1, played: 0 });
+      expect(list(canvas).hasAttribute('data-paused')).toBe(true);
       expect(b.textContent).toBe('Play motion');
       b.click();
-      expect(state).toEqual({ paused: 1, played: 1 });
+      expect(list(canvas).hasAttribute('data-paused')).toBe(false);
       expect(b.textContent).toBe('Pause motion');
     });
 
-    it('without the Web Animations API the button still toggles its label', () => {
+    it('it never touches the animation itself: no getAnimations, no inline style', () => {
       const { canvas } = mount('WithPauseControl');
-      const b = canvas.querySelector('button.btn');
-      expect(() => b.click()).not.toThrow();
-      expect(b.textContent).toBe('Play motion');
+      let called = 0;
+      list(canvas).getAnimations = () => { called++; return []; };
+      canvas.querySelector('button.btn').click();
+      expect(called).toBe(0);
+      expect(list(canvas).getAttribute('style')).toBeNull();
+    });
+
+    it('the DS has no paused-state rule for the rotator: this is the gap the story reports', () => {
+      expect(read('styles/components.css')).not.toMatch(/\[data-paused\]|\.is-paused/);
     });
 
     it('the other stories ship none: the system ships no control (DS)', () => {

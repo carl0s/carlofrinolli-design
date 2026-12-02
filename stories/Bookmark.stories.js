@@ -5,7 +5,7 @@
 // that layout is the page's, here the story stacks them. The share row of the sheet's source is not part of the component (DS).
 import { el } from './_dom.js';
 import { bookmarkFollow } from './_behaviours.js';
-import { uid } from './_fixtures.js';
+import { uid, note } from './_fixtures.js';
 
 const ENTRIES = [
   ['Reading a source site for its rules', 1],
@@ -56,7 +56,7 @@ export const Following = {
       body.append(el(level === 1 ? 'h1' : 'h2', { class: level === 1 ? 'h1' : 'h2', id: ids[i] }, text));
       PARAGRAPHS.forEach((p) => body.append(el('p', { class: 'text' }, p)));
     });
-    root.append(nav, body);
+    root.append(nav, note('On a page the bookmark sits beside the body; that layout is the page\'s, so here it is stacked above it. Above the tablet breakpoint it sticks while the article scrolls.'), body);
     bookmarkFollow(nav, root);
     return root;
   },

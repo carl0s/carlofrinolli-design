@@ -6,6 +6,9 @@
 // it pauses under the pointer and the keyboard, not under touch; the system ships no control, the page adds one. WithPauseControl is that control.
 import { el, svg } from './_dom.js';
 import { pauseControl } from './_behaviours.js';
+import { note } from './_fixtures.js';
+
+const WARNING = 'A11y warning, as the DS states it: the crawler runs forever; it pauses under the pointer and the keyboard, not under touch, and stops under reduced motion. The system ships no pause control, the page adds one.';
 
 const MAIL = 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2m0 4-8 5-8-5V6l8 5 8-5z';
 
@@ -27,7 +30,7 @@ const strip = ({ line = '`#^ Strategy, service design, accessible by design' } =
 
 export default {
   title: 'Componenti/Crawler',
-  render: (args) => strip(args),
+  render: (args) => { const d = el('div'); d.append(strip(args), note(WARNING)); return d; },
   args: { line: '`#^ Strategy, service design, accessible by design' },
 };
 
@@ -39,7 +42,7 @@ export const WithPauseControl = {
     const root = el('div');
     const s = strip(args);
     const button = el('button', { class: 'btn btn-ghost', type: 'button' });
-    root.append(s, button);
+    root.append(s, button, note(`${WARNING} The DS has no paused-state rule: the button records data-paused on the strip and the motion does not stop until the sheet has one.`));
     pauseControl(button, s);
     return root;
   },

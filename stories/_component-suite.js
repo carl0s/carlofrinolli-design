@@ -112,14 +112,25 @@ export function componentSuite({ title, stories, names, rows, probe, axeRules = 
     });
 
     if (probe) {
-      it('a label is text, never markup', () => {
+      // every story is probed, the ones with their own render too (a grid, a list, a page): the label that looks like markup is text
+      // wherever the story shows the probed part, and it never comes alive. The probe args win over the story's.
+      it.each(names)('%s: a label is text, never markup', (name) => {
+        const story = stories[name];
         const canvas = document.createElement('div');
         document.body.replaceChildren(canvas);
-        const out = meta.render({ ...meta.args, ...probe.args });
-        canvas.append(out);
+        const out = (story.render ?? meta.render)({ ...meta.args, ...story.args, ...probe.args }, { canvasElement: canvas });
+        if (typeof out === 'string') canvas.innerHTML = out; else canvas.append(out);
         // the injected markup is the one that must not come alive: a story may carry its own pictures (cards, gallery)
         expect(canvas.querySelector('img[src="x"], [onerror]')).toBeNull();
-        expect(canvas.querySelector(probe.selector).textContent).toContain('<img src=x onerror=alert(1)>');
+        // probe.fixed: stories whose copy is fixed, no argument reaches the DOM: only the injection check applies
+        const hit = canvas.querySelector(probe.selector);
+        if (hit && !(probe.fixed ?? []).includes(name)) expect(hit.textContent).toContain(PROBE);
+      });
+      it('the probe reaches the page: at least the default story shows the probed part', () => {
+        const canvas = document.createElement('div');
+        document.body.replaceChildren(canvas);
+        canvas.append(meta.render({ ...meta.args, ...probe.args }));
+        expect(canvas.querySelector(probe.selector).textContent).toContain(PROBE);
       });
     }
 
