@@ -75,11 +75,15 @@ const strip = () => {
 
 const resultTile = ({ title, lead: result, tags }, i) => {
   const leadId = uid('case-lead');
-  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': leadId });
+  const clientId = uid('case-client');
+  const tagsId = uid('case-tags');
+  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': `${leadId} ${clientId} ${tagsId}` });
   a.append(el('img', { class: 'card-gallery-media', src: PICTURE, alt: PICTURE_ALT, width: '400', height: '300' }));
   const text = el('div', { class: 'card-gallery-text' });
-  const l = el('p', { class: 'card-gallery-lead', id: leadId });
-  l.append(document.createTextNode(result), el('br'), el('strong', {}, `${title.toUpperCase()} · ${tags}`));
+  const strong = el('strong');
+  strong.append(el('span', { id: clientId }, title.toUpperCase()), el('span', { id: tagsId }, ` · ${tags}`));
+  const l = el('p', { class: 'card-gallery-lead' });
+  l.append(el('span', { id: leadId }, result), el('br'), strong);
   text.append(l);
   a.append(text);
   return a;

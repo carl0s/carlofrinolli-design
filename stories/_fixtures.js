@@ -51,12 +51,13 @@ export const TILES = [
 ];
 export function tile({ title, lead, tags }, i = 0) {
   const leadId = uid('case-lead');
+  const tagsId = uid('case-tags');
   const titleId = uid('case-title');
-  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': `${leadId} ${titleId}` });
+  const a = el('a', { class: 'card-gallery', href: `/case-study/${i + 1}`, 'aria-labelledby': `${leadId} ${tagsId} ${titleId}` });
   a.append(el('img', { class: 'card-gallery-media', src: PICTURE, alt: PICTURE_ALT, width: '400', height: '300' }));
   const text = el('div', { class: 'card-gallery-text' });
-  const l = el('p', { class: 'card-gallery-lead', id: leadId });
-  l.append(document.createTextNode(lead), el('br'), el('strong', {}, tags));
+  const l = el('p', { class: 'card-gallery-lead' });
+  l.append(el('span', { id: leadId }, lead), el('br'), el('strong', { id: tagsId }, tags));
   text.append(l, el('p', { class: 'card-gallery-title', id: titleId }, title));
   a.append(text);
   return a;

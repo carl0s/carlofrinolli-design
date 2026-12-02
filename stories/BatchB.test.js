@@ -6,6 +6,7 @@ import * as home from './Home.stories.js';
 import * as gallery from './CardGallery.stories.js';
 import * as header from './HeaderNav.stories.js';
 import { mounter, ROOT } from './_component-suite.js';
+import { TILES } from './_fixtures.js';
 
 /** The accessible name as far as these cases need it: aria-labelledby, then aria-label, then the content. */
 function accName(node) {
@@ -25,10 +26,27 @@ describe('item 8: Label in Name (WCAG 2.5.3)', () => {
       const tiles = [...canvas.querySelectorAll('a.card-gallery')];
       expect(tiles.length).toBeGreaterThan(0);
       for (const t of tiles) {
-        const lead = t.querySelector('.card-gallery-lead').textContent.replace(/\s+/g, ' ').trim();
+        const lead = t.querySelector('.card-gallery-lead').firstElementChild.textContent.replace(/\s+/g, ' ').trim();
         expect(accName(t)).toContain(lead);
         expect(t.hasAttribute('aria-label')).toBe(false);
         for (const id of t.getAttribute('aria-labelledby').split(/\s+/)) expect(t.querySelector(`#${id}`)).not.toBeNull();
+      }
+    });
+  }
+
+  for (const [label, mod, name] of stories) {
+    it(`${label}: the accessible name holds every visible text line of the tile, the client name included`, () => {
+      const { canvas } = mounter(mod)(name);
+      for (const t of canvas.querySelectorAll('a.card-gallery')) {
+        const n = accName(t).replace(/\s+/g, ' ');
+        const lines = [...t.querySelectorAll('.card-gallery-text *')].flatMap((e) => [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent.replace(/\s+/g, ' ').trim())).filter(Boolean);
+        expect(lines.length).toBeGreaterThan(1);
+        for (const l of lines) expect(n, l).toContain(l);
+        // the client name has its own element in the labelledby list
+        const client = TILES.map((x) => x.title).find((c) => n.toLowerCase().includes(c.toLowerCase()));
+        expect(client, n).toBeTruthy();
+        const listed = t.getAttribute('aria-labelledby').split(/\s+/).map((id) => t.querySelector(`#${id}`));
+        expect(listed.some((e) => e.textContent.trim().toLowerCase() === client.toLowerCase() || e.querySelector(`[id]`)?.textContent.toLowerCase() === client.toLowerCase()), `client ${client}`).toBe(true);
       }
     });
   }

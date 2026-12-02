@@ -88,10 +88,10 @@ The class list of `styles/components.css` and one example per component. Read af
 
 ```html
 <div class="card-gallery-grid">
-  <a class="card-gallery" href="/case-study/one" aria-labelledby="one-lead one-title">
+  <a class="card-gallery" href="/case-study/one" aria-labelledby="one-lead one-tags one-title">
     <img class="card-gallery-media" src="cover.jpg" alt="What the image shows" width="400" height="300">
     <div class="card-gallery-text">
-      <p class="card-gallery-lead" id="one-lead">The lead line<br><strong>TAG · TAG · TAG</strong></p>
+      <p class="card-gallery-lead"><span id="one-lead">The lead line</span><br><strong id="one-tags">TAG · TAG · TAG</strong></p>
       <p class="card-gallery-title" id="one-title">Title</p>
     </div>
   </a>
