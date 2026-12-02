@@ -48,3 +48,35 @@ describe('item 8: Label in Name (WCAG 2.5.3)', () => {
     }
   });
 });
+
+describe('item 21: _media.js', () => {
+  it('atWidth installs theme.css too, between tokens.css and components.css', async () => {
+    const { atWidth } = await import('./_media.js');
+    const css = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const off = atWidth(1440);
+    const text = document.head.querySelector('style[data-width="1440"]').textContent;
+    off();
+    expect(text).toContain('@layer base');
+    const at = (needle) => text.indexOf(needle);
+    expect(at('--ground')).toBeLessThan(at('@layer base'));
+    expect(at('@layer base')).toBeLessThan(at('.btn-primary'));
+    expect(css('styles/theme.css')).toContain('@layer base');
+  });
+
+  it('cssAt keeps the min-width blocks it can read, drops reduced motion on purpose, and throws on any other media query', async () => {
+    const { cssAt } = await import('./_media.js');
+    expect(cssAt('@media (min-width: 700px) { .a { x: 1 } } @media (min-width: 1024px) { .b { x: 2 } }', 800)).toMatch(/\.a/);
+    expect(cssAt('@media (min-width: 700px) { .a { x: 1 } } @media (min-width: 1024px) { .b { x: 2 } }', 800)).not.toMatch(/\.b/);
+    expect(cssAt('@media (prefers-reduced-motion: reduce) { .m { x: 1 } } .k { x: 3 }', 1440)).not.toMatch(/\.m/);
+    expect(() => cssAt('@media (max-width: 500px) { .z { x: 1 } }', 1440)).toThrow(/max-width: 500px/);
+    expect(() => cssAt('@media print { .z { x: 1 } }', 1440)).toThrow(/print/);
+    expect(() => cssAt('@media (min-width: 700px) and (orientation: landscape) { .z { x: 1 } }', 1440)).toThrow(/orientation/);
+  });
+
+  it('the DS sheets use only the media queries cssAt recognises', async () => {
+    const { cssAt } = await import('./_media.js');
+    for (const f of ['styles/tokens.css', 'styles/theme.css', 'styles/components.css']) {
+      expect(() => cssAt(fs.readFileSync(path.join(ROOT, f), 'utf8'), 1440), f).not.toThrow();
+    }
+  });
+});

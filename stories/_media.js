@@ -1,9 +1,10 @@
 // Test support for the Pattern/* pages: jsdom applies every @media block whatever the width, so a width-specific check needs the
 // sheet cut to that width first. Not a story file and not a test file.
 // cssAt(css, width): the sheet with every `@media (min-width: Npx)` block whose N <= width unwrapped and the others dropped
-// (other media features, such as reduced motion, are dropped: the pages are read in the default state).
+// (reduced motion is dropped: the pages are read in the default state; any other media query throws, it is never dropped unseen).
 // contrast(): the WCAG 2.x formula on the computed colours, an element's translucent fills composed down to the ground.
 import tokensCss from '../styles/tokens.css?raw';
+import themeCss from '../styles/theme.css?raw';
 import componentsCss from '../styles/components.css?raw';
 import { resolveDeclared } from './_foundations.js';
 
@@ -20,15 +21,17 @@ export function cssAt(css, width) {
     while (depth > 0) { const c = out[i++]; if (c === '{') depth++; else if (c === '}') depth--; }
     const body = out.slice(open + 1, i - 1);
     const min = cond.match(/^@media\s*\(\s*min-width:\s*(\d+)px\s*\)\s*$/);
+    const known = min || /^@media\s*\(\s*prefers-reduced-motion:\s*reduce\s*\)\s*$/.test(cond);
+    if (!known) throw new Error(`cssAt: a media query it does not recognise: ${cond.trim()}`);
     out = out.slice(0, at) + (min && Number(min[1]) <= width ? body : '') + out.slice(i);
   }
 }
 
-/** Installs the DS sheets cut to `width`; returns the function that removes them. */
+/** Installs the DS sheets (tokens, theme, components, in the order the page loads them) cut to `width`; returns the function that removes them. */
 export function atWidth(width) {
   const style = document.createElement('style');
   style.setAttribute('data-width', String(width));
-  style.textContent = cssAt(tokensCss + '\n' + componentsCss, width);
+  style.textContent = cssAt(tokensCss + '\n' + themeCss + '\n' + componentsCss, width);
   document.head.append(style);
   return () => style.remove();
 }
