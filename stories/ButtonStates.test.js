@@ -36,6 +36,19 @@ describe('forcePseudoStates', () => {
     expect(forced()).toMatch(/@media[^{]*700px[^{]*\{[^]*\.m\[data-force~="hover"\]/);
   });
 
+  it('keeps a rule inside @supports inside the same @supports', () => {
+    useSheet('@supports (display: grid) { .s:hover { color: red; } }');
+    forcePseudoStates();
+    expect(forced()).toMatch(/@supports[^{]*display:\s*grid[^{]*\{[^]*\.s\[data-force~="hover"\]/);
+  });
+
+  it('keeps a rule inside @layer inside the same @layer, and one nested in @media inside @supports', () => {
+    useSheet('@layer ds { .l:hover { color: red; } } @supports (display: grid) { @media (min-width: 700px) { .n:active { color: blue; } } }');
+    forcePseudoStates();
+    expect(forced()).toMatch(/@layer\s+ds\s*\{[^]*\.l\[data-force~="hover"\]/);
+    expect(forced()).toMatch(/@supports[^{]*\{[^]*@media[^{]*700px[^{]*\{[^]*\.n\[data-force~="active"\]/);
+  });
+
   it('does not split a selector at a comma inside :is()', () => {
     useSheet('.p:is(.a, .b):hover { color: red; }');
     forcePseudoStates();
@@ -65,7 +78,7 @@ describe('forcePseudoStates', () => {
 });
 
 describe('Componenti/Button: Hover and Pressed', () => {
-  it.each([['Hover', 'hover'], ['Pressed', 'active']])('%s shows the three variants held in the %s state', (name, state) => {
+  it.each([['Hover', 'hover'], ['Pressed', 'hover active']])('%s shows the three variants held in the %s state', (name, state) => {
     const { canvas } = mount(name);
     const btns = [...canvas.querySelectorAll('.btn')];
     expect(btns.map((b) => [...b.classList].find((c) => /^btn-(primary|filled|ghost)$/.test(c)))).toEqual(['btn-primary', 'btn-filled', 'btn-ghost']);

@@ -2,6 +2,9 @@
 // This clones each of those rules in the loaded stylesheets onto an attribute, [data-force~="hover"] / [data-force~="active"],
 // into one <style data-force-style> in the head. Nothing in styles/*.css changes; the attribute is set by the story.
 // Not a story file and not a test file.
+// Cascade-order caveat: the clones are unlayered and appended last. An @layer rule is cloned inside its @layer block, but a
+// layered original loses to unlayered styles, so a clone of a layered rule can win where the original would not. The DS
+// sheets use no @layer today; if they do, check a held state against the real :hover in a browser.
 const PSEUDOS = { hover: ':hover', active: ':active' };
 
 /** Split a selector list at its top-level commas (a comma inside :is() or [] stays). */
@@ -31,9 +34,10 @@ const cloneRules = (rules) => {
     if (rule.selectorText !== undefined) {
       const forced = splitList(rule.selectorText).map(forceSelector).filter(Boolean);
       if (forced.length) css += `${forced.join(', ')} { ${rule.style.cssText} }\n`;
-    } else if (rule.media && rule.cssRules) {
+    } else if (rule.cssRules) {
+      // @media, @supports, @layer, any grouping rule: clone what is inside it, wrapped in the same prelude
       const inner = cloneRules(rule.cssRules);
-      if (inner) css += `@media ${rule.media.mediaText} {\n${inner}}\n`;
+      if (inner) css += `${rule.cssText.slice(0, rule.cssText.indexOf('{')).trim()} {\n${inner}}\n`;
     }
   }
   return css;
