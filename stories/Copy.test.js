@@ -9,9 +9,10 @@ import * as rotator from './Rotator.stories.js';
 import * as crawler from './Crawler.stories.js';
 import * as roles from './TypeRoles.stories.js';
 import * as containers from './Containers.stories.js';
+import * as home from './Home.stories.js';
 import { mounter } from './_component-suite.js';
 
-const files = import.meta.glob(['./_fixtures.js', './TypeRoles.stories.js', './Containers.stories.js', './Card*.stories.js', './Timeline.stories.js'], { query: '?raw', import: 'default' });
+const files = import.meta.glob(['./_fixtures.js', './TypeRoles.stories.js', './Containers.stories.js', './Card*.stories.js', './Timeline.stories.js', './Home.stories.js'], { query: '?raw', import: 'default' });
 
 describe('the copy', () => {
   it('invents no year and names no confidential client in the fixtures and the type-role stories', async () => {
@@ -46,6 +47,10 @@ describe('Storybook shows how a story was built when the DS has no example', () 
     [roles, 'Captions', /caption-mono/],
     [roles, 'Figures', /stats-icon/],
     [containers, 'StatsGrid', /kpi/i],
+    [home, 'Hero', /no photograph/i],
+    [home, 'Strip', /h3 role/i],
+    [home, 'CaseStudies', /card-gallery-title/],
+    [home, 'AboutMe', /arrow_forward/],
   ])('%#: the note is on the page, as a small muted paragraph', (m, name, re) => {
     const n = note(m, name);
     expect(n, name).not.toBeNull();
