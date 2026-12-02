@@ -85,7 +85,7 @@ const resultTile = ({ title, lead: result, tags }, i) => {
 };
 
 const caseStudies = () => {
-  const g = el('div', { class: 'card-gallery-grid' });
+  const g = el('div', { class: 'card-grid' });
   TILES.slice(0, 3).forEach((t, i) => g.append(resultTile(t, i)));
   return section('section', p('h2', 'Key results for amazing clients', 'h2'), g);
 };
@@ -115,7 +115,7 @@ const cookie = () => noticeStories.render({});
 const NOTES = {
   hero: 'The DS has no photograph: the live hero\'s portrait is the DS mark here. The hero has no layout class in the DS, the blocks stack in one column. The rotator takes the kicker, as the live hero does; the pause control is the page\'s (L12).',
   strip: 'The links show under the pointer or the keyboard from the tablet width, as the DS crawler does. They take the h3 role so the light text on the accent is large text (3.35 : 1 passes at 3 : 1); the owner chose light over dark on the accent.',
-  cases: 'The live tile ends in an accent title (card-gallery-title, 3.86 : 1 on the raised surface on a phone): the tile here has no card-gallery-title and says the result in the ink lead. The DS has no carousel: the live home\'s two sliders and their pause buttons are not built, the cards sit in the DS grid.',
+  cases: 'The live tile ends in an accent title (card-gallery-title, 3.86 : 1 on the raised surface on a phone): the tile here has no card-gallery-title and says the result in the ink lead. The DS has no carousel: the live home\'s two sliders and their pause buttons are not built, the cards sit in the DS card grid (one, two, three columns).',
   about: 'The arrow is Material arrow_forward, the site\'s own icon (DESIGN.md § Button); the DS has no icon set. The live "Powerful solutions" block is left out: its copy is not in the audit.',
 };
 
@@ -129,6 +129,8 @@ export default {
 
 export const Hero = { ...at('w1440'), render: () => withNote(hero(), NOTES.hero) };
 export const Strip = { ...at('w1440'), render: () => withNote(strip(), NOTES.strip) };
+// the DS shows the links under the pointer or the keyboard focus (:focus-within): the play focuses a link, no CSS of its own
+export const StripLinks = { ...at('w1440'), render: () => withNote(strip(), NOTES.strip), play: ({ canvasElement }) => canvasElement.querySelector('.crawler-link').focus() };
 export const CaseStudies = { ...at('w1440'), render: () => withNote(caseStudies(), NOTES.cases) };
 export const AboutMe = { ...at('w1440'), render: () => withNote((() => { const d = el('div'); d.append(aboutMe(), designLeader()); return d; })(), NOTES.about) };
 export const Footer = { ...at('w1440'), render: () => footerStories.render({ name: 'Carlo' }) };

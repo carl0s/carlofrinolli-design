@@ -8,7 +8,7 @@ import { componentSuite, mounter } from './_component-suite.js';
 import { atWidth, contrast, isLarge, textElements, rgba } from './_media.js';
 import { declared, resolveDeclared } from './_foundations.js';
 
-const names = ['Hero', 'Strip', 'CaseStudies', 'AboutMe', 'Footer', 'CookieNotice', 'FullPage'];
+const names = ['Hero', 'Strip', 'StripLinks', 'CaseStudies', 'AboutMe', 'Footer', 'CookieNotice', 'FullPage'];
 componentSuite({
   title: 'Pattern/Home', stories, names,
   rows: ['Rotator', 'Crawler', 'Button', 'Button · round (Icon only)', 'Card · gallery', 'Footer', 'Notice bar', 'Containers (rules)'],
@@ -43,7 +43,7 @@ describe('Pattern/Home: structure', () => {
   it('the full page is the sections in the order of the home: hero, strip, about me, design leader, case studies, footer, cookie notice', () => {
     const c = mount('FullPage').canvas;
     expect(c.querySelector('h1.h1').textContent).toBe('Carlo Frinolli');
-    const order = ['.section-hero', '.crawler', 'a.btn-lg', '.card-gallery-grid', 'footer.footer', '.notice'];
+    const order = ['.section-hero', '.crawler', 'a.btn-lg', '.card-grid', 'footer.footer', '.notice'];
     const all = [...c.querySelectorAll('*')];
     const pos = order.map((sel) => all.indexOf(c.querySelector(sel)));
     expect(pos.every((p) => p >= 0)).toBe(true);
@@ -78,7 +78,7 @@ describe('C2: the case-study result text reaches AA on the raised surface', () =
     at(w, 'CaseStudies', (c) => {
       const leads = c.querySelectorAll('.card-gallery-lead');
       expect(leads.length).toBeGreaterThanOrEqual(3);
-      for (const n of textElements(c.querySelector('.card-gallery-grid'))) {
+      for (const n of textElements(c.querySelector('.card-grid'))) {
         const r = contrast(n);
         expect(r, `${n.textContent}: ${r.toFixed(2)}`).toBeGreaterThanOrEqual(isLarge(n) ? 3 : 4.5);
       }
@@ -219,5 +219,30 @@ describe('the pause controls the DS asks the page to add (L12) are on the pages 
       b.click();
       expect(c.querySelector(target).hasAttribute('data-paused'), name).toBe(true);
     }
+  });
+});
+
+describe('owner review of 2026-12-02', () => {
+  it('StripLinks shows the DS state that reveals the links: the play puts the keyboard focus on a link, :focus-within lifts the hover layer', async () => {
+    const off = atWidth(1440);
+    try {
+      const { story, canvas } = mount('StripLinks');
+      const layer = canvas.querySelector('.crawler-hover');
+      expect(getComputedStyle(layer).opacity).toBe('0');
+      await story.play({ canvasElement: canvas });
+      expect(document.activeElement).toBe(canvas.querySelector('.crawler-link'));
+      expect(getComputedStyle(layer).opacity).toBe('1');
+      expect(getComputedStyle(layer).display).not.toBe('none');
+      expect(stories.StripLinks.globals.viewport.value).toBe('w1440');
+    } finally { off(); }
+  });
+
+  const columns = (n) => { const t = getComputedStyle(n).gridTemplateColumns; const r = t.match(/repeat\((\d+)/); return r ? Number(r[1]) : t.split(/\s+/).filter(Boolean).length || 1; };
+  it.each([[375, 1], [768, 2], [1440, 3]])('the case studies are the DS card grid: at %i, %i column(s)', (w, n) => {
+    at(w, 'CaseStudies', (c) => {
+      const g = c.querySelector('.card-grid');
+      expect(g.querySelectorAll('.card-gallery').length).toBe(3);
+      expect(columns(g)).toBe(n);
+    });
   });
 });
