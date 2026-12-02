@@ -3,6 +3,7 @@
 // The story's script observes each heading; the test pins that.
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import * as stories from './Bookmark.stories.js';
+import { bookmarkFollow } from './_behaviours.js';
 import { componentSuite, PROBE } from './_component-suite.js';
 
 const names = ['Default', 'Widened', 'Following'];
@@ -10,6 +11,14 @@ const { mount } = componentSuite({
   title: 'Componenti/Bookmark', stories, names, rows: ['Bookmark'],
   probe: { args: { title: PROBE }, selector: '.bookmark-title' },
 });
+/** jsdom has onscrollend on the prototype chain; a browser without scrollend does not. Hides it until the returned function runs. */
+const withoutScrollend = () => {
+  let owner = window;
+  while (owner && !Object.prototype.hasOwnProperty.call(owner, 'onscrollend')) owner = Object.getPrototypeOf(owner);
+  const desc = Object.getOwnPropertyDescriptor(owner, 'onscrollend');
+  delete owner.onscrollend;
+  return () => Object.defineProperty(owner, 'onscrollend', desc);
+};
 const current = (canvas) => [...canvas.querySelectorAll('.bookmark-link')].map((a) => a.getAttribute('aria-current') === 'true');
 
 describe('Componenti/Bookmark', () => {
@@ -126,8 +135,9 @@ describe('Componenti/Bookmark', () => {
       expect(current(canvas)).toEqual([false, false, true, false]);
     });
 
-    it('with no scrollend (nothing scrolled, or a browser without it) a timeout lets the observer back in', () => {
+    it('with no scrollend in the browser a timeout lets the observer back in', () => {
       vi.useFakeTimers();
+      const restore = withoutScrollend();
       try {
         const seen = fake();
         const { canvas } = mount('Following');
@@ -137,7 +147,42 @@ describe('Componenti/Bookmark', () => {
         vi.advanceTimersByTime(2000);
         seen.callback([{ target: seen.targets[1], isIntersecting: true }]);
         expect(current(canvas)).toEqual([false, true, false, false]);
+      } finally { restore(); vi.useRealTimers(); }
+    });
+
+    it('in a browser with scrollend the timeout is not armed: the lock waits for the scroll to end however long it takes', () => {
+      vi.useFakeTimers();
+      try {
+        const seen = fake();
+        const { canvas } = mount('Following');
+        [...canvas.querySelectorAll('.bookmark-link')][3].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        vi.advanceTimersByTime(5000);
+        seen.callback([{ target: seen.targets[1], isIntersecting: true }]);
+        expect(current(canvas)).toEqual([false, false, false, true]);
+        document.dispatchEvent(new Event('scrollend'));
+        seen.callback([{ target: seen.targets[1], isIntersecting: true }]);
+        expect(current(canvas)).toEqual([false, true, false, false]);
       } finally { vi.useRealTimers(); }
+    });
+
+    it('when the sections scroll in a container, its scrollend lets the observer back in (scrollend does not bubble to the document)', () => {
+      try {
+        const seen = fake();
+        const nav = document.createElement('nav');
+        nav.innerHTML = '<a class="bookmark-link" href="#a">A</a><a class="bookmark-link" href="#b">B</a>';
+        const box = document.createElement('div');
+        box.style.overflowY = 'auto';
+        box.innerHTML = '<h2 id="a">A</h2><h2 id="b">B</h2>';
+        document.body.replaceChildren(nav, box);
+        bookmarkFollow(nav, box);
+        const at = () => [...nav.querySelectorAll('a')].map((a) => a.getAttribute('aria-current') === 'true');
+        nav.querySelectorAll('a')[1].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+        seen.callback([{ target: seen.targets[0], isIntersecting: true }]);
+        expect(at()).toEqual([false, true]);
+        box.dispatchEvent(new Event('scrollend'));
+        seen.callback([{ target: seen.targets[0], isIntersecting: true }]);
+        expect(at()).toEqual([true, false]);
+      } finally { globalThis.IntersectionObserver = real; }
     });
 
     it('with no IntersectionObserver in the browser the markup still works', () => {

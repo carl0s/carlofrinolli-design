@@ -242,7 +242,8 @@ export function headerNav(root) {
  * the top fifth of the viewport, in either direction, and stays current until another heading passes through that band. DESIGN.md's snippet
  * calls observe(...ids), which watches the first heading only (observe takes one target): each heading is observed here.
  * A click keeps the native anchor (it scrolls, the hash changes) and makes the entry current at once; the observer is then ignored until
- * the scroll ends (scrollend), with a timeout for a browser without it or a click that scrolls nothing, so the headings passed on the way
+ * the scroll ends (scrollend, on the document and on the scroll container if there is one) or the visitor takes the scroll back (a click that scrolls
+ * nothing gets no scrollend); a browser without scrollend gets a 1s timeout instead, so the headings passed on the way
  * do not take the mark from the entry that was chosen.
  */
 export function bookmarkFollow(nav, scope) {
@@ -252,15 +253,33 @@ export function bookmarkFollow(nav, scope) {
     links.forEach((a) => a.removeAttribute('aria-current'));
     links.get(id).setAttribute('aria-current', 'true');
   };
+  // scrollend fires on the document for the page and on the element for a scroll container, and does not bubble: listen on both
+  const scroller = (() => {
+    for (let n = scope; n && n.nodeType === 1; n = n.parentElement) if (/^(auto|scroll|overlay)$/.test(getComputedStyle(n).overflowY)) return n;
+    return null;
+  })();
+  const hasScrollend = 'onscrollend' in window;
+  const takeOver = ['wheel', 'touchstart', 'pointerdown', 'keydown']; // the visitor takes the scroll back: a click that scrolled nothing never gets a scrollend
   let locked = false;
   let timer;
-  const unlock = () => { locked = false; clearTimeout(timer); document.removeEventListener('scrollend', unlock); };
+  const unlock = () => {
+    locked = false;
+    clearTimeout(timer);
+    document.removeEventListener('scrollend', unlock);
+    scroller?.removeEventListener('scrollend', unlock);
+    takeOver.forEach((t) => document.removeEventListener(t, unlock));
+  };
   links.forEach((a, id) => a.addEventListener('click', () => {
     setCurrent(id);
     locked = true;
     clearTimeout(timer);
-    timer = setTimeout(unlock, 1000);
-    document.addEventListener('scrollend', unlock, { once: true });
+    // the timeout is the fallback of a browser without scrollend only
+    if (!hasScrollend) timer = setTimeout(unlock, 1000);
+    else {
+      document.addEventListener('scrollend', unlock, { once: true });
+      scroller?.addEventListener('scrollend', unlock, { once: true });
+      takeOver.forEach((t) => document.addEventListener(t, unlock, { once: true }));
+    }
   }));
   if (typeof IntersectionObserver !== 'function') return;
   const observer = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting && !locked) setCurrent(e.target.id); }), { rootMargin: '0px 0px -80% 0px' });
