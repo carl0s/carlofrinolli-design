@@ -299,6 +299,8 @@
   line-height: var(--lh-ghost);                            /* src: rendered lede (home, 2026-10-20) 1.556; the sheet's default is --lh-lead (1.667) */
 }
 .lead.is-accent { color: var(--accent); }                 /* src: .paragraph-main n=13 — the component sheet's default, the accent */
+.h1, .h2, .h3, .kicker, .rotator { text-wrap: balance; }   /* AUTHORED (the owner, 2026-12-02): no single-word last line; the lines of a heading, a kicker and the rotator's words even out */
+.lead { text-wrap: pretty; }                                /* AUTHORED (the owner, 2026-12-02): the lede avoids a one-word last line, as .text does */
 @media (min-width: 700px)  { .lead { font-weight: var(--fw-light); } }    /* src: rendered 300 at 768 and 1440px; the sheet's default is 400 */
 @media (min-width: 1024px) { .lead { font-size: var(--t-lead-lg); line-height: var(--lh-normal); letter-spacing: var(--tr-snug); } }
 
