@@ -1,10 +1,10 @@
 # STATE
 
 ## Now
-- Goal: PB-13 Pattern/Home in Storybook with the audit fixes (C1-C3, I1-I11) and the owner's review fixes (StripLinks, card grid, DESIGN.md crawler pair, .section.is-centered on the hero, text-wrap rule). Code commit on feat/storybook; DS paused-state rule df79ca5 (owner 2026-12-02)
+- Goal: PB-14 missing components and states in the DS and Storybook (items 1, 3, 4, 6, 7, 8, 9, 10 of the 2026-12-02 proposal; Stepper and File upload postponed)
 - Branch: feat/storybook (not pushed)
 - Step: done, awaiting review
-- Last command: yarn test (48 files, 1024 pass), yarn build-storybook ok, verify-ds 6 of 6
-- Next: review of PB-13, then screenshots of pattern-home--full-page at w1440 and w375
+- Last command: yarn test (54 files, 1124 pass), yarn build-storybook ok, verify-ds 6 of 6
+- Next: review of PB-14; docs site index.html and tools/build_index.py still show the old off-system list and `.lead.is-ink`
 
 ## Queue
