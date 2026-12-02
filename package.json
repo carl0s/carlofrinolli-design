@@ -1,0 +1,20 @@
+{
+  "name": "carlofrinolli-design",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CarloFrinolli design system. Storybook is a dev tool: the deployed site stays plain HTML + CSS.",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build -o storybook-static",
+    "test": "node --test tests/mcp.test.js && vitest run",
+    "test:stories": "vitest run"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^11.0.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
+    "storybook": "^11.0.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
