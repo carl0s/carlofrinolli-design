@@ -206,7 +206,7 @@ export function noticeBar(host, bar, reopen) {
 /**
  * Header / Nav (DESIGN.md): the toggle shows and hides the menu with `hidden` and sets aria-expanded (the bars turn into an X);
  * the language button opens its list (the CSS shows it by aria-expanded); a click outside or Escape closes it.
- * Escape, wherever focus is: closes the language list first (focus back on its button), else the menu overlay (focus back on the toggle).
+ * Escape, unless another listener already handled it or focus is in another widget outside the nav: closes the language list first (focus back on its button), else the menu overlay (focus back on the toggle).
  * The list also closes when focus leaves the language group. The DS says nothing about arrow keys in the list: the items are links, Tab walks them.
  */
 export function headerNav(root) {
@@ -224,7 +224,9 @@ export function headerNav(root) {
   group.addEventListener('focusout', (e) => { if (isOpen() && e.relatedTarget && !group.contains(e.relatedTarget)) setOpen(false); });
   const onKey = (e) => {
     if (!root.isConnected) { document.removeEventListener('keydown', onKey); document.removeEventListener('click', outside, true); return; }
-    if (e.key !== 'Escape') return;
+    if (e.key !== 'Escape' || e.defaultPrevented) return; // handled already: another widget's Escape
+    const focused = document.activeElement;
+    if (focused && focused !== document.body && !root.contains(focused)) return; // focus is in another widget (the menu overlay is inside root)
     if (isOpen()) { e.preventDefault(); setOpen(false); lang.focus(); }
     else if (menuOpen()) { e.preventDefault(); setMenu(false); toggle.focus(); }
   };

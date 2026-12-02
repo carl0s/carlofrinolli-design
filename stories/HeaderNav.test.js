@@ -123,6 +123,25 @@ describe('Componenti/Header nav', () => {
     expect(document.activeElement).toBe(lang);
   });
 
+  it('Escape that belonged to another widget leaves the open list and menu alone', () => {
+    const { canvas } = mount('Desktop');
+    const { toggle, menu, lang } = parts(canvas);
+    toggle.click();
+    lang.click();
+    const other = document.createElement('input');
+    document.body.append(other);
+    other.focus();
+    other.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    expect(lang.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.hidden).toBe(false);
+    // already handled by another listener (defaultPrevented), focus still inside the nav
+    lang.focus();
+    const ev = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    lang.addEventListener('keydown', (e) => e.preventDefault(), { once: true });
+    lang.dispatchEvent(ev);
+    expect(lang.getAttribute('aria-expanded')).toBe('true');
+  });
+
   it('the list closes when focus leaves the language group, and stays open while focus moves inside it', () => {
     const { canvas } = mount('Desktop');
     const { lang, items, toggle } = parts(canvas);
