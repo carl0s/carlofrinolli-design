@@ -1,10 +1,10 @@
 # STATE
 
 ## Now
-- Goal: PB-15 accessibility fixes, batch A (DS rules and values), owner approval 2026-12-02; batch B (stories/tests) follows
+- Goal: PB-15 accessibility fixes, batch B (Storybook, stories, test helpers), owner approval 2026-12-02
 - Branch: feat/storybook (not pushed)
-- Step: batch A done, awaiting review (items 1 to 6, 9 to 13, 20)
-- Last command: yarn test (55 files, 1182 pass), yarn build-storybook ok, verify-ds 6 of 6; hit areas measured in Chrome at 375 and 1024
-- Next: review of batch A. Left as reported: tab 42px on the phone (tablist clips the area), stacked checkbox and radio rows 29px, nav-lang 42px wide at 375 (neighbour overlap), the primary on-accent :active mint 1.76 : 1, breadcrumb and language-list items under 44px at 375. index.html is hand-edited and not regenerated
+- Step: batch B done, awaiting review (items 7, 8, 14 to 19, 21)
+- Last command: yarn test (57 files, 1287 pass), verify-ds 6 of 6, yarn build-storybook ok
+- Next: review of batch B. Item 7 root cause: the /styles static mount shadowed the ?raw CSS imports in the dev server (mount is now /ds-styles). index.html still hand-edited (not regenerated) and still carries the old aria-label examples
 
 ## Queue
