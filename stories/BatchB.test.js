@@ -114,12 +114,12 @@ describe('hit areas at 375: tabs, breadcrumb, brand, language items, strong inpu
   };
 
   for (const [width, size, min] of [[375, '--nav-size', 44], [1024, '--s-6', 24]]) {
-    it(`at ${width}px each of the four gets an invisible area of at least ${min}px`, async () => {
+    it(`at ${width}px each of the two gets an invisible area of at least ${min}px`, async () => {
       const { atWidth } = await import('./_media.js');
       const off = atWidth(width);
       try {
         document.body.innerHTML = html;
-        for (const sel of ['.tab', '.breadcrumb a', '.nav-brand', '.nav-lang-item']) {
+        for (const sel of ['.breadcrumb a', '.nav-brand']) {
           const node = document.querySelector(sel);
           expect(getComputedStyle(node).position, sel).toBe('relative');
           expect(areaOf(node, size), sel).toBeGreaterThanOrEqual(min);
@@ -127,6 +127,21 @@ describe('hit areas at 375: tabs, breadcrumb, brand, language items, strong inpu
       } finally { off(); }
     });
   }
+
+  it('the tab and the language item are 44px boxes at 375 (a clipped or overlapping area is no fix), and are out of the ::before lists', async () => {
+    const { atWidth } = await import('./_media.js');
+    for (const [width, ok] of [[375, true], [1024, false]]) {
+      const off = atWidth(width);
+      try {
+        document.body.innerHTML = html;
+        for (const sel of ['.tab', '.nav-lang-item']) {
+          const node = document.querySelector(sel);
+          expect(parseFloat(getComputedStyle(node).minHeight) >= 44, `${sel} at ${width}`).toBe(ok);
+          expect(sheetRules().some((r) => r.selectorText?.endsWith('::before') && r.selectorText.match(/^:where\((.*)\)::before$/)?.[1].split(/,\s*/).includes(sel)), sel).toBe(false);
+        }
+      } finally { off(); }
+    }
+  });
 
   it('.input-strong is a box of at least 44px at 375, the token the search input uses', async () => {
     const { atWidth } = await import('./_media.js');
@@ -141,6 +156,7 @@ describe('hit areas at 375: tabs, breadcrumb, brand, language items, strong inpu
 
   it('DESIGN.md names them in the hit-area section', () => {
     const sec = fs.readFileSync(path.join(ROOT, 'DESIGN.md'), 'utf8').split('### Hit areas')[1].split('\n### ')[0];
-    for (const w of ['`.nav-brand`', '`.nav-lang-item`', '`.breadcrumb a`', '`.input-strong`']) expect(sec).toContain(w);
+    for (const w of ['`.nav-brand`', '`.nav-lang-item`', '`.breadcrumb a`', '`.input-strong`', '`.tab`']) expect(sec).toContain(w);
+    expect(sec).not.toMatch(/whose tablist clips|is in the rule, but its tablist/);
   });
 });

@@ -904,7 +904,8 @@
 }
 .nav-lang[aria-expanded="true"] + .nav-lang-menu { opacity: 1; visibility: visible; transform: none; }
 .nav-lang-item {                                           /* src: .header-language_item · _item_active */
-  display: block; width: 100%;
+  display: flex; align-items: center; width: 100%;         /* 2.5.8 (owner approval 2026-12-02): a --nav-size box on the phone, the text centred in it; no hit area, so no item covers its neighbour */
+  box-sizing: border-box; min-height: var(--nav-size);
   margin: var(--s-0);
   padding: var(--s-1-5) var(--s-0);
   border: none;
@@ -1311,6 +1312,7 @@
 }
 .tab {                                                     /* DERIVED */
   flex: none;
+  box-sizing: border-box; min-height: var(--nav-size);     /* 2.5.8 (owner approval 2026-12-02): a --nav-size box on the phone: the tablist clips an invisible area, so the tab is the area */
   margin: var(--s-0);                                      /* the 2px line covers the 1px baseline from inside, whole */
   padding: var(--s-2) var(--s-4);
   border: none;
@@ -1328,6 +1330,7 @@
   transition: var(--transition-all);
 }
 .tab:hover  { color: var(--ink); }
+@media (min-width: 700px) { .tab, .nav-lang-item { min-height: var(--s-0); } }   /* the 44px box is the phone's; from 700px they keep the look they had */
 .tab:active { color: var(--accent-2); }
 .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--border-accent); }
 .tab-panel { padding: var(--s-4) var(--s-0); }
@@ -1804,14 +1807,14 @@
    so the look does not move. A target already larger keeps its own box (max(100%, …)). :where() keeps the
    specificity at zero: a rule that positions a target (the float button is fixed) still wins.
    The text field and the slider cannot hold a ::before: their own box is the area (see .search-input,
-   .slider-input, .input-strong). The tab is in the rule but its tablist clips the area, so it stays as high as its
-   box; stacked links closer than the area stay uncovered: where a neighbour takes the shared strip (DESIGN.md § Accessibility · Hit areas).
+   .slider-input, .input-strong); the tab and the language item are --nav-size boxes on the phone (a clipped or
+   overlapping area is no fix); stacked links closer than the area stay uncovered: where a neighbour takes the shared strip (DESIGN.md § Accessibility · Hit areas).
    -------------------------------------------------------------------------- */
-:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item) { position: relative; }
-:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item)::before {
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .breadcrumb a, .nav-brand) { position: relative; }
+:where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .breadcrumb a, .nav-brand)::before {
   content: ""; position: absolute; inset: 50% auto auto 50%; translate: -50% -50%;
   width: max(100%, var(--nav-size)); height: max(100%, var(--nav-size));
 }
 @media (min-width: 700px) {
-  :where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .tab, .breadcrumb a, .nav-brand, .nav-lang-item)::before { width: max(100%, var(--s-6)); height: max(100%, var(--s-6)); }
+  :where(.chip-dismiss, .chip, .btn, .btn-round, .nav-toggle, .nav-lang, .footer-social-link, .footer-link, .footer-legal a, .switch, .check-option, .radio-option, .breadcrumb a, .nav-brand)::before { width: max(100%, var(--s-6)); height: max(100%, var(--s-6)); }
 }
